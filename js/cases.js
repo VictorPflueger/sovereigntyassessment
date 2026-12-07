@@ -7,19 +7,34 @@
 import { t, tn } from "./i18n/index.js";
 import { fmtScore, fmtInt, fmtDateShort } from "./format.js";
 import { LAYERS } from "./engine.js";
-import { links, layerSum, byLevel } from "./chain.js";
-import { pct, inLang } from "./story.js";
+import { links, layerSum, byLevel, essentialTile, exclusiveBase } from "./chain.js";
+import { pct, inLang, andList } from "./story.js";
 
 const caseName = (id, lang) => t(`p.case.${id}.short`, null, lang);
+/** A case's short block names, as the tiles name its blocks (2.2.0, V10). */
+const shortNamer = (c, lang) => {
+  const names = c.live ? {} : blockNames(c.def, { short: true });
+  return (id) => (names[id] ? inLang(names[id], lang) : id);
+};
 const keyOf = (c) => (c.live ? `live:${c.entry.id}` : c.entry.id);
 
-/** Each block's name in both languages, by the id the toolbox gives it (B-01 for the first rec_block). */
-export function blockNames(def) {
+/**
+ * Each block's name in both languages, by the id the toolbox gives it (B-01 for the first rec_block); with
+ * short: true, its short name where it has one (2.2.0, V10), as the tiles name it.
+ */
+export function blockNames(def, { short = false } = {}) {
   const out = {};
+  const hasShort = new Set();
   let n = 0;
   for (const st of def?.steps || []) {
-    if (st.tool === "rec_block") out[`B-${String(++n).padStart(2, "0")}`] = st.input?.name;
-    if (st.tool === "rec_block_update" && st.input?.changes?.name) out[st.input.block_id] = st.input.changes.name;
+    if (st.tool === "rec_block") {
+      const id = `B-${String(++n).padStart(2, "0")}`;
+      if (short && st.input?.short) { out[id] = st.input.short; hasShort.add(id); } else out[id] = st.input?.name;
+    }
+    if (st.tool === "rec_block_update") {
+      const id = st.input?.block_id, ch = st.input?.changes || {};
+      if (short && ch.short) { out[id] = ch.short; hasShort.add(id); } else if (ch.name && !hasShort.has(id)) out[id] = ch.name;
+    }
   }
   return out;
 }
@@ -31,8 +46,10 @@ function namer(c, lang) {
 }
 
 /**
- * Each case's overall score, the number of layers it rests on and its weakest critical link with the block's
- * name in both languages, as js/story.js's comparable services take them.
+ * Each case's overall score, the number of layers it rests on and its weakest essential block as its tile reads
+ * it (2.2.0, SA-12): the level, whether it is provisional, the blocks it covers with their short names in both
+ * languages and the missing side of each, and how many essential blocks there are. js/story.js's comparable
+ * services take them.
  */
 export function scoresOf(list) {
   const out = {};
@@ -41,10 +58,20 @@ export function scoresOf(list) {
     if (c.run.notService) { out[c.entry.id] = { notService: true }; continue; }
     const r = c.run.score?.result;
     if (!r) continue;
-    const w = r.weakest;
-    out[c.entry.id] = { overall: r.overall, layers: LAYERS.filter((l) => r.layers[l].score !== null).length, weakest: w ? { level: w.level, name: blockNames(c.def)[w.block_id] || w.block_id } : null };
+    out[c.entry.id] = { overall: r.overall, layers: LAYERS.filter((l) => r.layers[l].score !== null).length, weakest: weakestOf(r, c.live ? {} : blockNames(c.def, { short: true })) };
   }
   return out;
+}
+
+/** The weakest essential block of a result as the tile reads it, with names from `names` (id → { en, de }). */
+export function weakestOf(r, names = {}) {
+  const tile = essentialTile(r);
+  if (tile.level === null) return null;
+  const side = (id) => { const b = r.blocks.find((x) => x.id === id); return !b?.partly_unknown ? null : (b.tech_class || "UNKNOWN") === "UNKNOWN" ? "maker" : "operator"; };
+  return {
+    level: tile.level, provisional: tile.provisional, essential: tile.essential,
+    covered: tile.covered.map((id) => ({ id, name: names[id] || r.blocks.find((b) => b.id === id)?.short || r.blocks.find((b) => b.id === id)?.name || id, side: side(id) }))
+  };
 }
 
 /**
@@ -65,32 +92,49 @@ export function caseFigures(run) {
     layers[l] = {
       score: lay?.score ?? null,
       status: lay?.score !== null && lay?.score !== undefined ? "scored" : lay?.status || "open",
-      low: low ? { id: low.id, level: low.level, same: terms.filter((x) => x.level === low.level).length - 1, blocks: terms.length } : null
+      low: low ? { id: low.id, level: low.level, provisional: !!r.blocks.find((b) => b.id === low.id)?.partly_unknown, same: terms.filter((x) => x.level === low.level).length - 1, blocks: terms.length } : null
     };
   }
+  const side = (id) => { const b = r.blocks.find((x) => x.id === id); return !b?.partly_unknown ? null : (b.tech_class || "UNKNOWN") === "UNKNOWN" ? "maker" : "operator"; };
   return {
     overall: r.overall, scored: LAYERS.filter((l) => r.layers[l].score !== null).length,
     weakest: L.weakest, lower: L.lower, unknownCritical: L.unknownCritical, exclusive: r.exclusive_non_eu,
-    critical: r.blocks.filter((b) => !b.unscored && b.criticality === "critical").length, layers
+    critical: r.blocks.filter((b) => !b.unscored && b.criticality === "critical").length, layers,
+    // As the tiles read them (2.2.0): the weakest essential block's covered set, what lies lower outside the
+    // essential set, and the base exclusive non-EU control was checked on.
+    tile: essentialTile(r), base: exclusiveBase(r), side
   };
 }
 
-/** The cells both views share: the score, the weakest critical link, what lies below it, exclusive control. */
+/**
+ * The cells both views share, as the tiles read them (2.2.0, SA-11 to SA-13): the score; the weakest essential
+ * block with the blocks it covers, provisional with the side no source names, and the essential blocks without
+ * a level; the lowest block outside the essential set below it; exclusive non-EU control with its checked base.
+ */
 function cells(c, f, lang) {
   const blockName = namer(c, lang);
-  const unknown = f.unknownCritical.length ? tn("p.ov.unknown", f.unknownCritical.length, { n: fmtInt(f.unknownCritical.length, lang) }, lang) : "";
+  const T = f.tile, X = f.base;
+  const unknown = T.unscored.length ? tn("p.ov.unknown", T.unscored.length, { n: fmtInt(T.unscored.length, lang) }, lang) : "";
+  const sides = (ids) => [...new Set(ids.map(f.side).filter(Boolean))].map((x) => t(`p.side.${x}`, null, lang));
+  const prov = (ids, on) => (on && sides(ids).length ? t("p.ov.prov", { sides: sides(ids).join("; ") }, lang) : "");
+  const n = T.covered.length;
+  const lower = T.lower[0] || null;
+  const nc = X.notCheckable.length;
   return {
     score: f.overall === null ? t("p.noScore", null, lang) : fmtScore(f.overall, lang),
     of: t("p.kpi.layers", { n: fmtInt(f.scored, lang) }, lang),
-    // The critical blocks no source names stand with the weakest critical link, as on the tile; the next
-    // column holds only blocks that are not critical (cold read, 2.1.0).
-    weakest: f.weakest
-      ? { level: f.weakest.level, name: blockName(f.weakest.id), more: f.weakest.ties ? tn("p.ov.ties", f.weakest.ties, { n: fmtInt(f.weakest.ties, lang) }, lang) : "", unknown }
+    weakest: T.level !== null
+      ? { level: T.level, provisional: T.provisional,
+        name: n === 1 ? blockName(T.covered[0]) : n === T.essential ? t(n === 2 ? "p.list.weakest.both" : "p.list.weakest.all", { n: fmtInt(n, lang), level: fmtInt(T.level, lang) }, lang)
+          : n <= 3 ? andList(T.covered.map(shortNamer(c, lang)), lang) : tn("p.ov.some", n, { n: fmtInt(n, lang) }, lang),
+        more: [prov(T.covered, T.provisional), unknown].filter(Boolean).join("; ") }
       : { none: [t("p.kpi.noCritical", null, lang), unknown].filter(Boolean).join("; ") },
-    lower: f.lower.length
-      ? { level: f.lower[0].level, name: blockName(f.lower[0].id), more: f.lower.length > 1 ? tn("p.ov.below", f.lower.length - 1, { n: fmtInt(f.lower.length - 1, lang), level: fmtInt(f.weakest.level, lang) }, lang) : "" }
+    lower: lower
+      ? { level: lower.level, provisional: lower.provisional, name: blockName(lower.id),
+        more: [prov([lower.id], lower.provisional), T.lower.length > 1 ? tn("p.ov.below", T.lower.length - 1, { n: fmtInt(T.lower.length - 1, lang), level: fmtInt(T.level, lang) }, lang) : ""].filter(Boolean).join("; ") }
       : { none: t("p.ov.noneLower", null, lang) },
-    exclusive: f.exclusive === null ? t("p.kpi.none", null, lang) : t("p.ov.exclusive", { pct: pct(f.exclusive, lang), n: fmtInt(f.critical, lang) }, lang)
+    exclusive: f.exclusive === null ? t("p.kpi.none", null, lang)
+      : [t("p.ov.exclusive", { pct: pct(f.exclusive, lang), checked: fmtInt(X.checked.length, lang), n: fmtInt(X.essential, lang) }, lang), nc ? t("p.ov.exclusive.nc", { nc: fmtInt(nc, lang) }, lang) : ""].filter(Boolean).join("; ")
   };
 }
 
@@ -133,7 +177,7 @@ export function compareModel({ cases, keys, lang }) {
       layers: Object.fromEntries(LAYERS.map((l) => {
         const x = f.layers[l];
         if (x.score === null) return [l, { none: t(`p.layer.${x.status === "scored" ? "open" : x.status}`, null, lang) }];
-        return [l, { score: fmtScore(x.score, lang), level: x.low.level, name: blockName(x.low.id), more: x.low.same ? tn("p.ov.ties", x.low.same, { n: fmtInt(x.low.same, lang) }, lang) : "", blocks: tn("p.cmp.blocks", x.low.blocks, { n: fmtInt(x.low.blocks, lang) }, lang) }];
+        return [l, { score: fmtScore(x.score, lang), level: x.low.level, provisional: x.low.provisional, name: blockName(x.low.id), more: [x.low.provisional ? t("p.ov.prov", { sides: t(`p.side.${f.side(x.low.id)}`, null, lang) }, lang) : "", x.low.same ? tn("p.ov.ties", x.low.same, { n: fmtInt(x.low.same, lang) }, lang) : ""].filter(Boolean).join("; "), blocks: tn("p.cmp.blocks", x.low.blocks, { n: fmtInt(x.low.blocks, lang) }, lang) }];
       }))
     };
   }).filter(Boolean);

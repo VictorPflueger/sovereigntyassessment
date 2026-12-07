@@ -73,7 +73,7 @@
 
     <!-- The four key figures. data-vc-kpi names each in English, data-vc-kpi-de in German; each guide
          explains them in a row of its How it works chapter, and the talk track points at them. A figure
-         computed from part of the layers says so in its value; an approved lever leaves the figures as
+         computed from part of the layers says so in its value; an approved action leaves the figures as
          assessed and notes what it would give ("81 if carried out"). In a simulation, Session cost is labelled
          "A live run would cost" and says the replay costs nothing. The values below are BundID's. -->
     <div class="kpis" role="group" aria-label="Key figures" data-i18n-attr="aria-label:p.kpis">
@@ -82,18 +82,20 @@
         <p class="vc-stat__value kpi-value"><s class="vc-stat__was" hidden></s><span class="vc-visually-hidden kpi-to" hidden></span><span class="kpi-main">77</span><span class="kpi-of"> on 5 of 6 layers</span></p>
         <p class="vc-stat__note kpi-note">indicative, out of 100</p>
       </div>
-      <div class="kpi vc-stat" id="kpi-weakest" data-vc-kpi="Weakest critical link" data-vc-kpi-de="Schwächstes kritisches Glied" data-vc-part="critical blocks">
-        <p class="vc-stat__label" data-i18n="p.kpi.weakest.label">Weakest critical link</p>
+      <div class="kpi vc-stat" id="kpi-weakest" data-vc-kpi="Weakest essential block" data-vc-kpi-de="Schwächster unverzichtbarer Baustein" data-vc-part="essential blocks">
+        <p class="vc-stat__label" data-i18n="p.kpi.weakest.label">Weakest essential block</p>
         <p class="vc-stat__value kpi-value"><s class="vc-stat__was" hidden></s><span class="vc-visually-hidden kpi-to" hidden></span><span class="kpi-main">Level 3</span><span class="kpi-of"> of 4</span></p>
         <p class="vc-stat__note kpi-note">Kubernetes platform at the ITZBund</p>
-        <!-- What the figure leaves out, in words: the lowest block when it is lower and not critical, the
-             critical blocks no source could score, or that no link is weak (Vici: vc-stat__also). -->
+        <!-- What the figure leaves out, in words: the blocks lower outside the essential set with their
+             criticality and level, the essential blocks without a level, or that none is weak (Vici: vc-stat__also). -->
         <p class="vc-stat__also kpi-also" id="kpi-also" data-empty="true"></p>
       </div>
       <div class="kpi vc-stat" id="kpi-exclusive" data-vc-kpi="Exclusive non-EU control" data-vc-kpi-de="Exklusive Nicht-EU-Kontrolle">
         <p class="vc-stat__label" data-i18n="p.kpi.exclusive.label">Exclusive non-EU control</p>
         <p class="vc-stat__value kpi-value"><s class="vc-stat__was" hidden></s><span class="vc-visually-hidden kpi-to" hidden></span><span class="kpi-main">0&nbsp;%</span></p>
-        <p class="vc-stat__note kpi-note">of 4 critical blocks</p>
+        <p class="vc-stat__note kpi-note">checked: 4 of 4, none</p>
+        <!-- The essential blocks it could not check, and those outside the essential set run from outside the EU (2.2.0). -->
+        <p class="vc-stat__also kpi-also" data-empty="true"></p>
       </div>
       <div class="kpi vc-stat" id="kpi-cost" data-vc-kpi="Session cost" data-vc-kpi-de="Sitzungskosten">
         <p class="vc-stat__label">A live run would cost</p>
@@ -127,7 +129,8 @@
   <p class="vc-visually-hidden" id="announce" aria-live="polite"></p>
 
   <main class="workspace">
-    <section class="stage" aria-labelledby="stage-title">
+    <section class="stage" aria-labelledby="stage-label stage-title">
+      <p class="panel-label" id="stage-label" data-i18n="p.panel.result">Result</p>
       <h2 class="stage-title" id="stage-title">The service</h2>
       <div class="stage-body" id="stage-body"></div>
       <!-- What this page is not, and who built it (Vici's byline), at the foot of the stage on every step. -->
@@ -148,7 +151,8 @@
         </p>
       </div>
     </section>
-    <section class="story" id="story" aria-labelledby="story-title" tabindex="-1">
+    <section class="story" id="story" aria-labelledby="story-label story-title" tabindex="-1">
+      <p class="panel-label" id="story-label" data-i18n="p.panel.agent">What the agent does</p>
       <h2 class="story-title" id="story-title" tabindex="-1">Understand</h2>
       <p class="story-lead" id="story-lead"></p>
       <div class="story-extra" id="story-extra" hidden></div>

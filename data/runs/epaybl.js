@@ -542,8 +542,8 @@
      "de": "ePayBL 4 und seine Instanzen"
     },
     "short": {
-     "en": "ePayBL 4",
-     "de": "ePayBL 4"
+     "en": "ePayBL platform",
+     "de": "ePayBL-Plattform"
     },
     "role": {
      "en": "Takes the payments of the authorities' online services and passes the data on to their cash systems.",

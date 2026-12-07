@@ -2,7 +2,9 @@
 // the right (what it means, the agent's words, the decision log). Every number comes in as text. Lilac
 // marks what the agent wrote or suggested: its words, its lever, its memo. From 2.1.0 the story also holds
 // how the score is made and the key to the levels (Score), and the starting points for research and the
-// comparable services (Recommend); a block, a layer's score or the overall score opens its make-up.
+// comparable services (Recommend); a block, a layer's score or the overall score opens its make-up. From 2.2.0 a
+// level a missing side sets is drawn provisional, Recommend lists the open questions after the actions and each
+// action opens its arithmetic, and both panels say what they are.
 
 import { t, tn, getLang } from "./i18n/index.js";
 
@@ -41,7 +43,7 @@ export function renderStep(step, view, act) {
   stage.dataset.kind = kind;
   for (const el of stage.querySelectorAll(".memo-body")) { el.addEventListener("scroll", () => more(el), { passive: true }); requestAnimationFrame(() => more(el)); }
 
-  document.getElementById("story-title").textContent = step.title;
+  document.getElementById("story-title").replaceChildren(h("span", { class: "finding-tag" }, t("p.panel.finding")), " ", step.title);
   document.getElementById("story-lead").textContent = step.lead;
   const extra = document.getElementById("story-extra");
   const parts = storyExtra(step);
@@ -78,15 +80,27 @@ export function renderTile(el, v) {
   el.querySelector(".kpi-main").textContent = v.value;
   const of = el.querySelector(".kpi-of");
   if (of) { of.hidden = !v.of; of.textContent = v.of ? ` ${v.of}` : ""; }
-  el.querySelector(".kpi-note").replaceChildren(v.blockId ? opener(`block:${v.blockId}`, "kpi-open", v.note) : v.note || "", v.ties ? h("span", { class: "kpi-ties" }, ` ${v.ties}`) : "");
+  el.querySelector(".kpi-note").replaceChildren(...segments(v.note));
   const also = el.querySelector(".kpi-also");
   if (also) {
     // Empty, it keeps its room, so the header keeps its height through a case.
     also.dataset.empty = String(!v.also?.length);
-    also.replaceChildren(...(v.also || []).map((a) => h("span", { class: "kpi-also-line", dataset: { kind: a.kind } },
-      a.level !== null && a.level !== undefined ? level(a.level, { size: "xs" }) : null, a.blockId ? opener(`block:${a.blockId}`, "kpi-open", a.text) : a.text)));
+    also.replaceChildren(...(v.also || []).map((a) => h("span", { class: "kpi-also-line", dataset: { kind: a.kind } }, ...segments(a.segs))));
   }
   el.dataset.tone = v.tone || "";
+  el.dataset.provisional = String(!!v.provisional);
+}
+
+/**
+ * Text and openers in a row: a string stays text, { open, text } opens a make-up (a block's, from a tile), and
+ * { lvl } is a small hexagon with that level ("?" for none), dashed where it is provisional.
+ */
+function segments(list) {
+  return (Array.isArray(list) ? list : [list || ""]).map((x) => {
+    if (!x || typeof x !== "object") return x;
+    if ("lvl" in x) return level(x.lvl, { size: "xs", provisional: !!x.provisional });
+    return opener(x.open, "kpi-open", x.text);
+  });
 }
 
 /** The decision log under the agent's words: who approved what, and when. Closed until opened. */
@@ -128,9 +142,9 @@ function sourceList(list, show = 2) {
  * A level in a hexagon on Vici's diverging scale, with its number, so it never reads by colour alone. A
  * level with one side unknown keeps its plain number; the words beside it say which side is unknown.
  */
-export function level(n, { size = "" } = {}) {
+export function level(n, { size = "", provisional = false } = {}) {
   const v = n === null || n === undefined ? "gap" : String(n);
-  return h("span", { class: `lvl${size ? ` lvl--${size}` : ""}`, dataset: { level: v } }, h("span", { class: "lvl-n" }, v === "gap" ? "?" : v));
+  return h("span", { class: `lvl${size ? ` lvl--${size}` : ""}`, dataset: { level: v, provisional: provisional ? "true" : null } }, h("span", { class: "lvl-n" }, v === "gap" ? "?" : v));
 }
 
 /** A button that opens a make-up (js/app.js fills and places the popover): a block, a layer or the score. */
@@ -142,13 +156,18 @@ export function opener(key, cls, text, label = null) {
  * points for research, each name opening its source. */
 function storyExtra(step) {
   const out = [];
+  if (step.relation) out.push(h("p", { class: "relation" }, step.relation));
   if (step.sum) out.push(h("p", { class: "sum-line" }, step.sum.text, " ", opener("overall", "sum-open", step.sum.open)));
+  if (step.key) out.push(h("section", { class: "key-words", "aria-label": t("p.key.title") },
+    h("p", { class: "key-crit" }, step.key.crit.map((c, i) => [h("strong", {}, c.term), `: ${c.text}`, i < step.key.crit.length - 1 ? "; " : ". "]),
+      h("span", { class: "key-points" }, step.key.points)),
+    h("p", { class: "key-exclusive" }, h("strong", {}, step.key.exclusive.term), `: ${step.key.exclusive.text}`)));
   const alts = step.alternatives || [];
   if (alts.length) {
     out.push(h("section", { class: "alts", "aria-labelledby": "alts-title" },
       h("h3", { class: "alts-title", id: "alts-title" }, t("p.alt.label")),
       h("ul", { class: "alt-blocks" }, alts.map((a) => h("li", { class: "alt-block", dataset: { block: a.block.id } },
-        level(a.block.level, { size: "sm" }),
+        level(a.block.level, { size: "sm", provisional: a.block.provisional }),
         h("p", { class: "alt-text" }, h("span", { class: "alt-head" }, t("p.alt.block", { block: a.block.name })), " ",
           a.none ? h("span", { class: "alt-none" }, t("p.alt.none"))
             : a.starting.map((p, i) => [i ? h("span", { class: "alt-sep", "aria-hidden": "true" }, " · ") : null, opener(p.key, "alt-open", p.name, t("p.alt.open", { name: p.name }))])))))));
@@ -162,11 +181,13 @@ function comparableList(c) {
     h("h3", { class: "comp-title", id: "comp-title" }, t("p.comp.title", { group: c.group })),
     c.pending ? h("p", { class: "comp-note" }, t("p.comp.pending"))
       : c.none ? h("p", { class: "comp-note" }, t("p.comp.none"))
-        : h("ol", { class: "comp-list" }, c.items.map((x) => h("li", { class: `comp-item${x.current ? " comp-item--current" : ""}`, dataset: { case: x.id } },
+        : h("ol", { class: "comp-list" },
+          h("li", { class: "comp-item comp-head", "aria-hidden": "true" }, h("span", {}, t("p.comp.head.service")), h("span", {}, t("p.kpi.score.label")), h("span", {}, t("p.kpi.weakest.label")), h("span", {})),
+          c.items.map((x) => h("li", { class: `comp-item${x.current ? " comp-item--current" : ""}`, dataset: { case: x.id } },
           x.current ? h("span", { class: "comp-name" }, x.name, h("span", { class: "comp-this" }, ` (${t("p.comp.this")})`))
             : h("button", { type: "button", class: "comp-name comp-open", dataset: { openCase: x.id }, "aria-label": t("p.ov.openCase.label", { name: x.name }) }, x.name),
           h("span", { class: "comp-score" }, h("strong", {}, x.score), ` ${x.of}`),
-          x.weakest ? h("span", { class: "comp-weak", title: null }, level(x.weakest.level, { size: "sm" }), h("span", {}, x.weakest.label)) : h("span", {}),
+          x.weakest ? h("span", { class: "comp-weak", "aria-label": x.weakest.label }, level(x.weakest.level, { size: "sm", provisional: x.weakest.provisional }), h("span", { "aria-hidden": "true" }, x.weakest.name)) : h("span", {}),
           x.current ? h("span", { class: "comp-gap" }) : h("button", { type: "button", class: "vc-button vc-button--outline vc-button--sm comp-cmp", dataset: { cmpWith: x.id }, "aria-label": t("p.cmp.with", { name: x.name }) }, t("p.comp.compare"))))));
 }
 
@@ -175,7 +196,7 @@ function comparableList(c) {
  * popover. Every figure is text from the story; nothing here computes.
  */
 export function renderMakeup(pop, m) {
-  const title = h("p", { class: "mk-title", id: "makeup-title" }, m.level !== undefined ? level(m.level) : null, h("span", {}, m.title));
+  const title = h("p", { class: "mk-title", id: "makeup-title" }, m.level !== undefined ? level(m.level, { provisional: m.provisional }) : null, h("span", {}, m.title));
   const kids = [title];
   if (m.kind === "block") {
     const side = (label, x) => h("div", {}, h("dt", {}, label), h("dd", {}, h("span", {}, x.who, x.where && x.who !== t("p.party.unknown") ? ` · ${x.where}` : "", ` · ${x.detail}`), level(x.level, { size: "sm" })));
@@ -192,9 +213,18 @@ export function renderMakeup(pop, m) {
     kids.push(h("p", { class: "mk-expr" }, h("code", {}, m.expr)));
     kids.push(h("ul", { class: "mk-terms" }, m.blocks.map((b) => h("li", {}, b))));
     kids.push(h("p", { class: "mk-rule" }, t("p.key.points")));
+  } else if (m.kind === "measure") {
+    if (m.assumption) kids.push(h("p", { class: "mk-rule" }, h("strong", {}, t("p.lever.assume")), m.assumption));
+    kids.push(h("ul", { class: "mk-terms mk-blocks" }, m.blocks.map((x) => h("li", {}, x))));
+    kids.push(h("ul", { class: "mk-terms" }, m.layers.map((x) => h("li", {}, h("code", {}, x)))));
+    kids.push(h("p", { class: "mk-expr" }, h("code", {}, m.overall)));
+    if (m.left.length || m.unknowns.length) kids.push(h("ul", { class: "mk-terms" }, [...m.left, ...m.unknowns].map((x) => h("li", {}, x))));
+    if (m.part) kids.push(h("p", { class: "mk-rule" }, m.part));
+    kids.push(h("p", { class: "mk-rule" }, m.figures.join(" ")));
   } else {
     kids.push(h("p", { class: "mk-expr" }, h("code", {}, m.detail)));
     if (m.left?.length) kids.push(h("ul", { class: "mk-terms" }, m.left.map((x) => h("li", {}, x))));
+    if (m.base) kids.push(h("p", { class: "mk-rule" }, m.base));
     kids.push(h("p", { class: "mk-rule" }, t("p.key.points")));
   }
   kids.push(h("p", { class: "mk-esc" }, t("p.mk.esc")));
@@ -262,43 +292,71 @@ const STAGES = {
     h("p", { class: "layer-name" }, r.name),
     r.blocks.length
       ? h("ul", { class: "cells" }, r.blocks.map((b) => h("li", { class: "cell", dataset: { block: b.id, critical: String(b.critical), marks: b.marks.map((m) => m.kind).join(" ") } },
-        level(b.level),
+        level(b.level, { provisional: b.partly }),
         h("span", { class: "cell-text" },
           opener(`block:${b.id}`, "cell-name", b.name),
-          h("span", { class: "cell-meta" }, h("span", { class: "cell-crit" }, b.criticality),
+          h("span", { class: "cell-meta" }, h("span", { class: `cell-crit${b.marks.some((m) => m.kind === "weakest") ? " vc-visually-hidden" : ""}` }, b.criticality),
             b.marks.map((m) => h("span", { class: `cell-flag cell-flag--${m.kind}` }, m.text)))))))
       : h("p", { class: "layer-none" }, t(`p.layer.${r.status === "scored" ? "open" : r.status}`)),
-    r.score !== null
-      ? opener(`layer:${r.layer}`, "layer-score", r.score, t("p.mk.layerOpen", { layer: r.name, score: r.score }))
-      : h("p", { class: "layer-score" }, h("span", { class: "muted" }, t("p.noScore")))))),
+    h("div", { class: "layer-end" },
+      r.score !== null
+        ? opener(`layer:${r.layer}`, "layer-score", r.score, t("p.mk.layerOpen", { layer: r.name, score: r.score }))
+        : h("p", { class: "layer-score" }, h("span", { class: "muted" }, t("p.noScore"))),
+      r.why ? h("p", { class: "layer-why" }, r.why) : r.status === "recognised" ? h("p", { class: "layer-why" }, t("p.layer.recognised")) : null)))),
   s.key ? h("section", { class: "key", "aria-label": t("p.key.title") },
-    h("ul", { class: "key-levels" }, s.key.levels.map((l) => h("li", {}, level(l.level, { size: "sm" }), h("span", {}, l.text)))),
-    h("p", { class: "key-crit" }, s.key.crit.map((c, i) => [h("strong", {}, c.term), `: ${c.text}`, i < s.key.crit.length - 1 ? "; " : "."])),
-    h("p", { class: "key-points" }, s.key.points)) : null],
+    h("ul", { class: "key-levels" }, s.key.levels.map((l) => h("li", {}, level(l.level, { size: "sm", provisional: l.provisional }), h("span", {}, l.text))))) : null],
 
   review: (s) => [h("ul", { class: "review" }, s.blocks.map((b) => h("li", { class: "review-block" },
-    h("div", { class: "review-head" }, level(b.level, { size: "lg" }),
-      h("div", {}, h("p", { class: "review-name" }, b.name), h("p", { class: "review-meta" }, `${b.layer} · ${b.criticality}`))),
+    h("div", { class: "review-head" }, level(b.level, { size: "lg", provisional: b.partly }),
+      h("div", {}, h("p", { class: "review-name" }, b.name), h("p", { class: "review-meta" }, `${b.layer} · ${b.criticality}${b.partly ? ` · ${t("p.kpi.prov")}: ${b.side}` : ""}`))),
     origin(b),
     h("p", { class: "review-why" }, cap(b.why)),
     b.sources.length ? h("section", { class: "sources", "aria-label": t("p.sources") }, h("p", { class: "sources-head" }, t("p.sources.n", { n: b.sources.length })), sourceList(b.sources, b.show)) : null))),
   s.status !== "open" ? h("p", { class: "outcome" }, icon("check"), t(s.status === "skip" ? "p.review.skipped" : "p.review.confirmed")) : null],
 
-  levers: (s, act) => [h("ul", { class: "levers" },
-    s.levers.map((l, i) => h("li", { class: "lever", dataset: { status: l.status } },
+  levers: (s, act) => {
+    const card = (l) => h("li", { class: "lever", dataset: { status: l.status, zero: String(l.zero) } },
       h("div", { class: "lever-text" },
         h("p", { class: "lever-title" }, l.title, h("span", { class: "vc-tag vc-tag--sm vc-tag--feature" }, icon("sparkle"), t("p.suggested"))),
-        h("p", { class: "lever-why" }, l.rationale, l.sources.length ? quotesToggle(`src-${l.id}`, l.sources) : null),
+        // The assumption carries the action's sources; the agent's reasons follow where there is room.
+        l.assumption ? h("p", { class: "lever-assume" }, h("strong", {}, t("p.lever.assume")), l.assumption, l.sources.length ? quotesToggle(`src-${l.id}`, l.sources) : null) : null,
+        h("p", { class: "lever-why" }, l.rationale, !l.assumption && l.sources.length ? quotesToggle(`src-${l.id}`, l.sources) : null),
+        l.zero ? h("p", { class: "lever-zero" }, t("p.lever.zero")) : null,
         l.sources.length ? h("ol", { class: "src-list src-list--short", id: `src-${l.id}`, hidden: true }, l.sources.map(source)) : null),
-      h("dl", { class: "lever-figures" },
-        h("div", {}, h("dt", {}, t("p.lever.score")), h("dd", {}, l.text.overall, l.text.delta ? h("span", { class: "delta" }, ` (${l.text.delta})`) : null)),
-        h("div", {}, h("dt", {}, t("p.lever.weakest")), h("dd", {}, l.text.weakest))),
-      l.status === "approved" ? h("p", { class: "lever-state" }, icon("check"), t("p.lever.approved"))
-        : s.levers.length > 1 && i > 0 && l.status === "open" ? h("button", { type: "button", class: "vc-button vc-button--outline", onclick: () => act.approve(l.id) }, t("p.act.approveThis")) : null)),
-    h("li", { class: "lever lever--keep", dataset: { status: s.keep.status } },
-      h("div", { class: "lever-text" }, h("p", { class: "lever-title" }, t("p.lever.keep")), h("p", { class: "lever-why" }, t("p.lever.keepWhy"))),
-      h("dl", { class: "lever-figures" }, h("div", {}, h("dt", {}, t("p.lever.score")), h("dd", {}, s.keep.overall))),
-      s.keep.status === "approved" ? h("p", { class: "lever-state" }, icon("check"), t("p.lever.kept")) : null))],
+      h("div", { class: "lever-side" },
+        h("dl", { class: "lever-figures" },
+          h("div", {}, h("dt", {}, t("p.lever.score")), h("dd", {}, l.text.overall, l.text.delta ? h("span", { class: "delta" }, ` (${l.text.delta})`) : null)),
+          h("div", {}, h("dt", {}, t("p.lever.weakest")), h("dd", {}, l.text.weakest))),
+        l.open ? opener(l.open, "lever-sum", t("p.act.howAdds")) : null,
+        l.status === "approved" ? h("p", { class: "lever-state" }, icon("check"), t("p.lever.approved"))
+          : l.status === "open" && l.id !== s.first ? h("button", { type: "button", class: "vc-button vc-button--outline vc-button--sm", onclick: () => act.approve(l.id) }, t("p.act.approveThis")) : null));
+    const question = (q) => h("li", { class: "question", dataset: { status: q.status, priority: q.priority, question: q.id } },
+      h("div", { class: "q-text" },
+        // What is unknown, then what its answer could change: the overall's range, the key figures, the risk.
+        h("p", { class: "q-ask" }, h("span", { class: `vc-tag vc-tag--sm q-prio q-prio--${q.priority}` }, q.priorityText), " ", h("strong", {}, q.ask), " ", h("span", { class: "q-known" }, q.known)),
+        h("p", { class: "q-effect" },
+          q.status === "approved" ? h("span", { class: "lever-state q-state" }, icon("check"), t("p.q.approved"))
+            : q.status === "open" && q.id !== s.first ? h("button", { type: "button", class: "vc-button vc-button--outline vc-button--sm q-ask-btn", onclick: () => act.approve(q.id) }, t("p.act.askThis")) : null,
+          h("strong", {}, q.range), ` · ${q.keys} · `, h("span", { class: `q-risk${q.canLower ? " q-risk--down" : ""}` }, q.risk))));
+    const major = s.questions.filter((q) => q.priority !== "minor");
+    const minor = s.questions.filter((q) => q.priority === "minor");
+    const zero = s.levers.filter((l) => l.zero);
+    return [
+      s.levers.filter((l) => !l.zero).length ? h("ul", { class: "levers" }, s.levers.filter((l) => !l.zero).map(card)) : null,
+      s.questions.length || zero.length ? h("section", { class: "questions", "aria-labelledby": "q-title" },
+        h("h3", { class: "q-title", id: "q-title" }, t("p.q.title")),
+        major.length ? h("ul", { class: "q-list" }, major.map(question)) : null,
+        minor.length || zero.length ? h("details", { class: "q-minor", open: !major.length && !s.levers.some((l) => !l.zero) ? true : null },
+          h("summary", {}, tn("p.q.minor", minor.length + zero.length)),
+          zero.length ? h("ul", { class: "levers" }, zero.map(card)) : null,
+          minor.length ? h("ul", { class: "q-list" }, minor.map(question)) : null) : null,
+        s.still ? h("p", { class: "q-still" }, s.still) : null) : null,
+      h("ul", { class: "levers" }, h("li", { class: "lever lever--keep", dataset: { status: s.keep.status } },
+        h("div", { class: "lever-text" }, h("p", { class: "lever-title" }, t("p.lever.keep")), h("p", { class: "lever-why" }, t("p.lever.keepWhy"))),
+        h("dl", { class: "lever-figures" }, h("div", {}, h("dt", {}, t("p.lever.score")), h("dd", {}, s.keep.overall))),
+        s.keep.status === "approved" ? h("p", { class: "lever-state" }, icon("check"), t("p.lever.kept")) : null))
+    ];
+  },
 
   memo: (s) => [h("article", { class: "memo", dataset: { status: s.status } },
     h("header", { class: "memo-head" },

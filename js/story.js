@@ -12,7 +12,7 @@ import { renderFacts } from "./facts.js";
 import { fmtScore, fmtInt, fmtDate } from "./format.js";
 import { LAYERS, techLevel, opLevel } from "./engine.js";
 import { STEP_IDS, scoredLayers } from "./run.js";
-import { links, makeup, layerSum, overallSum, weakBlocks, comparable } from "./chain.js";
+import { links, makeup, layerSum, overallSum, weakBlocks, comparable, essentialTile, exclusiveBase, evidenceBase, measureOf } from "./chain.js";
 
 const words = (s) => (String(s).match(/\S+/g) || []).length;
 const NBSP = " ";
@@ -32,6 +32,26 @@ export function pct(value, lang) {
 export function eur(value, lang) {
   return new Intl.NumberFormat(lang === "de" ? "de-DE" : "en-GB", { style: "currency", currency: "EUR", minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(value) || 0);
 }
+
+/**
+ * The weakest essential block as a list names it (comparable services, All services, Compare), from the tile's
+ * reading { level, provisional, essential, covered: [{ id, name, side }] }: its block, or the count when several
+ * share the level, and "provisional" with the side no source names (2.2.0, SA-11, SA-12).
+ */
+export function weakestWords(w, lang) {
+  if (!w || w.level === null || w.level === undefined) return null;
+  const n = w.covered.length;
+  const name = n === 1 ? inLang(w.covered[0].name, lang)
+    : n === w.essential ? t(n === 2 ? "p.list.weakest.both" : "p.list.weakest.all", { n: fmtInt(n, lang), level: fmtInt(w.level, lang) }, lang)
+      : andList(w.covered.map((c) => inLang(c.name, lang)), lang);
+  const sides = [...new Set(w.covered.map((c) => c.side).filter(Boolean))].map((x) => t(`p.side.${x}`, null, lang));
+  const prov = w.provisional && sides.length ? t("p.list.prov", { sides: andList(sides, lang) }, lang) : "";
+  const label = t(n === 1 ? "p.comp.weakest" : "p.comp.weakestMany", { name }, lang);
+  return { level: w.level, provisional: !!w.provisional, name: name + prov, label: label + prov };
+}
+
+/** A sentence's first letter in capitals. */
+const cap = (x) => (x ? x[0].toUpperCase() + x.slice(1) : x);
 
 /** The origin class as words: "Germany", "the US", "unknown". */
 const place = (cls, lang) => t(`p.class.${cls || "UNKNOWN"}`, null, lang);
@@ -83,10 +103,16 @@ function levelWhy(b, lang) {
   // A party in a group from another country counts as its group's country: the words say so, beside its own
   // country ("Ireland") on the card (cold read, 2.1.0).
   const group = (p) => !!(p?.parent?.name && p.parent.country && p.country && p.country !== p.parent.country);
-  const made = tech === 4 ? "p.why.tech4" : tech === 3 ? (group(b.tech) ? "p.why.tech3.group" : "p.why.tech3") : tech === 2 ? (group(b.tech) ? "p.why.tech2.group" : "p.why.tech2") : "p.why.techNone";
-  const run = op === 4 ? "p.why.op4" : op === 1 ? (group(b.operator) ? "p.why.op1.group" : "p.why.op1") : op === 0 ? (group(b.operator) ? "p.why.op0.group" : "p.why.op0") : "p.why.opNone";
-  // The rule that sets the level, as the make-up states it: the lower side, a cap of 2, or no level.
-  const rule = tech === null && op === null ? "p.why.unscored" : tech === null || op === null ? "p.why.capped" : "p.why";
+  // A side is worded from its data, not from the level (2.2.0, SA-11): an unknown licence or hosting says so
+  // and how the method counts it.
+  const lic = (b.scored?.licence ?? b.licence) === "unknown";
+  const host = (b.scored?.hosting ?? b.hosting) === "UNKNOWN";
+  const made = tech === 4 ? "p.why.tech4" : tech === 3 ? (group(b.tech) ? "p.why.tech3.group" : "p.why.tech3")
+    : tech === 2 ? (group(b.tech) ? (lic ? "p.why.tech2.group.unknown" : "p.why.tech2.group") : (lic ? "p.why.tech2.unknown" : "p.why.tech2")) : "p.why.techNone";
+  const run = op === 4 ? "p.why.op4" : op === 1 ? (group(b.operator) ? "p.why.op1.group" : "p.why.op1")
+    : op === 0 ? (group(b.operator) ? (host ? "p.why.op0.group.unknown" : "p.why.op0.group") : (host ? "p.why.op0.unknown" : "p.why.op0")) : "p.why.opNone";
+  // The rule that sets the level, as the make-up states it: the lower side, a cap of 2 naming the missing side, or no level.
+  const rule = tech === null && op === null ? "p.why.unscored" : tech === null ? "p.why.capped.maker" : op === null ? "p.why.capped.operator" : "p.why";
   return t(rule, { made: t(made, null, lang), run: t(run, null, lang) }, lang);
 }
 
@@ -111,13 +137,15 @@ export function questionWords(q, lang) {
   if (q.weakest?.[1] !== null && q.weakest?.[0] !== null && q.weakest?.[1] < q.weakest?.[0]) risks.push(t("p.q.risk.weakest", null, lang));
   if (q.exclusive?.[2] !== null && q.exclusive?.[2] > (q.exclusive?.[0] ?? 0) + 1e-9) risks.push(t("p.q.risk.exclusive", null, lang));
   const risk = risks.length ? t("p.q.risk.down", { what: andList(risks, lang) }, lang) : t("p.q.risk.up", null, lang);
-  return { ask, known, risk, priority: t(`p.q.priority.${q.priority}`, null, lang) };
+  // On the card the figures beside it already say which way each could move.
+  const riskShort = t(risks.length ? "p.q.risk.short.down" : "p.q.risk.short.up", null, lang);
+  return { ask, known, risk, riskShort, priority: t(`p.q.priority.${q.priority}`, null, lang) };
 }
 
-/** A block in words with its criticality and level: "Sign-in page at id.bund.de (critical, level 4)". */
+/** A block in words with its criticality and level: "Sign-in page at id.bund.de (essential, level 4)". */
 const blockWords = (name, criticality, level, lang) => t("p.sum.block", { name, crit: t(`p.crit.${criticality}`, null, lang), level: fmtInt(level, lang) }, lang);
 /** Names in a list: "a and b", "a, b and c". */
-const andList = (items, lang) => (items.length <= 1 ? items.join("") : `${items.slice(0, -1).join(", ")} ${t("p.and", null, lang)} ${items[items.length - 1]}`);
+export const andList = (items, lang) => (items.length <= 1 ? items.join("") : `${items.slice(0, -1).join(", ")} ${t("p.and", null, lang)} ${items[items.length - 1]}`);
 /** The catalogue's entries, as the page and the tests load them. */
 const catalogueEntries = () => globalThis.window?.SA_CATALOGUE?.entries || [];
 
@@ -153,13 +181,16 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
   const notService = run.notService;
   const scored = scoredLayers(result);
   const complete = !!result && run.scoredOnce;
-  const critical = result ? result.blocks.filter((b) => b.criticality === "critical" && !b.unscored) : [];
-  const atRisk = critical.filter((b) => b.level <= 1).length;
   const weakest = result?.weakest ? { id: result.weakest.block_id, name: blockName(result.weakest.block_id), level: result.weakest.level, ties: result.weakest.ties } : null;
   const lowest = result ? result.blocks.filter((b) => !b.unscored).sort((a, b) => a.level - b.level || LAYERS.indexOf(a.layer) - LAYERS.indexOf(b.layer))[0] || null : null;
   const chain = result ? links(result) : null;
-  const lowerIds = new Set((chain?.lower || []).map((x) => x.id));
-  const unknownIds = new Set(chain?.unknownCritical || []);
+  // 2.2.0: the weakest essential block with the blocks it covers and those lower outside it (SA-12), a missing
+  // side named (SA-11), and a block's short name for the header's figures (V10).
+  const tile = result ? essentialTile(result) : null;
+  const covered = new Set(tile?.covered || []);
+  const lowerSet = new Set((tile?.lower || []).map((x) => x.id));
+  const missingSide = (b) => (b?.partly_unknown ? ((b.tech_class || "UNKNOWN") === "UNKNOWN" ? "maker" : "operator") : null);
+  const shortName = (id) => { const b = blocks.get(id); return b ? inLang(b.short, lang) || inLang(b.name, lang) : id; };
   const pages = run.research.filter((s) => s.kind === "fetch" && s.ok).length;
   const quotes = new Set(run.evidence.filter((c) => c.verified && c.quote).map((c) => `${c.url}|${c.quote}`)).size;
   const sources = (list) => (list || []).filter((c) => c.verified && c.quote).map((c) => ({ quote: c.quote, url: c.url, title: c.title || c.url, read: c.read_on ? fmtDate(c.read_on, lang) : "", lang: c.lang || "", supports: c.supports || [] }));
@@ -174,6 +205,8 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
   steps.push({
     title: !pr ? t("p.s1.title.wait", { service: S }, lang) : operatorKnown ? t("p.s1.title", { service: S, operator: partyName(pr.operator, lang) }, lang) : t("p.s1.title.noOperator", { service: S }, lang),
     lead: t("p.s1.lead", null, lang),
+    // What each panel shows, said once on screen (2.2.0, SA-18).
+    relation: t("p.panel.relation", null, lang),
     stage: pr ? {
       kind: "service", name: service.name, what: plain(pr.what), how: plain(pr.how), status: plain(pr.status),
       rows: [
@@ -231,33 +264,49 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
     const named = s.terms.map((x) => blockWords(blockName(x.id), x.criticality, x.level, lang));
     return { expr, named, text: t("p.sum.layer", { expr, blocks: andList(named, lang) }, lang), terms: s.terms.length };
   };
+  // The blocks the tile covers carry its mark, the lower ones the mark of its second line (2.2.0, SA-12); a
+  // level a missing side sets says which side (SA-11).
   const marksOf = (b) => {
     const out = [];
-    if (weakest?.id === b.id) out.push({ kind: "weakest", text: t("p.flag.weakest", null, lang) });
-    if (chain?.lower?.[0]?.id === b.id) out.push({ kind: "lowest", text: t("p.flag.lowestOverall", null, lang) });
-    else if (lowerIds.has(b.id)) out.push({ kind: "lower", text: t("p.flag.below", { n: fmtInt(chain.weakest.level, lang) }, lang) });
-    if (unknownIds.has(b.id)) out.push({ kind: "unknown", text: t("p.flag.unknown", null, lang) });
-    if (b.partly_unknown) out.push({ kind: "partly", text: t("p.flag.partly", null, lang) });
+    if (covered.has(b.id)) out.push({ kind: "weakest", text: t("p.flag.weakest", null, lang) });
+    if (lowerSet.has(b.id)) out.push({ kind: "lower", text: t("p.flag.lower", null, lang) });
+    if (b.unscored) out.push({ kind: "unknown", text: t("p.flag.unknown", null, lang) });
+    if (missingSide(b)) out.push({ kind: "provisional", text: t(`p.flag.prov.${missingSide(b)}`, null, lang) });
     return out;
   };
   const makeupOf = (b) => {
     const m = makeup(b);
     const side = (party, cls, detail, level) => ({ who: partyName(party, lang), where: place(cls, lang), detail, level, levelText: level === null ? t("p.mk.noLevel", null, lang) : t("p.levelOf", { n: fmtInt(level, lang) }, lang) });
+    const lic = m.tech.licence === "unknown" && m.tech.level === 2 ? "p.mk.licence.unknown.counts" : `p.mk.licence.${m.tech.licence}`;
+    const host = m.op.hosting === "UNKNOWN" && m.op.level === 0 ? "p.mk.hosting.UNKNOWN.counts" : `p.mk.hosting.${m.op.hosting}`;
     return {
-      made: side(b.tech, m.tech.cls, t(`p.mk.licence.${m.tech.licence}`, null, lang), m.tech.level),
-      run: side(b.operator, m.op.cls, t(`p.mk.hosting.${m.op.hosting}`, null, lang), m.op.level),
-      rule: t(`p.mk.rule.${m.rule}`, { n: m.level === null ? "" : fmtInt(m.level, lang) }, lang),
+      made: side(b.tech, m.tech.cls, t(lic, null, lang), m.tech.level),
+      run: side(b.operator, m.op.cls, t(host, null, lang), m.op.level),
+      rule: t(m.rule === "capped" ? `p.mk.rule.capped.${m.tech.level === null ? "maker" : "operator"}` : `p.mk.rule.${m.rule}`, { n: m.level === null ? "" : fmtInt(m.level, lang) }, lang),
       crit: t(`p.mk.crit.${b.criticality}`, null, lang),
       sources: sources(b.evidence)
     };
   };
+  // A layer whose score sits below the tile's level says why beside its score: the block that holds it down,
+  // never essential (2.2.0, SA-12).
+  const whyLow = (l, lay) => {
+    if (!tile || tile.level === null || !lay || lay.score === null || lay.score >= 25 * tile.level - 1e-9) return "";
+    const terms = layerSum(result, l).terms;
+    const min = Math.min(...terms.map((x) => x.level));
+    const low = terms.filter((x) => x.level === min);
+    if (low[0].criticality === "critical") return "";
+    const prov = low.every((x) => blocks.get(x.id)?.partly_unknown) ? t("p.layer.why.prov", null, lang) : "";
+    return tn(`p.layer.why.${low[0].criticality}`, low.length, { n: fmtInt(low.length, lang), level: fmtInt(min, lang), prov }, lang);
+  };
   const levelRows = LAYERS.map((l) => {
     const lay = result?.layers?.[l] || null;
+    const inLayer = (result?.blocks || []).filter((b) => b.layer === l);
     return {
       layer: l, name: t(`p.layer.${l}`, null, lang), score: lay && lay.score !== null ? fmtScore(lay.score, lang) : null,
-      status: lay ? (lay.score !== null ? "scored" : lay.status) : run.layers[l]?.status || "open",
+      status: lay ? (lay.score !== null ? "scored" : inLayer.length ? "recognised" : lay.status) : run.layers[l]?.status || "open",
+      why: whyLow(l, lay),
       sum: sumOf(l),
-      blocks: (result?.blocks || []).filter((b) => b.layer === l).map((b) => ({
+      blocks: inLayer.map((b) => ({
         id: b.id, name: blockName(b.id), level: b.unscored ? null : b.level, partly: !!b.partly_unknown, critical: b.criticality === "critical",
         crit: b.criticality, criticality: t(`p.crit.${b.criticality}`, null, lang), marks: marksOf(b), makeup: makeupOf(b),
         weakest: weakest?.id === b.id, lowest: chain?.lower?.[0]?.id === b.id
@@ -281,7 +330,11 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
       const layerName = t(`p.layer.${low.layer}.in`, null, lang);
       text = t(s.terms.length === 1 ? "p.sum.overall.one" : "p.sum.overall.many", { ...vars, layer: layerName, s: fmtScore(low.score, lang), level: fmtInt(lowBlock.level, lang) }, lang);
     }
-    return { text, detail, left, open: t("p.sum.open", { score: fmtScore(o.score, lang) }, lang) };
+    // The evidence base replaces the coverage percentage (2.2.0, V7): layers with evidence, blocks with both sides.
+    const eb = evidenceBase(result);
+    const na = LAYERS.filter((l) => result.layers[l]?.status === "not_applicable").length;
+    const base = t("p.sum.base", { layers: fmtInt(eb.layers, lang), na: na ? t("p.sum.base.na", { n: fmtInt(na, lang) }, lang) : "", both: fmtInt(eb.bothSides, lang), blocks: fmtInt(eb.blocks, lang) }, lang);
+    return { text, detail, left, base, open: t("p.sum.open", { score: fmtScore(o.score, lang) }, lang) };
   })();
   // Every make-up the page can open, by its opener's key, at any step: a block (the Score step's and the
   // tiles'), a layer's score and the overall score.
@@ -290,19 +343,26 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
     if (r.sum) makeups[`layer:${r.layer}`] = { kind: "layer", title: t("p.mk.layerOpen", { layer: r.name, score: r.score }, lang), expr: r.sum.expr, blocks: r.sum.named };
     for (const b of r.blocks) makeups[`block:${b.id}`] = { kind: "block", title: b.name, level: b.level, ...b.makeup, layer: r.sum ? { name: r.name, expr: r.sum.expr } : null };
   }
-  if (overallLine) makeups.overall = { kind: "overall", title: t("p.sum.title", null, lang), detail: overallLine.detail, left: overallLine.left };
+  if (overallLine) makeups.overall = { kind: "overall", title: t("p.sum.title", null, lang), detail: overallLine.detail, left: overallLine.left, base: overallLine.base };
+  // The level key stands under the layers; what criticality, the points and exclusive non-EU control mean stands
+  // in the story column (2.2.0, V9); the marks on Score are words, the tile's own. A provisional 2 has its own
+  // line in the key (SA-11).
   const key = {
-    levels: [4, 3, 2, 1, 0, null].map((n) => ({ level: n, text: t(`p.legend.${n ?? "gap"}`, null, lang) })),
+    levels: [[4], [3], [2], [2, true], [1], [0], [null]].map(([n, prov]) => ({ level: n, provisional: !!prov, text: t(prov ? "p.legend.prov" : `p.legend.${n ?? "gap"}`, null, lang) })),
     crit: ["critical", "important", "supporting"].map((c) => ({ term: t(`p.key.${c}.term`, null, lang), text: t(`p.key.${c}`, null, lang) })),
-    points: t("p.key.points", null, lang)
+    points: t("p.key.points", null, lang),
+    exclusive: { term: t("p.key.exclusive.term", null, lang), text: t("p.key.exclusive", null, lang) }
   };
   const score = result?.overall;
   steps.push({
     title: notService ? t("p.s3.title.none", null, lang) : !complete ? t("p.s3.title.wait", null, lang)
-      : score === null ? t("p.s3.title.noScore", null, lang) : t("p.s3.title", { score: fmtScore(score, lang), scored: fmtInt(scored, lang) }, lang),
-    lead: notService ? t("p.s3.lead.none", null, lang) : t("p.s3.lead", { exclusive: !complete || !critical.length ? "" : atRisk ? t("p.s3.lead.atRisk", { n: fmtInt(atRisk, lang), of: fmtInt(critical.length, lang) }, lang) : t("p.s3.lead.noneAtRisk", null, lang) }, lang).trim(),
+      : score === null ? t("p.s3.title.noScore", null, lang)
+        // On all six layers the count adds nothing to the tile's; on fewer it is part of the finding.
+        : t(scored === 6 ? "p.s3.title.all" : "p.s3.title", { score: fmtScore(score, lang), scored: fmtInt(scored, lang) }, lang),
+    lead: notService ? t("p.s3.lead.none", null, lang) : t("p.s3.lead", null, lang),
     stage: notService ? { kind: "empty", text: t("p.stage.notNeeded", null, lang) } : complete ? { kind: "levels", rows: levelRows, weakest, lowest: lowest ? { id: lowest.id, name: blockName(lowest.id), level: lowest.level } : null, key } : pending,
-    sum: complete && !notService ? overallLine : null
+    sum: complete && !notService ? overallLine : null,
+    key: complete && !notService ? key : null
   });
 
   // 4 Your review: the agent asks a person to check its findings before it recommends anything.
@@ -320,7 +380,7 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
       kind: "review", status: run.reviewed ? run.reviewed.action : "open",
       blocks: focus.map((b) => ({
         id: b.id, name: blockName(b.id), layer: t(`p.layer.${b.layer}`, null, lang), criticality: t(`p.crit.${b.criticality}`, null, lang),
-        level: b.unscored ? null : b.level, partly: !!b.partly_unknown, why: levelWhy(b, lang),
+        level: b.unscored ? null : b.level, partly: !!b.partly_unknown, side: missingSide(b) ? t(`p.side.${missingSide(b)}`, null, lang) : "", why: levelWhy(b, lang),
         made: { who: partyName(b.tech, lang), where: place(b.tech_class, lang) },
         run: { who: partyName(b.operator, lang), where: place(b.operator_class, lang) },
         sources: backing(sources(b.evidence), b, focus.length > 1 ? 1 : 2), show: focus.length > 1 ? 1 : 2
@@ -328,15 +388,20 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
     } : pending
   });
 
-  // 5 Recommend: levers priced on a copy of the blocks, the person's decision, the memo the agent drafts.
+  // 5 Recommend: actions priced on a copy of the blocks, each with its arithmetic, then the open questions code
+  // derives, ranked by what their answers could change (2.2.0, SA-14, SA-15); the person approves one or keeps
+  // things as they are, and the agent drafts the memo.
   const decided = run.decision?.lever_id || null;
   const memo = run.memo;
   const keepScore = run.levers?.keep?.facts?.["score.overall"] ?? score;
+  const measures = result ? Object.fromEntries(levers.map((l) => [l.lever_id, measureOf(result, l)])) : {};
   const leverCards = levers.map((l) => {
     const p = `whatif.${l.lever_id}`;
     const f = l.whatif?.facts || {};
+    const M = measures[l.lever_id];
+    const zero = !!M && Object.values(M.figures).every(([a, b]) => (a ?? -1) === (b ?? -1) || (a !== null && b !== null && Math.abs(a - b) < 1e-9));
     return {
-      id: l.lever_id, title: plain(l.title), rationale: plain(l.rationale, { ...(run.levers?.values || {}), ...f }),
+      id: l.lever_id, title: plain(l.title), assumption: l.assumption ? plain(l.assumption) : "", rationale: plain(l.rationale, { ...(run.levers?.values || {}), ...f }),
       overall: f[`${p}.overall`] ?? null, delta: f[`${p}.delta`] ?? null,
       weakest: f[`${p}.weakest.level`] ?? null, exclusive: f[`${p}.exclusive_non_eu`] ?? null,
       text: {
@@ -345,17 +410,26 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
         weakest: f[`${p}.weakest.level`] === null || f[`${p}.weakest.level`] === undefined ? t("p.noScore", null, lang) : t("p.levelOf", { n: fmtInt(f[`${p}.weakest.level`], lang) }, lang),
         exclusive: pct(f[`${p}.exclusive_non_eu`], lang)
       },
+      zero, open: M ? `measure:${l.lever_id}` : null,
       sources: sources(l.evidence),
       status: decided ? (decided === l.lever_id ? "approved" : "closed") : "open"
     };
   });
+  for (const c of leverCards) if (c.open) makeups[c.open] = arithmetic(measures[c.id], c);
   const chosen = leverCards.find((c) => c.id === decided) || null;
-  // What could take the weak blocks' place: the lever above, and starting points for research that public
-  // sources name, alphabetical and never ranked; where no source names one, the step says so.
+  const questions = (run.levers?.questions || []).map((q) => questionCard(q));
+  const asked = questions.find((q) => q.id === decided) || null;
+  const effective = leverCards.filter((c) => !c.zero);
+  const first = effective[0]?.id || questions[0]?.id || null;
+  // What could take the weak blocks' place: the actions above, and starting points for research that public
+  // sources name, alphabetical and never ranked, only under blocks whose level the evidence sets; a
+  // provisional block shows its open question instead (2.2.0, SA-15).
   const collator = new Intl.Collator(lang === "de" ? "de-DE" : "en-GB", { sensitivity: "base" });
   const points = run.levers?.starting_points || [];
   const scoreOf = (id) => (others?.[id] && !others[id].notService && others[id].overall !== null && others[id].overall !== undefined ? others[id] : null);
-  const alternatives = run.levers && result ? weakBlocks(result).map((id) => {
+  // Starting points stand only under evidenced weak blocks; a provisional block's open question stands on the
+  // stage instead (2.2.0, SA-15).
+  const alternatives = run.levers && result ? weakBlocks(result).filter((id) => !(blocks.get(id)?.partly_unknown || blocks.get(id)?.unscored)).map((id) => {
     const b = blocks.get(id);
     const starting = points.filter((p) => p.block_id === id).map((p) => {
       const src = sources(p.evidence)[0] || null;
@@ -369,7 +443,7 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
         catalogue: p.catalogue_id ? { id: p.catalogue_id, name: t(`p.case.${p.catalogue_id}.short`, null, lang), text: cat ? t("p.alt.catalogue", { score: fmtScore(cat.overall, lang), n: fmtInt(cat.layers, lang) }, lang) : "" } : null
       };
     }).sort((x, y) => collator.compare(x.name, y.name));
-    return { block: { id, name: blockName(id), level: b?.level ?? null, criticality: t(`p.crit.${b?.criticality || "supporting"}`, null, lang) }, starting, none: !starting.length };
+    return { block: { id, name: blockName(id), level: b?.level ?? null, provisional: false, criticality: t(`p.crit.${b?.criticality || "supporting"}`, null, lang) }, starting, none: !starting.length };
   }) : [];
   // Each starting point opens its source and, where the source shows it, the level the method would give.
   for (const a of alternatives) {
@@ -380,10 +454,11 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
   const comparableView = group && result ? (() => {
     if (!others) return { group: t(`p.group.${group}`, null, lang), pending: true, items: [] };
     const list = comparable(catalogueEntries(), others, entry.id);
-    const mine = { id: entry.id, overall: result.overall, layers: scored, current: true, weakest: weakest ? { level: weakest.level, name: blockName(weakest.id) } : null };
+    const mine = { id: entry.id, overall: result.overall, layers: scored, current: true, weakest: tile && tile.level !== null
+      ? { level: tile.level, provisional: tile.provisional, essential: tile.essential, covered: tile.covered.map((id) => ({ id, name: blocks.get(id)?.short || blocks.get(id)?.name || id, side: missingSide(blocks.get(id)) })) } : null };
     const items = [...list, mine].filter((x) => x.overall !== null).sort((a, b) => b.overall - a.overall || (a.current ? -1 : b.current ? 1 : a.id.localeCompare(b.id)))
       .map((x) => ({ id: x.id, name: t(`p.case.${x.id}.short`, null, lang), score: fmtScore(x.overall, lang), of: t("p.kpi.layers", { n: fmtInt(x.layers, lang) }, lang), current: !!x.current,
-        weakest: x.weakest ? { level: x.weakest.level, name: inLang(x.weakest.name, lang), label: t("p.comp.weakest", { name: inLang(x.weakest.name, lang), level: fmtInt(x.weakest.level, lang) }, lang) } : null }));
+        weakest: weakestWords(x.weakest, lang) }));
     return { group: t(`p.group.${group}`, null, lang), pending: false, items, none: !list.length };
   })() : null;
   let s5title;
@@ -391,18 +466,24 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
   else if (!run.levers) s5title = t("p.s5.title.wait", null, lang);
   else if (memo && memo.status !== "pending") s5title = t(memo.status === "approved" ? "p.s5.title.approved" : "p.s5.title.rejected", null, lang);
   else if (decided) s5title = memo ? t("p.s5.title.memo", null, lang) : t("p.s5.title.drafting", null, lang);
-  else if (leverCards.length === 1 && leverCards[0].overall !== null && keepScore !== null && keepScore !== undefined) {
-    s5title = Math.round(leverCards[0].overall) > Math.round(keepScore)
-      ? t("p.s5.title.one", { from: fmtScore(keepScore, lang), to: fmtScore(leverCards[0].overall, lang) }, lang)
+  // The title never presents an open question's best case as a rise, nor an action that moves nothing.
+  else if (effective.length === 1 && effective[0].overall !== null && keepScore !== null && keepScore !== undefined) {
+    s5title = Math.round(effective[0].overall) > Math.round(keepScore)
+      ? t("p.s5.title.one", { from: fmtScore(keepScore, lang), to: fmtScore(effective[0].overall, lang) }, lang)
       : t("p.s5.title.oneSame", { score: fmtScore(keepScore, lang) }, lang);
-  } else s5title = t("p.s5.title.many", { n: fmtInt(leverCards.length, lang) }, lang);
+  } else if (effective.length > 1) s5title = t("p.s5.title.many", { n: fmtInt(effective.length, lang) }, lang);
+  else if (questions.length === 1) s5title = t("p.s5.title.questions.one", { priority: questions[0].priorityWord }, lang);
+  else if (questions.length) s5title = t("p.s5.title.questions.other", { n: fmtInt(questions.length, lang) }, lang);
+  else s5title = t("p.s5.title.none", null, lang);
   const memoStage = memo ? {
-    kind: "memo", status: memo.status, decision: decided, lever: chosen ? chosen.title : null,
+    kind: "memo", status: memo.status, decision: decided, lever: chosen ? chosen.title : asked ? asked.ask : null,
     subject: plain(memo.subject, memo.values), body: plain(memo.body, memo.values).split(/\n{2,}/).map((s) => s.trim()).filter(Boolean),
-    figures: [
-      { label: t("p.memo.score", null, lang), value: chosen ? change(fmtScore(keepScore, lang), chosen.overall === null ? t("p.noScore", null, lang) : chosen.text.overall) : fmtScore(keepScore, lang) },
-      ...(chosen ? [{ label: t("p.memo.weakest", null, lang), value: change(weakest ? t("p.levelOf", { n: fmtInt(weakest.level, lang) }, lang) : t("p.noScore", null, lang), chosen.text.weakest) }] : [])
-    ],
+    figures: asked
+      ? [{ label: t("p.memo.range", null, lang), value: asked.range }, { label: t("p.q.priority.label", { p: asked.priorityWord }, lang), value: asked.keys }]
+      : [
+        { label: t("p.memo.score", null, lang), value: chosen ? change(fmtScore(keepScore, lang), chosen.overall === null ? t("p.noScore", null, lang) : chosen.text.overall) : fmtScore(keepScore, lang) },
+        ...(chosen ? [{ label: t("p.memo.weakest", null, lang), value: change(tile && tile.level !== null ? t("p.levelOf", { n: fmtInt(tile.level, lang) }, lang) : t("p.noScore", null, lang), chosen.text.weakest) }] : [])
+      ],
     meta: t("p.memo.meta", { service: S, date: fmtDate(memo.date || run.asOf || new Date().toISOString().slice(0, 10), lang) }, lang)
   } : null;
   steps.push({
@@ -414,9 +495,74 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
     comparable: decided ? null : comparableView,
     stage: notService ? { kind: "empty", text: t("p.stage.notNeeded", null, lang) }
       : memoStage && decided ? memoStage
-        : run.levers ? { kind: "levers", levers: leverCards, keep: { overall: keepScore === null || keepScore === undefined ? t("p.noScore", null, lang) : fmtScore(keepScore, lang), status: decided === "keep" ? "approved" : decided ? "closed" : "open" } }
+        : run.levers ? {
+          kind: "levers", levers: [...effective, ...leverCards.filter((c) => c.zero)], questions, first,
+          still: run.levers.questions_still ? tn("p.q.still", run.levers.questions_still, { n: fmtInt(run.levers.questions_still, lang) }, lang) : "",
+          keep: { overall: keepScore === null || keepScore === undefined ? t("p.noScore", null, lang) : fmtScore(keepScore, lang), status: decided === "keep" ? "approved" : decided ? "closed" : "open" }
+        }
           : decided ? { kind: "wait", text: t("p.stage.drafting", null, lang) } : pending
   });
+
+  /** An open question as Recommend shows it: what is unknown, what the answer could change, the risk, its priority. */
+  function questionCard(q) {
+    const w = questionWords(q, lang);
+    const [now, lo, hi] = q.overall;
+    const f = (x) => fmtScore(x, lang);
+    const range = Math.abs(lo - now) < 1e-9 ? t("p.q.range.up", { now: f(now), hi: f(hi) }, lang)
+      : Math.abs(hi - now) < 1e-9 ? t("p.q.range.down", { now: f(now), lo: f(lo) }, lang) : t("p.q.range.both", { now: f(now), lo: f(lo), hi: f(hi) }, lang);
+    const keys = [];
+    const [wn, wlo, whi] = q.weakest || [];
+    if (wn !== null && wn !== undefined && (wlo < wn || whi > wn)) {
+      const v = { now: fmtInt(wn, lang), lo: fmtInt(wlo, lang), hi: fmtInt(whi, lang) };
+      keys.push(t(wlo < wn && whi > wn ? "p.q.weakest.both" : whi > wn ? "p.q.weakest.up" : "p.q.weakest.down", v, lang));
+    }
+    const [xn, , xhi] = q.exclusive || [];
+    if (xhi !== null && xhi !== undefined && xhi > (xn ?? 0) + 1e-9) keys.push(t("p.q.exclusive", { now: pct(xn ?? 0, lang), hi: pct(xhi, lang) }, lang));
+    return {
+      id: q.question_id, kind: q.kind, priority: q.priority, priorityWord: w.priority, priorityText: t("p.q.priority.label", { p: w.priority }, lang),
+      ask: w.ask, known: w.known, risk: w.riskShort, canLower: !!q.canLower,
+      range: q.each ? `${range} (${t("p.q.each", { lo: f(q.each[0]), hi: f(q.each[1]) }, lang)})` : range,
+      keys: keys.length ? keys.join("; ") : t("p.q.noKey", null, lang),
+      status: decided ? (decided === q.question_id ? "approved" : "closed") : "open"
+    };
+  }
+
+  /**
+   * An action's arithmetic as words (2.2.0, SA-14): each block it changes, each layer, the overall with the layers
+   * it leaves out, the unknown fields and how they count, and which key figures move. M: js/chain.js's measureOf.
+   */
+  function arithmetic(M, card) {
+    const all = [...M.overall.before.layers, ...M.overall.after.layers].map((x) => x.score);
+    const dec = all.some((x) => Math.abs(x - Math.round(x)) > 1e-9) ? 1 : 0;
+    const num = (x) => new Intl.NumberFormat(locale(lang), { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(x);
+    const mean = (o) => `(${o.layers.map((x) => fmtScore(x.score, lang)).join(" + ")}) ÷ ${fmtInt(o.layers.length, lang)} = ${num(o.score)}`;
+    const layerExpr = (x) => (x.value === null ? t("p.noScore", null, lang) : `${fmtScore(x.value, lang)} = (${x.terms.map((y) => `${fmtInt(y.level, lang)} × ${fmtInt(y.weight, lang)}`).join(" + ")}) ÷ ${fmtInt(x.weights, lang)} × 25`);
+    const sideOf = (party, cls, level) => t("p.ar.side", { who: partyName(party, lang) === t("p.party.unknown", null, lang) ? place(cls, lang) : partyName(party, lang), level: level === null ? "–" : fmtInt(level, lang) }, lang);
+    const lines = M.blocks.map((B) => {
+      const b = blocks.get(B.id);
+      const changed = B.changed.map((c) => (c.side === "maker" || c.side === "operator"
+        ? t(`p.ar.change.${c.side}`, { from: sideOf(c.from.party, c.from.cls, c.from.level), to: t("p.ar.side", { who: place(c.to.cls, lang), level: c.to.level === null ? "–" : fmtInt(c.to.level, lang) }, lang) }, lang)
+        : t(`p.ar.change.${c.side}`, { from: t(c.side === "hosting" ? `p.mk.hosting.${c.from}` : `p.mk.licence.${c.from}`, null, lang), to: t(c.side === "hosting" ? `p.mk.hosting.${c.to}` : `p.mk.licence.${c.to}`, null, lang) }, lang)));
+      const stays = B.stays.map((x) => t(`p.ar.stays.${x.side}`, { who: partyName(x.party, lang), level: x.level === null ? "–" : fmtInt(x.level, lang) }, lang));
+      return t("p.ar.block", { name: blockName(B.id), from: B.before === null ? "–" : fmtInt(B.before, lang), to: B.after === null ? "–" : fmtInt(B.after, lang), changed: cap(andList(changed, lang)), stays: andList(stays, lang) || "", crit: t(`p.crit.${b?.criticality || "supporting"}`, null, lang) }, lang).replace(/; ;/, ";");
+    });
+    const layers = M.layers.map((L) => t("p.ar.layer", { layer: t(`p.layer.${L.layer}`, null, lang), before: layerExpr(L.before), after: layerExpr(L.after) }, lang));
+    const leftOut = M.left.filter((x) => x.status !== "not_applicable").map((x) => t(`p.layer.${x.layer}`, null, lang));
+    const na = M.left.filter((x) => x.status === "not_applicable").map((x) => t("p.sum.left", { layer: t(`p.layer.${x.layer}`, null, lang), why: t("p.layer.not_applicable", null, lang) }, lang));
+    const names = { overall: "p.ar.fig.overall", weakest: "p.ar.fig.weakest", exclusive: "p.ar.fig.exclusive" };
+    const moved = Object.entries(M.figures).filter(([, [a, b]]) => !((a ?? -1) === (b ?? -1) || (a !== null && b !== null && Math.abs(a - b) < 1e-9))).map(([k]) => t(names[k], null, lang));
+    const stayed = Object.entries(M.figures).filter(([k]) => !moved.includes(t(names[k], null, lang))).map(([k]) => t(names[k], null, lang));
+    const unknowns = M.unknowns.map((u) => t(`p.ar.unknown.${u.field}`, { name: blockName(u.id) }, lang));
+    return {
+      kind: "measure", title: card.title, assumption: card.assumption,
+      blocks: lines, layers,
+      overall: t("p.ar.overall", { before: mean(M.overall.before), after: mean(M.overall.after) }, lang),
+      left: [...(leftOut.length ? [t("p.ar.left", { layers: andList(leftOut, lang) }, lang)] : []), ...na],
+      unknowns,
+      part: Math.abs(M.unknownPart) > 0.05 ? t("p.lever.unknownPart", { fields: andList(M.unknowns.map((u) => t(`p.ar.unknown.${u.field}`, { name: blockName(u.id) }, lang).replace(/[.]$/, "")), lang) }, lang) : "",
+      figures: moved.length ? [t("p.ar.moves", { list: andList(moved, lang) }, lang), ...(stayed.length ? [t("p.ar.stays", { list: andList(stayed, lang) }, lang)] : [])] : [t("p.ar.zero", null, lang)]
+    };
+  }
 
   // The agent's words for steps 1 to 3 come from its sentences; step 4 shows its review summary above.
   for (const i of [0, 1, 2]) steps[i].agent = agent(i);
@@ -431,9 +577,17 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
     choiceOpen ? { text: t("p.turn.choice", null, lang), act: "choose", primary: t("p.act.choose", { name: plain(run.choice.candidates[0]?.name || "") }, lang) } : null,
     null, null,
     reviewOpen ? { text: t("p.turn.review", null, lang), act: "confirm", primary: t("p.act.confirm", null, lang) } : null,
-    leversOpen ? { text: t(leverCards.length > 1 ? "p.turn.levers.many" : "p.turn.levers", null, lang), act: "approve", primary: t("p.act.approve", null, lang), secondary: t("p.act.keep", null, lang), secondaryAct: "keep" }
+    leversOpen ? (recommendTurn())
       : memoOpen ? { text: t("p.turn.memo", null, lang), act: "memo-approve", primary: t("p.act.memoApprove", null, lang), secondary: t("p.act.memoReject", null, lang), secondaryAct: "memo-reject" } : null
   ];
+  /** What Recommend asks: approve the first action, or the first open question when there is no action, or keep. */
+  function recommendTurn() {
+    const stage = steps[4].stage;
+    const acts = (stage.levers || []).filter((c) => !c.zero).length;
+    const options = acts + (stage.questions || []).length;
+    if (!stage.first) return { text: t("p.turn.keep", null, lang), act: "keep", primary: t("p.act.keep", null, lang) };
+    return { text: t(acts ? (options > 1 ? "p.turn.levers.many" : "p.turn.levers") : "p.turn.questions", null, lang), act: "approve", primary: t(acts ? "p.act.approve" : "p.act.ask", null, lang), secondary: t("p.act.keep", null, lang), secondaryAct: "keep" };
+  }
   const finished = !!run.end && !run.end.status?.match?.(/^(aborted)$/);
   steps.forEach((s, i) => Object.assign(s, {
     id: STEP_IDS[i], label: t(`p.step.${STEP_IDS[i]}`, null, lang),
@@ -461,7 +615,7 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
       else if (decided) k.score = { value: fmtScore(keepScore, lang), of, note: t(decided === "keep" ? "p.kpi.score.kept" : "p.kpi.score.same", null, lang), tone: "done" };
       else k.score = { value: fmtScore(facts["score.overall"], lang), of, note: complete ? t("p.kpi.score.note", null, lang) : t("p.kpi.score.partial", null, lang) };
     }
-    // Weakest critical link and exclusive non-EU control wait until every layer has blocks or a status.
+    // The weakest essential block and exclusive non-EU control wait until every layer has blocks or a status.
     if (notService) {
       k.weakest = { value: t("p.kpi.none", null, lang), of: "", note: t("p.kpi.noBlocks", null, lang) };
       k.exclusive = { value: t("p.kpi.none", null, lang), note: t("p.kpi.noBlocks", null, lang) };
@@ -469,42 +623,80 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
       k.weakest = { value: "…", of: "", note: waiting || t("p.kpi.score.empty", null, lang) };
       k.exclusive = { value: "…", note: waiting || t("p.kpi.score.empty", null, lang) };
     } else {
-      const after = chosen && chosen.weakest !== null && weakest && chosen.weakest !== weakest.level ? chosen.weakest : null;
-      k.weakest = weakest
-        ? { value: t("p.kpi.level", { n: fmtInt(weakest.level, lang) }, lang), of: t("p.kpi.of4", null, lang), note: weakest.name, blockId: weakest.id, tone: after !== null ? "done" : "",
-          // Other critical blocks at the same level, so the name never reads as the only one (cold read, 2.1.0).
-          ties: weakest.ties > 0 ? tn("p.ov.ties", weakest.ties, { n: fmtInt(weakest.ties, lang) }, lang) : "" }
-        : { value: t("p.kpi.none", null, lang), of: "", note: t("p.kpi.noCritical", null, lang) };
-      // The lines under it are the findings as assessed, as the score step shows them; a lever that would move
-      // the level says so first (critique, 2.1.0).
-      k.weakest.also = [...(after !== null ? [{ kind: "lever", level: after, text: t("p.kpi.weakest.lever", { n: fmtInt(after, lang) }, lang) }] : []), ...alsoLines(chain)];
+      // The weakest essential block: its level, provisional where a missing side sets it, the block it covers or
+      // their count, then what lies lower outside that set and the essential blocks without a level (2.2.0, SA-12).
+      const after = chosen && chosen.weakest !== null && tile && tile.level !== null && chosen.weakest !== tile.level ? chosen.weakest : null;
+      if (!tile || tile.level === null) k.weakest = { value: t("p.kpi.none", null, lang), of: "", note: t("p.kpi.noCritical", null, lang), also: tileLines() };
+      else {
+        const one = tile.covered.length === 1 ? tile.covered[0] : null;
+        const sideOne = one ? missingSide(blocks.get(one)) : null;
+        k.weakest = {
+          value: t("p.kpi.level", { n: fmtInt(tile.level, lang) }, lang),
+          of: tile.provisional ? `${t("p.kpi.of4", null, lang)}, ${t("p.kpi.prov", null, lang)}` : t("p.kpi.of4", null, lang),
+          provisional: tile.provisional,
+          note: one ? [{ open: `block:${one}`, text: shortName(one) }, ...(sideOne ? [` · ${t(`p.side.${sideOne}`, null, lang)}`] : [])]
+            : [tile.covered.length === tile.essential ? t(tile.essential === 2 ? "p.kpi.weakest.both" : "p.kpi.weakest.all", { n: fmtInt(tile.essential, lang), level: fmtInt(tile.level, lang) }, lang)
+              : t("p.kpi.weakest.some", { n: fmtInt(tile.covered.length, lang), names: andList(tile.covered.map(shortName), lang) }, lang)],
+          tone: after !== null ? "done" : "",
+          also: [...(after !== null ? [{ kind: "lever", segs: [{ lvl: after }, t("p.kpi.weakest.lever", { n: fmtInt(after, lang) }, lang)] }] : []), ...tileLines()]
+        };
+      }
+      // Exclusive non-EU control: method 1.0's share, the essential blocks it checked and those it could not,
+      // and the blocks outside the essential set run from outside the EU (2.2.0, SA-13).
+      const X = exclusiveBase(result);
       const exAfter = chosen && chosen.exclusive !== null && Math.round(chosen.exclusive * 100) !== Math.round((result.exclusive_non_eu ?? 0) * 100) ? chosen.exclusive : null;
+      const nc = X.notCheckable.length;
       k.exclusive = result.exclusive_non_eu === null
-        ? { value: t("p.kpi.none", null, lang), note: t("p.kpi.noCritical", null, lang) }
-        : { value: pct(result.exclusive_non_eu, lang), note: [t("p.kpi.ofCritical", { n: fmtInt(critical.length, lang) }, lang), exAfter !== null ? t("p.kpi.exclusive.lever", { pct: pct(exAfter, lang) }, lang) : ""].filter(Boolean).join("; "), tone: atRisk ? "risk" : exAfter !== null ? "done" : "" };
+        ? { value: t("p.kpi.none", null, lang), note: t("p.kpi.noCritical", null, lang), also: [] }
+        : {
+          value: pct(result.exclusive_non_eu, lang),
+          note: [nc ? t("p.kpi.excl.partial", { hits: fmtInt(X.hits.length, lang), checked: fmtInt(X.checked.length, lang) }, lang)
+            : t("p.kpi.excl.checked", { checked: fmtInt(X.checked.length, lang), n: fmtInt(X.essential, lang), hits: X.hits.length ? fmtInt(X.hits.length, lang) : t("p.kpi.excl.none", null, lang) }, lang),
+          ...(exAfter !== null ? [`; ${t("p.kpi.exclusive.lever", { pct: pct(exAfter, lang) }, lang)}`] : [])],
+          tone: X.hits.length ? "risk" : exAfter !== null ? "done" : "",
+          also: [
+            ...(nc ? [{ kind: "unknown", segs: [t("p.kpi.excl.names", { nc: fmtInt(nc, lang) }, lang), ...names(X.notCheckable.map((x) => x.id))] }] : []),
+            ...(X.outside.length ? [{ kind: "outside", segs: [t("p.kpi.excl.outside", null, lang), ...grouped(X.outside.map((x) => ({ ...x, provisional: !!blocks.get(x.id)?.partly_unknown })))] }] : [])
+          ]
+        };
     }
     return k;
   }
 
-  /**
-   * The lines under the weakest-link tile: the lowest block when it is below the critical link (and how
-   * many are), the critical blocks no source could score, or in words that no link is lower or weak.
-   */
-  function alsoLines(c) {
-    if (!c) return [];
+  /** Block names as openers of their make-ups, in a list: "A, B and C". */
+  function names(ids) {
     const out = [];
-    if (c.lower.length) {
-      const low = c.lower[0];
-      const vars = { level: fmtInt(low.level, lang), block: blockName(low.id), more: fmtInt(c.lower.length - 1, lang), weakest: fmtInt(c.weakest.level, lang) };
-      out.push({ kind: "lower", level: low.level, blockId: low.id, text: c.lower.length === 1 ? t("p.kpi.also.lower", vars, lang) : tn("p.kpi.also.lowerMany", c.lower.length - 1, vars, lang) });
-    } else if (!c.weakest && c.lowest) {
-      out.push({ kind: "lower", level: c.lowest.level, blockId: c.lowest.id, text: t("p.kpi.also.lower", { level: fmtInt(c.lowest.level, lang), block: blockName(c.lowest.id) }, lang) });
+    ids.forEach((id, i) => {
+      if (i) out.push(i === ids.length - 1 ? ` ${t("p.and", null, lang)} ` : ", ");
+      out.push({ open: `block:${id}`, text: shortName(id) });
+    });
+    return out;
+  }
+
+  /** Blocks grouped by criticality, level and provisional mark: "A and B, important, level 2 provisional; C, …". */
+  function grouped(list) {
+    const groups = [];
+    for (const x of list) {
+      const g = groups.find((y) => y.criticality === x.criticality && y.level === x.level && y.provisional === x.provisional);
+      if (g) g.ids.push(x.id); else groups.push({ criticality: x.criticality, level: x.level, provisional: x.provisional, ids: [x.id] });
     }
-    if (c.unknownCritical.length) {
-      out.push({ kind: "unknown", level: null, text: tn("p.kpi.also.unknown", c.unknownCritical.length, { n: fmtInt(c.unknownCritical.length, lang), names: andList(c.unknownCritical.map(blockName), lang) }, lang) });
-    }
-    if (!out.length && c.weakest) {
-      out.push({ kind: "none", level: null, text: c.weakest.level === 4 ? (scored === 6 ? t("p.kpi.also.noneAll", null, lang) : t("p.kpi.also.noneOn", { n: fmtInt(scored, lang) }, lang)) : t("p.kpi.also.noneLower", null, lang) });
+    return groups.flatMap((g, i) => {
+      const item = t(g.provisional ? "p.kpi.item.prov" : "p.kpi.item", { crit: t(`p.crit.${g.criticality}`, null, lang), level: fmtInt(g.level, lang) }, lang);
+      return [...(i ? ["; "] : []), { lvl: g.level, provisional: g.provisional }, ...names(g.ids), ", " + item];
+    });
+  }
+
+  /**
+   * The lines under the weakest essential block's tile: what lies lower outside the essential set, with its
+   * criticality, level and provisional mark; the essential blocks without a level; or in words that nothing is.
+   */
+  function tileLines() {
+    if (!tile) return [];
+    const out = [];
+    if (tile.lower.length) out.push({ kind: "lower", segs: [t("p.kpi.lower", null, lang), ...grouped(tile.lower)] });
+    if (tile.unscored.length) out.push({ kind: "unknown", segs: [t("p.kpi.unscored", null, lang), { lvl: null }, ...names(tile.unscored), t("p.kpi.unscored.why", null, lang)] });
+    if (!out.length && tile.level !== null) {
+      out.push({ kind: "none", segs: [tile.level === 4 ? (scored === 6 ? t("p.kpi.also.noneAll", null, lang) : t("p.kpi.also.noneOn", { n: fmtInt(scored, lang) }, lang)) : t("p.kpi.also.noneLower", null, lang)] });
     }
     return out;
   }
@@ -513,7 +705,10 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
     return (run.log || []).map((e) => {
       let what;
       if (e.kind === "review") what = t(e.action === "skip" ? "p.log.skipped" : "p.log.confirmed", null, lang);
-      else if (e.kind === "lever") what = e.lever_id === "keep" ? t("p.log.kept", null, lang) : t("p.log.lever", { title: leverTitle(e.lever_id) }, lang);
+      else if (e.kind === "lever") {
+        const q = (run.levers?.questions || []).find((x) => x.question_id === e.lever_id);
+        what = e.lever_id === "keep" ? t("p.log.kept", null, lang) : q ? t("p.log.question", { ask: questionWords(q, lang).ask }, lang) : t("p.log.lever", { title: leverTitle(e.lever_id) }, lang);
+      }
       else if (e.kind === "memo") what = t(e.decision === "approved" ? "p.log.memoApproved" : "p.log.memoRejected", null, lang);
       else if (e.kind === "choice") what = t("p.log.chose", { name: Number.isInteger(e.chosen) ? plain(run.choice?.candidates?.[e.chosen]?.name || "") : "" }, lang);
       else if (e.kind === "report") what = t("p.log.report", null, lang);

@@ -130,7 +130,7 @@ const FAMILIES = {
   "p.crit.": ["critical", "important", "supporting"],
   "p.mk.licence.": ["open_source", "proprietary", "unknown"],
   "p.mk.hosting.": ["EU", "NON_EU", "UNKNOWN"],
-  "p.mk.rule.": ["lower", "capped", "unscored"],
+  "p.mk.rule.": ["lower", "capped.maker", "capped.operator", "unscored"],
   "p.mk.crit.": ["critical", "important", "supporting"],
   "p.key.": ["critical", "important", "supporting", "critical.term", "important.term", "supporting.term"],
   "p.group.": ["identity", "payments", "data_exchange", "platforms", "portals"],
@@ -142,7 +142,20 @@ const FAMILIES = {
   "p.case.": catalogue.flatMap((id) => [id, `${id}.short`, `${id}.tip`]),
   "p.ov.col.": ["service", "score", "weakest", "lower", "exclusive", "group", "asOf"],
   // The cases whose pre-run ends without an assessment, each with its reason in All services.
-  "p.ov.reason.": ["zbds", "zapuk", "low-code"]
+  "p.ov.reason.": ["zbds", "zapuk", "low-code"],
+  // 2.2.0: the side no source names, a layer's reason beside its score, an open question's words, and a
+  // measure's arithmetic (SA-11, SA-12, SA-14, SA-15).
+  "p.side.": ["maker", "operator"],
+  "p.flag.prov.": ["maker", "operator"],
+  "p.layer.why.": ["important.one", "important.other", "supporting.one", "supporting.other"],
+  "p.q.ask.": ["maker", "operator", "block", "licence", "hosting"],
+  "p.q.ask.layers.": ["one", "many"],
+  "p.q.known.": ["block", "licence", "hosting"],
+  "p.q.known.layers.": ["one", "many"],
+  "p.q.priority.": ["high", "medium", "minor"],
+  "p.ar.change.": ["maker", "operator", "hosting", "licence"],
+  "p.ar.stays.": ["maker", "operator"],
+  "p.ar.unknown.": ["maker", "operator", "hosting", "licence"]
 };
 const families = [];
 for (const [prefix, values] of Object.entries(FAMILIES)) {

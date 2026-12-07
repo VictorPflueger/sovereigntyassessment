@@ -511,6 +511,10 @@
      "en": "Web search and web fetch",
      "de": "Websuche und Web-Abruf"
     },
+    "short": {
+     "en": "Web tools",
+     "de": "Web-Werkzeuge"
+    },
     "role": {
      "en": "Search the web and read pages for the agent in Live mode.",
      "de": "Suchen im Web und lesen Seiten für den Agenten im Live-Modus."
@@ -609,6 +613,10 @@
     "name": {
      "en": "The prototype's code",
      "de": "Der Code des Prototyps"
+    },
+    "short": {
+     "en": "Prototype's code",
+     "de": "Code des Prototyps"
     },
     "role": {
      "en": "The agent loop, the engine, the views and the pre-runs, all running in the visitor's browser.",
@@ -758,6 +766,10 @@
     "name": {
      "en": "The visitor's browser",
      "de": "Der Browser der Besucher"
+    },
+    "short": {
+     "en": "Visitor's browser",
+     "de": "Browser der Besucher"
     },
     "role": {
      "en": "Loads and runs the prototype; the repository asks for a current Chrome or Edge.",

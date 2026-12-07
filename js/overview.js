@@ -7,7 +7,7 @@ import { h, level } from "./view.js";
 /** A link of the chain in a cell: its level in a hexagon, the block, how many more share it; or words. */
 function link(x) {
   if (!x || x.none) return h("span", { class: "ov-none" }, x?.none || "");
-  return h("span", { class: "ov-link" }, level(x.level, { size: "sm" }), h("span", {}, x.name, x.more ? h("span", { class: "ov-also" }, x.more) : null,
+  return h("span", { class: "ov-link" }, level(x.level, { size: "sm", provisional: !!x.provisional }), h("span", {}, x.name, x.more ? h("span", { class: "ov-also" }, x.more) : null,
     x.unknown ? h("span", { class: "ov-also" }, x.unknown) : null));
 }
 
@@ -61,7 +61,7 @@ export function renderCompare(body, m) {
   const layers = m.layers.map((l) => h("tr", { dataset: { layer: l.layer } }, h("th", { scope: "row" }, l.label), m.cols.map((c) => {
     const x = c.layers[l.layer];
     return h("td", {}, x.none ? h("span", { class: "ov-none" }, x.none)
-      : [h("strong", { class: "cmp-score" }, x.score), h("span", { class: "ov-link" }, level(x.level, { size: "sm" }), h("span", {}, x.name, h("span", { class: "ov-also" }, x.more ? `${x.blocks}; ${x.more}` : x.blocks)))]);
+      : [h("strong", { class: "cmp-score" }, x.score), h("span", { class: "ov-link" }, level(x.level, { size: "sm", provisional: !!x.provisional }), h("span", {}, x.name, h("span", { class: "ov-also" }, x.more ? `${x.blocks}; ${x.more}` : x.blocks)))]);
   })));
   body.replaceChildren(h("div", { class: "vc-table-wrap cmp-wrap" }, h("table", { class: "vc-table vc-table--compact cmp-table", dataset: { n: String(m.cols.length) } },
     h("caption", { class: "vc-visually-hidden" }, m.title),

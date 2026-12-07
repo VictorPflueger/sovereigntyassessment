@@ -187,7 +187,8 @@ function act(what) {
       S.decisions.review = { action: "confirm", at };
       bus.emit("review_decision", { request_id: r.review.request_id, action: "confirm", by: "user" });
       break;
-    case "approve": return approve(r.levers?.levers?.[0]?.lever_id);
+    // The bar approves what Recommend puts first: its first action, or its first open question when nothing can be changed.
+    case "approve": return approve(S.view?.steps?.[4]?.stage?.first);
     case "keep": return approve("keep");
     case "memo-approve":
     case "memo-reject":
@@ -202,6 +203,7 @@ function act(what) {
   focusStory();
 }
 
+/** Approves an action (`L1`…), an open question to be clarified (`Q1`…) or keeping things as they are. */
 function approve(leverId) {
   const r = S.run;
   if (!leverId || !r?.levers || r.decision) return;

@@ -171,7 +171,8 @@ await group("makeup", "each layer's arithmetic equals the engine's score; BundID
   }
   // The words on the score step, in both languages.
   const want = {
-    bundid: { en: ["60 = (4 × 3 + 0 × 2) ÷ 5 × 25", "Sign-in page at id.bund.de (critical, level 4)", "AusweisApp on iPhones through the App Store (important, level 0)"], de: ["60 = (4 × 3 + 0 × 2) ÷ 5 × 25", "kritisch, Stufe 4", "wichtig, Stufe 0"] },
+    // 2.2.0 (V1): the criticality reads "essential" / "unverzichtbar".
+    bundid: { en: ["60 = (4 × 3 + 0 × 2) ÷ 5 × 25", "Sign-in page at id.bund.de (essential, level 4)", "AusweisApp on iPhones through the App Store (important, level 0)"], de: ["60 = (4 × 3 + 0 × 2) ÷ 5 × 25", "unverzichtbar, Stufe 4", "wichtig, Stufe 0"] },
     "fit-connect": { en: ["0 = (0 × 2) ÷ 2 × 25", "Java SDK distribution through Maven Central (important, level 0)"], de: ["0 = (0 × 2) ÷ 2 × 25", "wichtig, Stufe 0"] }
   };
   for (const [id, byLang] of Object.entries(want)) {
