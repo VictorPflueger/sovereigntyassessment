@@ -192,7 +192,8 @@ if (wanted("guide")) {
     expect(name, `${lang}: the rows carry the engine's BundID figures`, nb(rows[0]?.[1]).includes(`${E.score} ${E.of}`) && nb(rows[1]?.[1]).includes(`${E.weakest} ${lang === "en" ? "of" : "von"} 4`) && nb(rows[1]?.[1]).includes(E.weakestName) && nb(rows[2]?.[1]).includes(E.exclusive) && nb(rows[3]?.[1]).includes(eurText(E.cost, lang)), JSON.stringify(rows.map((r) => nb(r[1]))));
     const say = await a.page.$$eval(`${id} [data-vc-chapter="present"] .vc-guide__path li`, (els) => els.map((e) => [e.querySelector(".vc-guide__time")?.textContent.trim(), e.innerText.replace(/\s+/g, " ")]));
     expect(name, `${lang}: the talk track has three to seven timed steps`, say.length >= 3 && say.length <= 7 && say.every(([t]) => /^\d+ min$/.test(t || "")), JSON.stringify(say));
-    expect(name, `${lang}: the talk track quotes the engine's figures`, nb(say.map((s) => s[1]).join(" ")).includes(`${E.blocks} `) && nb(say.map((s) => s[1]).join(" ")).includes(`${E.weakest} ${lang === "en" ? "of" : "von"} 4`), JSON.stringify(say.map((s) => s[1])));
+    // The talk track's figures for the other cases are checked against the engine in tests/docs.mjs talk-track.
+    expect(name, `${lang}: the talk track quotes BundID's figures from the engine`, nb(say.map((s) => s[1]).join(" ")).includes(`${E.score} ${E.of}`), JSON.stringify(say.map((s) => s[1])));
     await a.page.click(`${id} [data-vc-guide-next]`);
     await settle(a.page);
     expect(name, `${lang}: Start on the last chapter closes the guide and Play starts`, !(await a.page.evaluate((g) => document.querySelector(g).open, id)) && (await state(a.page)).playing);
@@ -1180,7 +1181,8 @@ if (wanted("cost")) {
     expect(name, `${lang}: the tile's euro figure is what a live run would cost, in words`, tile.value === `≈ ${eurText(COST, lang)}` && tile.label === w.would && !tile.of, JSON.stringify(tile));
     expect(name, `${lang}: and this replay costs nothing`, tile.note === w.replay, tile.note);
     const guide = await page.evaluate((lang) => [...document.querySelectorAll(`#guide-${lang} [data-vc-chapter="how"] tbody tr`)].at(-1)?.innerText.replace(/[  ]/g, " ").replace(/\s+/g, " ") || "", lang);
-    expect(name, `${lang}: the guide's key-figure row says the same`, guide.includes(eurText(COST, lang)) && guide.includes(w.live) && guide.includes(w.replay), guide);
+    // Its measure cell says what the euro figure is (2.2.0 moved "for a live run" there from the value cell).
+    expect(name, `${lang}: the guide's key-figure row says the same`, guide.includes(eurText(COST, lang)) && (guide.includes(w.live) || guide.includes(lang === "en" ? "What a live run would cost" : "Was ein Live-Lauf kosten würde")) && guide.includes(w.replay), guide);
     const track = await page.evaluate((lang) => document.querySelector(`#guide-${lang} [data-vc-chapter="present"]`).innerText.replace(/[  ]/g, " ").replace(/\s+/g, " "), lang);
     expect(name, `${lang}: the talk track says the replay costs nothing`, track.includes(w.replay) || track.includes(lang === "en" ? "costs nothing" : "kostet nichts"), track.slice(0, 400));
     await page.click("#start");
@@ -1263,15 +1265,13 @@ if (wanted("guide-figures")) {
   for (const lang of ["en", "de"]) {
     const { context, page, errors } = await open(`lang=${lang}`, { size: [1280, 720] });
     const E = ENG.bundid[lang];
-    const L = E.links;
     const figs = await page.evaluate((lang) => Object.fromEntries([...document.querySelectorAll(`#guide-${lang} [data-fig]`)].map((el) => [el.dataset.fig, el.textContent.replace(/[  ]/g, " ").replace(/\s+/g, " ").trim()])), lang);
     const w = W[lang];
-    expect(name, `${lang}: the guide's figures are BundID's, from the engine`, figs.score === String(Math.round(E.result.overall)) && figs.layers === w.of(scoredOf(E.result)) && figs.weakest === w.level(L.weakest.level) && figs["weakest-name"] === E.names[L.weakest.id] && figs.exclusive === `${Math.round(E.result.exclusive_non_eu * 100)} %`, JSON.stringify(figs));
-    expect(name, `${lang}: the lowest-overall line`, figs.lowest?.startsWith(`${w.lowest}: ${E.names[L.lower[0].id]}, ${w.notCritical}`), figs.lowest);
-    expect(name, `${lang}: the talk track's lower level is the lowest block's`, figs["lowest-level"] === String(L.lower[0].level), figs["lowest-level"]);
+    const T = E.tile, X = E.base;
+    expect(name, `${lang}: the guide's figures are BundID's, from the engine`, figs.score === String(Math.round(E.result.overall)) && figs.layers === w.of(scoredOf(E.result)) && figs.weakest === w.level(T.level) + (T.provisional ? w.prov : "") && figs["weakest-name"] === E.shorts[T.covered[0]] && figs.exclusive === `${Math.round(E.result.exclusive_non_eu * 100)} %` && figs.checked === tp("p.kpi.excl.checked", { checked: X.checked.length, n: X.essential, hits: X.hits.length || tp("p.kpi.excl.none", null, lang) }, lang), JSON.stringify(figs));
+    expect(name, `${lang}: the line of what lies lower and is not essential, as the tile has it`, figs.lowest?.startsWith(w.lower) && T.lower.every((x) => figs.lowest.includes(E.shorts[x.id])), figs.lowest);
     // Pages read and quotes kept by the research before Your review, counted from the pre-run file.
     expect(name, `${lang}: ${BUNDID_READ.pages} pages read and ${BUNDID_READ.quotes} quotes kept, as the pre-run holds them`, figs.pages === String(BUNDID_READ.pages) && figs.quotes === String(BUNDID_READ.quotes), `${figs.pages} / ${figs.quotes}`);
-    expect(name, `${lang}: the critical blocks no source names`, figs.unknown === String(L.unknownCritical.length), figs.unknown);
     expect(name, `${lang}: the free replay`, figs.cost === eurText(COST, lang) && figs.replay === w.replay, `${figs.cost} / ${figs.replay}`);
     expect(name, `${lang}: no error`, !errors.length, errors.join(" | "));
     await context.close();
@@ -1489,7 +1489,10 @@ if (wanted("exclusive-meaning")) {
     }
     const guide = await page.evaluate((lang) => document.querySelector(`#guide-${lang}`)?.textContent.replace(/[\u00a0\u202f]/g, " ").replace(/\s+/g, " ") || "", lang);
     expect(name, `${lang}: the guide names the Cloud Sovereignty Framework's SEAL-0 and SEAL-1 as the source`, /Cloud Sovereignty Framework/.test(guide) && /SEAL-0/.test(guide) && /SEAL-1/.test(guide), guide.slice(0, 200));
-    expect(name, `${lang}: the guide says why 0 % is the common result and what it proves`, lang === "en" ? /0 % is the common result/i.test(guide) && /(proves|shows) (only|no more than)/i.test(guide) : /0 % ist das übliche Ergebnis/i.test(guide) && /(belegt|zeigt) nur/i.test(guide), "");
+    // Its own chapter, row by row: the source, why 0 % is the usual result, what it shows and what it doesn't.
+    const rows = await page.evaluate((lang) => Object.fromEntries([...document.querySelectorAll(`#guide-${lang} [data-vc-chapter="exclusive"] tbody tr`)].map((tr) => [tr.querySelector("th").textContent.replace(/[\u00a0\u202f]/g, " ").trim(), tr.querySelector("td").textContent.replace(/[\u00a0\u202f]/g, " ").replace(/\s+/g, " ")])), lang);
+    const X = lang === "en" ? { source: "Source", shows: "0 % shows", not: "It doesn't show", usual: /usual result[^.]*: public IT providers run most/, cant: /can't be checked/ } : { source: "Quelle", shows: "0 % zeigt", not: "Zeigt nicht", usual: /üblich: Öffentliche IT-Dienstleister betreiben die meisten/, cant: /nicht prüfbaren/ };
+    expect(name, `${lang}: the guide's own chapter gives the source, why 0 % is the usual result, what it shows and what it doesn't`, /SEAL-0/.test(rows[X.source]) && /SEAL-1/.test(rows[X.source]) && /Cloud Sovereignty Framework/.test(rows[X.source]) && X.usual.test(rows[X.shows] || "") && X.cant.test(rows[X.not] || ""), JSON.stringify(rows));
     expect(name, `${lang}: no error`, !errors.length, errors.join(" | "));
     await context.close();
   }

@@ -415,7 +415,7 @@ export default Object.freeze({
   "p.cmp.figure": "Kennzahl",
   "p.cmp.remove": "{name} entfernen",
   "p.kpi.cost.would": "Ein Live-Lauf kostet",
-  "p.kpi.cost.replay": "diese Wiedergabe: 0 €",
+  "p.kpi.cost.replay": "diese Wiedergabe: 0\u00a0€",
   "p.mk.esc": "Esc schließt",
   "p.mk.layerOpen": "Wie der Wert {score} der Ebene {layer} entsteht",
   "p.cmp.with": "Mit {name} vergleichen",

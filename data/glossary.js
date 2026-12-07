@@ -74,6 +74,10 @@
         src("https://www.d-trust.net/files/dokumente/pdf/produktblatt_berechtigungszertifikate.pdf", "D-Trust-BerCA für Diensteanbieter und eID-Service-Provider (Produktblatt)", "2026-11-19")),
       S("SDK", T("software development kit", "Software Development Kit"), T("ready-made building blocks with which developers connect their software to a service", "fertige Programmbausteine, mit denen Entwickler ihre Software an einen Dienst anbinden"),
         src("https://developer.mozilla.org/en-US/docs/Glossary/SDK", "MDN Web Docs Glossary: SDK", "2026-12-04"), { forms: ["SDK", "SDKs"], brief: T("ready-made building blocks for developers", "fertige Programmbausteine für Entwickler") }),
+      // The guide names the framework's two lowest levels, after which exclusive non-EU control is named. The tool
+      // served its stored copy of the PDF, of 19 October 2026; version 1.2.1 is dated October 2025.
+      S("SEAL", T("Sovereignty Effectiveness Assurance Level", "Sovereignty Effectiveness Assurance Level"), T("a level of the European Commission's sovereignty scale, from SEAL-0 to SEAL-4", "eine Stufe der Souveränitätsskala der Europäischen Kommission, von SEAL-0 bis SEAL-4"),
+        src("https://commission.europa.eu/document/download/09579818-64a6-4dd5-9577-446ab6219113_en?filename=Cloud-Sovereignty-Framework.pdf", "European Commission, Cloud Sovereignty Framework, version 1.2.1", "2026-12-07"), { forms: ["SEAL", "SEAL-0", "SEAL-1"] }),
       S("SID", T("Staatsbetrieb Sächsische Informatik Dienste", "Staatsbetrieb Sächsische Informatik Dienste"), T("Saxony's state IT service provider", "der IT-Dienstleister des Freistaats Sachsen"),
         src("https://www.sid.sachsen.de/", "Staatsbetrieb Sächsische Informatik Dienste (home page)", "2026-12-05")),
       S("SPRIND", T("Bundesagentur für Sprunginnovationen", "Bundesagentur für Sprunginnovationen"), T("a federal agency", "eine Agentur des Bundes"),

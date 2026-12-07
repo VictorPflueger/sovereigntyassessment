@@ -445,6 +445,9 @@ button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
 .vc-live__key .vc-help:empty { display: none; }
 .ai-notice-full.vc-tag { gap: 6px; }
 .vc-guide .vc-guide__say { font-style: normal; }
+/* The glossary's 50 rows scroll in their own frame, under a sticky header, so its chapter fits 1280 × 720 (2.2.0). */
+.vc-guide .glossary-wrap { --vc-table-height: 19rem; }
+.vc-guide [data-vc-chapter="how"] thead th:last-child { width: 45%; }
 
 /* ---------------------------------------------------------------- boot screen */
 
