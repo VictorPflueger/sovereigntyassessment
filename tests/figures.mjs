@@ -335,7 +335,8 @@ function plainQuestions(r) {
       }
     };
     const before = qs.length;
-    ask("layers", [], open, [fill(4, open), fill(0, open)]);
+    const recognised = r.blocks.filter((b) => open.includes(b.layer)).sort((a, b) => LAYERS.indexOf(a.layer) - LAYERS.indexOf(b.layer) || String(a.id).localeCompare(String(b.id))).map((b) => b.id);
+    ask("layers", recognised, open, [fill(4, open), fill(0, open)]);
     if (qs.length > before) {
       const each = open.map((l) => [fill(0, [l]), fill(4, [l])].map((fn) => { const copy = structuredClone(inputs(r)); fn(copy); return rescore(r, copy).overall; }));
       qs[qs.length - 1].each = [Math.min(...each.map((e) => e[0])), Math.max(...each.map((e) => e[1]))];
