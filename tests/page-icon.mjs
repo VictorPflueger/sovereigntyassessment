@@ -56,7 +56,10 @@ if (site) {
   const card = (context.window.PROTOTYPES || []).find((p) => p.name === NAME);
   const kind = (card?.kind || "prototype").trim().toLowerCase();
   check(!!card, `the website lists ${NAME} (${path.relative(APP_ROOT, site)})`);
-  check(card?.icon === PAGE_ICON.icon, `the website's card shows the icon "${PAGE_ICON.icon}" (it shows "${card?.icon}")`);
+  // The website runs on Vici 2.0, which renamed 1.x's "honeycomb" to "grid" (its README lists the renames): the card
+  // writes the page's icon by its 2.0 name.
+  const VICI2_NAMES = { hexagon: "square", honeycomb: "grid", "globe-hex": "globe" };
+  check(card?.icon === PAGE_ICON.icon || card?.icon === VICI2_NAMES[PAGE_ICON.icon], `the website's card shows the icon "${PAGE_ICON.icon}", or its Vici 2.0 name "${VICI2_NAMES[PAGE_ICON.icon] || PAGE_ICON.icon}" (it shows "${card?.icon}")`);
   check(kind === PAGE_ICON.kind, `the website's card is a ${PAGE_ICON.kind} (it is a ${kind})`);
 } else {
   skipped = "no checkout of the website (VIP) next to this repository: its card was not compared";
