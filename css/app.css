@@ -331,6 +331,8 @@ button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
 .sum-base, .relation { margin: 0; line-height: 1.45; text-wrap: pretty; }
 .key-words { display: grid; gap: 4px; line-height: 1.4; }
 .key-words p { margin: 0; text-wrap: pretty; }
+/* A short form written out, or a name's few words, beside its first use (2.2.0, SA-17): there, not loud. */
+.sf { color: var(--vc-text-muted); font-size: 0.875em; font-weight: var(--vc-weight-regular); font-style: normal; }
 .panel-label { margin: 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; }
 .finding-tag { display: inline-block; margin-inline-end: 2px; padding: 0 6px; border: 1px solid var(--vc-border-strong); color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); line-height: 1.5; vertical-align: 0.25em; }
 /* At Recommend: starting points for research in the story, each name opening its source; the comparable

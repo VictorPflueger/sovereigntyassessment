@@ -7,6 +7,7 @@
 // action opens its arithmetic, and both panels say what they are.
 
 import { t, tn, getLang } from "./i18n/index.js";
+import { expandShortForms } from "./glossary.js";
 
 /** A tiny element builder: h("p", { class: "x" }, "text", child). */
 export function h(tag, attrs = {}, ...kids) {
@@ -56,6 +57,8 @@ export function renderStep(step, view, act) {
   words.replaceChildren(...said.map((s) => h("p", { lang: view.runLang && view.runLang !== lang ? view.runLang : null }, s.text,
     s.unchecked ? h("span", { class: "vc-tag vc-tag--sm vc-tag--warning unchecked", lang }, t("p.unchecked")) : null)));
   words.scrollTop = 0;
+  // Each short form is written out at its first use on the step, in reading order: the stage, then the story.
+  expandShortForms([stage, document.getElementById("story-lead"), extra, words], lang);
   more(words);
 }
 

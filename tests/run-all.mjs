@@ -21,6 +21,8 @@ const SUITES = [
   { id: "docs", what: "the documents' length and sections, every path and section named, every pre-run's sources, the talk track in both languages, the pinned files' reasons, the cold read", file: "tests/docs.mjs", browser: false },
   { id: "vici", what: "Vici's own checks on the page served and rendered in both languages, every text on every path, the docs; vici/ byte for byte", file: "tests/vici.mjs", browser: true },
   { id: "hexagon", what: "nothing round: the app's files, and the rendered page in both themes", file: "tests/hexagon.mjs", browser: true },
+  { id: "shortforms", what: "every short form written out at its first use on each step, or a name the glossary explains, in every case and both languages; no Hebel, no lever", file: "tests/shortforms.mjs", browser: true },
+  { id: "consistency", what: "the tiles, the story, every step, the agent's words, All services, Compare, comparable services, the memo, the report and the guide agree on every figure", file: "tests/consistency.mjs", browser: true },
   { id: "showcase", what: "the presenter in Chromium: guide, tiles, partial figures, header, Your turn, Play, languages, network, offline, steps, names, Start agent, the keep list, all cases, layout", file: "tests/showcase.mjs", browser: true },
   { id: "live", what: "the live agent against the API stand-in, started and answered on the page: protocol, nudges, switched-off tools, evidence, caps, cost, guardrails, the key", file: "tests/live.mjs", browser: true }
 ];
