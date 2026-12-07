@@ -267,7 +267,7 @@ export default Object.freeze({
   "p.legend.4": "in der EU hergestellt und betrieben",
   "p.legend.3": "quelloffen, nicht aus der EU, EU-betrieben",
   "p.legend.2": "außerhalb der EU hergestellt, nicht quelloffen",
-  "p.legend.prov": "vorläufig – Hersteller oder Betreiber nicht ermittelt; bis dahin auf Stufe 2 begrenzt",
+  "p.legend.prov": "vorläufig: Hersteller oder Betreiber nicht ermittelt; bis dahin auf Stufe 2 begrenzt",
   "p.legend.1": "Nicht-EU-Betreiber, EU-Server",
   "p.legend.0": "Nicht-EU-Betreiber, Nicht-EU-Server",
   "p.legend.gap": "Hersteller und Betreiber beide nicht ermittelt; keine Stufe, nicht mitgezählt",

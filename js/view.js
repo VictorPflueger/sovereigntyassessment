@@ -209,7 +209,7 @@ function comparableList(c) {
     c.verdict ? h("p", { class: "comp-verdict" }, c.verdict) : null,
     c.pending ? h("p", { class: "comp-note" }, t("p.comp.pending"))
       : c.none ? h("p", { class: "comp-note" }, t("p.comp.none"))
-        : h("ol", { class: "comp-list", dataset: { sfNames: "off" } },
+        : h("ol", { class: "comp-list" },
           h("li", { class: "comp-item comp-head", "aria-hidden": "true" }, h("span", {}, t("p.comp.head.service")), h("span", {}, t("p.kpi.score.label")), h("span", {}, t("p.kpi.weakest.label")), h("span", {})),
           c.items.map((x) => h("li", { class: `comp-item${x.current ? " comp-item--current" : ""}`, dataset: { case: x.id } },
           // Each other service with its one line, so a name like "Business account" says what it is (cold read,

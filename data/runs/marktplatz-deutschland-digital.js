@@ -618,8 +618,8 @@
   },
   {
    "say": {
-    "en": "No action needed: every block the sources name is made and run in Germany. What this assessment lacks are sources, above all on the hosting; I recommend having them clarified, and the open questions say what each answer could change.",
-    "de": "Keine Maßnahme nötig: Jeder Baustein, den die Quellen nennen, wird in Deutschland hergestellt und betrieben. Was dieser Bewertung fehlt, sind Quellen, vor allem zum Hosting; ich empfehle, sie klären zu lassen, und die offenen Fragen sagen, was jede Antwort ändern könnte."
+    "en": "No action needed: every block the sources name is made and run in Germany. This assessment lacks sources, above all on the hosting; I recommend having them clarified, and the open questions say what each answer could change.",
+    "de": "Keine Maßnahme nötig: Jeder Baustein, den die Quellen nennen, wird in Deutschland hergestellt und betrieben. Dieser Bewertung fehlen Quellen, vor allem zum Hosting; ich empfehle, sie klären zu lassen, und die offenen Fragen sagen, was jede Antwort ändern könnte."
    }
   },
   {

@@ -80,7 +80,14 @@ const costOf = async () => {
   return estimateCost({ events: lever.events, lang: "en", query: def.query, entryId: def.entry_id, today: def.as_of, modelId: DEFAULT_MODEL }).eur;
 };
 const COST = await costOf();
-const { essentialTile, exclusiveBase } = await mod("js/chain.js");
+const { essentialTile, exclusiveBase, makeup: makeupOf } = await mod("js/chain.js");
+/** The unknown hosting or licence that sets a block's level, as the tile names it after the block (SA-11, 2.2.0). */
+const ruleSide = (b, lang) => {
+  if (!b || b.partly_unknown || b.unscored) return "";
+  const m = makeupOf(b);
+  const rule = m.op.hosting === "UNKNOWN" && m.op.level === 0 && b.level === 0 ? "hosting" : m.tech.licence === "unknown" && m.tech.level === 2 && b.level === 2 ? "licence" : null;
+  return rule ? ` · ${tx(`p.side.${rule}`, null, lang)}` : "";
+};
 for (const lang of ["en", "de"]) {
   const kept = await playCase(win.SA_RUNS.bundid, lang, { choice: "keep" });
   const gated = kept.blocks.map((b) => ({ id: b.id, ...gateBlock(b, b.evidence, {}).effective }));
@@ -99,7 +106,7 @@ for (const lang of ["en", "de"]) {
     of: lang === "en" ? `on ${layers} of 6 layers` : `auf ${layers} von 6 Ebenen`,
     weakest: lang === "en" ? `Level ${min}` : `Stufe ${min}`,
     // Its criticality in Score's word (cold read, 2.2.0).
-    weakestName: `${weakest.short || weakest.name}, ${tx(`p.crit.${weakest.criticality}`, null, lang)}`,
+    weakestName: `${weakest.short || weakest.name}, ${tx(`p.crit.${weakest.criticality}`, null, lang)}${ruleSide(r.blocks.find((b) => b.id === weakest.id), lang)}`,
     exclusive: `${Math.round(r.exclusive_non_eu * 100)} %`,
     // "of the essential blocks · all 4 checked" (cold read, 2.2.0).
     checked: `${tx("p.kpi.excl.of", null, lang)} · ${base.checked.length === base.essential ? tx(base.essential === 1 ? "p.kpi.excl.all.one" : base.essential === 2 ? "p.kpi.excl.all.two" : "p.kpi.excl.all", { n: base.essential }, lang) : tx("p.kpi.excl.checked", { n: base.essential, checked: base.checked.length }, lang)}`,
@@ -667,14 +674,17 @@ for (const def of Object.values(win.SA_RUNS)) {
   ENG[def.entry_id] = {};
   for (const lang of ["en", "de"]) {
     const kept = await playCase(def, lang, { choice: "keep" });
-    const notService = digest(kept.events).notService;
+    const run = digest(kept.events);
+    const notService = run.notService;
     const gated = kept.blocks.map((b) => ({ id: b.id, ...gateBlock(b, b.evidence, {}).effective }));
     const result = !notService && gated.length ? score(gated) : null;
     ENG[def.entry_id][lang] = {
       result, notService, names: Object.fromEntries(kept.blocks.map((b) => [b.id, nb(b.name)])), links: result ? links(result) : null,
       // 2.2.0: the tiles name blocks by their short names (V10); the weakest essential block and the checked base.
       shorts: Object.fromEntries(kept.blocks.map((b) => [b.id, nb(b.short || b.name)])),
-      tile: result ? essentialTile(result) : null, base: result ? exclusiveBase(result) : null
+      tile: result ? essentialTile(result) : null, base: result ? exclusiveBase(result) : null,
+      // The layers the agent recorded as not applying, which the page's result carries (cold read, 2.2.0).
+      na: LAYERS.filter((l) => run.score?.result?.layers?.[l]?.status === "not_applicable").length
     };
   }
 }
@@ -746,10 +756,7 @@ const missingOf = (b) => {
 const tp = (key, params, lang) => nb(tr(key, params, lang));
 const { tn: trn } = await mod("js/i18n/index.js");
 /** A layer count as All services and Compare write it, with the layers that do not apply (cold read, 2.2.0). */
-const ofWords = (result, lang) => {
-  const na = LAYERS.filter((l) => result.layers[l]?.status === "not_applicable").length;
-  return W[lang].of(scoredOf(result)) + (na ? `; ${nb(trn("p.ov.na", na, { n: na }, lang))}` : "");
-};
+const ofWords = (E, lang) => W[lang].of(scoredOf(E.result)) + (E.na ? `; ${nb(trn("p.ov.na", E.na, { n: E.na }, lang))}` : "");
 /** The tile's lead (V1's alternative, 2.2.0): the lowest blocks outside the essential set that share the first one's
  *  provisional mark and side; none where no block lies lower than the essential set. */
 /** Exclusive non-EU control as All services and Compare word it: the share and what it counts, then the base. */
@@ -1079,7 +1086,7 @@ if (wanted("overview")) {
       const T = E.tile, X = E.base;
       const entry = ENTRIES.find((e) => e.id === r.id);
       const ex = E.result.exclusive_non_eu;
-      expect(name, `${lang} ${r.id}: score and layers are the engine's, with the layers that do not apply`, r.score === String(Math.round(E.result.overall)) && r.of === ofWords(E.result, lang), `${r.score} ${r.of}`);
+      expect(name, `${lang} ${r.id}: score and layers are the engine's, with the layers that do not apply`, r.score === String(Math.round(E.result.overall)) && r.of === ofWords(E, lang), `${r.score} ${r.of}`);
       // The figures in full are tests/consistency.mjs's; here the levels the tile shows, and words where none.
       expect(name, `${lang} ${r.id}: the weakest essential block at the tile's level, provisional as the tile is, the blocks without a level counted`, (T.level !== null ? r.weakLevel === String(T.level) && r.weakProv === T.provisional && (T.covered.length !== 1 || r.weakest.startsWith(E.shorts[T.covered[0]])) : true) && (T.unscored.length ? r.weakText.includes(String(T.unscored.length)) : true), `${r.weakLevel}${r.weakProv ? "p" : ""} ${r.weakText}`);
       expect(name, `${lang} ${r.id}: the lowest block below it that is not essential, else words`, T.lower.length ? r.lowLevel === String(T.lower[0].level) && r.lower.startsWith(E.shorts[T.lower[0].id]) : r.lowLevel === null && r.lower === tp("p.ov.noneLower", null, lang), `${r.lowLevel} ${r.lower}`);
@@ -1313,7 +1320,8 @@ if (wanted("criteria")) {
 if (wanted("guide-figures")) {
   const name = "guide-figures";
   // The checked base as the tile says it: how many essential blocks there are and how many were checked.
-  const checkedWords = (X, lang) => tp("p.kpi.excl.partial", { checked: X.checked.length, n: X.essential }, lang);
+  // The checked base as the tile says it: "of the essential blocks · all 4 checked" (2.2.0).
+  const checkedWords = (X, lang) => `${tp("p.kpi.excl.of", null, lang)} · ${X.checked.length === X.essential ? tp(X.essential === 1 ? "p.kpi.excl.all.one" : X.essential === 2 ? "p.kpi.excl.all.two" : "p.kpi.excl.all", { n: X.essential }, lang) : tp("p.kpi.excl.checked", { n: X.essential, checked: X.checked.length }, lang)}`;
   const BUNDID_READ = (() => {
     const box = { window: {} };
     vm.runInNewContext(fs.readFileSync(path.join(APP_ROOT, "data/runs/bundid.js"), "utf8"), box);
@@ -1338,7 +1346,7 @@ if (wanted("guide-figures")) {
     const T = E.tile, X = E.base;
     // The tile's first two lines (V1's alternative, 2.2.0): the weakest block of all, then the essential set.
     const lead = leadOf(T, E.result.blocks);
-    expect(name, `${lang}: the guide's figures are BundID's, from the engine`, figs.score === String(Math.round(E.result.overall)) && figs.layers === w.of(scoredOf(E.result)) && lead.length === 1 && figs.weakest === w.level(lead[0].level) + (lead[0].provisional ? w.prov : "") && figs["weakest-name"] === `${E.shorts[lead[0].id]}${tp("p.kpi.notEssential", null, lang)}` && figs.exclusive === `${Math.round(E.result.exclusive_non_eu * 100)} %` && (X.hits.length ? figs.checked.startsWith(checkedWords(X, lang)) : figs.checked === checkedWords(X, lang) + tp("p.kpi.excl.none", null, lang)), JSON.stringify(figs));
+    expect(name, `${lang}: the guide's figures are BundID's, from the engine`, figs.score === String(Math.round(E.result.overall)) && figs.layers === w.of(scoredOf(E.result)) && lead.length === 1 && figs.weakest === w.level(lead[0].level) + (lead[0].provisional ? w.prov : "") && figs["weakest-name"] === EXPECT[lang].weakestName && figs.exclusive === `${Math.round(E.result.exclusive_non_eu * 100)} %` && figs.checked === checkedWords(X, lang), JSON.stringify(figs));
     expect(name, `${lang}: the essential set's line, as the tile has it`, figs.essential?.startsWith(tp("p.kpi.ess.weakest", null, lang)) && T.covered.every((x) => figs.essential.includes(E.shorts[x])) && figs.essential.endsWith(tp(T.provisional ? "p.kpi.item.prov" : "p.kpi.item", { level: T.level, side: "" }, lang).replace(/,$/, "")), figs.essential);
 
     // Pages read and quotes kept by the research before Your review, counted from the pre-run file.
@@ -1439,7 +1447,7 @@ if (wanted("provisional")) {
         await page.evaluate((f) => window.sovereignty.act("approve", f), first);
         await page.waitForFunction(() => document.querySelector("#stage-body .memo-figures"), null, { timeout: 6000 }).catch(() => {});
         const memo = await page.$$eval("#stage-body .memo-figures div", (els) => els.map((e) => e.innerText.replace(/[\u00a0\u202f]/g, " ").replace(/\s+/g, " ")));
-        const weak = memo.find((x) => x.startsWith(lang === "en" ? "Weakest essential block" : "Schwächster unverzichtbarer Baustein")) || "";
+        const weak = memo.find((x) => x.startsWith(tp("p.kpi.weakest.label", null, lang))) || "";
         expect(name, `${where}: the memo reads the weakest essential block provisional exactly when it is`, weak.includes(PROV[lang]) === !!T.provisional, weak);
       }
       const report = await page.evaluate(async () => {
@@ -1516,9 +1524,10 @@ if (wanted("legend")) {
   const name = "legend";
   const SIDE = { en: /\b(a|one|either|the other) side\b/i, de: /\beine[rn]? Seite\b/i };
   const KEY = {
-    // The brief's words, with how the method counts each (cold read 2.2.0: "at most level 2" read as a ceiling).
-    en: { two: "made outside the EU, not open source", prov: "provisional – maker or operator not determined; counts as at most level 2 until known", none: "neither maker nor operator determined; not counted" },
-    de: { two: "außerhalb der EU hergestellt, nicht quelloffen", prov: "vorläufig – Hersteller oder Betreiber nicht ermittelt; zählt bis dahin höchstens als Stufe 2", none: "weder Hersteller noch Betreiber ermittelt; nicht mitgezählt" }
+    // The brief's words, with how the method counts each (cold read 2.2.0: "at most level 2" read as a ceiling on the
+    // true level, so the provisional level is "capped at level 2 until known").
+    en: { two: "made outside the EU, not open source", prov: "provisional: maker or operator not determined; capped at level 2 until known", none: "maker and operator both not determined; no level, not counted" },
+    de: { two: "außerhalb der EU hergestellt, nicht quelloffen", prov: "vorläufig: Hersteller oder Betreiber nicht ermittelt; bis dahin auf Stufe 2 begrenzt", none: "Hersteller und Betreiber beide nicht ermittelt; keine Stufe, nicht mitgezählt" }
   };
   for (const lang of ["en", "de"]) {
     const { context, page, errors } = await open(`lang=${lang}`, { size: [1280, 720] });
@@ -1551,7 +1560,8 @@ if (wanted("legend")) {
 // why 0 % is common and what it proves.
 if (wanted("exclusive-meaning")) {
   const name = "exclusive-meaning";
-  const MEANS = { en: "the share of essential blocks a company outside the EU runs and so controls alone, even if hosted in the EU (level 0 or 1)", de: "der Anteil unverzichtbarer Bausteine, die ein Nicht-EU-Unternehmen betreibt und allein kontrolliert, auch in der EU gehostet (Stufe 0 oder 1)" };
+  // What the share counts, at what level, and why it is control (2.2.0's words after the cold read).
+  const MEANS = { en: "the share of essential blocks at level 0 or 1: a company from outside the EU runs and so controls them alone, even if hosted in the EU", de: "der Anteil unverzichtbarer Bausteine auf Stufe 0 oder 1: Ein Nicht-EU-Unternehmen betreibt und kontrolliert sie allein, auch in der EU gehostet" };
   for (const lang of ["en", "de"]) {
     const { context, page, errors } = await open(`lang=${lang}`, { size: [1280, 720] });
     for (const id of ["bundid", "fit-connect", "online-ausweis"]) {

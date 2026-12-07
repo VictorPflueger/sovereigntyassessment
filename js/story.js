@@ -243,7 +243,7 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
   const operatorKnown = pr && pr.operator && !/^(unknown)$/i.test(String(pr.operator.name || "").trim()) && pr.operator.country !== "UNKNOWN";
   steps.push({
     title: !pr ? t("p.s1.title.wait", { service: S }, lang) : operatorKnown ? t("p.s1.title", { service: S, operator: partyName(pr.operator, lang) }, lang) : t("p.s1.title.noOperator", { service: S }, lang),
-    // Only a title that states a result carries the "Key finding" tag: one that says what is under way, what is
+    // Only a title that states a result carries the "Main finding" tag: one that says what is under way, what is
     // missing or what the person did is a status (cold read, 2.2.0, SA-18).
     status: !pr || !operatorKnown,
     lead: t("p.s1.lead", null, lang),
@@ -439,7 +439,7 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
         // A provisional level says so in the title too: "level 2" alone read as a finding (cold read, 2.2.0, SA-11).
         : one && one.level !== null ? t(blocks.get(one.id)?.partly_unknown ? "p.s4.title.prov" : "p.s4.title", { block: blockName(one.id), level: fmtInt(one.level, lang) }, lang) : t("p.s4.title.many", { n: fmtInt(focus.length, lang) }, lang),
     lead: notService ? t("p.s4.lead.none", null, lang) : t(run.reviewed ? "p.s4.lead.done" : "p.s4.lead", null, lang),
-    // A title that reports what the person did is a status, not a finding: it carries no "Key finding" tag; nor does
+    // A title that reports what the person did is a status, not a finding: it carries no "Main finding" tag; nor does
     // a provisional level, which is a gap in the sources, not a finding (SA-11).
     status: notService || !rv || !!run.reviewed || !!(one && blocks.get(one.id)?.partly_unknown),
     agent: rv ? [{ text: plain(rv.summary, rv.values), unchecked: false }] : [],

@@ -96,7 +96,7 @@ const READ_TILES = () => {
 const READ_SCORE = () => {
   const ws = (el) => (el?.textContent || "").replace(/\s+/g, " ").trim();
   const ints = (s) => (String(s).match(/\d+/g) || []).map(Number);
-  const title = ws(document.getElementById("story-title")).replace(/^(Kernbefund|Key finding)\s*/, "");
+  const title = ws(document.getElementById("story-title")).replace(/^(Kernbefund|Main finding)\s*/, "");
   const sum = ints(ws(document.querySelector(".sum-line")));
   const layers = [...document.querySelectorAll("#stage-body li.layer")].map((li) => {
     const b = li.querySelector("button.layer-score");
@@ -141,7 +141,7 @@ const READ_RECOMMEND = () => {
     const score = ints(ws(li.querySelector(".comp-score")));
     return { id: li.dataset.case, overall: score[0], layers: score[1], weakest: lvl ? { level: lvl.dataset.level === "gap" ? null : +lvl.dataset.level, provisional: lvl.dataset.provisional === "true" } : null };
   });
-  const title = ws(document.getElementById("story-title")).replace(/^(Kernbefund|Key finding)\s*/, "");
+  const title = ws(document.getElementById("story-title")).replace(/^(Kernbefund|Main finding)\s*/, "");
   return { cards, comp, title: ints(title) };
 };
 
