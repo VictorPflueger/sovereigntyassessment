@@ -51,3 +51,9 @@ Read on 2026-11-19 (English).
 Read on 2026-11-19 (German).
 
 > Rechtsverbindliche Zustellung der Bescheide über BundID-Postfach, mit Benachrichtigungen;
+
+## Searches that left a field not determined (version 2.2.0)
+
+Version 2.2.0 researched the fields that set a key figure or that an action changes, and labels as not determined only what stays so after a search. The searches below were made with the web search tool on 7 December 2026.
+
+- Who runs the Wire messenger for the Deutschland-App: “Deutschland-App Messenger Wire betrieben von Betreiber Wire Bund Behörden Nachrichten”. The results report that the app's prototype uses Wire and who makes it, but none says who runs it for the app; the operator stays not determined and the level provisional.

@@ -22,6 +22,9 @@ Read on 2026-11-20 (German).
 > Die von SEITENBAU entwickelten Softwarekomponenten werden an Dataport geliefert und durch Dataport gebaut.
 > Dataport übernimmt den First und Second Level Support.
 > Die RDN basiert auf dem von Dataport vorgegebenen Technologiestack
+
+Not cited since version 2.2.0: the action it supported only set a field no source names, so code now lists that as an open question with what its answer could change.
+
 > dabei wird das Ziel der Herstellerunabhängigkeit und die Verwendung von Open Source berücksichtigt
 
 ### [Deutschland-Stack: Zwei von fünf Basiskomponenten nutzbar - Deutscher Bundestag](https://www.bundestag.de/1232782)

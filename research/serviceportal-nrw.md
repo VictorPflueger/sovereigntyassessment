@@ -96,5 +96,10 @@ Read on 2026-11-27 (German). Product sheet of the Government Site Builder, as of
 ### [ekom21-Lösungen in der Deutschen Verwaltungscloud](https://www.ekom21.de/infocenter/presse/2026/01-2026-ekom21-losungen-in-der-dvc.pdf?cid=5fy)
 Read on 2026-11-27 (German). Press release of ekom21 of 23 January 2026.
 
+Not cited since version 2.2.0: its starting point stood under a block whose level is provisional, which now shows its open question instead (brief SA-15).
+
 > Bei der dritten ekom21-Lösung in der DVC handelt es sich um civento.
+
+Not cited since version 2.2.0: its starting point stood under a block whose level is provisional, which now shows its open question instead (brief SA-15).
+
 > Die Digitalisierungsplattform bietet die Möglichkeit Verwaltungsprozesse von der Antragstellung bis zur Genehmigung

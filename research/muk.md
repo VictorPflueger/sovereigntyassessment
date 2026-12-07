@@ -53,4 +53,6 @@ Read on 2026-11-20 (German).
 ### [Deutschland-Stack, Sachstand](https://bmds.bund.de/fileadmin/BMDS/Dokumente/260129_Deutschland-Stack_Standard_barrierefrei.pdf)
 Read on 2026-11-20 (German).
 
+Not cited since version 2.2.0: the action it supported only set a field no source names, so code now lists that as an open question with what its answer could change.
+
 > Lösungen werden primär am europäischen Markt eingekauft oder als Open Source entwickelt.

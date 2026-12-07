@@ -24,6 +24,7 @@ import { CLASSES } from "./classes.js";
 import { checkEvidence, gateBlock, normaliseText } from "./evidence.js";
 import { guardTool } from "./guards.js";
 import { lookup, entryById, entryTexts } from "./catalogue.js";
+import { isMeasure, openQuestions } from "./chain.js";
 
 // ---- schemas (PLAN.md b.3), composed from shared parts so the definitions hold no $ref ----------------
 
@@ -48,7 +49,8 @@ const EVIDENCE = (fields) => ({
   }
 });
 const LAYER = { type: "string", enum: [...LAYERS] };
-const BLOCK_FIELDS = ["tech", "tech.parent", "operator", "operator.parent", "hosting", "licence", "exit"];
+// "role" (2.2.0): the quote shows the block exists in this service and does what its role says; it unlocks no field the engine scores.
+const BLOCK_FIELDS = ["role", "tech", "tech.parent", "operator", "operator.parent", "hosting", "licence", "exit"];
 const PROFILE_FIELDS = ["what", "how", "owner", "operator", "status", "legal_basis", "governance"];
 const CLASS = { type: "string", enum: [...CLASSES] };
 const HOSTING = { type: "string", enum: ["EU", "NON_EU", "UNKNOWN"] };
@@ -59,7 +61,7 @@ const CHANGES = {
   items: { type: "object", additionalProperties: false, required: ["block_id"], properties: { block_id: BLOCK_ID, made_in: CLASS, run_by: CLASS, hosting: HOSTING, licence: LICENCE } }
 };
 const BLOCK = {
-  layer: LAYER, name: { type: "string" }, role: { type: "string" }, note: { type: "string" },
+  layer: LAYER, name: { type: "string" }, short: { type: "string", description: "A short name of a few words for the header's figures (2.2.0), in the run's language." }, role: { type: "string" }, note: { type: "string" },
   criticality: { type: "string", enum: ["critical", "important", "supporting"] }, tech: PARTY, operator: PARTY,
   hosting: HOSTING, licence: LICENCE,
   exit: { type: "string", enum: ["easy", "possible", "hard", "unknown"] },
@@ -88,7 +90,7 @@ export const CLIENT_TOOLS = Object.freeze([
     input_schema: obj(["layer", "status", "reason"], { layer: LAYER, status: { type: "string", enum: ["not_applicable", "no_evidence"] }, reason: { type: "string" }, evidence: EVIDENCE(["not_applicable"]) }) },
   { name: "eng_score", description: "The engine's scores for the current blocks: layer scores, overall score, weakest critical link, evidence coverage, exclusive non-EU control and the Made-in and Run-by counts, each with its fact key and display value.",
     input_schema: obj([], {}) },
-  { name: "eng_whatif", description: "Apply one lever's changes (Made-in class, Run-by class, hosting or licence of named blocks; never a company) to a copy of the blocks and return its figures as fact keys. The assessment does not change.",
+  { name: "eng_whatif", description: "Apply one action's changes (Made-in class, Run-by class, hosting or licence of named blocks; a class, never a company or product to replace the block's parties) to a copy of the blocks and return its figures as fact keys. The assessment does not change.",
     input_schema: obj(["lever_id", "changes"], { lever_id: { type: "string", enum: ["L1", "L2", "L3"] }, changes: CHANGES }) },
   { name: "ui_progress", description: "One short sentence of narration for the console, in the run's language. Audited: figures only as placeholders.",
     input_schema: obj(["text"], { text: { type: "string" } }) },
@@ -99,10 +101,10 @@ export const CLIENT_TOOLS = Object.freeze([
     }) },
   { name: "ui_request_review", description: "Hand the findings to the person and wait until they confirm, correct (each correction with a reason) or skip. Returns what they did.",
     input_schema: obj(["summary"], { summary: { type: "string" }, focus: { type: "array", items: BLOCK_ID } }) },
-  { name: "ui_propose_levers", description: "Propose up to three levers, each a set of block changes with a rationale and evidence that such an alternative exists; 'Keep as is' is added in code. The engine prices each; waits for the person's choice.",
+  { name: "ui_propose_levers", description: "Propose up to three actions for weaknesses the evidence shows, each a set of block changes whose title names its block and the change, with one sentence stating its assumption, a rationale and evidence that such an alternative exists; none is fine. A change that only sets fields no source names is an open question, which code lists with what its answer could change; 'Keep as is' is added in code. The engine prices each action; waits for the person's choice.",
     input_schema: obj(["levers"], {
-      levers: { type: "array", minItems: 1, maxItems: 3, items: obj(["lever_id", "title", "rationale", "changes", "evidence"], {
-        lever_id: { type: "string", enum: ["L1", "L2", "L3"] }, title: { type: "string" }, rationale: { type: "string" }, changes: CHANGES, evidence: EVIDENCE(["alternative"])
+      levers: { type: "array", minItems: 0, maxItems: 3, items: obj(["lever_id", "title", "assumption", "rationale", "changes", "evidence"], {
+        lever_id: { type: "string", enum: ["L1", "L2", "L3"] }, title: { type: "string" }, assumption: { type: "string" }, rationale: { type: "string" }, changes: CHANGES, evidence: EVIDENCE(["alternative"])
       }) },
       // Version 2.1.0: research leads a source names for a weak block's function, never ranked (brief SA-03).
       starting_points: { type: "array", maxItems: 12, items: obj(["block_id", "name", "evidence"], {
@@ -112,7 +114,7 @@ export const CLIENT_TOOLS = Object.freeze([
       }) }
     }) },
   { name: "ui_draft_memo", description: "Draft the memo for the chosen lever (or for keeping things as they are). Audited; code adds the header, the before and after figures and 'Draft. Nothing is sent.'",
-    input_schema: obj(["lever_id", "subject", "body"], { lever_id: { type: "string", enum: ["L1", "L2", "L3", "keep"] }, subject: { type: "string" }, body: { type: "string" } }) },
+    input_schema: obj(["lever_id", "subject", "body"], { lever_id: { type: "string", pattern: "^(L[1-3]|Q[1-9]|keep)$" }, subject: { type: "string" }, body: { type: "string" } }) },
   { name: "ui_final_report", description: "End the run with its outcome and the report in Markdown, figures only as placeholders.",
     input_schema: obj(["outcome", "markdown"], { outcome: { type: "string", enum: ["assessed", "not_a_service", "stopped"] }, markdown: { type: "string" } }) }
 ]);
@@ -145,13 +147,13 @@ const AUDITED = {
   ui_progress: (i) => [["text", i.text]],
   ui_choose_service: (i) => [["question", i.question], ...(i.candidates || []).flatMap((c, k) => [[`candidates[${k}].name`, c.name], [`candidates[${k}].description`, c.description]])].filter(([, v]) => typeof v === "string"),
   rec_profile: (i) => [...["what", "how", "status", "legal_basis", "governance"].filter((f) => typeof i[f] === "string").map((f) => [f, i[f]]), ...(i.names || []).filter((n) => typeof n === "string").map((n, k) => [`names[${k}]`, n]), ...partyNames(i)],
-  rec_block: (i) => [...["name", "role", "note"].filter((f) => typeof i[f] === "string").map((f) => [f, i[f]]), ...partyNames(i)],
+  rec_block: (i) => [...["name", "short", "role", "note"].filter((f) => typeof i[f] === "string").map((f) => [f, i[f]]), ...partyNames(i)],
   rec_block_update: (i) => [...["name", "role", "note"].filter((f) => typeof i.changes?.[f] === "string").map((f) => [f, i.changes[f]]), ...partyNames(i.changes, "changes."), ...(typeof i.reason === "string" ? [["reason", i.reason]] : [])],
   rec_block_remove: (i) => (typeof i.reason === "string" ? [["reason", i.reason]] : []),
   rec_layer: (i) => [["reason", i.reason]],
   ui_request_review: (i) => [["summary", i.summary]],
   ui_propose_levers: (i) => [
-    ...(i.levers || []).flatMap((l) => [[`${l.lever_id}.title`, l.title], [`${l.lever_id}.rationale`, l.rationale]]),
+    ...(i.levers || []).flatMap((l) => [[`${l.lever_id}.title`, l.title], [`${l.lever_id}.assumption`, l.assumption], [`${l.lever_id}.rationale`, l.rationale]]),
     ...(i.starting_points || []).flatMap((p, k) => [[`starting_points[${k}].name`, p.name], ...(typeof p.note === "string" ? [[`starting_points[${k}].note`, p.note]] : []), ...partyNames(p, `starting_points[${k}].`)])
   ].filter(([, v]) => typeof v === "string"),
   ui_draft_memo: (i) => [["subject", i.subject], ["body", i.body]],
@@ -335,7 +337,7 @@ export function createToolbox(ctx) {
     const assessed = run.result?.blocks.find((x) => x.id === b.recorded.id) || {};
     const r = b.recorded;
     return {
-      id: r.id, layer: r.layer, name: r.name, role: r.role, ...(r.note ? { note: r.note } : {}),
+      id: r.id, layer: r.layer, name: r.name, ...(r.short ? { short: r.short } : {}), role: r.role, ...(r.note ? { note: r.note } : {}),
       criticality: b.effective.criticality,
       tech: b.corrections.tech || r.tech, operator: b.corrections.operator || r.operator,
       hosting: b.corrections.hosting ?? r.hosting, licence: b.corrections.licence ?? r.licence, exit: b.corrections.exit ?? r.exit,
@@ -616,6 +618,9 @@ export function createToolbox(ctx) {
         if (ev.error) return ev.error;
         spChecks.push(ev.checks);
       }
+      // 2.2.0: an action changes something the sources show; a change of fields no source names is an open question.
+      const guesses = i.levers.filter((l) => !isMeasure(run.result, l)).map((l) => l.lever_id);
+      if (guesses.length) return { error: `${guesses.join(", ")} only set${guesses.length === 1 ? "s" : ""} fields no source names, so ${guesses.length === 1 ? "it is" : "they are"} an open question, not an action: code lists open questions with what their answers could change. Propose actions only for weaknesses the evidence shows, or none.` };
       const a = audit("ui_propose_levers", i);
       if (a.reject) return a.reject;
       const opts = { layerWeights: run.weights, layerStatus: layerStatusMap() };
@@ -625,7 +630,7 @@ export function createToolbox(ctx) {
         for (const k of Object.keys(w.facts)) run.known.add(k);
         // The what-if's blocks, so the screen can name the lowest block after the lever (2.1.0).
         const blocksAfter = w.result.blocks.map((b) => ({ id: b.id, layer: b.layer, criticality: b.criticality, level: b.level, unscored: b.unscored }));
-        return { lever_id: l.lever_id, title: l.title, rationale: l.rationale, changes: structuredClone(l.changes), evidence: checks[l.lever_id], whatif: { facts: w.facts, blocks: blocksAfter } };
+        return { lever_id: l.lever_id, title: l.title, assumption: l.assumption, rationale: l.rationale, changes: structuredClone(l.changes), evidence: checks[l.lever_id], whatif: { facts: w.facts, blocks: blocksAfter } };
       });
       // A starting point's level is the engine's, and only where verified quotes name both its maker and its
       // operator. Each block's list goes in alphabetical order, whatever order the model sent: nothing is ranked.
@@ -637,21 +642,35 @@ export function createToolbox(ctx) {
         return { block_id: p.block_id, name: p.name, ...(p.note ? { note: p.note } : {}), ...(p.catalogue_id ? { catalogue_id: p.catalogue_id } : {}),
           tech_class: assessed.tech_class, operator_class: assessed.operator_class, level: known ? assessed.level : null, evidence: spChecks[k] };
       }).sort((a, b) => a.block_id.localeCompare(b.block_id) || byName.compare(a.name, b.name));
+      // The open questions, built by code from the scored blocks (2.2.0), each with its blocks' names and
+      // recorded parties so the screen and the memo can say in words what is unknown; the person may approve
+      // one like an action (V8). still: the unknown fields whose answer moves no figure.
+      const open = openQuestions(run.result);
+      const questions = open.questions.slice(0, 9).map((q, k) => ({
+        question_id: `Q${k + 1}`, ...q,
+        blocks: q.ids.map((id) => {
+          const v = run.blocks.get(id)?.view;
+          return { id, name: v?.name ?? id, ...(v?.short ? { short: v.short } : {}), maker: v?.tech?.name ?? "unknown", operator: v?.operator?.name ?? "unknown" };
+        })
+      }));
       const options_seq = ++run.optionsSeq;
-      run.leverSet = { options_seq, levers, keep: { facts: { ...run.result.facts } }, values: values(), lang, ...(starting_points.length ? { starting_points } : {}), ...(a.unchecked ? { unchecked: a.unchecked } : {}) };
+      run.leverSet = { options_seq, levers, questions, questions_still: open.still + Math.max(0, open.questions.length - 9), keep: { facts: { ...run.result.facts } }, values: values(), lang, ...(starting_points.length ? { starting_points } : {}), ...(a.unchecked ? { unchecked: a.unchecked } : {}) };
       run.levers = "proposed";
       phase("awaiting_decision");
       emit("levers", run.leverSet);
-      const valid = new Set([...ids, "keep"]);
+      const valid = new Set([...ids, ...questions.map((q) => q.question_id), "keep"]);
       const d = await ctx.next("lever_decision", (p) => p.options_seq === options_seq && valid.has(p.lever_id));
       run.levers = "decided";
       run.decision = d.lever_id;
       run.decisions.push({ kind: "lever", lever_id: d.lever_id, by: "user", ts: new Date().toISOString() });
       phase("drafting");
       const chosen = levers.find((l) => l.lever_id === d.lever_id);
+      const asked = questions.find((q) => q.question_id === d.lever_id);
       return {
         decision: d.lever_id,
-        ...(chosen ? { title: chosen.title, facts: Object.entries(chosen.whatif.facts).map(([key, value]) => ({ key, value })) } : { note: "The person keeps things as they are." }),
+        ...(chosen ? { title: chosen.title, facts: Object.entries(chosen.whatif.facts).map(([key, value]) => ({ key, value })) }
+          : asked ? { question: { kind: asked.kind, blocks: asked.blocks.map((b) => b.name), layers: asked.layers }, note: "The person asks to clarify this open question: draft a request to clarify it, not a change." }
+          : { note: "The person keeps things as they are." }),
         next: `Draft the memo for "${d.lever_id}" with ui_draft_memo, then publish the report with ui_final_report and outcome "assessed".`
       };
     },
@@ -661,8 +680,10 @@ export function createToolbox(ctx) {
       const a = audit("ui_draft_memo", i);
       if (a.reject) return a.reject;
       const lever = run.leverSet?.levers.find((l) => l.lever_id === i.lever_id) || null;
+      const question = run.leverSet?.questions?.find((q) => q.question_id === i.lever_id) || null;
       run.memo = {
         action_id: "memo-1", type: "memo", lever_id: i.lever_id, subject: i.subject, body: i.body, lang,
+        ...(question ? { question: structuredClone(question) } : {}),
         service: serviceName(), date: today(),
         lever_title: lever ? lever.title : null,
         before: { ...run.result.facts },

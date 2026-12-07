@@ -132,8 +132,8 @@
     "layer": "infrastructure",
     "status": "no_evidence",
     "reason": {
-     "en": "No source read says where the central background systems of the online ID, such as the certificate and revocation systems, are hosted.",
-     "de": "Keine gelesene Quelle sagt, wo die zentralen Hintergrundsysteme des Online-Ausweises, etwa Zertifikats- und Sperrsysteme, betrieben werden."
+     "en": "No source read says in which data centres the online ID's central background systems run, such as the authorisation certificates and the revocation service, both recorded under base services.",
+     "de": "Keine gelesene Quelle sagt, in welchen Rechenzentren die zentralen Hintergrundsysteme des Online-Ausweises laufen, etwa die Berechtigungszertifikate und der Sperrdienst, beide unter den Basisdiensten erfasst."
     }
    }
   },
@@ -150,6 +150,10 @@
     "name": {
      "en": "Development of the AusweisApp",
      "de": "Entwicklung der AusweisApp"
+    },
+    "short": {
+     "en": "AusweisApp development",
+     "de": "AusweisApp-Entwicklung"
     },
     "role": {
      "en": "Builds and maintains the app that reads the identity card.",
@@ -221,13 +225,17 @@
      "en": "eID servers of the services",
      "de": "eID-Server der Dienste"
     },
+    "short": {
+     "en": "eID servers",
+     "de": "eID-Server"
+    },
     "role": {
      "en": "Check the identity data for each online service that reads the card.",
      "de": "Prüfen die Ausweisdaten für jeden Onlinedienst, der die Karte ausliest."
     },
     "note": {
-     "en": "Each service runs its own eID server or commissions an eID service; who makes and runs them differs, so this block is a gap. According to netzpolitik.org, no server implementation is open source.",
-     "de": "Jeder Dienst betreibt einen eigenen eID-Server oder beauftragt einen eID-Service; wer sie herstellt und betreibt, ist verschieden, daher ist dieser Baustein eine Lücke. Laut netzpolitik.org ist keine Server-Implementierung Open Source."
+     "en": "Each service runs its own eID server or commissions an eID service; who makes and runs them differs, so its maker and operator are not determined. According to netzpolitik.org, no server implementation is open source.",
+     "de": "Jeder Dienst betreibt einen eigenen eID-Server oder beauftragt einen eID-Service; wer sie herstellt und betreibt, ist verschieden, daher sind Hersteller und Betreiber dieses Bausteins nicht ermittelt. Laut netzpolitik.org ist keine Server-Implementierung Open Source."
     },
     "criticality": "critical",
     "tech": {
@@ -370,6 +378,85 @@
   },
   {
    "say": {
+    "en": "The law says services fetch a revocation list computed for them. I read who runs the revocation service.",
+    "de": "Das Gesetz sagt, dass die Dienste eine für sie errechnete Sperrliste abrufen. Ich lese, wer den Sperrdienst betreibt."
+   }
+  },
+  {
+   "fetch": {
+    "url": "https://www.gesetze-im-internet.de/pauswg/__10.html",
+    "title": "§ 10 PAuswG - Einzelnorm"
+   }
+  },
+  {
+   "fetch": {
+    "url": "https://www.bva.bund.de/DE/Das-BVA/Aufgaben/P/Personalausweis/PA_VfB/PA_Vergabestelle_node.html",
+    "title": "BVA - Vergabestelle für Berechtigungszertifikate"
+   }
+  },
+  {
+   "tool": "rec_block",
+   "input": {
+    "layer": "base_service",
+    "name": {
+     "en": "Revocation service and revocation lists",
+     "de": "Sperrdienst und Sperrlisten"
+    },
+    "short": {
+     "en": "Revocation service",
+     "de": "Sperrdienst"
+    },
+    "role": {
+     "en": "Services that accept the online ID regularly fetch the revocation list computed for them.",
+     "de": "Dienste, die den Online-Ausweis annehmen, rufen regelmäßig die für sie errechnete Sperrliste ab."
+    },
+    "note": {
+     "en": "The Bundesverwaltungsamt's page on the authorisation certificates names its global revocation service (Globaler Sperrdienst) as one of its units. Who makes the software and where it runs are not stated in the sources read.",
+     "de": "Die Seite des Bundesverwaltungsamts zu den Berechtigungszertifikaten nennt seinen Globalen Sperrdienst als eine seiner Stellen. Wer die Software herstellt und wo sie läuft, steht nicht in den gelesenen Quellen."
+    },
+    "criticality": "important",
+    "tech": {
+     "name": "unknown",
+     "country": "UNKNOWN",
+     "parent": null
+    },
+    "operator": {
+     "name": "Bundesverwaltungsamt (BVA)",
+     "country": "DE",
+     "parent": null
+    },
+    "hosting": "UNKNOWN",
+    "licence": "unknown",
+    "exit": "unknown",
+    "evidence": [
+     {
+      "url": "https://www.gesetze-im-internet.de/pauswg/__10.html",
+      "title": "§ 10 PAuswG - Einzelnorm",
+      "quote": "Die Diensteanbieter rufen die für sie errechnete Sperrliste regelmäßig ab",
+      "lang": "de",
+      "supports": [
+       "role"
+      ],
+      "verified": true,
+      "read_on": "2026-12-07"
+     },
+     {
+      "url": "https://www.bva.bund.de/DE/Das-BVA/Aufgaben/P/Personalausweis/PA_VfB/PA_Vergabestelle_node.html",
+      "title": "BVA - Vergabestelle für Berechtigungszertifikate",
+      "quote": "Vergabestelle für Berechtigungszertifikate; Globaler Sperrdienst",
+      "lang": "de",
+      "supports": [
+       "operator"
+      ],
+      "verified": true,
+      "read_on": "2026-12-07"
+     }
+    ],
+    "confidence": "medium"
+   }
+  },
+  {
+   "say": {
     "en": "Applications: the AusweisApp itself, published as open source.",
     "de": "Anwendungen: die AusweisApp selbst, als Open Source veröffentlicht."
    }
@@ -462,6 +549,10 @@
      "en": "The identity card",
      "de": "Der Personalausweis"
     },
+    "short": {
+     "en": "Identity card",
+     "de": "Personalausweis"
+    },
     "role": {
      "en": "The chip card people hold to the reader or the phone.",
      "de": "Die Chipkarte, die Menschen an das Lesegerät oder das Smartphone halten."
@@ -544,6 +635,12 @@
    }
   },
   {
+   "fetch": {
+    "url": "https://www.apple.com/legal/internet-services/itunes/ie/terms.html",
+    "title": "Legal - Apple Media Services - Apple"
+   }
+  },
+  {
    "tool": "rec_block",
    "input": {
     "layer": "access",
@@ -551,13 +648,17 @@
      "en": "AusweisApp on iPhones through the App Store",
      "de": "AusweisApp auf iPhones über den App Store"
     },
+    "short": {
+     "en": "AusweisApp in the App Store",
+     "de": "AusweisApp im App Store"
+    },
     "role": {
      "en": "Delivers the AusweisApp to iPhone users.",
      "de": "Liefert iPhone-Nutzenden die AusweisApp."
     },
     "note": {
-     "en": "In the EU, alternative app marketplaces exist on iPhones.",
-     "de": "In der EU gibt es auf iPhones alternative App-Marktplätze."
+     "en": "In the EU, alternative app marketplaces exist on iPhones. Apple's terms let people use the store only with Apple's own software, which they may not modify; its licence counts as proprietary. Where the store is hosted is not stated in the sources read.",
+     "de": "In der EU gibt es auf iPhones alternative App-Marktplätze. Apples Bedingungen erlauben den Store nur mit Apples eigener Software, die nicht verändert werden darf; seine Lizenz gilt daher als proprietär. Wo der Store gehostet wird, steht nicht in den gelesenen Quellen."
     },
     "criticality": "important",
     "tech": {
@@ -574,7 +675,7 @@
      }
     },
     "hosting": "UNKNOWN",
-    "licence": "unknown",
+    "licence": "proprietary",
     "exit": "possible",
     "evidence": [
      {
@@ -641,6 +742,17 @@
        "exit"
       ],
       "verified": true
+     },
+     {
+      "url": "https://www.apple.com/legal/internet-services/itunes/ie/terms.html",
+      "title": "Legal - Apple Media Services - Apple",
+      "quote": "You may access our Services only using Apple’s software, and may not modify or use modified versions of such software.",
+      "lang": "en",
+      "supports": [
+       "licence"
+      ],
+      "verified": true,
+      "read_on": "2026-12-07"
      }
     ],
     "confidence": "high"
@@ -652,39 +764,27 @@
   },
   {
    "say": {
-    "en": "Every layer has blocks or a status. The eID servers are a gap: each service runs its own, and the sources do not say who makes them.",
-    "de": "Jede Ebene hat Bausteine oder einen Status. Die eID-Server sind eine Lücke: Jeder Dienst betreibt einen eigenen, und die Quellen sagen nicht, wer sie herstellt."
+    "en": "Every layer has blocks or a status. Who makes and runs the eID servers is not determined: each service runs its own, and the sources do not say who makes them.",
+    "de": "Jede Ebene hat Bausteine oder einen Status. Wer die eID-Server herstellt und betreibt, ist nicht ermittelt: Jeder Dienst betreibt einen eigenen, und die Quellen sagen nicht, wer sie herstellt."
    }
   },
   {
    "tool": "ui_request_review",
    "input": {
     "summary": {
-     "en": "Six building blocks; the infrastructure has no evidence and the eID servers are a gap. The overall score is {{fact:score.overall}}, indicative; evidence coverage is {{fact:coverage}}. The lowest scored level is the app's distribution on iPhones, {{fact:seal.B-06}}. Please check, correct or confirm.",
-     "de": "Sechs Bausteine; für die Infrastruktur fehlen Belege, und die eID-Server sind eine Lücke. Der Gesamtwert ist {{fact:score.overall}}, indikativ; die Belegabdeckung beträgt {{fact:coverage}}. Die niedrigste bewertete Stufe hat die Verteilung der App auf iPhones, {{fact:seal.B-06}}. Bitte prüfen, korrigieren oder bestätigen Sie."
+     "en": "Seven building blocks; the infrastructure has no evidence, and who makes and runs the eID servers is not determined. The overall score is {{fact:score.overall}}, indicative. Evidence covers four of the six layers; maker and operator are both evidenced for three of the seven blocks. The lowest scored level is the app's distribution on iPhones, {{fact:seal.B-07}}. Please check, correct or confirm.",
+     "de": "Sieben Bausteine; für die Infrastruktur fehlen Belege, und wer die eID-Server herstellt und betreibt, ist nicht ermittelt. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für vier der sechs Ebenen; bei drei der sieben Bausteine sind Hersteller und Betreiber belegt. Die niedrigste bewertete Stufe hat die Verteilung der App auf iPhones, {{fact:seal.B-07}}. Bitte prüfen, korrigieren oder bestätigen Sie."
     },
     "focus": [
      "B-02",
-     "B-06"
+     "B-07"
     ]
    }
   },
   {
    "say": {
-    "en": "For the weak blocks I look for what public sources name as alternatives: starting points for research, not a recommendation.",
-    "de": "Für die schwachen Bausteine suche ich, was öffentliche Quellen als Alternativen nennen: Ansatzpunkte für die Recherche, keine Empfehlung."
-   }
-  },
-  {
-   "fetch": {
-    "url": "https://www.it-planungsrat.de/fileadmin/it-planungsrat/der-it-planungsrat/fachkongress/fachkongress_2026/pr%C3%A4sentationen/Tag2_Deutschland-Stack_Hartenstein.pdf",
-    "title": "Deutschland-Stack – Wohin geht die Reise?"
-   }
-  },
-  {
-   "fetch": {
-    "url": "https://www.openecard.org/en/news/details/platform-independent-and-highly-extensible-open-ecard-app-released/",
-    "title": "Open eCard: Platform independent and highly extensible Open eCard App released"
+    "en": "For the AusweisApp's distribution on iPhones I look for what public sources name as alternatives: starting points for research, not a recommendation.",
+    "de": "Für die Verteilung der AusweisApp auf iPhones suche ich, was öffentliche Quellen als Alternativen nennen: Ansatzpunkte für die Recherche, keine Empfehlung."
    }
   },
   {
@@ -699,7 +799,7 @@
     "lever_id": "L1",
     "changes": [
      {
-      "block_id": "B-06",
+      "block_id": "B-07",
       "run_by": "EU"
      }
     ]
@@ -712,16 +812,20 @@
      {
       "lever_id": "L1",
       "title": {
-       "en": "Distribute the AusweisApp on iPhones through an app marketplace run in the EU",
-       "de": "Die AusweisApp für iPhones über einen in der EU betriebenen App-Marktplatz vertreiben"
+       "en": "AusweisApp in the App Store: distribute it on iPhones through an app marketplace run in the EU",
+       "de": "AusweisApp im App Store: für iPhones über einen in der EU betriebenen App-Marktplatz vertreiben"
+      },
+      "assumption": {
+       "en": "The app would still run on Apple's platform; only the marketplace would be run in the EU.",
+       "de": "Die App liefe weiter auf Apples Plattform; nur der Marktplatz würde in der EU betrieben."
       },
       "rationale": {
-       "en": "In the EU, iPhone users can install alternative app marketplaces. If the AusweisApp reached iPhones through a marketplace run in the EU rather than the phone maker's store, the overall score would be {{fact:whatif.L1.overall}}; the app would still run on the phone maker's platform.",
-       "de": "In der EU können iPhone-Nutzende alternative App-Marktplätze installieren. Erreichte die AusweisApp iPhones über einen in der EU betriebenen Marktplatz statt über den Store des Herstellers, läge der Gesamtwert bei {{fact:whatif.L1.overall}}; die App liefe weiter auf der Plattform des Herstellers."
+       "en": "In the EU, iPhone users can install alternative app marketplaces. If the AusweisApp reached iPhones through a marketplace run in the EU rather than the App Store, the overall score would be {{fact:whatif.L1.overall}}.",
+       "de": "In der EU können iPhone-Nutzende alternative App-Marktplätze installieren. Erreichte die AusweisApp iPhones über einen in der EU betriebenen Marktplatz statt über den App Store, läge der Gesamtwert bei {{fact:whatif.L1.overall}}."
       },
       "changes": [
        {
-        "block_id": "B-06",
+        "block_id": "B-07",
         "run_by": "EU"
        }
       ],
@@ -741,50 +845,7 @@
     ],
     "starting_points": [
      {
-      "block_id": "B-04",
-      "name": "EUDI-Wallet",
-      "note": {
-       "en": "The federal plans name authentication with the EUDI wallet beside the BundID.",
-       "de": "Die Pläne des Bundes nennen die Authentifizierung mit der EUDI-Wallet neben der BundID."
-      },
-      "catalogue_id": "eudi-wallet",
-      "evidence": [
-       {
-        "url": "https://www.it-planungsrat.de/fileadmin/it-planungsrat/der-it-planungsrat/fachkongress/fachkongress_2026/pr%C3%A4sentationen/Tag2_Deutschland-Stack_Hartenstein.pdf",
-        "title": "Deutschland-Stack – Wohin geht die Reise?",
-        "quote": "Digitale Authentifizierung der Antragsteller:innen via EUDI-Wallet bzw. BundID",
-        "lang": "de",
-        "supports": [
-         "alternative"
-        ],
-        "verified": true,
-        "read_on": "2026-11-27"
-       }
-      ]
-     },
-     {
-      "block_id": "B-04",
-      "name": "Open eCard App",
-      "note": {
-       "en": "An open-source eID client of the Open eCard project.",
-       "de": "Ein quelloffener eID-Client des Projekts Open eCard."
-      },
-      "evidence": [
-       {
-        "url": "https://www.openecard.org/en/news/details/platform-independent-and-highly-extensible-open-ecard-app-released/",
-        "title": "Open eCard: Platform independent and highly extensible Open eCard App released",
-        "quote": "A first result of the project is the Open eCard App, which provides an Open Source alternative to proprietary eID clients.",
-        "lang": "en",
-        "supports": [
-         "alternative"
-        ],
-        "verified": true,
-        "read_on": "2026-11-27"
-       }
-      ]
-     },
-     {
-      "block_id": "B-06",
+      "block_id": "B-07",
       "name": "AltStore PAL",
       "note": {
        "en": "An alternative app marketplace for iPhones in the EU that takes apps of other developers.",
@@ -805,7 +866,7 @@
       ]
      },
      {
-      "block_id": "B-06",
+      "block_id": "B-07",
       "name": "Onside",
       "note": {
        "en": "An alternative app store for iPhones in the EU.",
@@ -826,7 +887,7 @@
       ]
      },
      {
-      "block_id": "B-06",
+      "block_id": "B-07",
       "name": "Skich",
       "note": {
        "en": "An alternative app store for iPhones in the EU.",
@@ -855,8 +916,8 @@
   {
    "report": {
     "findings": {
-     "en": "# Online ID: findings\n\nThe online ID function of the German identity card proves a person's identity to online services. Its overall score is {{fact:score.overall}}, indicative, with evidence coverage of {{fact:coverage}}.\n\n- **Infrastructure**: no source read says where the central background systems are hosted.\n- **Development, security and operations** ({{fact:score.layer.devsecops}}): Governikus develops the AusweisApp on behalf of the BSI.\n- **Platform**: each service runs its own eID server or commissions an eID service; who makes and runs them differs, and according to netzpolitik.org none of the server implementations is open source. The block is a gap.\n- **Base services** ({{fact:score.layer.base_service}}): the Bundesverwaltungsamt grants the authorisation to read the card; the certificates come from a PKI with revocation management described by D-Trust.\n- **Applications** ({{fact:score.layer.applications}}): the AusweisApp is open source under the EUPL.\n- **Interface and access** ({{fact:score.layer.access}}): the card is produced by the Bundesdruckerei in Berlin, according to the BSI, but no source read says who runs it for a service, so its level counts as partly unknown; on iPhones the AusweisApp comes from the App Store, which Apple Distribution International operates for European users as part of the Apple group.\n\nThe weakest critical link is {{fact:weakest.block}} at {{fact:weakest.level}}. A phone-only credential, the Smart-eID, was stopped at the end of 2023, according to a parliamentary paper.",
-     "de": "# Online-Ausweis: Befunde\n\nDie Online-Ausweisfunktion des deutschen Personalausweises weist die Identität gegenüber Onlinediensten nach. Der Gesamtwert ist {{fact:score.overall}}, indikativ, bei einer Belegabdeckung von {{fact:coverage}}.\n\n- **Infrastruktur**: Keine gelesene Quelle sagt, wo die zentralen Hintergrundsysteme betrieben werden.\n- **Entwicklung, Sicherheit und Betrieb** ({{fact:score.layer.devsecops}}): Governikus entwickelt die AusweisApp im Auftrag des BSI.\n- **Plattform**: Jeder Dienst betreibt einen eigenen eID-Server oder beauftragt einen eID-Service; wer sie herstellt und betreibt, ist verschieden, und laut netzpolitik.org ist keine Server-Implementierung Open Source. Der Baustein ist eine Lücke.\n- **Basisdienste** ({{fact:score.layer.base_service}}): Das Bundesverwaltungsamt erteilt die Berechtigung zum Auslesen; die Zertifikate stammen aus einer PKI mit Sperrmanagement, die D-Trust beschreibt.\n- **Anwendungen** ({{fact:score.layer.applications}}): Die AusweisApp ist Open Source unter der EUPL.\n- **Oberfläche und Zugang** ({{fact:score.layer.access}}): Die Karte stellt laut BSI die Bundesdruckerei in Berlin her, doch keine gelesene Quelle sagt, wer sie für einen Dienst betreibt, daher gilt ihre Stufe als teilweise unbekannt; auf iPhones kommt die AusweisApp aus dem App Store, den für europäische Nutzende Apple Distribution International als Teil des Apple-Konzerns betreibt.\n\nDas schwächste kritische Glied ist {{fact:weakest.block}} auf {{fact:weakest.level}}. Ein reines Smartphone-Verfahren, die Smart-eID, wurde laut einer Bundestagsdrucksache Ende 2023 gestoppt."
+     "en": "# Online ID: findings\n\nThe online ID function of the German identity card proves a person's identity to online services. Its overall score is {{fact:score.overall}}, indicative. Evidence covers four of the six layers; maker and operator are both evidenced for three of the seven blocks.\n\n- **Infrastructure**: no source read says where the central background systems are hosted.\n- **Development, security and operations** ({{fact:score.layer.devsecops}}): Governikus develops the AusweisApp on behalf of the BSI.\n- **Platform**: each service runs its own eID server or commissions an eID service; who makes and runs them differs, and according to netzpolitik.org none of the server implementations is open source. Who makes and runs them for a given service is not determined.\n- **Base services** ({{fact:score.layer.base_service}}): the Bundesverwaltungsamt grants the authorisation to read the card; the certificates come from a PKI with revocation management described by D-Trust. Services fetch the revocation list computed for them regularly; the Bundesverwaltungsamt runs the global revocation service, and who makes its software is not determined, so that block's level is provisional.\n- **Applications** ({{fact:score.layer.applications}}): the AusweisApp is open source under the EUPL.\n- **Interface and access** ({{fact:score.layer.access}}): the card is produced by the Bundesdruckerei in Berlin, according to the BSI, but no source read says who runs it for a service, so its level counts as provisional; on iPhones the AusweisApp comes from the App Store, which Apple Distribution International operates for European users as part of the Apple group.\n\nTwo essential blocks share the lowest level, {{fact:weakest.level}}: B-05 and B-06, provisional: the operator of each is not determined. Lower levels sit outside the essential set: B-07 at {{fact:seal.B-07}}. B-02 has no level: no source names its maker or operator. A phone-only credential, the Smart-eID, was stopped at the end of 2023, according to a parliamentary paper.",
+     "de": "# Online-Ausweis: Befunde\n\nDie Online-Ausweisfunktion des deutschen Personalausweises weist die Identität gegenüber Onlinediensten nach. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für vier der sechs Ebenen; bei drei der sieben Bausteine sind Hersteller und Betreiber belegt.\n\n- **Infrastruktur**: Keine gelesene Quelle sagt, wo die zentralen Hintergrundsysteme betrieben werden.\n- **Entwicklung, Sicherheit und Betrieb** ({{fact:score.layer.devsecops}}): Governikus entwickelt die AusweisApp im Auftrag des BSI.\n- **Plattform**: Jeder Dienst betreibt einen eigenen eID-Server oder beauftragt einen eID-Service; wer sie herstellt und betreibt, ist verschieden, und laut netzpolitik.org ist keine Server-Implementierung Open Source. Wer sie für einen bestimmten Dienst herstellt und betreibt, ist nicht ermittelt.\n- **Basisdienste** ({{fact:score.layer.base_service}}): Das Bundesverwaltungsamt erteilt die Berechtigung zum Auslesen; die Zertifikate stammen aus einer PKI mit Sperrmanagement, die D-Trust beschreibt. Die Dienste rufen regelmäßig die für sie errechnete Sperrliste ab; den Globalen Sperrdienst betreibt das Bundesverwaltungsamt, und wer seine Software herstellt, ist nicht ermittelt, daher ist die Stufe dieses Bausteins vorläufig.\n- **Anwendungen** ({{fact:score.layer.applications}}): Die AusweisApp ist Open Source unter der EUPL.\n- **Oberfläche und Zugang** ({{fact:score.layer.access}}): Die Karte stellt laut BSI die Bundesdruckerei in Berlin her, doch keine gelesene Quelle sagt, wer sie für einen Dienst betreibt, daher gilt ihre Stufe als vorläufig; auf iPhones kommt die AusweisApp aus dem App Store, den für europäische Nutzende Apple Distribution International als Teil des Apple-Konzerns betreibt.\n\nZwei unverzichtbare Bausteine teilen die niedrigste Stufe, {{fact:weakest.level}}: B-05 und B-06, vorläufig: Der Betreiber ist jeweils nicht ermittelt. Niedrigere Stufen liegen außerhalb der unverzichtbaren Bausteine: B-07 auf {{fact:seal.B-07}}. B-02 hat keine Stufe: Keine Quelle nennt seinen Hersteller oder Betreiber. Ein reines Smartphone-Verfahren, die Smart-eID, wurde laut einer Bundestagsdrucksache Ende 2023 gestoppt."
     }
    }
   }

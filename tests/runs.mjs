@@ -71,7 +71,8 @@ if (wanted("planted")) {
     ["an exit path no quote supports", "unsupported_field", (d) => { blockStep(d).input.exit = "hard"; }],
     ["an operator no quote supports", "unsupported_field", (d) => { for (const e of blockStep(d).input.evidence) e.supports = e.supports.filter((f) => f !== "operator"); if (!blockStep(d).input.evidence.some((e) => e.supports.length)) blockStep(d).input.evidence[0].supports = ["tech"]; }],
     ["a figure in a party's name", "audit", (d) => { blockStep(d).input.tech.name = "Example 42 per cent GmbH"; }],
-    ["a lever that names a company", "lever_names_company", (d) => { const l = d.steps[firstIndex(d, (s) => s.tool === "ui_propose_levers")].input.levers[0]; l.title.en = `${l.title.en} from Apple`; }]
+    // V11 (2.2.0): Google is no party of the block the action changes, so naming it stays refused.
+    ["a lever that names a company", "lever_names_company", (d) => { const l = d.steps[firstIndex(d, (s) => s.tool === "ui_propose_levers")].input.levers[0]; l.title.en = `${l.title.en} from Google`; }]
   ];
   // Positive control: the unchanged copy passes.
   const control = await checkRun(structuredClone(base), { id, researchText: research });
@@ -109,7 +110,9 @@ if (wanted("planted-starting-points")) {
     ["a list out of alphabetical order", "starting_point_order", null, (d) => { const p = points(d); const k = p.findIndex((x, i) => i > 0 && p[i - 1].block_id === x.block_id); [p[k - 1], p[k]] = [p[k], p[k - 1]]; }],
     ["a name no source writes", "starting_point_unsourced", null, (d) => { first(d).name = "Any Store Will Do"; }],
     ["a block the run does not record", "starting_point", /does not record/, (d) => { first(d).block_id = "B-42"; }],
-    ["a lever title that names a company", "lever_names_company", /title/, (d) => { const l = leverStep(d).input.levers[0]; l.title.de = `${l.title.de} bei Apple`; }],
+    // Since 2.2.0 (V11) an action may name the block it changes and that block's parties (Apple, for the App
+    // Store); a company that is no party of it, named as the replacement, stays refused.
+    ["a lever title that names a company", "lever_names_company", /title/, (d) => { const l = leverStep(d).input.levers[0]; l.title.de = `${l.title.de} bei Google`; }],
     ["a lever rationale that names a company", "lever_names_company", /rationale/, (d) => { const l = leverStep(d).input.levers[0]; l.rationale.en = `${l.rationale.en} Ask Google.`; }]
   ];
   const control = await checkRun(structuredClone(base), { id, researchText: research });

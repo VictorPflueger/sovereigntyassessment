@@ -90,6 +90,30 @@ function levelWhy(b, lang) {
   return t(rule, { made: t(made, null, lang), run: t(run, null, lang) }, lang);
 }
 
+/**
+ * An open question in words (2.2.0, SA-15): what is unknown, what the sources do name, whether the answer can
+ * bring a risk to light, and its priority. q: one of the toolbox's open questions, with its blocks' names.
+ */
+export function questionWords(q, lang) {
+  const b = q.blocks?.[0] || {};
+  const block = inLang(b.name, lang) || b.id || "";
+  const named = (p) => p && !/^(unknown|unbekannt)$/i.test(String(p).trim());
+  const many = (q.layers || []).length > 1;
+  const layers = q.kind === "layers" ? andList(q.layers.map((l) => (many ? `“${t(`p.layer.${l}`, null, lang)}”` : t(`p.layer.${l}`, null, lang))), lang) : "";
+  const ask = q.kind === "layers" ? t(`p.q.ask.layers.${many ? "many" : "one"}`, { layers: lang === "de" ? layers.replace(/“([^”]*)”/g, "„$1“") : layers }, lang) : t(`p.q.ask.${q.kind}`, { block }, lang);
+  const known = q.kind === "maker" && named(b.operator) ? t("p.q.known.maker", { operator: b.operator }, lang)
+    : q.kind === "operator" && named(b.maker) ? t("p.q.known.operator", { maker: b.maker }, lang)
+    : q.kind === "layers" ? t(`p.q.known.layers.${many ? "many" : "one"}`, null, lang)
+    : t(`p.q.known.${q.kind === "maker" || q.kind === "operator" ? "block" : q.kind}`, null, lang);
+  const [now, lo] = q.overall || [];
+  const risks = [];
+  if (lo !== undefined && lo < now - 1e-9) risks.push(t("p.q.risk.overall", null, lang));
+  if (q.weakest?.[1] !== null && q.weakest?.[0] !== null && q.weakest?.[1] < q.weakest?.[0]) risks.push(t("p.q.risk.weakest", null, lang));
+  if (q.exclusive?.[2] !== null && q.exclusive?.[2] > (q.exclusive?.[0] ?? 0) + 1e-9) risks.push(t("p.q.risk.exclusive", null, lang));
+  const risk = risks.length ? t("p.q.risk.down", { what: andList(risks, lang) }, lang) : t("p.q.risk.up", null, lang);
+  return { ask, known, risk, priority: t(`p.q.priority.${q.priority}`, null, lang) };
+}
+
 /** A block in words with its criticality and level: "Sign-in page at id.bund.de (critical, level 4)". */
 const blockWords = (name, criticality, level, lang) => t("p.sum.block", { name, crit: t(`p.crit.${criticality}`, null, lang), level: fmtInt(level, lang) }, lang);
 /** Names in a list: "a and b", "a, b and c". */

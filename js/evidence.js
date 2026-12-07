@@ -23,7 +23,8 @@
 
 import { classOf } from "./classes.js";
 
-export const BLOCK_FIELDS = Object.freeze(["tech", "tech.parent", "operator", "operator.parent", "hosting", "licence", "exit"]);
+// "role" (2.2.0): the block exists in this service and does what its role says; it unlocks no field the engine scores.
+export const BLOCK_FIELDS = Object.freeze(["role", "tech", "tech.parent", "operator", "operator.parent", "hosting", "licence", "exit"]);
 export const MAX_QUOTE = 150;
 
 /** A URL for comparison: lower-case scheme and host (the URL parser does both), fragment removed. */

@@ -1,5 +1,6 @@
 {
   "source": "Revision brief for version 2.1.0, section 3: what the engine on main (35c0dea) shows for the six cases, written here before the code that derives it",
+  "updated": "7 December 2026, on purpose (2.2.0, brief SA-16): FIT-Connect records the administration directory (DVDV, level 4) and the Verwaltungs-PKI's certificates (level 2, maker not determined) in base services, so it has six scored layers instead of five and a third block below its weakest essential level; its rounded overall stays 76 (455/6). Online-Ausweis records its revocation service in base services (level 2, maker not determined, important), so base services score 80 instead of 100 and the overall is 65 instead of 70.",
   "counts": { "pre_runs": 17, "assessed": 14, "tile_above_a_block": 5, "critical_left_out_as_unknown": 2 },
   "cases": [
     {
@@ -13,12 +14,13 @@
       "unknown_critical": []
     },
     {
-      "id": "fit-connect", "overall": 76, "layers": 5,
+      "id": "fit-connect", "overall": 76, "layers": 6,
       "weakest": { "level": 4, "block": "Data centre of the Zustelldienst", "ties": 4 },
       "lowest": 0,
       "lower": [
         { "block": "Java SDK distribution through Maven Central", "criticality": "important", "level": 0 },
-        { "block": "Authentication server and self-service portal", "criticality": "important", "level": 2 }
+        { "block": "Authentication server and self-service portal", "criticality": "important", "level": 2 },
+        { "block": "Certificates of the Verwaltungs-PKI", "criticality": "important", "level": 2 }
       ],
       "unknown_critical": []
     },
@@ -43,7 +45,7 @@
       "unknown_critical": []
     },
     {
-      "id": "online-ausweis", "overall": 70, "layers": 4,
+      "id": "online-ausweis", "overall": 65, "layers": 4,
       "weakest": { "level": 2, "block": "AusweisApp", "ties": 1 },
       "lowest": 0,
       "lower": [

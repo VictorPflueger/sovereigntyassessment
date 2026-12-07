@@ -396,8 +396,8 @@
     "layer": "devsecops",
     "status": "no_evidence",
     "reason": {
-     "en": "No source read describes how the portal is developed, tested and deployed; the case study on drupal.org says only that d-NRW and T-Systems MMS developed it.",
-     "de": "Keine gelesene Quelle beschreibt, wie das Portal entwickelt, getestet und ausgerollt wird; die Fallstudie auf drupal.org sagt nur, dass d-NRW und T-Systems MMS es entwickelt haben."
+     "en": "No source read describes how the portal is developed, tested and deployed; the case study on drupal.org says only that d-NRW and T-Systems MMS developed it; both are recorded as the makers of the portal's software, under applications.",
+     "de": "Keine gelesene Quelle beschreibt, wie das Portal entwickelt, getestet und ausgerollt wird; die Fallstudie auf drupal.org sagt nur, dass d-NRW und T-Systems MMS es entwickelt haben; beide sind als Hersteller der Software des Portals unter den Anwendungen erfasst."
     }
    }
   },
@@ -420,6 +420,10 @@
     "name": {
      "en": "Content management system Drupal",
      "de": "Content-Management-System Drupal"
+    },
+    "short": {
+     "en": "Drupal",
+     "de": "Drupal"
     },
     "role": {
      "en": "Carries the portal's pages and services.",
@@ -590,6 +594,10 @@
      "en": "Software of the Serviceportal.NRW",
      "de": "Software des Serviceportal.NRW"
     },
+    "short": {
+     "en": "Portal software",
+     "de": "Portal-Software"
+    },
     "role": {
      "en": "Takes applications online and leads to the state's online services.",
      "de": "Nimmt Anträge online entgegen und führt zu den Onlinediensten des Landes."
@@ -679,6 +687,10 @@
     "name": {
      "en": "Online forms on the Lucom Interaction Platform",
      "de": "Onlineformulare auf der Lucom Interaction Platform"
+    },
+    "short": {
+     "en": "Online forms (Lucom)",
+     "de": "Onlineformulare (Lucom)"
     },
     "role": {
      "en": "Hold the online forms that a contractor connected to the portal in its first phase.",
@@ -827,16 +839,16 @@
   },
   {
    "say": {
-    "en": "Every layer has blocks or a status. Apart from the content management system, the blocks are made and run in Germany; who runs the forms platform is a gap.",
-    "de": "Jede Ebene hat Bausteine oder einen Status. Bis auf das Content-Management-System werden die Bausteine in Deutschland hergestellt und betrieben; wer die Formularplattform betreibt, ist eine Lücke."
+    "en": "Every layer has blocks or a status. Apart from the content management system, the blocks are made and run in Germany; who runs the forms platform is not determined.",
+    "de": "Jede Ebene hat Bausteine oder einen Status. Bis auf das Content-Management-System werden die Bausteine in Deutschland hergestellt und betrieben; wer die Formularplattform betreibt, ist nicht ermittelt."
    }
   },
   {
    "tool": "ui_request_review",
    "input": {
     "summary": {
-     "en": "Six building blocks in five layers; development, security and operations have no evidence. The overall score is {{fact:score.overall}}, indicative; evidence coverage is {{fact:coverage}}. The content management system is at {{fact:seal.B-02}}: open source whose supporting association is based in the US. The forms platform is at {{fact:seal.B-05}} because no source names who runs it. Please check, correct or confirm.",
-     "de": "Sechs Bausteine in fünf Ebenen; für Entwicklung, Sicherheit und Betrieb fehlen Belege. Der Gesamtwert ist {{fact:score.overall}}, indikativ; die Belegabdeckung beträgt {{fact:coverage}}. Das Content-Management-System steht auf {{fact:seal.B-02}}: quelloffen, sein unterstützender Verein sitzt in den USA. Die Formularplattform steht auf {{fact:seal.B-05}}, weil keine Quelle nennt, wer sie betreibt. Bitte prüfen, korrigieren oder bestätigen Sie."
+     "en": "Six building blocks in five layers; development, security and operations have no evidence. The overall score is {{fact:score.overall}}, indicative. Evidence covers five of the six layers; maker and operator are both evidenced for five of the six blocks. The content management system is at {{fact:seal.B-02}}: open source whose supporting association is based in the US. The forms platform stands at {{fact:seal.B-05}}, provisional: no source names who runs it. Please check, correct or confirm.",
+     "de": "Sechs Bausteine in fünf Ebenen; für Entwicklung, Sicherheit und Betrieb fehlen Belege. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für fünf der sechs Ebenen; bei fünf der sechs Bausteine sind Hersteller und Betreiber belegt. Das Content-Management-System steht auf {{fact:seal.B-02}}: quelloffen, sein unterstützender Verein sitzt in den USA. Die Formularplattform steht vorläufig auf {{fact:seal.B-05}}: Keine Quelle nennt, wer sie betreibt. Bitte prüfen, korrigieren oder bestätigen Sie."
     },
     "focus": [
      "B-02",
@@ -846,20 +858,14 @@
   },
   {
    "say": {
-    "en": "For the content management system and the forms platform I look for what public sources name as alternatives: starting points for research, not a recommendation.",
-    "de": "Für das Content-Management-System und die Formularplattform suche ich, was öffentliche Quellen als Alternativen nennen: Ansatzpunkte für die Recherche, keine Empfehlung."
+    "en": "For the content management system I look for what public sources name as alternatives: starting points for research, not a recommendation.",
+    "de": "Für das Content-Management-System suche ich, was öffentliche Quellen als Alternativen nennen: Ansatzpunkte für die Recherche, keine Empfehlung."
    }
   },
   {
    "fetch": {
     "url": "https://produkt.gsb.bund.de/fileadmin/PDF/20250820_GSB_11_Produktblatt_final.pdf",
     "title": "GSB 11 – Ein modernes CMS für die öffentliche Verwaltung auf Basis von TYPO3"
-   }
-  },
-  {
-   "fetch": {
-    "url": "https://www.ekom21.de/infocenter/presse/2026/01-2026-ekom21-losungen-in-der-dvc.pdf?cid=5fy",
-    "title": "ekom21-Lösungen in der Deutschen Verwaltungscloud"
    }
   },
   {
@@ -881,8 +887,12 @@
      {
       "lever_id": "L1",
       "title": {
-       "en": "Build the portal's pages on a content management system made in Germany",
-       "de": "Die Seiten des Portals auf einem in Deutschland hergestellten Content-Management-System aufbauen"
+       "en": "Drupal content management system: build the portal's pages on one made in Germany",
+       "de": "Content-Management-System Drupal: die Seiten des Portals auf einem in Deutschland hergestellten aufbauen"
+      },
+      "assumption": {
+       "en": "Another system would carry the pages; IT.NRW would run it, as it runs the portal today.",
+       "de": "Ein anderes System trüge die Seiten; IT.NRW betriebe es, wie heute das Portal."
       },
       "rationale": {
        "en": "The site runs on an open-source content management system whose supporting association is based in the US. The federal administration provides a content management system of its own for public websites. With one made in Germany the overall score would be {{fact:whatif.L1.overall}}.",
@@ -930,38 +940,6 @@
         "read_on": "2026-11-27"
        }
       ]
-     },
-     {
-      "block_id": "B-05",
-      "name": "civento",
-      "note": {
-       "en": "A platform of ekom21 for administrative processes from application to approval, offered through the German Administration Cloud.",
-       "de": "Eine Plattform der ekom21 für Verwaltungsprozesse vom Antrag bis zur Genehmigung, angeboten über die Deutsche Verwaltungscloud."
-      },
-      "evidence": [
-       {
-        "url": "https://www.ekom21.de/infocenter/presse/2026/01-2026-ekom21-losungen-in-der-dvc.pdf?cid=5fy",
-        "title": "ekom21-Lösungen in der Deutschen Verwaltungscloud",
-        "quote": "Bei der dritten ekom21-Lösung in der DVC handelt es sich um civento.",
-        "lang": "de",
-        "supports": [
-         "alternative"
-        ],
-        "verified": true,
-        "read_on": "2026-11-27"
-       },
-       {
-        "url": "https://www.ekom21.de/infocenter/presse/2026/01-2026-ekom21-losungen-in-der-dvc.pdf?cid=5fy",
-        "title": "ekom21-Lösungen in der Deutschen Verwaltungscloud",
-        "quote": "Die Digitalisierungsplattform bietet die Möglichkeit Verwaltungsprozesse von der Antragstellung bis zur Genehmigung",
-        "lang": "de",
-        "supports": [
-         "alternative"
-        ],
-        "verified": true,
-        "read_on": "2026-11-27"
-       }
-      ]
      }
     ]
    }
@@ -973,8 +951,8 @@
    "report": {
     "outcome": "assessed",
     "findings": {
-     "en": "# Serviceportal.NRW: findings\n\nThe Serviceportal.NRW is the administrative portal of North Rhine-Westphalia at meineverwaltung.nrw; the state plans to replace it with a landing page of the new Nordrhein-Westfalen-Portal. Its overall score is {{fact:score.overall}}, indicative, with evidence coverage of {{fact:coverage}}. The six layers are the Deutschland-Stack's; the method applies to a state's platform as it does to a federal one.\n\n- **Infrastructure** ({{fact:score.layer.infrastructure}}): the imprint names IT.NRW for the technical support, and IT.NRW provides and runs the state administration's data centre and server services; no source read says in which data centre the portal runs.\n- **Development, security and operations**: no source read describes how the portal is developed, tested and deployed.\n- **Platform** ({{fact:score.layer.platform}}): the site is built on the open-source content management system Drupal, whose supporting association is based in the US.\n- **Base services** ({{fact:score.layer.base_service}}): people sign in with the BundID, implemented by the AKDB and run by the ITZBund; fees can be paid through ePayBL, whose maker and operator for this portal no source read names.\n- **Applications** ({{fact:score.layer.applications}}): d-NRW and T-Systems MMS developed the portal; online forms run on the Lucom Interaction Platform, whose operator no source read names.\n- **Interface and access** ({{fact:score.layer.access}}): the website meineverwaltung.nrw.\n\nThe weakest critical link is {{fact:weakest.block}} at {{fact:weakest.level}}.",
-     "de": "# Serviceportal.NRW: Befunde\n\nDas Serviceportal.NRW ist das Verwaltungsportal des Landes Nordrhein-Westfalen unter meineverwaltung.nrw; das Land will es durch eine Landing-Page des neuen Nordrhein-Westfalen-Portals ersetzen. Sein Gesamtwert ist {{fact:score.overall}}, indikativ, bei einer Belegabdeckung von {{fact:coverage}}. Die sechs Ebenen sind die des Deutschland-Stacks; die Methode gilt für die Plattform eines Landes wie für eine des Bundes.\n\n- **Infrastruktur** ({{fact:score.layer.infrastructure}}): Das Impressum nennt IT.NRW für die technische Betreuung, und IT.NRW stellt die Rechenzentrums- und Serverleistungen der Landesverwaltung bereit und betreibt sie; keine gelesene Quelle sagt, in welchem Rechenzentrum das Portal läuft.\n- **Entwicklung, Sicherheit und Betrieb**: Keine gelesene Quelle beschreibt, wie das Portal entwickelt, getestet und ausgerollt wird.\n- **Plattform** ({{fact:score.layer.platform}}): Die Website ist mit dem quelloffenen Content-Management-System Drupal gebaut, dessen unterstützender Verein in den USA sitzt.\n- **Basisdienste** ({{fact:score.layer.base_service}}): Menschen melden sich mit der BundID an, umgesetzt von der AKDB und betrieben vom ITZBund; Gebühren lassen sich über ePayBL bezahlen, dessen Hersteller und Betreiber für dieses Portal keine gelesene Quelle nennt.\n- **Anwendungen** ({{fact:score.layer.applications}}): d-NRW und T-Systems MMS haben das Portal entwickelt; Onlineformulare laufen auf der Lucom Interaction Platform, deren Betreiber keine gelesene Quelle nennt.\n- **Oberfläche und Zugang** ({{fact:score.layer.access}}): die Website meineverwaltung.nrw.\n\nDas schwächste kritische Glied ist {{fact:weakest.block}} mit {{fact:weakest.level}}."
+     "en": "# Serviceportal.NRW: findings\n\nThe Serviceportal.NRW is the administrative portal of North Rhine-Westphalia at meineverwaltung.nrw; the state plans to replace it with a landing page of the new Nordrhein-Westfalen-Portal. Its overall score is {{fact:score.overall}}, indicative. Evidence covers five of the six layers; maker and operator are both evidenced for five of the six blocks. The six layers are the Deutschland-Stack's; the method applies to a state's platform as it does to a federal one.\n\n- **Infrastructure** ({{fact:score.layer.infrastructure}}): the imprint names IT.NRW for the technical support, and IT.NRW provides and runs the state administration's data centre and server services; no source read says in which data centre the portal runs.\n- **Development, security and operations**: no source read describes how the portal is developed, tested and deployed.\n- **Platform** ({{fact:score.layer.platform}}): the site is built on the open-source content management system Drupal, whose supporting association is based in the US.\n- **Base services** ({{fact:score.layer.base_service}}): people sign in with the BundID, implemented by the AKDB and run by the ITZBund; fees can be paid through ePayBL, whose maker and operator for this portal no source read names.\n- **Applications** ({{fact:score.layer.applications}}): d-NRW and T-Systems MMS developed the portal; online forms run on the Lucom Interaction Platform, whose operator no source read names.\n- **Interface and access** ({{fact:score.layer.access}}): the website meineverwaltung.nrw.\n\nThe weakest essential block is {{fact:weakest.block}} at {{fact:weakest.level}}. Lower levels sit outside the essential set: B-05 at {{fact:seal.B-05}}, provisional.",
+     "de": "# Serviceportal.NRW: Befunde\n\nDas Serviceportal.NRW ist das Verwaltungsportal des Landes Nordrhein-Westfalen unter meineverwaltung.nrw; das Land will es durch eine Landing-Page des neuen Nordrhein-Westfalen-Portals ersetzen. Sein Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für fünf der sechs Ebenen; bei fünf der sechs Bausteine sind Hersteller und Betreiber belegt. Die sechs Ebenen sind die des Deutschland-Stacks; die Methode gilt für die Plattform eines Landes wie für eine des Bundes.\n\n- **Infrastruktur** ({{fact:score.layer.infrastructure}}): Das Impressum nennt IT.NRW für die technische Betreuung, und IT.NRW stellt die Rechenzentrums- und Serverleistungen der Landesverwaltung bereit und betreibt sie; keine gelesene Quelle sagt, in welchem Rechenzentrum das Portal läuft.\n- **Entwicklung, Sicherheit und Betrieb**: Keine gelesene Quelle beschreibt, wie das Portal entwickelt, getestet und ausgerollt wird.\n- **Plattform** ({{fact:score.layer.platform}}): Die Website ist mit dem quelloffenen Content-Management-System Drupal gebaut, dessen unterstützender Verein in den USA sitzt.\n- **Basisdienste** ({{fact:score.layer.base_service}}): Menschen melden sich mit der BundID an, umgesetzt von der AKDB und betrieben vom ITZBund; Gebühren lassen sich über ePayBL bezahlen, dessen Hersteller und Betreiber für dieses Portal keine gelesene Quelle nennt.\n- **Anwendungen** ({{fact:score.layer.applications}}): d-NRW und T-Systems MMS haben das Portal entwickelt; Onlineformulare laufen auf der Lucom Interaction Platform, deren Betreiber keine gelesene Quelle nennt.\n- **Oberfläche und Zugang** ({{fact:score.layer.access}}): die Website meineverwaltung.nrw.\n\nDer schwächste unverzichtbare Baustein ist {{fact:weakest.block}} auf {{fact:weakest.level}}. Niedrigere Stufen liegen außerhalb der unverzichtbaren Bausteine: B-05 auf {{fact:seal.B-05}}, vorläufig."
     }
    }
   }

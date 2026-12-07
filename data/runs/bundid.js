@@ -139,6 +139,10 @@
      "en": "Data centres of the ITZBund",
      "de": "Rechenzentren des ITZBund"
     },
+    "short": {
+     "en": "ITZBund data centres",
+     "de": "ITZBund-Rechenzentren"
+    },
     "role": {
      "en": "Run the account, which the imprint assigns to the ITZBund for operation.",
      "de": "Betreiben das Konto, das laut Impressum das ITZBund betreibt."
@@ -252,6 +256,10 @@
     "name": {
      "en": "Kubernetes platform at the ITZBund",
      "de": "Kubernetes-Plattform beim ITZBund"
+    },
+    "short": {
+     "en": "Kubernetes platform",
+     "de": "Kubernetes-Plattform"
     },
     "role": {
      "en": "Deploys and runs the account's services.",
@@ -386,6 +394,10 @@
      "en": "Online ID with the AusweisApp",
      "de": "Online-Ausweis mit der AusweisApp"
     },
+    "short": {
+     "en": "Online ID",
+     "de": "Online-Ausweis"
+    },
     "role": {
      "en": "Proves a person's identity when they sign in with the identity card.",
      "de": "Weist die Identität nach, wenn sich jemand mit dem Personalausweis anmeldet."
@@ -459,6 +471,10 @@
     "name": {
      "en": "BundID account software",
      "de": "Software des BundID-Kontos"
+    },
+    "short": {
+     "en": "BundID software",
+     "de": "BundID-Software"
     },
     "role": {
      "en": "Identifies people for online services as the federal identity provider.",
@@ -562,6 +578,10 @@
      "en": "Sign-in page at id.bund.de",
      "de": "Anmeldeseite unter id.bund.de"
     },
+    "short": {
+     "en": "Sign-in page",
+     "de": "Anmeldeseite"
+    },
     "role": {
      "en": "Where people sign in, in their own browser.",
      "de": "Hier melden sich Menschen an, im eigenen Browser."
@@ -608,6 +628,12 @@
    }
   },
   {
+   "fetch": {
+    "url": "https://www.apple.com/legal/internet-services/itunes/ie/terms.html",
+    "title": "Legal - Apple Media Services - Apple"
+   }
+  },
+  {
    "tool": "rec_block",
    "input": {
     "layer": "access",
@@ -615,13 +641,17 @@
      "en": "AusweisApp on iPhones through the App Store",
      "de": "AusweisApp auf iPhones über den App Store"
     },
+    "short": {
+     "en": "AusweisApp in the App Store",
+     "de": "AusweisApp im App Store"
+    },
     "role": {
      "en": "Delivers the AusweisApp to iPhone users, who need it for the online ID.",
      "de": "Liefert iPhone-Nutzenden die AusweisApp, die sie für den Online-Ausweis brauchen."
     },
     "note": {
-     "en": "In the EU, alternative app marketplaces exist on iPhones; a card reader on a computer is another way to sign in.",
-     "de": "In der EU gibt es auf iPhones alternative App-Marktplätze; ein Kartenlesegerät am Computer ist ein weiterer Weg zur Anmeldung."
+     "en": "In the EU, alternative app marketplaces exist on iPhones; a card reader on a computer is another way to sign in. Apple's terms let people use the store only with Apple's own software, which they may not modify; its licence counts as proprietary. Where the store is hosted is not stated in the sources read.",
+     "de": "In der EU gibt es auf iPhones alternative App-Marktplätze; ein Kartenlesegerät am Computer ist ein weiterer Weg zur Anmeldung. Apples Bedingungen erlauben den Store nur mit Apples eigener Software, die nicht verändert werden darf; seine Lizenz gilt daher als proprietär. Wo der Store gehostet wird, steht nicht in den gelesenen Quellen."
     },
     "criticality": "important",
     "tech": {
@@ -638,7 +668,7 @@
      }
     },
     "hosting": "UNKNOWN",
-    "licence": "unknown",
+    "licence": "proprietary",
     "exit": "possible",
     "evidence": [
      {
@@ -705,6 +735,17 @@
        "exit"
       ],
       "verified": true
+     },
+     {
+      "url": "https://www.apple.com/legal/internet-services/itunes/ie/terms.html",
+      "title": "Legal - Apple Media Services - Apple",
+      "quote": "You may access our Services only using Apple’s software, and may not modify or use modified versions of such software.",
+      "lang": "en",
+      "supports": [
+       "licence"
+      ],
+      "verified": true,
+      "read_on": "2026-12-07"
      }
     ],
     "confidence": "high"
@@ -724,8 +765,8 @@
    "tool": "ui_request_review",
    "input": {
     "summary": {
-     "en": "Six building blocks in five layers; no platform evidence. The overall score is {{fact:score.overall}}, indicative. The lowest level is the AusweisApp's distribution on iPhones, {{fact:seal.B-06}}. Please check, correct or confirm.",
-     "de": "Sechs Bausteine in fünf Ebenen; keine Belege zur Plattform. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Die niedrigste Stufe hat die Verteilung der AusweisApp auf iPhones, {{fact:seal.B-06}}. Bitte prüfen, korrigieren oder bestätigen Sie."
+     "en": "Six building blocks in five layers; no platform evidence. The overall score is {{fact:score.overall}}, indicative. Evidence covers five of the six layers; maker and operator are both evidenced for five of the six blocks. The lowest level is the AusweisApp's distribution on iPhones, {{fact:seal.B-06}}. Please check, correct or confirm.",
+     "de": "Sechs Bausteine in fünf Ebenen; keine Belege zur Plattform. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für fünf der sechs Ebenen; bei fünf der sechs Bausteine sind Hersteller und Betreiber belegt. Die niedrigste Stufe hat die Verteilung der AusweisApp auf iPhones, {{fact:seal.B-06}}. Bitte prüfen, korrigieren oder bestätigen Sie."
     },
     "focus": [
      "B-06"
@@ -734,20 +775,8 @@
   },
   {
    "say": {
-    "en": "For the weak blocks I look for what public sources name as alternatives: starting points for research, not a recommendation.",
-    "de": "Für die schwachen Bausteine suche ich, was öffentliche Quellen als Alternativen nennen: Ansatzpunkte für die Recherche, keine Empfehlung."
-   }
-  },
-  {
-   "fetch": {
-    "url": "https://www.it-planungsrat.de/fileadmin/it-planungsrat/der-it-planungsrat/fachkongress/fachkongress_2026/pr%C3%A4sentationen/Tag2_Deutschland-Stack_Hartenstein.pdf",
-    "title": "Deutschland-Stack – Wohin geht die Reise?"
-   }
-  },
-  {
-   "fetch": {
-    "url": "https://www.openecard.org/en/news/details/platform-independent-and-highly-extensible-open-ecard-app-released/",
-    "title": "Open eCard: Platform independent and highly extensible Open eCard App released"
+    "en": "For the AusweisApp's distribution on iPhones I look for what public sources name as alternatives: starting points for research, not a recommendation.",
+    "de": "Für die Verteilung der AusweisApp auf iPhones suche ich, was öffentliche Quellen als Alternativen nennen: Ansatzpunkte für die Recherche, keine Empfehlung."
    }
   },
   {
@@ -775,12 +804,16 @@
      {
       "lever_id": "L1",
       "title": {
-       "en": "Distribute the AusweisApp on iPhones through an app marketplace run in the EU",
-       "de": "Die AusweisApp für iPhones über einen in der EU betriebenen App-Marktplatz vertreiben"
+       "en": "AusweisApp in the App Store: distribute it on iPhones through an app marketplace run in the EU",
+       "de": "AusweisApp im App Store: für iPhones über einen in der EU betriebenen App-Marktplatz vertreiben"
+      },
+      "assumption": {
+       "en": "The app would still run on Apple's platform; only the marketplace would be run in the EU.",
+       "de": "Die App liefe weiter auf Apples Plattform; nur der Marktplatz würde in der EU betrieben."
       },
       "rationale": {
-       "en": "In the EU, iPhone users can install alternative app marketplaces. If the AusweisApp reached iPhones through a marketplace run in the EU rather than the phone maker's store, the overall score would be {{fact:whatif.L1.overall}}; the app would still run on the phone maker's platform.",
-       "de": "In der EU können iPhone-Nutzende alternative App-Marktplätze installieren. Erreichte die AusweisApp iPhones über einen in der EU betriebenen Marktplatz statt über den Store des Herstellers, läge der Gesamtwert bei {{fact:whatif.L1.overall}}; die App liefe weiter auf der Plattform des Herstellers."
+       "en": "In the EU, iPhone users can install alternative app marketplaces. If the AusweisApp reached iPhones through a marketplace run in the EU rather than the App Store, the overall score would be {{fact:whatif.L1.overall}}.",
+       "de": "In der EU können iPhone-Nutzende alternative App-Marktplätze installieren. Erreichte die AusweisApp iPhones über einen in der EU betriebenen Marktplatz statt über den App Store, läge der Gesamtwert bei {{fact:whatif.L1.overall}}."
       },
       "changes": [
        {
@@ -803,49 +836,6 @@
      }
     ],
     "starting_points": [
-     {
-      "block_id": "B-03",
-      "name": "EUDI-Wallet",
-      "note": {
-       "en": "The federal plans name authentication with the EUDI wallet beside the BundID.",
-       "de": "Die Pläne des Bundes nennen die Authentifizierung mit der EUDI-Wallet neben der BundID."
-      },
-      "catalogue_id": "eudi-wallet",
-      "evidence": [
-       {
-        "url": "https://www.it-planungsrat.de/fileadmin/it-planungsrat/der-it-planungsrat/fachkongress/fachkongress_2026/pr%C3%A4sentationen/Tag2_Deutschland-Stack_Hartenstein.pdf",
-        "title": "Deutschland-Stack – Wohin geht die Reise?",
-        "quote": "Digitale Authentifizierung der Antragsteller:innen via EUDI-Wallet bzw. BundID",
-        "lang": "de",
-        "supports": [
-         "alternative"
-        ],
-        "verified": true,
-        "read_on": "2026-11-27"
-       }
-      ]
-     },
-     {
-      "block_id": "B-03",
-      "name": "Open eCard App",
-      "note": {
-       "en": "An open-source eID client of the Open eCard project.",
-       "de": "Ein quelloffener eID-Client des Projekts Open eCard."
-      },
-      "evidence": [
-       {
-        "url": "https://www.openecard.org/en/news/details/platform-independent-and-highly-extensible-open-ecard-app-released/",
-        "title": "Open eCard: Platform independent and highly extensible Open eCard App released",
-        "quote": "A first result of the project is the Open eCard App, which provides an Open Source alternative to proprietary eID clients.",
-        "lang": "en",
-        "supports": [
-         "alternative"
-        ],
-        "verified": true,
-        "read_on": "2026-11-27"
-       }
-      ]
-     },
      {
       "block_id": "B-06",
       "name": "AltStore PAL",
@@ -918,8 +908,8 @@
   {
    "report": {
     "findings": {
-     "en": "# BundID: findings\n\nThe BundID is the federal user account for online administrative services. According to its imprint, the site is offered by the BMDS, implemented by the AKDB and run by the ITZBund. Its overall score is {{fact:score.overall}}, indicative.\n\n- **Infrastructure** ({{fact:score.layer.infrastructure}}): the account runs at the ITZBund, whose data centres carry the Federation's consolidated IT.\n- **Development, security and operations** ({{fact:score.layer.devsecops}}): a service partner's reference names a Kubernetes platform at the ITZBund on which the account runs. Kubernetes is open source and hosted by the Cloud Native Computing Foundation, part of the US-based Linux Foundation, so the platform's technology counts as made in the US.\n- **Platform**: no source read names a platform the account relies on.\n- **Base services** ({{fact:score.layer.base_service}}): signing in with the online ID uses the AusweisApp, developed by Governikus on behalf of the BSI and published as open source.\n- **Applications** ({{fact:score.layer.applications}}): the account software comes from the AKDB.\n- **Interface and access** ({{fact:score.layer.access}}): people sign in in the browser; on iPhones the AusweisApp comes from the App Store, which Apple Distribution International operates for European users as part of the Apple group.\n\nThe weakest critical link is {{fact:weakest.block}} at {{fact:weakest.level}}. Evidence coverage is {{fact:coverage}}; exclusive non-EU control of critical blocks is {{fact:share.exclusive_non_eu}}. Where the data centres are is not stated in the sources read.",
-     "de": "# BundID: Befunde\n\nDie BundID ist das Nutzerkonto des Bundes für Online-Verwaltungsleistungen. Laut Impressum ist die Seite ein Angebot des BMDS, umgesetzt von der AKDB und betrieben vom ITZBund. Der Gesamtwert ist {{fact:score.overall}}, indikativ.\n\n- **Infrastruktur** ({{fact:score.layer.infrastructure}}): Das Konto läuft beim ITZBund, in dessen Rechenzentren die konsolidierte IT des Bundes betrieben wird.\n- **Entwicklung, Sicherheit und Betrieb** ({{fact:score.layer.devsecops}}): Die Referenz eines Dienstleisters nennt eine Kubernetes-Plattform beim ITZBund, auf der das Konto läuft. Kubernetes ist quelloffen und wird von der Cloud Native Computing Foundation getragen, die zur Linux Foundation mit Sitz in den USA gehört; die Technik der Plattform zählt daher als in den USA hergestellt.\n- **Plattform**: Keine gelesene Quelle nennt eine Plattform, auf die das Konto angewiesen ist.\n- **Basisdienste** ({{fact:score.layer.base_service}}): Die Anmeldung mit dem Online-Ausweis nutzt die AusweisApp, die Governikus im Auftrag des BSI entwickelt und als Open Source veröffentlicht.\n- **Anwendungen** ({{fact:score.layer.applications}}): Die Software des Kontos stammt von der AKDB.\n- **Oberfläche und Zugang** ({{fact:score.layer.access}}): Die Anmeldung läuft im Browser; auf iPhones kommt die AusweisApp aus dem App Store, den für europäische Nutzende Apple Distribution International als Teil des Apple-Konzerns betreibt.\n\nDas schwächste kritische Glied ist {{fact:weakest.block}} auf {{fact:weakest.level}}. Die Belegabdeckung beträgt {{fact:coverage}}; die exklusive Nicht-EU-Kontrolle der kritischen Bausteine beträgt {{fact:share.exclusive_non_eu}}. Wo die Rechenzentren stehen, sagen die gelesenen Quellen nicht."
+     "en": "# BundID: findings\n\nThe BundID is the federal user account for online administrative services. According to its imprint, the site is offered by the BMDS, implemented by the AKDB and run by the ITZBund. Its overall score is {{fact:score.overall}}, indicative. Evidence covers five of the six layers; maker and operator are both evidenced for five of the six blocks.\n\n- **Infrastructure** ({{fact:score.layer.infrastructure}}): the account runs at the ITZBund, whose data centres carry the Federation's consolidated IT.\n- **Development, security and operations** ({{fact:score.layer.devsecops}}): a service partner's reference names a Kubernetes platform at the ITZBund on which the account runs. Kubernetes is open source and hosted by the Cloud Native Computing Foundation, part of the US-based Linux Foundation, so the platform's technology counts as made in the US.\n- **Platform**: no source read names a platform the account relies on.\n- **Base services** ({{fact:score.layer.base_service}}): signing in with the online ID uses the AusweisApp, developed by Governikus on behalf of the BSI and published as open source.\n- **Applications** ({{fact:score.layer.applications}}): the account software comes from the AKDB.\n- **Interface and access** ({{fact:score.layer.access}}): people sign in in the browser; on iPhones the AusweisApp comes from the App Store, which Apple Distribution International operates for European users as part of the Apple group.\n\nThe weakest essential block is {{fact:weakest.block}} at {{fact:weakest.level}}. Lower levels sit outside the essential set: B-06 at {{fact:seal.B-06}}; B-03 at {{fact:seal.B-03}}, provisional. Exclusive non-EU control of the essential blocks is {{fact:share.exclusive_non_eu}}: all four were checked, and none is run by a company outside the EU; outside the essential set, B-06 is run from outside the EU. Where the data centres are is not stated in the sources read.",
+     "de": "# BundID: Befunde\n\nDie BundID ist das Nutzerkonto des Bundes für Online-Verwaltungsleistungen. Laut Impressum ist die Seite ein Angebot des BMDS, umgesetzt von der AKDB und betrieben vom ITZBund. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für fünf der sechs Ebenen; bei fünf der sechs Bausteine sind Hersteller und Betreiber belegt.\n\n- **Infrastruktur** ({{fact:score.layer.infrastructure}}): Das Konto läuft beim ITZBund, in dessen Rechenzentren die konsolidierte IT des Bundes betrieben wird.\n- **Entwicklung, Sicherheit und Betrieb** ({{fact:score.layer.devsecops}}): Die Referenz eines Dienstleisters nennt eine Kubernetes-Plattform beim ITZBund, auf der das Konto läuft. Kubernetes ist quelloffen und wird von der Cloud Native Computing Foundation getragen, die zur Linux Foundation mit Sitz in den USA gehört; die Technik der Plattform zählt daher als in den USA hergestellt.\n- **Plattform**: Keine gelesene Quelle nennt eine Plattform, auf die das Konto angewiesen ist.\n- **Basisdienste** ({{fact:score.layer.base_service}}): Die Anmeldung mit dem Online-Ausweis nutzt die AusweisApp, die Governikus im Auftrag des BSI entwickelt und als Open Source veröffentlicht.\n- **Anwendungen** ({{fact:score.layer.applications}}): Die Software des Kontos stammt von der AKDB.\n- **Oberfläche und Zugang** ({{fact:score.layer.access}}): Die Anmeldung läuft im Browser; auf iPhones kommt die AusweisApp aus dem App Store, den für europäische Nutzende Apple Distribution International als Teil des Apple-Konzerns betreibt.\n\nDer schwächste unverzichtbare Baustein ist {{fact:weakest.block}} auf {{fact:weakest.level}}. Niedrigere Stufen liegen außerhalb der unverzichtbaren Bausteine: B-06 auf {{fact:seal.B-06}}; B-03 auf {{fact:seal.B-03}}, vorläufig. Die exklusive Nicht-EU-Kontrolle der unverzichtbaren Bausteine beträgt {{fact:share.exclusive_non_eu}}: Alle vier wurden geprüft, und keiner wird von einem Unternehmen außerhalb der EU betrieben; außerhalb der unverzichtbaren Bausteine wird B-06 von außerhalb der EU betrieben. Wo die Rechenzentren stehen, sagen die gelesenen Quellen nicht."
     }
    }
   }

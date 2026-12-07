@@ -220,6 +220,10 @@
      "en": "Data centres of the ITZBund",
      "de": "Rechenzentren des ITZBund"
     },
+    "short": {
+     "en": "ITZBund data centres",
+     "de": "ITZBund-Rechenzentren"
+    },
     "role": {
      "en": "Run KIPITZ, according to the Federal Government.",
      "de": "Betreiben KIPITZ, laut Bundesregierung."
@@ -282,6 +286,10 @@
     "name": {
      "en": "Development of KIPITZ at the ITZBund",
      "de": "Entwicklung von KIPITZ im ITZBund"
+    },
+    "short": {
+     "en": "Development (ITZBund)",
+     "de": "Entwicklung (ITZBund)"
     },
     "role": {
      "en": "Built the AI portal on top of the ITZBund's cloud.",
@@ -346,6 +354,10 @@
     "name": {
      "en": "Operation of the KIPITZ system by SVA",
      "de": "Betrieb des KIPITZ-Systems durch SVA"
+    },
+    "short": {
+     "en": "Operation (SVA)",
+     "de": "Betrieb (SVA)"
     },
     "role": {
      "en": "Runs the KIPITZ system, according to a trade report.",
@@ -417,8 +429,8 @@
      "de": "Erzeugen die Texte, die das Portal ausgibt."
     },
     "note": {
-     "en": "The sources speak of open-source models, mostly from outside Europe, and say that proprietary models can be used as well; none names a model or its maker, so the maker's country is a gap.",
-     "de": "Die Quellen sprechen von quelloffenen Modellen, überwiegend von außerhalb Europas, und sagen, dass auch proprietäre Modelle genutzt werden können; keine nennt ein Modell oder seinen Hersteller, daher ist das Land des Herstellers eine Lücke."
+     "en": "The sources speak of open-source models, mostly from outside Europe, and say that proprietary models can be used as well; none names a model or its maker, so the maker's country is not determined.",
+     "de": "Die Quellen sprechen von quelloffenen Modellen, überwiegend von außerhalb Europas, und sagen, dass auch proprietäre Modelle genutzt werden können; keine nennt ein Modell oder seinen Hersteller, daher ist das Land des Herstellers nicht ermittelt."
     },
     "criticality": "critical",
     "tech": {
@@ -582,16 +594,16 @@
   },
   {
    "say": {
-    "en": "Every layer has blocks or a status. The ITZBund builds and runs the portal; who makes the language models is a gap.",
-    "de": "Jede Ebene hat Bausteine oder einen Status. Das ITZBund baut und betreibt das Portal; wer die Sprachmodelle herstellt, ist eine Lücke."
+    "en": "Every layer has blocks or a status. The ITZBund builds and runs the portal; who makes the language models is not determined.",
+    "de": "Jede Ebene hat Bausteine oder einen Status. Das ITZBund baut und betreibt das Portal; wer die Sprachmodelle herstellt, ist nicht ermittelt."
    }
   },
   {
    "tool": "ui_request_review",
    "input": {
     "summary": {
-     "en": "Five building blocks; base services and access have no evidence. The overall score is {{fact:score.overall}}, indicative; evidence coverage is {{fact:coverage}}. The language models are at {{fact:seal.B-04}} because no source read names them or their makers. Please check, correct or confirm.",
-     "de": "Fünf Bausteine; für Basisdienste und Zugang fehlen Belege. Der Gesamtwert ist {{fact:score.overall}}, indikativ; die Belegabdeckung beträgt {{fact:coverage}}. Die Sprachmodelle stehen auf {{fact:seal.B-04}}, weil keine gelesene Quelle sie oder ihre Hersteller nennt. Bitte prüfen, korrigieren oder bestätigen Sie."
+     "en": "Five building blocks; base services and access have no evidence. The overall score is {{fact:score.overall}}, indicative. Evidence covers four of the six layers; maker and operator are both evidenced for four of the five blocks. The language models stand at {{fact:seal.B-04}}, provisional: no source read names them or their makers. Please check, correct or confirm.",
+     "de": "Fünf Bausteine; für Basisdienste und Zugang fehlen Belege. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für vier der sechs Ebenen; bei vier der fünf Bausteine sind Hersteller und Betreiber belegt. Die Sprachmodelle stehen vorläufig auf {{fact:seal.B-04}}: Keine gelesene Quelle nennt sie oder ihre Hersteller. Bitte prüfen, korrigieren oder bestätigen Sie."
     },
     "focus": [
      "B-04"
@@ -599,52 +611,15 @@
    }
   },
   {
-   "tool": "eng_whatif",
-   "input": {
-    "lever_id": "L1",
-    "changes": [
-     {
-      "block_id": "B-04",
-      "made_in": "EU"
-     }
-    ]
+   "say": {
+    "en": "I propose no action: the language models keep the level down, and no source names them or their makers. The open questions say what each answer could change.",
+    "de": "Ich schlage keine Maßnahme vor: Die Sprachmodelle drücken die Stufe, und keine Quelle nennt sie oder ihre Hersteller. Die offenen Fragen sagen, was jede Antwort ändern könnte."
    }
   },
   {
    "tool": "ui_propose_levers",
    "input": {
-    "levers": [
-     {
-      "lever_id": "L1",
-      "title": {
-       "en": "Use language models made in the EU",
-       "de": "Sprachmodelle aus der EU nutzen"
-      },
-      "rationale": {
-       "en": "The sources say KIPITZ uses open-source models, mostly from outside Europe, without naming them. Another administration uses a language model of a French provider, hosted on a German cloud. If the models were made in the EU, the overall score would be {{fact:whatif.L1.overall}}.",
-       "de": "Die Quellen sagen, dass KIPITZ quelloffene Modelle nutzt, überwiegend von außerhalb Europas, ohne sie zu nennen. Eine andere Verwaltung nutzt das Sprachmodell eines französischen Anbieters, gehostet auf einer deutschen Cloud. Wären die Modelle in der EU hergestellt, läge der Gesamtwert bei {{fact:whatif.L1.overall}}."
-      },
-      "changes": [
-       {
-        "block_id": "B-04",
-        "made_in": "EU"
-       }
-      ],
-      "evidence": [
-       {
-        "url": "https://oeffentlicher-dienst-news.de/so-nutzt-der-oeffentliche-dienst-kuenstliche-intelligenz-bund-laender/",
-        "title": "So nutzt der öffentliche Dienst Künstliche Intelligenz: Exklusive Umfrage bei Bund und Ländern",
-        "quote": "nutzt das Sprachmodell des französischen Anbieters Mistral, gehostet auf der deutschen Cloud-Infrastruktur von Stackit",
-        "lang": "de",
-        "supports": [
-         "alternative"
-        ],
-        "verified": true,
-        "read_on": "2026-11-20"
-       }
-      ]
-     }
-    ]
+    "levers": []
    }
   },
   {
@@ -653,8 +628,8 @@
   {
    "report": {
     "findings": {
-     "en": "# KIPITZ: findings\n\nKIPITZ is the central AI platform of the federal administration, created by the ITZBund. Its overall score is {{fact:score.overall}}, indicative, with evidence coverage of {{fact:coverage}}.\n\n- **Infrastructure** ({{fact:score.layer.infrastructure}}): KIPITZ runs in the ITZBund's data centres, according to the Federal Government; their location is not stated.\n- **Development, security and operations** ({{fact:score.layer.devsecops}}): a team at the ITZBund built the portal; a trade report says that the German IT service provider SVA already runs the KIPITZ system.\n- **Platform** ({{fact:score.layer.platform}}): open-source language models, mostly from outside Europe, run inside the administration's infrastructure; no source read names the models or their makers, so who makes them is a gap.\n- **Base services**: no source read names any.\n- **Applications** ({{fact:score.layer.applications}}): the KIPITZ portal, a closed-source proprietary development of the ITZBund.\n- **Interface and access**: no source read says how staff reach the portal.\n\nThe weakest critical link is {{fact:weakest.block}} at {{fact:weakest.level}}.",
-     "de": "# KIPITZ: Befunde\n\nKIPITZ ist die zentrale KI-Plattform der Bundesverwaltung, geschaffen vom ITZBund. Der Gesamtwert ist {{fact:score.overall}}, indikativ, bei einer Belegabdeckung von {{fact:coverage}}.\n\n- **Infrastruktur** ({{fact:score.layer.infrastructure}}): KIPITZ läuft laut Bundesregierung in den Rechenzentren des ITZBund; deren Standort wird nicht genannt.\n- **Entwicklung, Sicherheit und Betrieb** ({{fact:score.layer.devsecops}}): Ein Team im ITZBund hat das Portal entwickelt; laut einem Fachbericht betreibt der deutsche IT-Dienstleister SVA das KIPITZ-System bereits.\n- **Plattform** ({{fact:score.layer.platform}}): Quelloffene Sprachmodelle, überwiegend von außerhalb Europas, laufen in der Infrastruktur der Verwaltung; keine gelesene Quelle nennt die Modelle oder ihre Hersteller, daher ist deren Herkunft eine Lücke.\n- **Basisdienste**: Keine gelesene Quelle nennt welche.\n- **Anwendungen** ({{fact:score.layer.applications}}): das KIPITZ-Portal, eine proprietäre Eigenentwicklung des ITZBund mit geschlossenem Quellcode.\n- **Oberfläche und Zugang**: Keine gelesene Quelle sagt, wie Beschäftigte das Portal erreichen.\n\nDas schwächste kritische Glied ist {{fact:weakest.block}} auf {{fact:weakest.level}}."
+     "en": "# KIPITZ: findings\n\nKIPITZ is the central AI platform of the federal administration, created by the ITZBund. Its overall score is {{fact:score.overall}}, indicative. Evidence covers four of the six layers; maker and operator are both evidenced for four of the five blocks.\n\n- **Infrastructure** ({{fact:score.layer.infrastructure}}): KIPITZ runs in the ITZBund's data centres, according to the Federal Government; their location is not stated.\n- **Development, security and operations** ({{fact:score.layer.devsecops}}): a team at the ITZBund built the portal; a trade report says that the German IT service provider SVA already runs the KIPITZ system.\n- **Platform** ({{fact:score.layer.platform}}): open-source language models, mostly from outside Europe, run inside the administration's infrastructure; no source read names the models or their makers, so who makes them is not determined.\n- **Base services**: no source read names any.\n- **Applications** ({{fact:score.layer.applications}}): the KIPITZ portal, a closed-source proprietary development of the ITZBund.\n- **Interface and access**: no source read says how staff reach the portal.\n\nThe weakest essential block is {{fact:weakest.block}} at {{fact:weakest.level}}, provisional: its maker is not determined.",
+     "de": "# KIPITZ: Befunde\n\nKIPITZ ist die zentrale KI-Plattform der Bundesverwaltung, geschaffen vom ITZBund. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für vier der sechs Ebenen; bei vier der fünf Bausteine sind Hersteller und Betreiber belegt.\n\n- **Infrastruktur** ({{fact:score.layer.infrastructure}}): KIPITZ läuft laut Bundesregierung in den Rechenzentren des ITZBund; deren Standort wird nicht genannt.\n- **Entwicklung, Sicherheit und Betrieb** ({{fact:score.layer.devsecops}}): Ein Team im ITZBund hat das Portal entwickelt; laut einem Fachbericht betreibt der deutsche IT-Dienstleister SVA das KIPITZ-System bereits.\n- **Plattform** ({{fact:score.layer.platform}}): Quelloffene Sprachmodelle, überwiegend von außerhalb Europas, laufen in der Infrastruktur der Verwaltung; keine gelesene Quelle nennt die Modelle oder ihre Hersteller, daher ist ihr Hersteller nicht ermittelt.\n- **Basisdienste**: Keine gelesene Quelle nennt welche.\n- **Anwendungen** ({{fact:score.layer.applications}}): das KIPITZ-Portal, eine proprietäre Eigenentwicklung des ITZBund mit geschlossenem Quellcode.\n- **Oberfläche und Zugang**: Keine gelesene Quelle sagt, wie Beschäftigte das Portal erreichen.\n\nDer schwächste unverzichtbare Baustein ist {{fact:weakest.block}} auf {{fact:weakest.level}}, vorläufig: Sein Hersteller ist nicht ermittelt."
     }
    }
   }

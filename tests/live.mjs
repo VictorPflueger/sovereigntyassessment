@@ -152,7 +152,7 @@ if (wanted("protocol")) {
   const score = tool("eng_score", {});
   const review = tool("ui_request_review", { summary: "Please review the findings. The weakest critical link is {{fact:weakest.block}}." });
   const whatif = tool("eng_whatif", { lever_id: "L1", changes: [{ block_id: "B-02", made_in: "EU" }] });
-  const levers = tool("ui_propose_levers", { levers: [{ lever_id: "L1", title: "A European technology provider", rationale: "With a provider from the EU the score would reach {{fact:whatif.L1.overall}}.", changes: [{ block_id: "B-02", made_in: "EU" }], evidence: [{ url: AKDB.url, title: AKDB.title, lang: "en", supports: ["alternative"] }] }] });
+  const levers = tool("ui_propose_levers", { levers: [{ lever_id: "L1", title: "Container platform software: a European technology provider", assumption: "The ITZBund would still run the platform.", rationale: "With a provider from the EU the score would reach {{fact:whatif.L1.overall}}.", changes: [{ block_id: "B-02", made_in: "EU" }], evidence: [{ url: AKDB.url, title: AKDB.title, lang: "en", supports: ["alternative"] }] }] });
   const memo = tool("ui_draft_memo", { lever_id: "L1", subject: "Proposal: a European technology provider", body: "We propose to check a provider from the EU for the container platform." });
   const report = tool("ui_final_report", { outcome: "assessed", markdown: "# BundID\n\nThe overall score is {{fact:score.overall}}, indicative. The weakest critical link is {{fact:weakest.block}}." });
   const fake = createFakeClaude([
@@ -549,7 +549,7 @@ function wholeRun() {
     { blocks: [tool("eng_score", {})], stop: "tool_use", usage: { input_tokens: 5500, output_tokens: 50 } },
     { blocks: [tool("ui_request_review", { summary: "Please review the findings." })], stop: "tool_use", usage: { input_tokens: 6000, output_tokens: 100 } },
     { blocks: [tool("eng_whatif", { lever_id: "L1", changes: [{ block_id: "B-02", made_in: "EU" }] })], stop: "tool_use", usage: { input_tokens: 6500, output_tokens: 100 } },
-    { blocks: [tool("ui_propose_levers", { levers: [{ lever_id: "L1", title: "A second operator in the EU", rationale: "With it the score would reach {{fact:whatif.L1.overall}}.", changes: [{ block_id: "B-02", made_in: "EU" }], evidence: [{ url: ID_URL, title: "BundID", lang: "en", supports: ["alternative"] }] }] })], stop: "tool_use", usage: { input_tokens: 7000, output_tokens: 200 } },
+    { blocks: [tool("ui_propose_levers", { levers: [{ lever_id: "L1", title: "Account software: a second maker in the EU", assumption: "The ITZBund would still run the account.", rationale: "With it the score would reach {{fact:whatif.L1.overall}}.", changes: [{ block_id: "B-02", made_in: "EU" }], evidence: [{ url: ID_URL, title: "BundID", lang: "en", supports: ["alternative"] }] }] })], stop: "tool_use", usage: { input_tokens: 7000, output_tokens: 200 } },
     { blocks: [tool("ui_draft_memo", { lever_id: "L1", subject: "Proposal: a second operator", body: "We propose to check a second operator in the EU." })], stop: "tool_use", usage: { input_tokens: 7500, output_tokens: 200 } },
     { blocks: [tool("ui_final_report", { outcome: "assessed", markdown: "# BundID\n\nThe overall score is {{fact:score.overall}}, indicative." })], stop: "tool_use", usage: { input_tokens: 8000, output_tokens: 200 } },
     { blocks: [text("The assessment is published.")], stop: "end_turn", usage: { input_tokens: 8500, output_tokens: 20 } }

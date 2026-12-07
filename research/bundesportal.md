@@ -20,6 +20,9 @@ Read on 2026-11-19 (German).
 Read on 2026-11-19 (German).
 
 > Identifikation geeigneter Verwaltungsdienste im Bundesportal (künftig „DeutschlandPortal“)
+
+Not cited since version 2.2.0: the action it supported only set a field no source names, so code now lists that as an open question with what its answer could change.
+
 > Lösungen werden primär am europäischen Markt eingekauft oder als Open Source entwickelt.
 
 ### [BundID](https://id.bund.de/en/)

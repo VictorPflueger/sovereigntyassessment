@@ -176,8 +176,8 @@
   },
   {
    "say": {
-    "en": "Infrastructure: a report on the design says a cloud-based key storage is planned. No source read says who will make or run it, or where.",
-    "de": "Infrastruktur: Ein Bericht zum Entwurf sagt, dass ein cloudbasierter Schlüsselspeicher geplant ist. Keine gelesene Quelle sagt, wer ihn herstellen oder betreiben wird und wo."
+    "en": "Infrastructure: a report on the design says a cloud-based key store is planned. I record it as a block; no source read says who will make or run it, or where.",
+    "de": "Infrastruktur: Ein Bericht über den Entwurf sagt, dass ein cloudbasierter Schlüsselspeicher geplant ist. Ich erfasse ihn als Baustein; keine gelesene Quelle sagt, wer ihn herstellen oder betreiben wird und wo."
    }
   },
   {
@@ -187,14 +187,53 @@
    }
   },
   {
-   "tool": "rec_layer",
+   "tool": "rec_block",
    "input": {
     "layer": "infrastructure",
-    "status": "no_evidence",
-    "reason": {
-     "en": "A cloud-based key storage with a high level of trust is planned, but no source read says who will make or run it, or where; nor does any say where the wallet's other server systems run.",
-     "de": "Ein cloudbasierter Schlüsselspeicher mit hohem Vertrauensniveau ist geplant, doch keine gelesene Quelle sagt, wer ihn herstellen oder betreiben wird und wo; ebenso wenig, wo die übrigen Serversysteme der Wallet laufen."
-    }
+    "name": {
+     "en": "Planned cloud key store",
+     "de": "Geplanter Schlüsselspeicher in der Cloud"
+    },
+    "short": {
+     "en": "Key store",
+     "de": "Schlüsselspeicher"
+    },
+    "role": {
+     "en": "Is to keep the wallet's keys in the cloud, with a high level of trust.",
+     "de": "Soll die Schlüssel der Wallet in der Cloud verwahren, mit hohem Vertrauensniveau."
+    },
+    "note": {
+     "en": "heise reports that it is planned. Who will make it, who will run it and where it will run are not stated in the sources read; so is where the wallet's other server systems run.",
+     "de": "heise berichtet, dass er geplant ist. Wer ihn herstellen und wer ihn betreiben wird und wo er laufen soll, steht nicht in den gelesenen Quellen; ebenso wenig, wo die übrigen Serversysteme der Wallet laufen."
+    },
+    "criticality": "important",
+    "tech": {
+     "name": "unknown",
+     "country": "UNKNOWN",
+     "parent": null
+    },
+    "operator": {
+     "name": "unknown",
+     "country": "UNKNOWN",
+     "parent": null
+    },
+    "hosting": "UNKNOWN",
+    "licence": "unknown",
+    "exit": "unknown",
+    "evidence": [
+     {
+      "url": "https://heise.de/-10417676",
+      "title": "eID: German version of the EUDI wallet with cloud-based key storage",
+      "quote": "A cloud-based key storage system is envisaged with a high level of trust.",
+      "lang": "en",
+      "supports": [
+       "role"
+      ],
+      "verified": true,
+      "read_on": "2026-12-07"
+     }
+    ],
+    "confidence": "medium"
    }
   },
   {
@@ -203,8 +242,8 @@
     "layer": "devsecops",
     "status": "no_evidence",
     "reason": {
-     "en": "No source read describes how the wallet is built, tested and released, beyond that SPRIND leads its development with partners.",
-     "de": "Keine gelesene Quelle beschreibt, wie die Wallet gebaut, getestet und veröffentlicht wird, außer dass SPRIND ihre Entwicklung mit Partnern leitet."
+     "en": "No source read describes how the wallet is built, tested and released, beyond that SPRIND, recorded as the app's maker under applications, leads its development with partners.",
+     "de": "Keine gelesene Quelle beschreibt, wie die Wallet gebaut, getestet und veröffentlicht wird, außer dass SPRIND, unter den Anwendungen als Herstellerin der App erfasst, ihre Entwicklung mit Partnern leitet."
     }
    }
   },
@@ -238,6 +277,10 @@
     "name": {
      "en": "Issuing the digital ID",
      "de": "Ausstellung des digitalen Ausweises"
+    },
+    "short": {
+     "en": "ID issuing",
+     "de": "Ausweis-Ausstellung"
     },
     "role": {
      "en": "Issues the digital ID that people keep in the wallet.",
@@ -293,6 +336,10 @@
     "name": {
      "en": "The wallet app d-you",
      "de": "Die Wallet-App d-you"
+    },
+    "short": {
+     "en": "d-you app",
+     "de": "d-you-App"
     },
     "role": {
      "en": "Keeps the digital ID and other credentials on the smartphone and shows them on request.",
@@ -379,6 +426,12 @@
    }
   },
   {
+   "fetch": {
+    "url": "https://www.apple.com/legal/internet-services/itunes/ie/terms.html",
+    "title": "Legal - Apple Media Services - Apple"
+   }
+  },
+  {
    "tool": "rec_block",
    "input": {
     "layer": "access",
@@ -386,13 +439,17 @@
      "en": "d-you in Apple's store",
      "de": "d-you im Store von Apple"
     },
+    "short": {
+     "en": "Apple's store",
+     "de": "Store von Apple"
+    },
     "role": {
      "en": "Brings the app to iPhones.",
      "de": "Bringt die App auf iPhones."
     },
     "note": {
-     "en": "In the European Union, iPhone users can also install alternative app marketplaces, which Apple neither makes nor manages.",
-     "de": "In der Europäischen Union können iPhone-Nutzende auch alternative App-Marktplätze installieren, die Apple weder herstellt noch betreibt."
+     "en": "In the European Union, iPhone users can also install alternative app marketplaces, which Apple neither makes nor manages. Apple's terms allow the store only with Apple's own software, which may not be modified, so its licence counts as proprietary; where it is hosted is not stated in the sources read.",
+     "de": "In der Europäischen Union können iPhone-Nutzende auch alternative App-Marktplätze installieren, die Apple weder herstellt noch betreibt. Apples Bedingungen erlauben den Store nur mit Apples eigener Software, die nicht verändert werden darf; seine Lizenz gilt daher als proprietär. Wo er gehostet wird, steht nicht in den gelesenen Quellen."
     },
     "criticality": "important",
     "tech": {
@@ -406,7 +463,7 @@
      "parent": null
     },
     "hosting": "UNKNOWN",
-    "licence": "unknown",
+    "licence": "proprietary",
     "exit": "possible",
     "evidence": [
      {
@@ -441,6 +498,17 @@
        "exit"
       ],
       "verified": true
+     },
+     {
+      "url": "https://www.apple.com/legal/internet-services/itunes/ie/terms.html",
+      "title": "Legal - Apple Media Services - Apple",
+      "quote": "You may access our Services only using Apple’s software, and may not modify or use modified versions of such software.",
+      "lang": "en",
+      "supports": [
+       "licence"
+      ],
+      "verified": true,
+      "read_on": "2026-12-07"
      }
     ],
     "confidence": "medium"
@@ -453,6 +521,10 @@
     "name": {
      "en": "d-you in Google's store",
      "de": "d-you im Store von Google"
+    },
+    "short": {
+     "en": "Google's store",
+     "de": "Store von Google"
     },
     "role": {
      "en": "Brings the app to Android phones.",
@@ -470,7 +542,7 @@
      "parent": null
     },
     "hosting": "UNKNOWN",
-    "licence": "unknown",
+    "licence": "proprietary",
     "exit": "unknown",
     "evidence": [
      {
@@ -483,7 +555,7 @@
        "operator"
       ],
       "verified": true,
-      "read_on": "2026-11-20"
+      "read_on": "2026-12-07"
      },
      {
       "url": "https://heise.de/-10418753",
@@ -495,9 +567,24 @@
       ],
       "verified": true,
       "read_on": "2026-11-20"
+     },
+     {
+      "url": "https://policies.google.com/terms",
+      "title": "Google Terms of Service – Privacy & Terms – Google",
+      "quote": "You may not copy, modify, distribute, sell, or lease any part of our services or software.",
+      "lang": "en",
+      "supports": [
+       "licence"
+      ],
+      "verified": true,
+      "read_on": "2026-12-07"
      }
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "note": {
+     "en": "Google's terms forbid copying or modifying any part of its services or software, so the store's licence counts as proprietary; where it is hosted is not stated in the sources read.",
+     "de": "Googles Bedingungen verbieten, Teile seiner Dienste oder Software zu kopieren oder zu verändern; die Lizenz des Stores gilt daher als proprietär. Wo er gehostet wird, steht nicht in den gelesenen Quellen."
+    }
    }
   },
   {
@@ -506,20 +593,20 @@
   },
   {
    "say": {
-    "en": "Every layer has blocks or a status. German public bodies issue the ID and build and run the app; the app stores belong to US companies, and where the key storage and the server systems run is open.",
-    "de": "Jede Ebene hat Bausteine oder einen Status. Deutsche öffentliche Stellen stellen den Ausweis aus und bauen und betreiben die App; die App-Stores gehören US-Unternehmen, und wo Schlüsselspeicher und Serversysteme laufen, ist offen."
+    "en": "Every layer has blocks or a status. German public bodies issue the ID and build and run the app; the app stores belong to US companies, and who will make and run the key store, and where the server systems run, is not determined.",
+    "de": "Jede Ebene hat Bausteine oder einen Status. Deutsche öffentliche Stellen stellen den Ausweis aus und bauen und betreiben die App; die App-Stores gehören US-Unternehmen, und wer den Schlüsselspeicher herstellen und betreiben wird und wo die Serversysteme laufen, ist nicht ermittelt."
    }
   },
   {
    "tool": "ui_request_review",
    "input": {
     "summary": {
-     "en": "Four building blocks; infrastructure, development and platform have no evidence. The overall score is {{fact:score.overall}}, indicative; evidence coverage is {{fact:coverage}}. The two app stores are at {{fact:seal.B-03}} and {{fact:seal.B-04}}. Please check, correct or confirm.",
-     "de": "Vier Bausteine; für Infrastruktur, Entwicklung und Plattform fehlen Belege. Der Gesamtwert ist {{fact:score.overall}}, indikativ; die Belegabdeckung beträgt {{fact:coverage}}. Die beiden App-Stores stehen auf {{fact:seal.B-03}} und {{fact:seal.B-04}}. Bitte prüfen, korrigieren oder bestätigen Sie."
+     "en": "Five building blocks. Development and platform have no evidence, and for the planned key store under infrastructure no source names who will make or run it. The overall score is {{fact:score.overall}}, indicative. Evidence covers three of the six layers; maker and operator are both evidenced for four of the five blocks. The two app stores are at {{fact:seal.B-04}} and {{fact:seal.B-05}}. Please check, correct or confirm.",
+     "de": "Fünf Bausteine. Für Entwicklung und Plattform fehlen Belege, und für den geplanten Schlüsselspeicher unter Infrastruktur nennt keine Quelle, wer ihn herstellen oder betreiben wird. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für drei der sechs Ebenen; bei vier der fünf Bausteine sind Hersteller und Betreiber belegt. Die beiden App-Stores stehen auf {{fact:seal.B-04}} und {{fact:seal.B-05}}. Bitte prüfen, korrigieren oder bestätigen Sie."
     },
     "focus": [
-     "B-03",
-     "B-04"
+     "B-04",
+     "B-05"
     ]
    }
   },
@@ -553,7 +640,7 @@
     "lever_id": "L1",
     "changes": [
      {
-      "block_id": "B-03",
+      "block_id": "B-04",
       "run_by": "EU"
      }
     ]
@@ -566,16 +653,20 @@
      {
       "lever_id": "L1",
       "title": {
-       "en": "Distribute d-you on iPhones through an app marketplace run in the EU",
-       "de": "d-you für iPhones über einen in der EU betriebenen App-Marktplatz vertreiben"
+       "en": "d-you in Apple's store: distribute it on iPhones through an app marketplace run in the EU",
+       "de": "d-you im Store von Apple: für iPhones über einen in der EU betriebenen App-Marktplatz vertreiben"
+      },
+      "assumption": {
+       "en": "The app would still run on Apple's platform; only the marketplace would be run in the EU.",
+       "de": "Die App liefe weiter auf Apples Plattform; nur der Marktplatz würde in der EU betrieben."
       },
       "rationale": {
-       "en": "In the EU, iPhone users can install alternative app marketplaces. If d-you reached iPhones through a marketplace run in the EU rather than the phone maker's store, the overall score would be {{fact:whatif.L1.overall}}; the app would still run on the phone maker's platform.",
-       "de": "In der EU können iPhone-Nutzende alternative App-Marktplätze installieren. Erreichte d-you iPhones über einen in der EU betriebenen Marktplatz statt über den Store des Herstellers, läge der Gesamtwert bei {{fact:whatif.L1.overall}}; die App liefe weiter auf der Plattform des Herstellers."
+       "en": "In the EU, iPhone users can install alternative app marketplaces, which Apple neither makes nor manages. If d-you reached iPhones through a marketplace run in the EU rather than Apple's store, the overall score would be {{fact:whatif.L1.overall}}.",
+       "de": "In der EU können iPhone-Nutzende alternative App-Marktplätze installieren, die Apple weder herstellt noch betreibt. Erreichte d-you iPhones über einen in der EU betriebenen Marktplatz statt über den Store von Apple, läge der Gesamtwert bei {{fact:whatif.L1.overall}}."
       },
       "changes": [
        {
-        "block_id": "B-03",
+        "block_id": "B-04",
         "run_by": "EU"
        }
       ],
@@ -605,7 +696,7 @@
     ],
     "starting_points": [
      {
-      "block_id": "B-03",
+      "block_id": "B-04",
       "name": "AltStore PAL",
       "note": {
        "en": "An alternative app marketplace for iPhones in the EU that takes apps of other developers.",
@@ -626,7 +717,7 @@
       ]
      },
      {
-      "block_id": "B-03",
+      "block_id": "B-04",
       "name": "Onside",
       "note": {
        "en": "An alternative app store for iPhones in the EU.",
@@ -647,7 +738,7 @@
       ]
      },
      {
-      "block_id": "B-03",
+      "block_id": "B-04",
       "name": "Skich",
       "note": {
        "en": "An alternative app store for iPhones in the EU.",
@@ -668,7 +759,7 @@
       ]
      },
      {
-      "block_id": "B-04",
+      "block_id": "B-05",
       "name": "Aptoide",
       "note": {
        "en": "An app store for Android phones, based in Lisbon.",
@@ -711,7 +802,7 @@
       ]
      },
      {
-      "block_id": "B-04",
+      "block_id": "B-05",
       "name": "F-Droid",
       "note": {
        "en": "An app store for Android that takes only open-source apps.",
@@ -740,8 +831,8 @@
   {
    "report": {
     "findings": {
-     "en": "# EUDI Wallet: findings\n\nThe state EUDI wallet for Germany is in development and is to go live under the name d-you; SPRIND leads the project on behalf of the BMDS. Its overall score is {{fact:score.overall}}, indicative, with evidence coverage of {{fact:coverage}}.\n\n- **Infrastructure**: a cloud-based key storage with a high level of trust is planned; no source read says who will make or run it, or where the wallet's server systems run.\n- **Development, security and operations**: no source read describes them beyond SPRIND's lead.\n- **Platform**: no source read names the platform of the server side.\n- **Base services** ({{fact:score.layer.base_service}}): the Bundesdruckerei issues the digital ID, which is equivalent to a physical ID card.\n- **Applications** ({{fact:score.layer.applications}}): the app d-you, developed by SPRIND on the EU Commission's open-source reference implementation and to be run by Common Code, a unit of SPRIND.\n- **Interface and access** ({{fact:score.layer.access}}): the app is to be offered in the stores of Apple and Google, both US companies; in the EU, iPhone users can also install alternative marketplaces.\n\nThe weakest critical link is {{fact:weakest.block}} at {{fact:weakest.level}}.",
-     "de": "# EUDI-Wallet: Befunde\n\nDie staatliche EUDI-Wallet für Deutschland ist in Entwicklung und soll unter dem Namen d-you an den Start gehen; SPRIND leitet das Projekt im Auftrag des BMDS. Der Gesamtwert ist {{fact:score.overall}}, indikativ, bei einer Belegabdeckung von {{fact:coverage}}.\n\n- **Infrastruktur**: Ein cloudbasierter Schlüsselspeicher mit hohem Vertrauensniveau ist geplant; keine gelesene Quelle sagt, wer ihn herstellen oder betreiben wird oder wo die Serversysteme der Wallet laufen.\n- **Entwicklung, Sicherheit und Betrieb**: Keine gelesene Quelle beschreibt sie über die Leitung durch SPRIND hinaus.\n- **Plattform**: Keine gelesene Quelle nennt die Plattform der Serverseite.\n- **Basisdienste** ({{fact:score.layer.base_service}}): Die Bundesdruckerei stellt den digitalen Ausweis aus, der einem physischen Ausweis gleichwertig ist.\n- **Anwendungen** ({{fact:score.layer.applications}}): die App d-you, von SPRIND auf der quelloffenen Referenzimplementierung der EU-Kommission entwickelt und künftig von Common Code betrieben, einer Einheit von SPRIND.\n- **Oberfläche und Zugang** ({{fact:score.layer.access}}): Die App soll in den Stores von Apple und Google angeboten werden, beides US-Unternehmen; in der EU können iPhone-Nutzende auch alternative Marktplätze installieren.\n\nDas schwächste kritische Glied ist {{fact:weakest.block}} auf {{fact:weakest.level}}."
+     "en": "# EUDI Wallet: findings\n\nThe state EUDI wallet for Germany is in development and is to go live under the name d-you; SPRIND leads the project on behalf of the BMDS. Its overall score is {{fact:score.overall}}, indicative. Evidence covers three of the six layers; maker and operator are both evidenced for four of the five blocks.\n\n- **Infrastructure**: a cloud-based key store with a high level of trust is planned and recorded as a block; no source read says who will make or run it, or where the wallet's server systems run, so the layer has no score.\n- **Development, security and operations**: no source read describes them beyond SPRIND's lead.\n- **Platform**: no source read names the platform of the server side.\n- **Base services** ({{fact:score.layer.base_service}}): the Bundesdruckerei issues the digital ID, which is equivalent to a physical ID card.\n- **Applications** ({{fact:score.layer.applications}}): the app d-you, developed by SPRIND on the EU Commission's open-source reference implementation and to be run by Common Code, a unit of SPRIND.\n- **Interface and access** ({{fact:score.layer.access}}): the app is to be offered in the stores of Apple and Google, both US companies; in the EU, iPhone users can also install alternative marketplaces.\n\nBoth essential blocks stand at {{fact:weakest.level}}. Lower levels sit outside the essential set: B-04 and B-05 at {{fact:seal.B-04}}.",
+     "de": "# EUDI-Wallet: Befunde\n\nDie staatliche EUDI-Wallet für Deutschland ist in Entwicklung und soll unter dem Namen d-you an den Start gehen; SPRIND leitet das Projekt im Auftrag des BMDS. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für drei der sechs Ebenen; bei vier der fünf Bausteine sind Hersteller und Betreiber belegt.\n\n- **Infrastruktur**: Ein cloudbasierter Schlüsselspeicher mit hohem Vertrauensniveau ist geplant und als Baustein erfasst; keine gelesene Quelle sagt, wer ihn herstellen oder betreiben wird oder wo die Serversysteme der Wallet laufen, daher hat die Ebene keinen Wert.\n- **Entwicklung, Sicherheit und Betrieb**: Keine gelesene Quelle beschreibt sie über die Leitung durch SPRIND hinaus.\n- **Plattform**: Keine gelesene Quelle nennt die Plattform der Serverseite.\n- **Basisdienste** ({{fact:score.layer.base_service}}): Die Bundesdruckerei stellt den digitalen Ausweis aus, der einem physischen Ausweis gleichwertig ist.\n- **Anwendungen** ({{fact:score.layer.applications}}): die App d-you, von SPRIND auf der quelloffenen Referenzimplementierung der EU-Kommission entwickelt und künftig von Common Code betrieben, einer Einheit von SPRIND.\n- **Oberfläche und Zugang** ({{fact:score.layer.access}}): Die App soll in den Stores von Apple und Google angeboten werden, beides US-Unternehmen; in der EU können iPhone-Nutzende auch alternative Marktplätze installieren.\n\nBeide unverzichtbaren Bausteine stehen auf {{fact:weakest.level}}. Niedrigere Stufen liegen außerhalb der unverzichtbaren Bausteine: B-04 und B-05 auf {{fact:seal.B-04}}."
     }
    }
   }

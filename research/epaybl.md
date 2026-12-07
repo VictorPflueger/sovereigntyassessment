@@ -87,4 +87,6 @@ Read on 2026-11-27 (German), for the starting points of version 2.1.0. ZDFheute,
 ### [Bedarfsbeschreibung zum Folgeprojekt Standardschnittstelle Bezahldienste (IT-Planungsrat)](https://www.it-planungsrat.de/fileadmin/beschluesse/2022/Beschluss2022-33_Folgeprojekt.pdf)
 Read on 2026-11-27 (German), for the starting points of version 2.1.0. Version 1.0 of 21 September 2022, section 1. It names the payment services provided centrally; starting points take the first three after ePayBL in alphabetical order, so SAP Digital Payment, the fourth, is not listed.
 
+Not cited since version 2.2.0: its starting point stood under a block whose level is provisional, which now shows its open question instead (brief SA-15).
+
 > (v.a. ePayBL, pmPayment, epay21, ePayServiceBayern und SAP Digital Payment)

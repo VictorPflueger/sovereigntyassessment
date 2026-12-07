@@ -1,6 +1,6 @@
 # BundID: research notes
 
-BundID, researched on 19 November 2026: the BundID site and its imprint, the Bundesagentur für Arbeit's guide to signing in, a service partner's reference on the ITZBund's container platform, the AusweisApp's own pages, the App Store listing and Apple's legal pages, and the bundled reference facts on federal IT and app distribution (verified at build time, not repeated here). For the independent review of version 1.0.0, on 20 November 2026: who stewards Kubernetes, the platform's technology (its main repository, the CNCF and the Linux Foundation), and the AusweisApp's sentence read again in full.
+BundID, researched on 19 November 2026: the BundID site and its imprint, the Bundesagentur für Arbeit's guide to signing in, a service partner's reference on the ITZBund's container platform, the AusweisApp's own pages, the App Store listing and Apple's legal pages, and the bundled reference facts on federal IT and app distribution (verified at build time, not repeated here). For the independent review of version 1.0.0, on 20 November 2026: who stewards Kubernetes, the platform's technology (its main repository, the CNCF and the Linux Foundation), and the AusweisApp's sentence read again in full. Version 2.2.0 added, on 7 December 2026, Apple's terms for the App Store's licence.
 
 Every quote below was read on its page with the web fetch tool on the date given, and the pre-run data/runs/bundid.js cites it, except the quotes that follow a paragraph beginning "Not cited", which says why. tools/check-runs.mjs sets each quote's verified flag from this file: a quote counts only when it is listed here, verbatim, under its URL.
 
@@ -75,13 +75,22 @@ Read on 2026-11-20 (English).
 
 > The Linux Foundation, Attn: Legal Department, 548 Market St, PMB 57274, San Francisco, California 94104-5401, USA.
 
+### [Legal - Apple Media Services - Apple](https://www.apple.com/legal/internet-services/itunes/ie/terms.html)
+Read on 2026-12-07 (English), for version 2.2.0: Apple's terms for its media services in Ireland, which include the App Store. They state the store's licence, which the action changes.
+
+> You may access our Services only using Apple’s software, and may not modify or use modified versions of such software.
+
 ### [Deutschland-Stack – Wohin geht die Reise?](https://www.it-planungsrat.de/fileadmin/it-planungsrat/der-it-planungsrat/fachkongress/fachkongress_2026/pr%C3%A4sentationen/Tag2_Deutschland-Stack_Hartenstein.pdf)
 Read on 2026-11-27 (German), for the starting points of version 2.1.0. Slides of the BMDS at the IT-Planungsrat's congress of 2026; the catalogue lists them for the ZBDS.
+
+Not cited since version 2.2.0: its starting point stood under a block whose level is provisional, which now shows its open question instead (brief SA-15).
 
 > Digitale Authentifizierung der Antragsteller:innen via EUDI-Wallet bzw. BundID
 
 ### [Open eCard: Platform independent and highly extensible Open eCard App released](https://www.openecard.org/en/news/details/platform-independent-and-highly-extensible-open-ecard-app-released/)
 Read on 2026-11-27 (English), for the starting points of version 2.1.0. A news item of the Open eCard project of 6 November 2014; its contact address is ecsec GmbH in Michelau, Germany.
+
+Not cited since version 2.2.0: its starting point stood under a block whose level is provisional, which now shows its open question instead (brief SA-15).
 
 > A first result of the project is the Open eCard App, which provides an Open Source alternative to proprietary eID clients.
 
@@ -97,3 +106,9 @@ Read on 2026-11-27 (English), for the starting points of version 2.1.0. TechCrun
 Version 2.1.0 shows starting points for research for every weak block. Where none is shown, the searches below, made with the web search tool on 2026-11-27, found no alternative made in the EU.
 
 - B-02, Kubernetes platform at the ITZBund: “Alternative zu Kubernetes Container-Orchestrierung europäisch Verwaltung souverän”; “European alternative to Kubernetes container orchestration made in EU open source”. The results name container platforms made outside the EU as alternatives to Kubernetes (Docker Swarm, Nomad, Apache Mesos, Amazon ECS), which would not raise the block's level, and list Kubernetes platforms and managed Kubernetes services of European providers, which are built on Kubernetes itself. No result names a replacement for Kubernetes made in the EU.
+
+## Searches that left a field not determined (version 2.2.0)
+
+Version 2.2.0 researched the fields that set a key figure or that an action changes, and labels as not determined only what stays so after a search. The searches below were made with the web search tool on 7 December 2026.
+
+- Where the App Store and Google Play are hosted: “Apple App Store Google Play servers hosted data centres EU hosting location app distribution infrastructure”. The results describe how apps are distributed and reviewed, but none says in which data centres or countries the stores run, so the hosting stays not determined and counts as outside the EU.

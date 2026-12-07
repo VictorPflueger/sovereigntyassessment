@@ -220,7 +220,7 @@ await group("comparable", "five function groups, this prototype apart; comparabl
 });
 
 // ---- starting points ----------------------------------------------------------------------------------------------
-await group("starting-points", "the six required cases: every weak block has a sourced starting point or a note of the searches; every list alphabetical", async () => {
+await group("starting-points", "the six required cases: every weak block whose level the evidence sets has a sourced starting point or a note of the searches, and a provisional one shows its open question instead (2.2.0); every list alphabetical", async () => {
   const { weakBlocks } = chainModule;
   for (const id of REQUIRED) {
     check.ok(win.SA_RUNS[id], `${id}: a pre-run`);
@@ -232,6 +232,12 @@ await group("starting-points", "the six required cases: every weak block has a s
       const sps = run.levers?.starting_points || [];
       for (const bid of weakBlocks(r)) {
         const mine = sps.filter((s) => s.block_id === bid);
+        const b = r.blocks.find((x) => x.id === bid);
+        if (b.partly_unknown || b.unscored) {
+          check.equal(mine.length, 0, `${id} ${bid}: a provisional block has no starting point`);
+          check.ok((run.levers?.questions || []).some((q) => q.ids.includes(bid)), `${id} ${bid}: its open question stands instead`);
+          continue;
+        }
         if (!mine.length) { check.ok(new RegExp(`\\b${bid}\\b`).test(searched), `${id} ${bid}: no starting point and no searches listed in research/${id}.md`); continue; }
         for (const s of mine) {
           check.ok(s.evidence?.length && s.evidence.every((c) => c.url && c.quote && c.verified && /^\d{4}-\d{2}-\d{2}$/.test(c.read_on || "")), `${id} ${bid}: ${s.name} has a source, a verified quote and a read date`);

@@ -9,6 +9,9 @@ Read on 2026-11-20 (German).
 
 > Auf Bundesebene hat das Informationstechnikzentrum Bund (ITZBund) eine KI-Plattform geschaffen: KIPITZ.
 > Innerhalb von KIPITZ werden ausschließlich Open-Source-Sprachmodelle genutzt
+
+Not cited since version 2.2.0: the action it supported only set a field no source names, so code now lists that as an open question with what its answer could change.
+
 > nutzt das Sprachmodell des französischen Anbieters Mistral, gehostet auf der deutschen Cloud-Infrastruktur von Stackit
 
 ### [Invisible Revolution: Federal Government Flooding Administration with AI](https://heise.de/-11127774)

@@ -171,13 +171,17 @@
      "en": "Hosting provider of openCode",
      "de": "Hosting-Anbieter von openCode"
     },
+    "short": {
+     "en": "Hosting provider",
+     "de": "Hosting-Anbieter"
+    },
     "role": {
      "en": "Hosts the platform.",
      "de": "Betreibt die Plattform als Hosting-Anbieter."
     },
     "note": {
-     "en": "The provider is not named, so who makes and runs the hosting is a gap; no data leaves for third countries.",
-     "de": "Der Anbieter wird nicht genannt; wer das Hosting herstellt und betreibt, ist daher eine Lücke. Daten gehen nicht in Drittländer."
+     "en": "The provider is not named, so who makes and runs the hosting is not determined; no data leaves for third countries.",
+     "de": "Der Anbieter wird nicht genannt; wer das Hosting herstellt und betreibt, ist daher nicht ermittelt. Daten gehen nicht in Drittländer."
     },
     "criticality": "critical",
     "tech": {
@@ -233,6 +237,10 @@
     "name": {
      "en": "Operation and development by ZenDiS",
      "de": "Betrieb und Entwicklung durch ZenDiS"
+    },
+    "short": {
+     "en": "Operation (ZenDiS)",
+     "de": "Betrieb (ZenDiS)"
     },
     "role": {
      "en": "Operates the platform and keeps developing it.",
@@ -625,6 +633,10 @@
      "en": "openCode platform services",
      "de": "Plattformdienste von openCode"
     },
+    "short": {
+     "en": "Platform services",
+     "de": "Plattformdienste"
+    },
     "role": {
      "en": "Let the administration find, share and develop open-source software together.",
      "de": "Lassen die Verwaltung quelloffene Software gemeinsam finden, teilen und weiterentwickeln."
@@ -819,16 +831,16 @@
   },
   {
    "say": {
-    "en": "Every layer has blocks. ZenDiS runs everything it names; the hosting provider is a gap, and the GitLab system comes from a US company under a licence the sources do not state.",
-    "de": "Jede Ebene hat Bausteine. ZenDiS betreibt alles, was es nennt; der Hosting-Anbieter ist eine Lücke, und das GitLab-System kommt von einem US-Unternehmen unter einer Lizenz, die die Quellen nicht nennen."
+    "en": "Every layer has blocks. ZenDiS runs everything it names; the hosting provider is not determined, and the GitLab system comes from a US company under a licence the sources do not state.",
+    "de": "Jede Ebene hat Bausteine. ZenDiS betreibt alles, was es nennt; der Hosting-Anbieter ist nicht ermittelt, und das GitLab-System kommt von einem US-Unternehmen unter einer Lizenz, die die Quellen nicht nennen."
    }
   },
   {
    "tool": "ui_request_review",
    "input": {
     "summary": {
-     "en": "Six building blocks. The overall score is {{fact:score.overall}}, indicative; evidence coverage is {{fact:coverage}}. The hosting provider is a gap because the data privacy notice does not name it, and the GitLab system is at {{fact:seal.B-03}}. Please check, correct or confirm.",
-     "de": "Sechs Bausteine. Der Gesamtwert ist {{fact:score.overall}}, indikativ; die Belegabdeckung beträgt {{fact:coverage}}. Der Hosting-Anbieter ist eine Lücke, weil der Datenschutzhinweis ihn nicht nennt, und das GitLab-System steht auf {{fact:seal.B-03}}. Bitte prüfen, korrigieren oder bestätigen Sie."
+     "en": "Six building blocks. The overall score is {{fact:score.overall}}, indicative. Evidence covers five of the six layers; maker and operator are both evidenced for five of the six blocks. The hosting provider is not determined, because the data privacy notice does not name it. The GitLab system stands at {{fact:seal.B-03}}: it comes from a US company, and its licence is not determined, so it counts as not open source. Please check, correct or confirm.",
+     "de": "Sechs Bausteine. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für fünf der sechs Ebenen; bei fünf der sechs Bausteine sind Hersteller und Betreiber belegt. Der Hosting-Anbieter ist nicht ermittelt, weil der Datenschutzhinweis ihn nicht nennt. Das GitLab-System steht auf {{fact:seal.B-03}}: Es stammt von einem US-Unternehmen, und seine Lizenz ist nicht ermittelt; sie wird gewertet wie nicht quelloffen. Bitte prüfen, korrigieren oder bestätigen Sie."
     },
     "focus": [
      "B-01",
@@ -837,59 +849,15 @@
    }
   },
   {
-   "fetch": {
-    "url": "https://bmds.bund.de/fileadmin/BMDS/Dokumente/260129_Deutschland-Stack_Standard_barrierefrei.pdf",
-    "title": "Deutschland-Stack, Sachstand",
-    "pdf": true
-   }
-  },
-  {
-   "tool": "eng_whatif",
-   "input": {
-    "lever_id": "L1",
-    "changes": [
-     {
-      "block_id": "B-03",
-      "licence": "open_source"
-     }
-    ]
+   "say": {
+    "en": "I propose no action: the code platform comes from a US company, and whether it runs under an open-source licence no source says; that answer decides its level, and no source names the hosting provider. The open questions say what each answer could change.",
+    "de": "Ich schlage keine Maßnahme vor: Die Code-Plattform stammt von einem US-Unternehmen, und ob sie unter einer Open-Source-Lizenz läuft, sagt keine Quelle; diese Antwort entscheidet ihre Stufe, und den Hosting-Anbieter nennt keine Quelle. Die offenen Fragen sagen, was jede Antwort ändern könnte."
    }
   },
   {
    "tool": "ui_propose_levers",
    "input": {
-    "levers": [
-     {
-      "lever_id": "L1",
-      "title": {
-       "en": "Run the code platform under an open-source licence and say so",
-       "de": "Die Code-Plattform unter einer quelloffenen Lizenz betreiben und das ausweisen"
-      },
-      "rationale": {
-       "en": "The sources do not say which edition and licence of its code platform openCode runs. The Deutschland-Stack asks that solutions be bought mainly on the European market or developed as open source. If the code platform ran under an open-source licence, the overall score would be {{fact:whatif.L1.overall}}.",
-       "de": "Die Quellen sagen nicht, welche Edition und Lizenz seiner Code-Plattform openCode einsetzt. Der Deutschland-Stack sieht vor, Lösungen vorrangig am europäischen Markt einzukaufen oder als Open Source zu entwickeln. Liefe die Code-Plattform unter einer quelloffenen Lizenz, läge der Gesamtwert bei {{fact:whatif.L1.overall}}."
-      },
-      "changes": [
-       {
-        "block_id": "B-03",
-        "licence": "open_source"
-       }
-      ],
-      "evidence": [
-       {
-        "url": "https://bmds.bund.de/fileadmin/BMDS/Dokumente/260129_Deutschland-Stack_Standard_barrierefrei.pdf",
-        "title": "Deutschland-Stack, Sachstand",
-        "quote": "Lösungen werden primär am europäischen Markt eingekauft oder als Open Source entwickelt.",
-        "lang": "de",
-        "supports": [
-         "alternative"
-        ],
-        "verified": true,
-        "read_on": "2026-11-20"
-       }
-      ]
-     }
-    ]
+    "levers": []
    }
   },
   {
@@ -898,8 +866,8 @@
   {
    "report": {
     "findings": {
-     "en": "# openCode: findings\n\nopenCode is the joint platform of the public administration for open-source software, operated and developed by ZenDiS in Bochum. Its overall score is {{fact:score.overall}}, indicative, with evidence coverage of {{fact:coverage}}.\n\n- **Infrastructure**: a hosting provider bound by a data processing agreement, with no transfers to third countries; the provider is not named, so the block is a gap.\n- **Development, security and operations** ({{fact:score.layer.devsecops}}): ZenDiS operates the platform and keeps developing it.\n- **Platform** ({{fact:score.layer.platform}}): the GitLab system of GitLab Inc. of San Francisco, California; the sources read do not say which edition and licence openCode runs.\n- **Base services** ({{fact:score.layer.base_service}}): sign-in with Keycloak, an open-source project of the Cloud Native Computing Foundation within the Linux Foundation.\n- **Applications** ({{fact:score.layer.applications}}): openCode's own services, from ZenDiS.\n- **Interface and access** ({{fact:score.layer.access}}): the website opencode.de.\n\nThe weakest critical link is {{fact:weakest.block}} at {{fact:weakest.level}}.",
-     "de": "# openCode: Befunde\n\nopenCode ist die gemeinsame Plattform der öffentlichen Verwaltung für quelloffene Software, betrieben und entwickelt von ZenDiS in Bochum. Der Gesamtwert ist {{fact:score.overall}}, indikativ, bei einer Belegabdeckung von {{fact:coverage}}.\n\n- **Infrastruktur**: ein Hosting-Anbieter, der an einen Auftragsverarbeitungsvertrag gebunden ist, ohne Übermittlung in Drittländer; der Anbieter wird nicht genannt, daher ist der Baustein eine Lücke.\n- **Entwicklung, Sicherheit und Betrieb** ({{fact:score.layer.devsecops}}): ZenDiS betreibt die Plattform und entwickelt sie weiter.\n- **Plattform** ({{fact:score.layer.platform}}): das GitLab-System der GitLab Inc. aus San Francisco, Kalifornien; die gelesenen Quellen sagen nicht, welche Edition und Lizenz openCode einsetzt.\n- **Basisdienste** ({{fact:score.layer.base_service}}): die Anmeldung mit Keycloak, einem quelloffenen Projekt der Cloud Native Computing Foundation in der Linux Foundation.\n- **Anwendungen** ({{fact:score.layer.applications}}): die eigenen Dienste von openCode, von ZenDiS.\n- **Oberfläche und Zugang** ({{fact:score.layer.access}}): die Website opencode.de.\n\nDas schwächste kritische Glied ist {{fact:weakest.block}} auf {{fact:weakest.level}}."
+     "en": "# openCode: findings\n\nopenCode is the joint platform of the public administration for open-source software, operated and developed by ZenDiS in Bochum. Its overall score is {{fact:score.overall}}, indicative. Evidence covers five of the six layers; maker and operator are both evidenced for five of the six blocks.\n\n- **Infrastructure**: a hosting provider bound by a data processing agreement, with no transfers to third countries; the provider is not named, so neither the block's maker nor its operator is determined.\n- **Development, security and operations** ({{fact:score.layer.devsecops}}): ZenDiS operates the platform and keeps developing it.\n- **Platform** ({{fact:score.layer.platform}}): the GitLab system of GitLab Inc. of San Francisco, California; the sources read do not say which edition and licence openCode runs.\n- **Base services** ({{fact:score.layer.base_service}}): sign-in with Keycloak, an open-source project of the Cloud Native Computing Foundation within the Linux Foundation.\n- **Applications** ({{fact:score.layer.applications}}): openCode's own services, from ZenDiS.\n- **Interface and access** ({{fact:score.layer.access}}): the website opencode.de.\n\nThe weakest essential block is {{fact:weakest.block}} at {{fact:weakest.level}}. B-01 has no level: no source names its maker or operator.",
+     "de": "# openCode: Befunde\n\nopenCode ist die gemeinsame Plattform der öffentlichen Verwaltung für quelloffene Software, betrieben und entwickelt von ZenDiS in Bochum. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für fünf der sechs Ebenen; bei fünf der sechs Bausteine sind Hersteller und Betreiber belegt.\n\n- **Infrastruktur**: ein Hosting-Anbieter, der an einen Auftragsverarbeitungsvertrag gebunden ist, ohne Übermittlung in Drittländer; der Anbieter wird nicht genannt, daher sind Hersteller und Betreiber des Bausteins nicht ermittelt.\n- **Entwicklung, Sicherheit und Betrieb** ({{fact:score.layer.devsecops}}): ZenDiS betreibt die Plattform und entwickelt sie weiter.\n- **Plattform** ({{fact:score.layer.platform}}): das GitLab-System der GitLab Inc. aus San Francisco, Kalifornien; die gelesenen Quellen sagen nicht, welche Edition und Lizenz openCode einsetzt.\n- **Basisdienste** ({{fact:score.layer.base_service}}): die Anmeldung mit Keycloak, einem quelloffenen Projekt der Cloud Native Computing Foundation in der Linux Foundation.\n- **Anwendungen** ({{fact:score.layer.applications}}): die eigenen Dienste von openCode, von ZenDiS.\n- **Oberfläche und Zugang** ({{fact:score.layer.access}}): die Website opencode.de.\n\nDer schwächste unverzichtbare Baustein ist {{fact:weakest.block}} auf {{fact:weakest.level}}. B-01 hat keine Stufe: Keine Quelle nennt seinen Hersteller oder Betreiber."
     }
    }
   }

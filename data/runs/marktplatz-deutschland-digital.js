@@ -272,6 +272,10 @@
      "en": "Development by the FITKO and govdigital",
      "de": "Entwicklung durch die FITKO und govdigital"
     },
+    "short": {
+     "en": "Development (FITKO, govdigital)",
+     "de": "Entwicklung (FITKO, govdigital)"
+    },
     "role": {
      "en": "Develop the German Administration Cloud and, in the same way, the marketplace, under the IT-Planungsrat.",
      "de": "Entwickeln die Deutsche Verwaltungscloud und ebenso den Marktplatz, unter Leitung des IT-Planungsrats."
@@ -386,6 +390,10 @@
      "en": "Cloud Service Portal, a configured Shopware",
      "de": "Cloud-Service-Portal, eine konfigurierte Shopware"
     },
+    "short": {
+     "en": "Cloud Service Portal",
+     "de": "Cloud-Service-Portal"
+    },
     "role": {
      "en": "The shop software the marketplace is built on.",
      "de": "Die Shop-Software, auf der der Marktplatz aufbaut."
@@ -493,6 +501,10 @@
      "en": "Marktplatz Deutschland Digital",
      "de": "Marktplatz Deutschland Digital"
     },
+    "short": {
+     "en": "Marketplace",
+     "de": "Marktplatz"
+    },
     "role": {
      "en": "Brings the federal marketplaces together; providers offer their products to public organisations there.",
      "de": "Führt die föderalen Marktplätze zusammen; Anbieter bieten dort öffentlichen Organisationen ihre Produkte an."
@@ -596,8 +608,8 @@
    "tool": "ui_request_review",
    "input": {
     "summary": {
-     "en": "Three building blocks; infrastructure, base services and access have no evidence. The overall score is {{fact:score.overall}}, indicative; evidence coverage is {{fact:coverage}}. The open question is the hosting, which no source read names. Please check, correct or confirm.",
-     "de": "Drei Bausteine; für Infrastruktur, Basisdienste und Zugang fehlen Belege. Der Gesamtwert ist {{fact:score.overall}}, indikativ; die Belegabdeckung beträgt {{fact:coverage}}. Offen ist das Hosting, das keine gelesene Quelle nennt. Bitte prüfen, korrigieren oder bestätigen Sie."
+     "en": "Three building blocks; infrastructure, base services and access have no evidence. The overall score is {{fact:score.overall}}, indicative. Evidence covers three of the six layers; maker and operator are both evidenced for all three blocks. The open question is the hosting, which no source read names. Please check, correct or confirm.",
+     "de": "Drei Bausteine; für Infrastruktur, Basisdienste und Zugang fehlen Belege. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für drei der sechs Ebenen; bei allen drei Bausteinen sind Hersteller und Betreiber belegt. Offen ist das Hosting, das keine gelesene Quelle nennt. Bitte prüfen, korrigieren oder bestätigen Sie."
     },
     "focus": [
      "B-02"
@@ -605,59 +617,15 @@
    }
   },
   {
-   "fetch": {
-    "url": "https://bmds.bund.de/fileadmin/BMDS/Dokumente/260129_Deutschland-Stack_Standard_barrierefrei.pdf",
-    "title": "Deutschland-Stack, Sachstand",
-    "pdf": true
-   }
-  },
-  {
-   "tool": "eng_whatif",
-   "input": {
-    "lever_id": "L1",
-    "changes": [
-     {
-      "block_id": "B-03",
-      "licence": "open_source"
-     }
-    ]
+   "say": {
+    "en": "I propose no action: every block the sources name is made and run in Germany. What this assessment lacks are sources, above all on the hosting; the open questions say what each answer could change.",
+    "de": "Ich schlage keine Maßnahme vor: Jeder Baustein, den die Quellen nennen, wird in Deutschland hergestellt und betrieben. Was dieser Bewertung fehlt, sind Quellen, vor allem zum Hosting; die offenen Fragen sagen, was jede Antwort ändern könnte."
    }
   },
   {
    "tool": "ui_propose_levers",
    "input": {
-    "levers": [
-     {
-      "lever_id": "L1",
-      "title": {
-       "en": "Publish the marketplace's own code as open source",
-       "de": "Den eigenen Code des Marktplatzes als Open Source veröffentlichen"
-      },
-      "rationale": {
-       "en": "The Deutschland-Stack asks that solutions be bought mainly on the European market or developed as open source. The blocks the sources name are already made and run in Germany, so the overall score would stay at {{fact:whatif.L1.overall}}: what this assessment lacks are sources on the hosting, not another supplier.",
-       "de": "Der Deutschland-Stack sieht vor, Lösungen vorrangig am europäischen Markt einzukaufen oder als Open Source zu entwickeln. Die Bausteine, die die Quellen nennen, werden bereits in Deutschland hergestellt und betrieben; der Gesamtwert bliebe daher bei {{fact:whatif.L1.overall}}. Was dieser Bewertung fehlt, sind Quellen zum Hosting, kein anderer Anbieter."
-      },
-      "changes": [
-       {
-        "block_id": "B-03",
-        "licence": "open_source"
-       }
-      ],
-      "evidence": [
-       {
-        "url": "https://bmds.bund.de/fileadmin/BMDS/Dokumente/260129_Deutschland-Stack_Standard_barrierefrei.pdf",
-        "title": "Deutschland-Stack, Sachstand",
-        "quote": "Lösungen werden primär am europäischen Markt eingekauft oder als Open Source entwickelt.",
-        "lang": "de",
-        "supports": [
-         "alternative"
-        ],
-        "verified": true,
-        "read_on": "2026-11-20"
-       }
-      ]
-     }
-    ]
+    "levers": []
    }
   },
   {
@@ -666,8 +634,8 @@
   {
    "report": {
     "findings": {
-     "en": "# Marktplatz Deutschland Digital: findings\n\nThe Marktplatz Deutschland Digital brings the federal marketplaces together for public organisations and is in production. Its overall score is {{fact:score.overall}}, indicative, with evidence coverage of {{fact:coverage}}.\n\n- **Infrastructure**: no source read says where the marketplace is hosted, or by whom.\n- **Development, security and operations** ({{fact:score.layer.devsecops}}): the FITKO and the cooperative govdigital develop it under the IT-Planungsrat.\n- **Platform** ({{fact:score.layer.platform}}): the former Cloud Service Portal of the German Administration Cloud, a configured Shopware, whose maker is based in Schöppingen; the cooperative govdigital runs the marketplace, which the FITKO steers for the IT-Planungsrat.\n- **Base services**: no source read names any.\n- **Applications** ({{fact:score.layer.applications}}): the marketplace itself.\n- **Interface and access**: no source read describes them apart from the portal.\n\nThe weakest critical link is {{fact:weakest.block}} at {{fact:weakest.level}}. The high score rests on few blocks: the gaps are in the sources, above all on the hosting.",
-     "de": "# Marktplatz Deutschland Digital: Befunde\n\nDer Marktplatz Deutschland Digital führt die föderalen Marktplätze für öffentliche Organisationen zusammen und ist im Produktivbetrieb. Der Gesamtwert ist {{fact:score.overall}}, indikativ, bei einer Belegabdeckung von {{fact:coverage}}.\n\n- **Infrastruktur**: Keine gelesene Quelle sagt, wo der Marktplatz gehostet wird und von wem.\n- **Entwicklung, Sicherheit und Betrieb** ({{fact:score.layer.devsecops}}): Die FITKO und die Genossenschaft govdigital entwickeln ihn unter Leitung des IT-Planungsrats.\n- **Plattform** ({{fact:score.layer.platform}}): das bisherige Cloud-Service-Portal der Deutschen Verwaltungscloud, eine konfigurierte Shopware, deren Hersteller in Schöppingen sitzt; die Genossenschaft govdigital betreibt den Marktplatz, den die FITKO für den IT-Planungsrat steuert.\n- **Basisdienste**: Keine gelesene Quelle nennt welche.\n- **Anwendungen** ({{fact:score.layer.applications}}): der Marktplatz selbst.\n- **Oberfläche und Zugang**: Keine gelesene Quelle beschreibt sie neben dem Portal.\n\nDas schwächste kritische Glied ist {{fact:weakest.block}} auf {{fact:weakest.level}}. Der hohe Wert beruht auf wenigen Bausteinen: Die Lücken liegen in den Quellen, vor allem beim Hosting."
+     "en": "# Marktplatz Deutschland Digital: findings\n\nThe Marktplatz Deutschland Digital brings the federal marketplaces together for public organisations and is in production. Its overall score is {{fact:score.overall}}, indicative. Evidence covers three of the six layers; maker and operator are both evidenced for all three blocks.\n\n- **Infrastructure**: no source read says where the marketplace is hosted, or by whom.\n- **Development, security and operations** ({{fact:score.layer.devsecops}}): the FITKO and the cooperative govdigital develop it under the IT-Planungsrat.\n- **Platform** ({{fact:score.layer.platform}}): the former Cloud Service Portal of the German Administration Cloud, a configured Shopware, whose maker is based in Schöppingen; the cooperative govdigital runs the marketplace, which the FITKO steers for the IT-Planungsrat.\n- **Base services**: no source read names any.\n- **Applications** ({{fact:score.layer.applications}}): the marketplace itself.\n- **Interface and access**: no source read describes them apart from the portal.\n\nBoth essential blocks stand at {{fact:weakest.level}}. The high score rests on few blocks: what is not determined is missing from the sources, above all the hosting.",
+     "de": "# Marktplatz Deutschland Digital: Befunde\n\nDer Marktplatz Deutschland Digital führt die föderalen Marktplätze für öffentliche Organisationen zusammen und ist im Produktivbetrieb. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für drei der sechs Ebenen; bei allen drei Bausteinen sind Hersteller und Betreiber belegt.\n\n- **Infrastruktur**: Keine gelesene Quelle sagt, wo der Marktplatz gehostet wird und von wem.\n- **Entwicklung, Sicherheit und Betrieb** ({{fact:score.layer.devsecops}}): Die FITKO und die Genossenschaft govdigital entwickeln ihn unter Leitung des IT-Planungsrats.\n- **Plattform** ({{fact:score.layer.platform}}): das bisherige Cloud-Service-Portal der Deutschen Verwaltungscloud, eine konfigurierte Shopware, deren Hersteller in Schöppingen sitzt; die Genossenschaft govdigital betreibt den Marktplatz, den die FITKO für den IT-Planungsrat steuert.\n- **Basisdienste**: Keine gelesene Quelle nennt welche.\n- **Anwendungen** ({{fact:score.layer.applications}}): der Marktplatz selbst.\n- **Oberfläche und Zugang**: Keine gelesene Quelle beschreibt sie neben dem Portal.\n\nBeide unverzichtbaren Bausteine stehen auf {{fact:weakest.level}}. Der hohe Wert beruht auf wenigen Bausteinen: Was nicht ermittelt ist, fehlt in den Quellen, vor allem das Hosting."
     }
    }
   }

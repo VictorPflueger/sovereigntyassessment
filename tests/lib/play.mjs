@@ -44,5 +44,6 @@ export async function playCase(def, lang, { choice = "keep", memo = "approved" }
   }
 }
 
-/** Whether a pre-run proposes levers (and so has a memo after the person's choice). */
-export const hasLevers = (def) => def.steps.some((st) => st.tool === "ui_propose_levers" || st.levers);
+/** Whether a pre-run proposes at least one action (lever), so the first one can be chosen. Since 2.2.0 a
+ * pre-run may propose none and offer only its open questions. */
+export const hasLevers = (def) => def.steps.some((st) => (st.tool === "ui_propose_levers" && st.input?.levers?.length) || st.levers);

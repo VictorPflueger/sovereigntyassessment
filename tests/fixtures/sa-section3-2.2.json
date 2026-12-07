@@ -1,6 +1,7 @@
 {
   "about": "Version 2.2.0's figures for the cases its revision names, measured on main at 63d8638 with the engine and the replay harness (7 December 2026). tests/figures.mjs checks js/chain.js against them and against an independent computation. A figure that changes because a pre-run gained a source changes here on purpose, with its reason in TECH_NOTES.md section 26.",
   "measured_at": "63d8638",
+  "updated": "7 December 2026, on purpose (brief SA-16): FIT-Connect records the administration directory (DVDV) and the Verwaltungs-PKI's certificates in base services. Its overall is 455/6 (75.8), not 76; the action's arithmetic runs over six layers, 455/6 to 505/6 (75.8 to 84.2), not 76 to 86; the certificates stand below the essential set beside the authentication server; and the base services are no longer a layer without evidence, so the PKI's maker is the open question there (75.8 to at most 80, minor). The authentication server's maker stays minor (75.8 to at most 475/6, 79.2). Online-Ausweis records its revocation service and d-you its planned key store; their entries below still hold.",
   "capped_weakest": {
     "bundesportal": "maker", "deutschland-app": "operator", "dvc": "maker", "epaybl": "maker",
     "kipitz": "maker", "muk": "maker", "noots": "maker", "online-ausweis": "operator"
@@ -11,7 +12,8 @@
     "level": 4, "essential": 5, "covered": 5,
     "lower": [
       { "block": "Verteilung des Java-SDK über Maven Central", "level": 0, "criticality": "important", "provisional": false },
-      { "block": "Authentifizierungsserver und Self-Service-Portal", "level": 2, "criticality": "important", "provisional": true, "missing": "maker" }
+      { "block": "Authentifizierungsserver und Self-Service-Portal", "level": 2, "criticality": "important", "provisional": true, "missing": "maker" },
+      { "block": "Zertifikate der Verwaltungs-PKI", "level": 2, "criticality": "important", "provisional": true, "missing": "maker" }
     ]
   },
   "exclusive_base": {
@@ -34,7 +36,7 @@
     "fit-connect": {
       "block": "Verteilung des Java-SDK über Maven Central", "block_levels": [0, 2], "side": "operator",
       "layer": "access", "layer_scores": [0, 50],
-      "overall": [76, 86], "overall_layers_before": [100, 100, 80, 100, 0], "overall_layers_after": [100, 100, 80, 100, 50]
+      "overall": [75.83333333333333, 84.16666666666667], "overall_layers_before": [100, 100, 80, 75, 100, 0], "overall_layers_after": [100, 100, 80, 75, 100, 50]
     }
   },
   "levers_unknown_only": ["bundesportal", "dvc", "kipitz", "marktplatz-deutschland-digital", "muk", "noots", "opencode"],
@@ -42,8 +44,8 @@
   "open_questions": {
     "muk": { "measures": 0, "questions": [{ "kind": "maker", "block": "Software-Plattform unter ELSTER", "priority": "medium", "overall": [91.66666666666667, 91.66666666666667, 100], "weakest": [2, 2, 4], "can_lower": false }] },
     "fit-connect": [
-      { "kind": "maker", "block": "Authentifizierungsserver und Self-Service-Portal", "priority": "minor", "overall": [76, 76, 80], "weakest": [4, 4, 4] },
-      { "kind": "layers", "layers": ["base_service"], "priority": "high", "overall": [76, 63.333333333333336, 80] }
+      { "kind": "maker", "block": "Authentifizierungsserver und Self-Service-Portal", "priority": "minor", "overall": [75.83333333333333, 75.83333333333333, 79.16666666666667], "weakest": [4, 4, 4] },
+      { "kind": "maker", "block": "Zertifikate der Verwaltungs-PKI", "priority": "minor", "overall": [75.83333333333333, 75.83333333333333, 80], "weakest": [4, 4, 4] }
     ],
     "online-ausweis": [
       { "kind": "block", "block": "eID-Server der Dienste", "priority": "high", "weakest_low": 0, "exclusive_rises": true },
