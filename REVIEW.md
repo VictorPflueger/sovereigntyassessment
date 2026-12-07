@@ -136,14 +136,14 @@ Every reader gave high confidence for every answer.
 The count is the rows that matched with high confidence, read against the final table.
 
 - **After rounds 1 and 2.** The tiles, Score and Your review said in plain words what readers had missed: the exclusive share stands on one line with its checked base, Score gives every block's criticality in words, and a set of essential blocks all at level 4 carries one mark. Short forms and unfamiliar names are written out where they first appear on a step, quotes in the other language get their translation, and the comparable services say what each is. So that BundID keeps every step in view at 1280 × 720, Research says who makes and runs each block and leaves criticality to Score, and a name keeps its few words on Research and not again on Score; the steps that still scroll further are listed with their measured scroll.
-- **After rounds 3 (73 of 90), 4 (74), 5 (81) and 6 (83).** A provisional level keeps its number and the word, not a sign; the level key reads down its columns with the provisional line under them; the tile says what lies below its level; exclusive non-EU control says when none of the checked blocks counts; every sum ends in its result, rounded where it must be; the open questions say what their priority means; the comparable services say which service scores higher on each figure; the glossary explains OAuth, GV. NRW., Java, AltStore PAL and the package registry; English page titles of German pages are translated.
+- **After rounds 3 (73 of 90), 4 (74), 5 (81) and 6 (83).** A provisional level shows its number and the word "provisional", where "≤2" had read as "could be lower"; the level key reads down its columns with the provisional line under them; the tile says what lies below its level; exclusive non-EU control says when none of the checked blocks counts; every sum ends in its result, rounded where it must be; the open questions say what their priority means; the comparable services say which service scores higher on each figure; the glossary explains OAuth, GV. NRW., Java, AltStore PAL and the package registry; English page titles of German pages are translated.
 - **After round 6, the brief's fallback for the tile.** In rounds 1 to 6 every set of readers stopped at the tile's two meanings of "weakest", FIT-Connect's "all at level 4" above a block at 0 among them. From round 7 the tile leads with the weakest block of all and its criticality, its second line holds the essential blocks' lowest level, "lowest essential block", and its third what else lies lower (V1's alternative).
 - **After rounds 7 (85) to 11 (89).** The tile's lines say each level in words: a small hexagon read as a count. Its base reads "all 5 checked": "checked: 5 of 5" read as "5 of 5 under non-EU control". "Capped at level 2 until known" replaced "at most level 2", which read as a ceiling on the true level. The weakest block's tile names its criticality in Score's word, "important", where "not essential" beside it read as a second class. Every score that rests on fewer than six layers shows where the layers left out could put it, in All services, Compare and the comparable services; Compare says which service scores higher; a question card on the weakest block says that the answer moves it; the arithmetic says what its weights stand for.
 - **After round 11 (89).** The comparable services fit their columns: the ranges had squeezed the block column under the Compare buttons. The comparable services and All services say which layers do not apply ("on 4 of 6 layers; 1 does not apply"); the weakest block's tile names an unknown hosting or licence that sets its level, as it names a missing maker or operator; a question card follows its ranges with the reason alone; the agent proposes "no action yet" where a source is missing.
 - **After round 12 (84).** One change of round 12 had taken the few words off names in the comparable services to save height; four readers then could not explain Kubernetes, AusweisApp, technology stack or DeutschlandPortal there, and the words came back. The humanizer's edits came in the same round: "Main finding" for "Key finding", a colon for a dash in the legend, and three sentences of the agent's words without their staging.
 - **After round 13 (87).** A layer a service doesn't have says so in those words ("1 layer this service doesn't have"), where "1 does not apply" read as a riddle; GSB says what it is beside its long form; after an approval the weakest block's tile keeps the block's name and is outlined only where it says what the action would do; a detail that would change no figure is called not determined.
 - **After round 14 (87).** A case's name keeps its own words without a gloss ("BundID, the federal user account"); BundID's agent asks the person to check the block on screen and leaves the provisional online ID to its open question at Recommend.
-- **Round 15 (88, then 90).** The table's answers. Two rows named "FIT" in FIT-Connect, which the screens never spell out: no public source does (searched on 7 December 2026), so the screens can't either. The owner accepted that word as the one left unexplained, and question 14's expected answer for FIT-Connect says so.
+- **Round 15 (88, then 90).** The table holds this round's answers. Two rows named "FIT" in FIT-Connect, which the screens never spell out: no public source does (searched on 7 December 2026), so the screens can't either. The owner accepted that word as the one left unexplained, and question 14's expected answer for FIT-Connect says so.
 
 ### What still makes a reader stop, and why it stays
 
@@ -154,7 +154,7 @@ Each reader listed everything that made them stop. These are the points from the
 - **Dates.** Sources read on different days, the memo dated with its recorded run, the decision log with today. Each quote carries the day it was read; the memo is the recorded run's draft; the log records this session, at the replay's full speed, so its entries fall within seconds.
 - **Step 4 drawn darker before it is reached.** The stepper marks the step where the person acts.
 - **"Made by Sonatype" and "Made by Apple" on distribution blocks; Apple's Irish company counted as outside the EU.** The block is the distribution channel, as its name says, and its maker is the channel's; a company of a group from outside the EU counts as outside (method 1.0).
-- **A block's criticality as the agent recorded it:** a data centre essential while its server is important, the account's operation or the app stores important. The recorded run's classification, pinned.
+- **A block's criticality as the agent recorded it:** a data centre essential while its server is important, the account's operation or the app stores important. That is the recorded run's classification, and its file is pinned.
 - **The agent's words on the memo screens repeat its words at Recommend.** The recorded run has no words for the memo.
 - **Developers named while their layer counts as empty.** Development and operations means the tools to build, test and release a service; a party that develops the service is its application block's maker, and the layer's reason says so.
 - **BundID at level 4 inside the Serviceportal.NRW, 77 as its own service.** The portal's block is the sign-in with BundID; BundID's own assessment counts more blocks, among them the AusweisApp's distribution through the App Store.
@@ -164,7 +164,7 @@ Each reader listed everything that made them stop. These are the points from the
 - **Starting points beside an action.** Reposilite, GSB or AltStore PAL stand beside an action that assumes the same software run in the EU; they are for research, "not in the action's figures" (D2's label).
 - **A name's few words inside brackets break the name** ("Dataport (a public IT provider) AöR"). SA-17 writes a short form out at its first use, where it stands.
 - **The agent's words cut off at the foot of their box; a make-up over the right panel.** The box scrolls; a make-up closes with Esc or a click outside it.
-- **Several names for one party or service** (SPRIND, "d-you" and "ID wallet d-you"). The sources' names and the catalogue's.
+- **Several names for one party or service** (SPRIND, "d-you" and "ID wallet d-you"). They are the names the sources and the catalogue use.
 - **Two scales side by side,** levels 0 to 4 and points to 100: the arithmetic and the key say "Level 4 is 100 points".
 
 ### The review's points readers still notice
@@ -184,7 +184,7 @@ The brief allows none of the review's points in the list above. Readers who answ
 
 ## Partner review
 
-As Vici's prototype brief describes it (Build a prototype, The partner review), on the screens of this release.
+The review follows Vici's prototype brief (Build a prototype, The partner review), on this release's screens.
 
 **Partner review:** Sovereignty Assessment 2.2.0
 
@@ -228,7 +228,7 @@ No key figure moves: the figures stand from the first second, and an action adds
 
 ## Design review
 
-A design review of the changed screens by the standard of ruthless simplicity and end-to-end excellence, from 66 screenshots: FIT-Connect, BundID, the Serviceportal.NRW, All services, Compare and the guide, in English.
+The design review judged the changed screens by the standard of ruthless simplicity and end-to-end excellence, from 66 screenshots in English: FIT-Connect, BundID, the Serviceportal.NRW, All services, Compare and the guide.
 
 **Verdict:** not ready (6/10 on the review's scale). The owner accepted its open items on 7 December 2026: they rest on the brief's decisions and method 1.0, which this release keeps.
 
@@ -250,7 +250,7 @@ A design review of the changed screens by the standard of ruthless simplicity an
 | 6 | Take glosses out of titles and cells | In part: the case's name keeps its own words without a gloss ("BundID, the federal user account"); SA-17 writes out every short form at its first use on each step |
 | 7 | The approved memo with the evidence base, the range and the top open question, and a copy action | Stays: the memo is the agent's recorded draft, and nothing leaves the page |
 | 8 | Hide Start agent in a replay, or label it with the live cost | Stays: Start agent offers the simulation and a live run, the AI notice beside it (2.1.0) |
-| 9–13 | Cut the cost tile, the exclusive tile, the panels' relation sentence, the guide's script, the repeated "one of the 5 essential blocks" | Stay: the four figures, the panels' relation (SA-18) and the script (SA-20) are the brief's; the even mark was the cold read's answer to "weakest" beside level 4 |
+| 9 to 13 | Cut the cost tile, the exclusive tile, the panels' relation sentence, the guide's script, the repeated "one of the 5 essential blocks" | Stay: the four figures, the panels' relation (SA-18) and the script (SA-20) are the brief's; the even mark was the cold read's answer to "weakest" beside level 4 |
 | 14 | One name per block | Stays: short names on the tiles, full names on Score (V10) |
 | 15 | After an approval the weakest block's tile dropped the block's name | Fixed |
 | 16 | Precision drifts | Stays: a sum ends in its exact result and the rounded figure (cold read) |
@@ -260,7 +260,7 @@ A design review of the changed screens by the standard of ruthless simplicity an
 
 ## Usability audit
 
-Nielsen's ten heuristics over 62 screenshots of FIT-Connect, BundID, Mein Unternehmenskonto and the d-you wallet in English. Severity: 0 none, 1 cosmetic, 2 minor, 3 major, 4 catastrophic.
+The audit applied Nielsen's ten heuristics to 62 screenshots in English of FIT-Connect, BundID, Mein Unternehmenskonto and the d-you wallet. Severity: 0 none, 1 cosmetic, 2 minor, 3 major, 4 catastrophic.
 
 | Finding | Heuristic | Severity | State |
 |---|---|---|---|
@@ -284,7 +284,7 @@ One finding of severity 3 stays open in part; the owner accepted it on 7 Decembe
 
 ## Critique of every changed screen
 
-A critique of the header with its four tiles, Understand, Research, Score with its key, Your review, Recommend with its actions, open questions and comparable services, the arithmetic, the memo, All services, Compare and the guide, from 65 screenshots in English.
+The critique covered the header with its four tiles, Understand, Research, Score with its key, Your review, Recommend with its actions, open questions and comparable services, the arithmetic, the memo, All services, Compare and the guide, from 65 screenshots in English.
 
 **Design health score:** 27 of 40 (acceptable; good starts at 28). Visibility of system status 3, match with the real world 3, user control 2, consistency 3, error prevention 3, recognition 3, flexibility 2, minimalist design 2, error recovery 3, help 3.
 

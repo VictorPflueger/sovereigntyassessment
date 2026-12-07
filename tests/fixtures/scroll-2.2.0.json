@@ -36,7 +36,7 @@
   "why": "V9: the level key with its provisional line sits under the layers; SA-17: short forms written out"
  },
  "fit-connect|research|de": {
-  "px": 331,
+  "px": 349,
   "why": "SA-16: the DVDV and the PKI stand as blocks, nine in all; SA-17: short forms written out; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "fit-connect|score|de": {
@@ -88,7 +88,7 @@
   "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
  },
  "serviceportal-nrw|research|de": {
-  "px": 169,
+  "px": 171,
   "why": "SA-16, SA-17: every recognised block stays on screen and short forms are written out at their first use; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "serviceportal-nrw|review|de": {
@@ -240,7 +240,7 @@
   "why": "SA-16, SA-17: blocks recorded on their evidence, and short forms and unfamiliar names written out in the table (cold read)"
  },
  "eudi-wallet|research|de": {
-  "px": 22,
+  "px": 40,
   "why": "SA-16, SA-17: blocks recorded on their evidence, and short forms and unfamiliar names written out in the table (cold read)"
  },
  "muk|recommend|de": {
@@ -248,7 +248,7 @@
   "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; SA-17, SA-20: the comparable services say what each is, below the decision (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
  },
  "noots|research|de": {
-  "px": 99,
+  "px": 133,
   "why": "SA-16, SA-17: blocks recorded on their evidence, and short forms and unfamiliar names written out in the table (cold read)"
  },
  "noots|recommend|de": {
