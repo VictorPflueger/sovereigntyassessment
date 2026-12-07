@@ -765,12 +765,11 @@
    "tool": "ui_request_review",
    "input": {
     "summary": {
-     "en": "Six building blocks in five layers; no platform evidence. The overall score is {{fact:score.overall}}, indicative. Evidence covers five of the six layers; maker and operator are both evidenced for five of the six blocks. The lowest level is the AusweisApp's distribution on iPhones, {{fact:seal.B-06}}. The online ID stands at {{fact:seal.B-03}}, provisional: no source names who runs it. Please check them and confirm.",
-     "de": "Sechs Bausteine in fünf Ebenen; keine Belege zur Plattform. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für fünf der sechs Ebenen; bei fünf der sechs Bausteine sind Hersteller und Betreiber belegt. Die niedrigste Stufe hat die Verteilung der AusweisApp auf iPhones, {{fact:seal.B-06}}. Der Online-Ausweis steht vorläufig auf {{fact:seal.B-03}}: Keine Quelle nennt, wer ihn betreibt. Bitte prüfen und bestätigen Sie."
+     "en": "Six building blocks in five layers; no platform evidence. The overall score is {{fact:score.overall}}, indicative. Evidence covers five of the six layers; maker and operator are both evidenced for five of the six blocks. The lowest level is the AusweisApp's distribution on iPhones, {{fact:seal.B-06}}. The online ID stands at {{fact:seal.B-03}}, provisional: no source names who runs it, and Recommend lists that as an open question. Please check the distribution's findings and confirm.",
+     "de": "Sechs Bausteine in fünf Ebenen; keine Belege zur Plattform. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für fünf der sechs Ebenen; bei fünf der sechs Bausteine sind Hersteller und Betreiber belegt. Die niedrigste Stufe hat die Verteilung der AusweisApp auf iPhones, {{fact:seal.B-06}}. Der Online-Ausweis steht vorläufig auf {{fact:seal.B-03}}: Keine Quelle nennt, wer ihn betreibt; Empfehlen führt das als offene Frage. Bitte prüfen Sie die Befunde zur Verteilung und bestätigen Sie."
     },
     "focus": [
-     "B-06",
-     "B-03"
+     "B-06"
     ]
    }
   },

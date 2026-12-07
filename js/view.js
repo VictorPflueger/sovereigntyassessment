@@ -297,7 +297,8 @@ const STAGES = {
     h("button", { type: "button", class: "vc-button vc-button--outline", onclick: () => act.choose(c.index) }, t("p.act.chooseThis")))))],
 
   service: (s) => [h("article", { class: "svc" },
-    h("header", { class: "svc-head" }, h("p", { class: "svc-name" }, s.name), h("span", { class: "vc-tag vc-tag--feature vc-tag--sm" }, icon("sparkle"), t("p.recorded"))),
+    // The case's name carries its own words ("BundID, the federal user account"): a gloss in it repeated them (2.2.0 reviews).
+    h("header", { class: "svc-head" }, h("p", { class: "svc-name", dataset: { sf: "off" } }, s.name), h("span", { class: "vc-tag vc-tag--feature vc-tag--sm" }, icon("sparkle"), t("p.recorded"))),
     h("p", { class: "svc-what" }, s.what),
     // The note's words in one element, so a gloss written into them stays in the line (2.2.0).
     s.note ? h("p", { class: "svc-note" }, icon("info"), h("span", {}, s.note)) : null,

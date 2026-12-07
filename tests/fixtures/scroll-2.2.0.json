@@ -262,13 +262,5 @@
  "marktplatz-deutschland-digital|recommend|de": {
   "px": 298,
   "why": "SA-15: the open questions follow by priority, with what each answer could change; SA-17, SA-20: the comparable services say what each is, below the decision (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
- },
- "bundid|review|en": {
-  "px": 112,
-  "why": "SA-11, SA-16: each block the agent names for review is on screen, with which maker or operator is not determined and how it counts (usability audit)"
- },
- "bundid|review|de": {
-  "px": 193,
-  "why": "SA-11, SA-16: each block the agent names for review is on screen, with which maker or operator is not determined and how it counts (usability audit)"
  }
 }
