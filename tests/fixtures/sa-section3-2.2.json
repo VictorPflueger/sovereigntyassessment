@@ -1,0 +1,63 @@
+{
+  "about": "Version 2.2.0's figures for the cases its revision names, measured on main at 63d8638 with the engine and the replay harness (7 December 2026). tests/figures.mjs checks js/chain.js against them and against an independent computation. A figure that changes because a pre-run gained a source changes here on purpose, with its reason in TECH_NOTES.md section 26.",
+  "measured_at": "63d8638",
+  "capped_weakest": {
+    "bundesportal": "maker", "deutschland-app": "operator", "dvc": "maker", "epaybl": "maker",
+    "kipitz": "maker", "muk": "maker", "noots": "maker", "online-ausweis": "operator"
+  },
+  "licence_weakest": ["opencode"],
+  "muk_weakest": { "block": "Software-Plattform unter ELSTER", "level": 2, "missing": "maker" },
+  "fit_connect_tile": {
+    "level": 4, "essential": 5, "covered": 5,
+    "lower": [
+      { "block": "Verteilung des Java-SDK über Maven Central", "level": 0, "criticality": "important", "provisional": false },
+      { "block": "Authentifizierungsserver und Self-Service-Portal", "level": 2, "criticality": "important", "provisional": true, "missing": "maker" }
+    ]
+  },
+  "exclusive_base": {
+    "online-ausweis": { "share": 0, "checked": 2, "not_checkable": ["AusweisApp", "Der Personalausweis", "eID-Server der Dienste"] },
+    "deutschland-app": { "share": 0, "not_checkable": ["Anmeldung mit dem Online-Ausweis"] },
+    "opencode": { "share": 0, "not_checkable": ["Hosting-Anbieter von openCode"] },
+    "fit-connect": { "share": 0, "checked": 5, "essential": 5, "hits": 0, "outside": ["Verteilung des Java-SDK über Maven Central"] },
+    "bundid": { "outside": ["AusweisApp auf iPhones über den App Store"] },
+    "epaybl": { "outside": ["Kartenzahlung (Mastercard, Visa)", "PayPal"] },
+    "eudi-wallet": { "outside": ["d-you im Store von Apple", "d-you im Store von Google"] },
+    "sovereignty-assessment": { "share": 0.6 }
+  },
+  "arithmetic": {
+    "eudi-wallet": {
+      "block": "d-you im Store von Apple", "block_levels": [0, 2], "side": "operator",
+      "layer": "access", "layer_scores": [0, 25], "terms_after": [[2, 2], [0, 2]], "weights_after": 4,
+      "overall": [66.66666666666667, 75], "overall_layers_before": [100, 100, 0], "overall_layers_after": [100, 100, 25],
+      "left_out": ["infrastructure", "devsecops", "platform"]
+    },
+    "fit-connect": {
+      "block": "Verteilung des Java-SDK über Maven Central", "block_levels": [0, 2], "side": "operator",
+      "layer": "access", "layer_scores": [0, 50],
+      "overall": [76, 86], "overall_layers_before": [100, 100, 80, 100, 0], "overall_layers_after": [100, 100, 80, 100, 50]
+    }
+  },
+  "levers_unknown_only": ["bundesportal", "dvc", "kipitz", "marktplatz-deutschland-digital", "muk", "noots", "opencode"],
+  "levers_mixed": ["deutschland-app", "fit-connect"],
+  "open_questions": {
+    "muk": { "measures": 0, "questions": [{ "kind": "maker", "block": "Software-Plattform unter ELSTER", "priority": "medium", "overall": [91.66666666666667, 91.66666666666667, 100], "weakest": [2, 2, 4], "can_lower": false }] },
+    "fit-connect": [
+      { "kind": "maker", "block": "Authentifizierungsserver und Self-Service-Portal", "priority": "minor", "overall": [76, 76, 80], "weakest": [4, 4, 4] },
+      { "kind": "layers", "layers": ["base_service"], "priority": "high", "overall": [76, 63.333333333333336, 80] }
+    ],
+    "online-ausweis": [
+      { "kind": "block", "block": "eID-Server der Dienste", "priority": "high", "weakest_low": 0, "exclusive_rises": true },
+      { "kind": "operator", "block": "AusweisApp", "priority": "high", "weakest_low": 0, "exclusive_rises": true },
+      { "kind": "operator", "block": "Der Personalausweis", "priority": "high", "weakest_low": 0, "exclusive_rises": true }
+    ],
+    "eudi-wallet": { "kind": "layers", "layers": ["infrastructure", "devsecops", "platform"], "priority": "high", "overall": [66.66666666666667, 33.333333333333336, 83.33333333333333], "each": [50, 75] }
+  },
+  "named_in_no_evidence_reasons": {
+    "fit-connect/base_service": ["DVDV", "PKI"],
+    "eudi-wallet/infrastructure": ["Schlüsselspeicher"],
+    "online-ausweis/infrastructure": ["Sperrsysteme"],
+    "bundesportal/devsecops": ["Bundesdruckerei"],
+    "serviceportal-nrw/devsecops": ["T-Systems MMS"],
+    "eudi-wallet/devsecops": ["SPRIND"]
+  }
+}
