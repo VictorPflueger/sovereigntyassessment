@@ -1786,14 +1786,33 @@ if (wanted("panel-labels")) {
         const m = await page.evaluate(() => {
           const lab = (sel) => { const el = document.querySelector(sel); const r = el?.getBoundingClientRect(); return el && r.height > 0 && r.width > 0 && getComputedStyle(el).visibility !== "hidden" ? el.textContent.trim() : null; };
           const s = document.querySelector(".stage");
-          return { stage: lab(".stage > .panel-label"), story: lab(".story > .panel-label"), scroll: s.scrollHeight - s.clientHeight, step: window.sovereignty.S.view.steps[window.sovereignty.S.step].id };
+          // What a different figure in another browser would come from: whether this browser hyphenates German and
+          // English right now (a long word in a narrow box, with automatic hyphenation and without), the stage's
+          // own height, and the height of each part of the step.
+          const hyphenates = (lang) => {
+            const d = document.createElement("div");
+            d.lang = lang;
+            Object.assign(d.style, { position: "absolute", visibility: "hidden", width: "70px", hyphens: "auto", overflowWrap: "normal", wordBreak: "normal" });
+            d.textContent = lang === "de" ? "Zertifikatsinfrastruktur" : "internationalization";
+            document.body.append(d);
+            const auto = d.offsetHeight;
+            d.style.hyphens = "manual";
+            const manual = d.offsetHeight;
+            d.remove();
+            return auto !== manual;
+          };
+          const parts = [...s.querySelectorAll(".stage-body > *")].map((e) => `${e.classList[0] || e.localName} ${Math.round(e.getBoundingClientRect().height)}`).join(", ");
+          return { stage: lab(".stage > .panel-label"), story: lab(".story > .panel-label"), scroll: s.scrollHeight - s.clientHeight, step: window.sovereignty.S.view.steps[window.sovereignty.S.step].id, client: s.clientHeight, hy: { de: hyphenates("de"), en: hyphenates("en") }, parts };
         });
         expect(name, `${lang} ${id} ${m.step}: both panels carry a visible label`, !!m.stage && !!m.story, JSON.stringify(m));
         words.stage.add(m.stage); words.story.add(m.story);
         const k = `${id}|${m.step}|${lang}`;
         const base = MAIN?.[k];
         const allowed = ADDED[k] ? ADDED[k].px + 2 : base + 1;
-        if (base !== undefined && m.scroll > allowed) worse.push(`${k}: ${m.scroll} vs ${base} on main${ADDED[k] ? `, ${ADDED[k].px} listed (${ADDED[k].why})` : ""}`);
+        const how = `[stage ${m.client} px high; hyphenates German ${m.hy.de ? "yes" : "no"}, English ${m.hy.en ? "yes" : "no"}; ${m.parts}]`;
+        if (base !== undefined && m.scroll > allowed) worse.push(`${k}: ${m.scroll} vs ${base} on main${ADDED[k] ? `, ${ADDED[k].px} listed (${ADDED[k].why})` : ""} ${how}`);
+        // A listed step measured more than 2 px from its listed figure, either way, is noted, failing or not.
+        else if (ADDED[k] && Math.abs(m.scroll - ADDED[k].px) > 2) console.log(`NOTE  panel-labels: ${k} scrolls ${m.scroll} px, listed ${ADDED[k].px} ${how}`);
       }
     }
     expect(name, `${lang}: the same words on every step`, words.stage.size === 1 && words.story.size === 1 && [...words.stage][0] === tp("p.panel.result", null, lang) && [...words.story][0] === tp("p.panel.agent", null, lang), JSON.stringify({ stage: [...words.stage], story: [...words.story] }));
