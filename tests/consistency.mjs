@@ -55,9 +55,18 @@ const READ_TILES = () => {
     },
     exclusive: {
       pct: pct ? +pct[1] : null,
-      // "checked: 5 of 5, none" or "0 of 2 checked" with the essential blocks it could not check apart.
-      checked: /^(geprüft|checked)/i.test(xNote) ? nums[0] : nums[1], hits: /^(geprüft|checked)/i.test(xNote) ? (nums[2] ?? 0) : nums[0],
-      essential: /^(geprüft|checked)/i.test(xNote) ? nums[1] : nums[1] + nc, notCheckable: nc,
+      // "of 5 essential blocks, all checked", "of 2 …, both checked", "of 1 …, checked" or "checked: 2 of 5 essential
+      // blocks", then "; run from outside the EU: " and those blocks by name; the ones it could not check apart.
+      ...(() => {
+        const [base, hitsPart = ""] = xNote.split(";");
+        const n = (base.match(/\d+/g) || []).map(Number);
+        const partial = /^(checked|geprüft):/i.test(base);
+        const essential = partial ? n[1] : n[0];
+        const checked = partial ? n[0] : essential;
+        const hits = hitsPart ? x.querySelectorAll(".kpi-note [data-makeup^='block:']").length : 0;
+        return { checked, hits, essential };
+      })(),
+      notCheckable: nc,
       outside: Object.assign({}, ...xLines.filter((l) => l.dataset.kind === "outside").map(lineBlocks))
     }
   };

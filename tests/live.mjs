@@ -235,7 +235,7 @@ if (wanted("protocol")) {
     [/ of 6 layers$/.test(checks.complete?.[0] || "") && !checks.complete?.slice(1).includes("…"), `at the end every figure is in (${JSON.stringify(checks.complete)})`],
     [checks.cost?.value === eur(checks.cost?.eur) && /^measured, Sonnet 5\.5$/.test(checks.cost?.note || ""), `the session cost is measured (${JSON.stringify(checks.cost)})`],
     [checks.memo === "approved" && /Draft/.test(checks.memoText || "") && /nothing leaves this page/i.test(checks.memoText || ""), `the memo is a draft, approved, and nothing is sent (${(checks.memoText || "").slice(0, 120)})`],
-    [checks.log?.length >= 3 && checks.log.every((l) => /^\d\d:\d\d:\d\d /.test(l)), `the decision log has every decision with its time (${JSON.stringify(checks.log)})`]
+    [checks.log?.length >= 3 && checks.log.every((l) => /^\S.*\b\d\d:\d\d:\d\d /.test(l)), `the decision log has every decision with its time (${JSON.stringify(checks.log)})`]
   ]);
 }
 
@@ -330,7 +330,7 @@ if (wanted("evidence")) {
     [checks.good && !checks.good.error && JSON.stringify(checks.good.via) === JSON.stringify(["fetched_text", "none:unverified", "citation"]), `fetched text, nowhere, and a PDF through its mapped citation (${JSON.stringify(checks.good?.via)})`],
     [JSON.stringify(checks.good?.unknown) === JSON.stringify(["tech", "licence", "exit"]) && checks.good?.made === "UNKNOWN" && checks.good?.level === 2 && checks.good?.partly === true, `the fields without a verified quote count as unknown and mark the block (${JSON.stringify(checks.good)})`],
     [checks.stray?.error && JSON.stringify(checks.stray.refused) === JSON.stringify(["https://never-returned.example/page"]) && Array.isArray(checks.stray.allowed) && checks.stray.allowed.length >= 2 && !checks.stray.allowed.includes("https://never-returned.example/page"), `an unreturned URL is refused with is_error and the allowed URLs (${JSON.stringify(checks.stray)})`],
-    [/Integration platform/.test(checks.row || "") && /Nobody Corp\.\s*·?\s*country unknown/.test(checks.row || "") && /Example GmbH\s*·?\s*Germany/.test(checks.row || ""), `the table gives the operator its country from the quote and the maker none without one (${checks.row})`]
+    [/Integration platform/.test(checks.row || "") && /Nobody Corp\.\s*·?\s*country not determined/.test(checks.row || "") && /Example GmbH\s*·?\s*Germany/.test(checks.row || ""), `the table gives the operator its country from the quote and the maker none without one (${checks.row})`]
   ]);
 }
 
@@ -545,10 +545,13 @@ if (wanted("key")) {
 /** A whole assessment for the stand-in: a profile, two blocks, four layer statuses, the score, the review, a lever, the memo, the report. */
 function wholeRun() {
   const ev = [{ url: ID_URL, title: "BundID", quote: "operated by the ITZBund in its data centres in Germany", lang: "en", supports: ["tech", "operator", "hosting"] }];
+  // The account software is made outside the EU (level 2), so the measure moves a figure and takes the step (SA14-5).
+  const made = "The account software comes from Example Inc. in the United States";
+  const ev2 = [{ url: ID_URL, title: "BundID", quote: made, lang: "en", supports: ["tech"] }, { ...ev[0], supports: ["operator", "hosting"] }];
   return [
-    { blocks: [...fetchText(ID_URL, "BundID", PAGE), tool("rec_profile", FACTS_PROFILE(ID_URL, "The account is operated by the ITZBund"))], stop: "tool_use", usage: { input_tokens: 3000, output_tokens: 200, web_fetch_requests: 1 } },
+    { blocks: [...fetchText(ID_URL, "BundID", `${PAGE} ${made}.`), tool("rec_profile", FACTS_PROFILE(ID_URL, "The account is operated by the ITZBund"))], stop: "tool_use", usage: { input_tokens: 3000, output_tokens: 200, web_fetch_requests: 1 } },
     { blocks: [tool("rec_block", { layer: "infrastructure", name: "Data centres of the ITZBund", role: "Hosts the account", criticality: "critical", tech: { name: "ITZBund", country: "DE", parent: null }, operator: { name: "ITZBund", country: "DE", parent: null }, hosting: "EU", licence: "unknown", exit: "possible", confidence: "high", evidence: ev }),
-      tool("rec_block", { layer: "applications", name: "Account software", role: "Runs the account", criticality: "critical", tech: { name: "ITZBund", country: "DE", parent: null }, operator: { name: "ITZBund", country: "DE", parent: null }, hosting: "EU", licence: "unknown", exit: "possible", confidence: "high", evidence: ev })], stop: "tool_use", usage: { input_tokens: 4000, output_tokens: 600 } },
+      tool("rec_block", { layer: "applications", name: "Account software", role: "Runs the account", criticality: "critical", tech: { name: "Example Inc.", country: "US", parent: null }, operator: { name: "ITZBund", country: "DE", parent: null }, hosting: "EU", licence: "unknown", exit: "possible", confidence: "high", evidence: ev2 })], stop: "tool_use", usage: { input_tokens: 4000, output_tokens: 600 } },
     { blocks: ["devsecops", "platform", "base_service", "access"].map((layer) => tool("rec_layer", { layer, status: "no_evidence", reason: "No public source was found for this layer." })), stop: "tool_use", usage: { input_tokens: 5000, output_tokens: 300 } },
     { blocks: [tool("eng_score", {})], stop: "tool_use", usage: { input_tokens: 5500, output_tokens: 50 } },
     { blocks: [tool("ui_request_review", { summary: "Please review the findings." })], stop: "tool_use", usage: { input_tokens: 6000, output_tokens: 100 } },

@@ -534,7 +534,7 @@ function fillGuides(lang = getLang()) {
     lowest: lowerLine ? words(lowerLine.segs) : "",
     replay: t("p.kpi.cost.replay", null, lang),
     // The glossary's size, as its chapter's heading says it.
-    terms: String(window.SA_GLOSSARY?.entries?.length || "")
+    terms: String(window.SA_GLOSSARY?.entries?.filter((e) => !e.only || e.only === lang).length || "")
   };
   // The other cases the talk track names, from their own pre-runs: score@id and layers@id.
   const other = (key) => {

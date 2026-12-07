@@ -18,8 +18,8 @@
  "steps": [
   {
    "say": {
-    "en": "I look the Federal Portal up in the catalogue, read its legal basis and the Federation's plans for it, and look for who built and who runs it.",
-    "de": "Ich schlage das Bundesportal im Katalog nach, lese seine Rechtsgrundlage und die Pläne des Bundes dafür und suche, wer es gebaut hat und wer es betreibt."
+    "en": "I look the Federal Portal up in the prototype's catalogue of services, read its legal basis and the Federation's plans for it, and look for who built and who runs it.",
+    "de": "Ich schlage das Bundesportal im Dienstekatalog des Prototyps nach, lese seine Rechtsgrundlage und die Pläne des Bundes dafür und suche, wer es gebaut hat und wer es betreibt."
    }
   },
   {
@@ -157,8 +157,8 @@
   },
   {
    "say": {
-    "en": "Infrastructure: a parliamentary answer says the ITZBund runs the portal. I read the bundled reference facts on the Federation's IT.",
-    "de": "Infrastruktur: Laut einer Antwort der Bundesregierung betreibt das ITZBund das Portal. Ich lese die mitgelieferten Referenzfakten zur IT des Bundes."
+    "en": "Infrastructure: a parliamentary answer says the ITZBund runs the portal. I read the prototype's reference facts on the Federation's IT, each with its public source.",
+    "de": "Infrastruktur: Laut einer Antwort der Bundesregierung betreibt das ITZBund das Portal. Ich lese die Referenzfakten des Prototyps zur IT des Bundes, jeden mit seiner öffentlichen Quelle."
    }
   },
   {
@@ -441,8 +441,8 @@
   },
   {
    "say": {
-    "en": "Interface and access: the website verwaltung.bund.de in the browser.",
-    "de": "Oberfläche und Zugang: die Website verwaltung.bund.de im Browser."
+    "en": "Access: the website verwaltung.bund.de in the browser.",
+    "de": "Zugang: die Website verwaltung.bund.de im Browser."
    }
   },
   {
@@ -506,8 +506,8 @@
    "tool": "ui_request_review",
    "input": {
     "summary": {
-     "en": "Five building blocks; development, security and operations have no evidence, and who makes the portal's platform is not determined. The overall score is {{fact:score.overall}}, indicative. Evidence covers five of the six layers; maker and operator are both evidenced for four of the five blocks. The platform stands at {{fact:seal.B-02}}, provisional: its maker is not determined. Please check, correct or confirm.",
-     "de": "Fünf Bausteine; für Entwicklung, Sicherheit und Betrieb fehlen Belege, und wer die Plattform des Portals herstellt, ist nicht ermittelt. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für fünf der sechs Ebenen; bei vier der fünf Bausteine sind Hersteller und Betreiber belegt. Die Plattform steht vorläufig auf {{fact:seal.B-02}}: Ihr Hersteller ist nicht ermittelt. Bitte prüfen, korrigieren oder bestätigen Sie."
+     "en": "Five building blocks; development and operations have no evidence, and who makes the portal's platform is not determined. The overall score is {{fact:score.overall}}, indicative. Evidence covers five of the six layers; maker and operator are both evidenced for four of the five blocks. The platform stands at {{fact:seal.B-02}}, provisional: its maker is not determined. Please check, correct or confirm.",
+     "de": "Fünf Bausteine; für Entwicklung und Betrieb fehlen Belege, und wer die Plattform des Portals herstellt, ist nicht ermittelt. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für fünf der sechs Ebenen; bei vier der fünf Bausteine sind Hersteller und Betreiber belegt. Die Plattform steht vorläufig auf {{fact:seal.B-02}}: Ihr Hersteller ist nicht ermittelt. Bitte prüfen, korrigieren oder bestätigen Sie."
     },
     "focus": [
      "B-02",
@@ -533,8 +533,8 @@
   {
    "report": {
     "findings": {
-     "en": "# Federal Portal: findings\n\nThe Federal Portal is the administration portal of the Federation at verwaltung.bund.de; it is to become the DeutschlandPortal. Its overall score is {{fact:score.overall}}, indicative. Evidence covers five of the six layers; maker and operator are both evidenced for four of the five blocks.\n\n- **Infrastructure** ({{fact:score.layer.infrastructure}}): the ITZBund runs the portal; the consolidated IT of the Federation runs in the ITZBund's data centres, whose location the sources read do not state.\n- **Development, security and operations**: no source read describes how the portal is developed, tested and deployed.\n- **Platform** ({{fact:score.layer.platform}}): no source read names the content management system or the application platform; who makes them is not determined.\n- **Base services** ({{fact:score.layer.base_service}}): people sign in with the BundID, implemented by the AKDB and run by the ITZBund; the Federation plans the EUDI wallet as a further way to sign in.\n- **Applications** ({{fact:score.layer.applications}}): the Bundesdruckerei built the portal and the ITZBund runs it, according to an answer of the Federal Government that is several years old.\n- **Interface and access** ({{fact:score.layer.access}}): the website verwaltung.bund.de.\n\nThe weakest essential block is {{fact:weakest.block}} at {{fact:weakest.level}}, provisional: its maker is not determined.",
-     "de": "# Bundesportal: Befunde\n\nDas Bundesportal ist das Verwaltungsportal des Bundes unter verwaltung.bund.de; es soll zum DeutschlandPortal werden. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für fünf der sechs Ebenen; bei vier der fünf Bausteine sind Hersteller und Betreiber belegt.\n\n- **Infrastruktur** ({{fact:score.layer.infrastructure}}): Das ITZBund betreibt das Portal; die konsolidierte IT des Bundes läuft in den Rechenzentren des ITZBund, deren Standort die gelesenen Quellen nicht nennen.\n- **Entwicklung, Sicherheit und Betrieb**: Keine gelesene Quelle beschreibt, wie das Portal entwickelt, getestet und ausgerollt wird.\n- **Plattform** ({{fact:score.layer.platform}}): Keine gelesene Quelle nennt das Redaktionssystem oder die Anwendungsplattform; wer sie herstellt, ist nicht ermittelt.\n- **Basisdienste** ({{fact:score.layer.base_service}}): Menschen melden sich mit der BundID an, umgesetzt von der AKDB und betrieben vom ITZBund; der Bund plant die EUDI-Wallet als weiteren Weg der Anmeldung.\n- **Anwendungen** ({{fact:score.layer.applications}}): Die Bundesdruckerei hat das Portal gebaut, und das ITZBund betreibt es, laut einer einige Jahre alten Antwort der Bundesregierung.\n- **Oberfläche und Zugang** ({{fact:score.layer.access}}): die Website verwaltung.bund.de.\n\nDer schwächste unverzichtbare Baustein ist {{fact:weakest.block}} auf {{fact:weakest.level}}, vorläufig: Sein Hersteller ist nicht ermittelt."
+     "en": "# Federal Portal: findings\n\nThe Federal Portal is the administration portal of the Federation at verwaltung.bund.de; it is to become the DeutschlandPortal. Its overall score is {{fact:score.overall}}, indicative. Evidence covers five of the six layers; maker and operator are both evidenced for four of the five blocks.\n\n- **Infrastructure** ({{fact:score.layer.infrastructure}}): the ITZBund runs the portal; the consolidated IT of the Federation runs in the ITZBund's data centres, whose location the sources read do not state.\n- **Development and operations**: no source read describes how the portal is developed, tested and deployed.\n- **Platform** ({{fact:score.layer.platform}}): no source read names the content management system or the application platform; who makes them is not determined.\n- **Base services** ({{fact:score.layer.base_service}}): people sign in with the BundID, implemented by the AKDB and run by the ITZBund; the Federation plans the EUDI wallet as a further way to sign in.\n- **Applications** ({{fact:score.layer.applications}}): the Bundesdruckerei built the portal and the ITZBund runs it, according to an answer of the Federal Government that is several years old.\n- **Access** ({{fact:score.layer.access}}): the website verwaltung.bund.de.\n\nThe weakest essential block is {{fact:weakest.block}} at {{fact:weakest.level}}, provisional: its maker is not determined.",
+     "de": "# Bundesportal: Befunde\n\nDas Bundesportal ist das Verwaltungsportal des Bundes unter verwaltung.bund.de; es soll zum DeutschlandPortal werden. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für fünf der sechs Ebenen; bei vier der fünf Bausteine sind Hersteller und Betreiber belegt.\n\n- **Infrastruktur** ({{fact:score.layer.infrastructure}}): Das ITZBund betreibt das Portal; die konsolidierte IT des Bundes läuft in den Rechenzentren des ITZBund, deren Standort die gelesenen Quellen nicht nennen.\n- **Entwicklung und Betrieb**: Keine gelesene Quelle beschreibt, wie das Portal entwickelt, getestet und ausgerollt wird.\n- **Plattform** ({{fact:score.layer.platform}}): Keine gelesene Quelle nennt das Redaktionssystem oder die Anwendungsplattform; wer sie herstellt, ist nicht ermittelt.\n- **Basisdienste** ({{fact:score.layer.base_service}}): Menschen melden sich mit der BundID an, umgesetzt von der AKDB und betrieben vom ITZBund; der Bund plant die EUDI-Wallet als weiteren Weg der Anmeldung.\n- **Anwendungen** ({{fact:score.layer.applications}}): Die Bundesdruckerei hat das Portal gebaut, und das ITZBund betreibt es, laut einer einige Jahre alten Antwort der Bundesregierung.\n- **Zugang** ({{fact:score.layer.access}}): die Website verwaltung.bund.de.\n\nDer schwächste unverzichtbare Baustein ist {{fact:weakest.block}} auf {{fact:weakest.level}}, vorläufig: Sein Hersteller ist nicht ermittelt."
     }
    }
   }

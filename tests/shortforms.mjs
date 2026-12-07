@@ -103,7 +103,8 @@ const read = (page) => page.evaluate(() => {
       for (let n = w.nextNode(); n; n = w.nextNode()) {
         const el = n.parentElement;
         if (!el || hidden(el)) continue;
-        const own = !!el.closest("q, blockquote, .src-title, .src-meta");
+        // A quote's translation renders the source's words: it counts with the sources (2.2.0).
+        const own = !!el.closest("q, blockquote, .src-title, .src-meta, .src-tr");
         if (own === sources) out.push(n.data);
       }
     }

@@ -44,7 +44,7 @@ export function renderStep(step, view, act) {
   stage.dataset.kind = kind;
   for (const el of stage.querySelectorAll(".memo-body")) { el.addEventListener("scroll", () => more(el), { passive: true }); requestAnimationFrame(() => more(el)); }
 
-  document.getElementById("story-title").replaceChildren(h("span", { class: "finding-tag" }, t("p.panel.finding")), " ", step.title);
+  document.getElementById("story-title").replaceChildren(...(step.status ? [] : [h("span", { class: "finding-tag" }, t("p.panel.finding")), " "]), step.title);
   document.getElementById("story-lead").textContent = step.lead;
   const extra = document.getElementById("story-extra");
   const parts = storyExtra(step);
@@ -57,8 +57,10 @@ export function renderStep(step, view, act) {
   words.replaceChildren(...said.map((s) => h("p", { lang: view.runLang && view.runLang !== lang ? view.runLang : null }, s.text,
     s.unchecked ? h("span", { class: "vc-tag vc-tag--sm vc-tag--warning unchecked", lang }, t("p.unchecked")) : null)));
   words.scrollTop = 0;
-  // Each short form is written out at its first use on the step, in reading order: the stage, then the story.
-  expandShortForms([stage, document.getElementById("story-lead"), extra, words], lang);
+  // Each short form is written out at its first use on the step, in reading order: the stage, then the story. The
+  // service a case assesses is named, not explained, once Understand has said what it is.
+  const known = step.id === "understand" ? [] : [view.service.name, view.service.short, ...(view.service.names || [])];
+  expandShortForms([stage, document.getElementById("story-lead"), extra, words], lang, { known });
   more(words);
 }
 
@@ -117,7 +119,8 @@ export function renderLog(entries) {
   log.hidden = !entries.length;
   if (!entries.length) return;
   const lang = getLang();
-  const time = (at) => (at ? new Date(at).toLocaleTimeString(lang === "de" ? "de-DE" : "en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "");
+  // Date and time: clock times alone left a reader unsure when a decision was taken (cold read, 2.2.0).
+  const time = (at) => (at ? new Date(at).toLocaleString(lang === "de" ? "de-DE" : "en-GB", { dateStyle: "medium", timeStyle: "medium" }) : "");
   document.getElementById("log-summary").textContent = tn("p.log.summary", entries.length);
   document.getElementById("log-list").replaceChildren(...entries.map((e) => h("li", {}, e.at ? h("time", { datetime: e.at }, time(e.at)) : null, ` ${e.who} ${e.what}`)));
 }
@@ -125,9 +128,16 @@ export function renderLog(entries) {
 /** A source as the stage lists it: the quote, then its page and the date it was read. */
 function source(s) {
   const link = OWN.test(s.url) ? h("span", { class: "src-title" }, s.title) : h("a", { class: "src-title", href: s.url, rel: "noopener", target: "_blank" }, s.title);
+  // A quote in the other language keeps its words and gets its translation under it; a title gets its own after
+  // it (data/translations.js). An English reader met German quotes, a German reader English ones (cold read, 2.2.0).
+  const lang = getLang();
+  const tr = globalThis.window?.SA_TRANSLATIONS || {};
+  const quoteIn = tr.quotes?.[s.quote]?.[lang];
+  const titleIn = tr.titles?.[s.title]?.[lang];
   return h("li", { class: "src" },
     h("q", { class: "src-quote", lang: s.lang || null }, s.quote),
-    h("span", { class: "src-meta" }, link, s.read ? ` · ${t("p.src.read", { date: s.read })}` : ""));
+    quoteIn ? h("span", { class: "src-tr", lang }, h("span", { class: "src-tr-label" }, t("p.src.tr")), quoteIn) : null,
+    h("span", { class: "src-meta" }, link, titleIn ? h("span", { class: "src-title-tr", lang }, ` (${titleIn})`) : null, s.read ? ` · ${t("p.src.read", { date: s.read })}` : ""));
 }
 
 /**
@@ -170,11 +180,16 @@ function storyExtra(step) {
     h("p", { class: "key-crit" }, step.key.crit.map((c, i) => [h("strong", {}, c.term), `: ${c.text}`, i < step.key.crit.length - 1 ? "; " : ". "]),
       h("span", { class: "key-points" }, step.key.points)),
     h("p", { class: "key-exclusive" }, h("strong", {}, step.key.exclusive.term), `: ${step.key.exclusive.text}`)));
-  const alts = step.alternatives || [];
-  if (alts.length) {
+  const all = step.alternatives || [];
+  // Blocks with no alternative found share one line, so the list keeps to the story's room (2.2.0).
+  const none = all.filter((a) => a.none);
+  const alts = none.length > 1 ? all.filter((a) => !a.none) : all;
+  if (all.length) {
     out.push(h("section", { class: "alts", "aria-labelledby": "alts-title" },
       h("h3", { class: "alts-title", id: "alts-title" }, t("p.alt.label")),
-      h("ul", { class: "alt-blocks" }, alts.map((a) => h("li", { class: "alt-block", dataset: { block: a.block.id } },
+      h("ul", { class: "alt-blocks" }, none.length > 1 ? h("li", { class: "alt-block alt-block--none", dataset: { blocks: none.map((a) => a.block.id).join(" ") } },
+        h("p", { class: "alt-text" }, h("span", { class: "alt-none" }, t("p.alt.noneFor", { blocks: new Intl.ListFormat(getLang() === "en" ? "en-GB" : "de", { type: "conjunction" }).format(none.map((a) => a.block.name)) })))) : null,
+      alts.map((a) => h("li", { class: "alt-block", dataset: { block: a.block.id } },
         level(a.block.level, { size: "sm", provisional: a.block.provisional }),
         h("p", { class: "alt-text" }, h("span", { class: "alt-head" }, t("p.alt.block", { block: a.block.name })), " ",
           a.none ? h("span", { class: "alt-none" }, t("p.alt.none"))
@@ -192,8 +207,12 @@ function comparableList(c) {
         : h("ol", { class: "comp-list" },
           h("li", { class: "comp-item comp-head", "aria-hidden": "true" }, h("span", {}, t("p.comp.head.service")), h("span", {}, t("p.kpi.score.label")), h("span", {}, t("p.kpi.weakest.label")), h("span", {})),
           c.items.map((x) => h("li", { class: `comp-item${x.current ? " comp-item--current" : ""}`, dataset: { case: x.id } },
-          x.current ? h("span", { class: "comp-name" }, x.name, h("span", { class: "comp-this" }, ` (${t("p.comp.this")})`))
-            : h("button", { type: "button", class: "comp-name comp-open", dataset: { openCase: x.id }, "aria-label": t("p.ov.openCase.label", { name: x.name }) }, x.name),
+          // Each other service with its one line, so a name like "Business account" says what it is (cold read,
+          // 2.2.0); that line explains the name, which takes no words of the glossary's beside it.
+          h("span", { class: "comp-who" },
+            x.current ? h("span", { class: "comp-name" }, x.name, h("span", { class: "comp-this" }, ` (${t("p.comp.this")})`))
+              : h("button", { type: "button", class: "comp-name comp-open", dataset: { openCase: x.id, sf: x.what ? "off" : null }, "aria-label": t("p.ov.openCase.label", { name: x.name }) }, x.name),
+            x.what && !x.current ? h("span", { class: "comp-what" }, x.what) : null),
           h("span", { class: "comp-score" }, h("strong", {}, x.score), ` ${x.of}`),
           x.weakest ? h("span", { class: "comp-weak", "aria-label": x.weakest.label }, level(x.weakest.level, { size: "sm", provisional: x.weakest.provisional }), h("span", { "aria-hidden": "true" }, x.weakest.name)) : h("span", {}),
           x.current ? h("span", { class: "comp-gap" }) : h("button", { type: "button", class: "vc-button vc-button--outline vc-button--sm comp-cmp", dataset: { cmpWith: x.id }, "aria-label": t("p.cmp.with", { name: x.name }) }, t("p.comp.compare"))))));
@@ -237,6 +256,7 @@ export function renderMakeup(pop, m) {
   }
   kids.push(h("p", { class: "mk-esc" }, t("p.mk.esc")));
   pop.replaceChildren(...kids);
+  expandShortForms([pop], getLang());
 }
 
 /** "2 quotes": opens and closes the list of sources with the given id. */
@@ -270,9 +290,11 @@ const STAGES = {
   service: (s) => [h("article", { class: "svc" },
     h("header", { class: "svc-head" }, h("p", { class: "svc-name" }, s.name), h("span", { class: "vc-tag vc-tag--feature vc-tag--sm" }, icon("sparkle"), t("p.recorded"))),
     h("p", { class: "svc-what" }, s.what),
-    s.note ? h("p", { class: "svc-note" }, icon("info"), s.note) : null,
+    // The note's words in one element, so a gloss written into them stays in the line (2.2.0).
+    s.note ? h("p", { class: "svc-note" }, icon("info"), h("span", {}, s.note)) : null,
     h("dl", { class: "svc-facts" }, s.rows.map((r) => h("div", {}, h("dt", {}, r.label), h("dd", {}, r.value))))),
-  s.sources.length ? h("section", { class: "sources", "aria-label": t("p.sources") }, h("p", { class: "sources-head" }, t("p.sources.n", { n: s.sources.length })), sourceList(s.sources)) : null],
+  // The first quote shows, with its translation where it has one; the rest stay one click away (2.2.0).
+  s.sources.length ? h("section", { class: "sources", "aria-label": t("p.sources") }, h("p", { class: "sources-head" }, t("p.sources.n", { n: s.sources.length })), sourceList(s.sources, 1)) : null],
 
   layers: (s) => [h("div", { class: "vc-table-wrap panel" }, h("table", { class: "vc-table vc-table--compact research" },
     h("caption", { class: "vc-visually-hidden" }, t("p.stage.layers")),
@@ -286,7 +308,9 @@ const STAGES = {
         return [
           h("tr", { dataset: { layer: r.layer, critical: String(b.critical), status: i === 0 ? r.status : null } },
             i === 0 ? h("th", { scope: "row" }, r.name, r.status === "recognised" ? h("span", { class: "layer-state" }, t("p.layer.recognised")) : null) : h("td", { class: "same-layer" }),
-            h("td", { class: "block-name" }, b.name, b.critical ? [" ", h("span", { class: "crit" }, t("p.crit.critical"))] : null, more),
+            // Research says who makes and runs each block; Score says how much each counts. Tagging only the essential
+            // ones here read as a gap (cold read, 2.2.0), and tagging all of them cost the table its fit at 1280 × 720.
+            h("td", { class: "block-name" }, b.name, more),
             party(b.made), party(b.run)),
           b.sources.length ? h("tr", { class: "src-row", id, hidden: true }, h("td", {}), h("td", { colspan: "3" }, h("ol", { class: "src-list src-list--short" }, b.sources.map(source)))) : null
         ];
@@ -305,7 +329,7 @@ const STAGES = {
         h("span", { class: "cell-text" },
           opener(`block:${b.id}`, "cell-name", b.name),
           h("span", { class: "cell-meta" }, h("span", { class: `cell-crit${b.marks.some((m) => m.kind === "weakest") ? " vc-visually-hidden" : ""}` }, b.criticality),
-            b.marks.map((m) => h("span", { class: `cell-flag cell-flag--${m.kind}` }, m.text)))))))
+            b.marks.map((m) => h("span", { class: `cell-flag cell-flag--${m.kind}${m.even ? " cell-flag--even" : ""}` }, m.text)))))))
       : h("p", { class: "layer-none" }, t(`p.layer.${r.status === "scored" ? "open" : r.status}`)),
     h("div", { class: "layer-end" },
       r.score !== null
@@ -354,6 +378,7 @@ const STAGES = {
       s.levers.filter((l) => !l.zero).length ? h("ul", { class: "levers" }, s.levers.filter((l) => !l.zero).map(card)) : null,
       s.questions.length || zero.length ? h("section", { class: "questions", "aria-labelledby": "q-title" },
         h("h3", { class: "q-title", id: "q-title" }, t("p.q.title")),
+        h("p", { class: "q-lead" }, t("p.q.lead")),
         major.length ? h("ul", { class: "q-list" }, major.map(question)) : null,
         minor.length || zero.length ? h("details", { class: "q-minor", open: !major.length && !s.levers.some((l) => !l.zero) ? true : null },
           h("summary", {}, tn("p.q.minor", minor.length + zero.length)),
@@ -369,7 +394,8 @@ const STAGES = {
 
   memo: (s) => [h("article", { class: "memo", dataset: { status: s.status } },
     h("header", { class: "memo-head" },
-      h("span", { class: "vc-tag vc-tag--sm vc-tag--feature" }, icon("sparkle"), t("p.memo.draft")),
+      // Once decided, the memo says so in its tag too: "Draft" beside "approved, not sent" read as unchanged (cold read, 2.2.0).
+      h("span", { class: "vc-tag vc-tag--sm vc-tag--feature" }, icon("sparkle"), t(s.status === "approved" ? "p.memo.tag.approved" : s.status === "rejected" ? "p.memo.tag.rejected" : "p.memo.draft")),
       h("span", { class: "memo-state" }, t(`p.memo.${s.status}`))),
     h("p", { class: "memo-meta" }, s.meta),
     h("p", { class: "memo-subject" }, s.subject),

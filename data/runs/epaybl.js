@@ -18,8 +18,8 @@
  "steps": [
   {
    "say": {
-    "en": "I look ePayBL up in the catalogue and read the developer community's page and the slides of a Land that uses it.",
-    "de": "Ich schlage ePayBL im Katalog nach und lese die Seite der Entwicklergemeinschaft und die Folien eines Landes, das ePayBL nutzt."
+    "en": "I look ePayBL up in the prototype's catalogue of services and read the developer community's page and the slides of a Land that uses it.",
+    "de": "Ich schlage ePayBL im Dienstekatalog des Prototyps nach und lese die Seite der Entwicklergemeinschaft und die Folien eines Landes, das ePayBL nutzt."
    }
   },
   {
@@ -139,8 +139,8 @@
   },
   {
    "say": {
-    "en": "Development, security and operations: the Federation and the Länder develop ePayBL together. I read who leads the work.",
-    "de": "Entwicklung, Sicherheit und Betrieb: Bund und Länder entwickeln ePayBL gemeinsam. Ich lese, wer die Arbeit führt."
+    "en": "Development and operations: the Federation and the Länder develop ePayBL together. I read who leads the work.",
+    "de": "Entwicklung und Betrieb: Bund und Länder entwickeln ePayBL gemeinsam. Ich lese, wer die Arbeit führt."
    }
   },
   {
@@ -597,8 +597,8 @@
   },
   {
    "say": {
-    "en": "Interface and access: the payment page that ePayBL generates.",
-    "de": "Oberfläche und Zugang: die Bezahlseite, die ePayBL erzeugt."
+    "en": "Access: the payment page that ePayBL generates.",
+    "de": "Zugang: die Bezahlseite, die ePayBL erzeugt."
    }
   },
   {
@@ -902,8 +902,8 @@
   {
    "report": {
     "findings": {
-     "en": "# ePayBL: findings\n\nePayBL is the software of the Federation and the Länder with which authorities take fees for their online services. Its overall score is {{fact:score.overall}}, indicative. Evidence covers four of the six layers; maker and operator are both evidenced for three of the five blocks.\n\n- **Infrastructure**: no source read says in which data centres the instances run.\n- **Development, security and operations** ({{fact:score.layer.devsecops}}): a community of the Federation and twelve Länder develops ePayBL, and its office is in Saxony.\n- **Platform**: no source read names a platform that ePayBL runs on.\n- **Base services** ({{fact:score.layer.base_service}}): card payments rely on Mastercard and Visa, which Reuters calls U.S. companies; PayPal is provided by PayPal (Europe) in Luxembourg, a subsidiary of PayPal Holdings, Inc. in San Jose, California.\n- **Applications** ({{fact:score.layer.applications}}): public IT service providers such as Dataport, the SID and the KDN run the instances; Saxony-Anhalt's slides mention a manufacturer of ePayBL without naming it, so who builds the software is not determined.\n- **Interface and access** ({{fact:score.layer.access}}): the payment page is part of the ePayBL software; its maker is not determined either.\n\nSaxony-Anhalt's slides plan Wero, the wallet of the European Payments Initiative, for ePayBL 4 in the fourth quarter of 2026.\n\nThe weakest essential blocks, the ePayBL platform and the payment page, are both at {{fact:weakest.level}}, provisional: their maker is not determined.",
-     "de": "# ePayBL: Befunde\n\nePayBL ist die Software von Bund und Ländern, mit der Behörden Gebühren für ihre Onlinedienste einnehmen. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für vier der sechs Ebenen; bei drei der fünf Bausteine sind Hersteller und Betreiber belegt.\n\n- **Infrastruktur**: Keine gelesene Quelle sagt, in welchen Rechenzentren die Instanzen laufen.\n- **Entwicklung, Sicherheit und Betrieb** ({{fact:score.layer.devsecops}}): Eine Gemeinschaft aus Bund und zwölf Ländern entwickelt ePayBL, und ihre Geschäftsstelle sitzt in Sachsen.\n- **Plattform**: Keine gelesene Quelle nennt eine Plattform, auf der ePayBL läuft.\n- **Basisdienste** ({{fact:score.layer.base_service}}): Die Kartenzahlung beruht auf Mastercard und Visa, die Reuters als US-Unternehmen bezeichnet; PayPal erbringt die PayPal (Europe) in Luxemburg, eine Tochter der PayPal Holdings, Inc. in San Jose, Kalifornien.\n- **Anwendungen** ({{fact:score.layer.applications}}): Öffentliche IT-Dienstleister wie Dataport, der SID und der KDN betreiben die Instanzen; die Folien Sachsen-Anhalts erwähnen einen Hersteller der ePayBL, ohne ihn zu nennen, daher ist offen, wer die Software baut.\n- **Oberfläche und Zugang** ({{fact:score.layer.access}}): Die Bezahlseite ist Teil der ePayBL-Software; auch ihr Hersteller ist nicht ermittelt.\n\nDie Folien Sachsen-Anhalts planen Wero, die Wallet der European Payments Initiative, für ePayBL 4 im vierten Quartal 2026.\n\nDie schwächsten unverzichtbaren Bausteine, die ePayBL-Plattform und die Bezahlseite, stehen beide auf {{fact:weakest.level}}, vorläufig: Ihr Hersteller ist nicht ermittelt."
+     "en": "# ePayBL: findings\n\nePayBL is the software of the Federation and the Länder with which authorities take fees for their online services. Its overall score is {{fact:score.overall}}, indicative. Evidence covers four of the six layers; maker and operator are both evidenced for three of the five blocks.\n\n- **Infrastructure**: no source read says in which data centres the instances run.\n- **Development and operations** ({{fact:score.layer.devsecops}}): a community of the Federation and twelve Länder develops ePayBL, and its office is in Saxony.\n- **Platform**: no source read names a platform that ePayBL runs on.\n- **Base services** ({{fact:score.layer.base_service}}): card payments rely on Mastercard and Visa, which Reuters calls U.S. companies; PayPal is provided by PayPal (Europe) in Luxembourg, a subsidiary of PayPal Holdings, Inc. in San Jose, California.\n- **Applications** ({{fact:score.layer.applications}}): public IT service providers such as Dataport, the SID and the KDN run the instances; Saxony-Anhalt's slides mention a manufacturer of ePayBL without naming it, so who builds the software is not determined.\n- **Access** ({{fact:score.layer.access}}): the payment page is part of the ePayBL software; its maker is not determined either.\n\nSaxony-Anhalt's slides plan Wero, the wallet of the European Payments Initiative, for ePayBL 4 in the fourth quarter of 2026.\n\nThe weakest essential blocks, the ePayBL platform and the payment page, are both at {{fact:weakest.level}}, provisional: their maker is not determined.",
+     "de": "# ePayBL: Befunde\n\nePayBL ist die Software von Bund und Ländern, mit der Behörden Gebühren für ihre Onlinedienste einnehmen. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für vier der sechs Ebenen; bei drei der fünf Bausteine sind Hersteller und Betreiber belegt.\n\n- **Infrastruktur**: Keine gelesene Quelle sagt, in welchen Rechenzentren die Instanzen laufen.\n- **Entwicklung und Betrieb** ({{fact:score.layer.devsecops}}): Eine Gemeinschaft aus Bund und zwölf Ländern entwickelt ePayBL, und ihre Geschäftsstelle sitzt in Sachsen.\n- **Plattform**: Keine gelesene Quelle nennt eine Plattform, auf der ePayBL läuft.\n- **Basisdienste** ({{fact:score.layer.base_service}}): Die Kartenzahlung beruht auf Mastercard und Visa, die Reuters als US-Unternehmen bezeichnet; PayPal erbringt die PayPal (Europe) in Luxemburg, eine Tochter der PayPal Holdings, Inc. in San Jose, Kalifornien.\n- **Anwendungen** ({{fact:score.layer.applications}}): Öffentliche IT-Dienstleister wie Dataport, der SID und der KDN betreiben die Instanzen; die Folien Sachsen-Anhalts erwähnen einen Hersteller der ePayBL, ohne ihn zu nennen, daher ist offen, wer die Software baut.\n- **Zugang** ({{fact:score.layer.access}}): Die Bezahlseite ist Teil der ePayBL-Software; auch ihr Hersteller ist nicht ermittelt.\n\nDie Folien Sachsen-Anhalts planen Wero, die Wallet der European Payments Initiative, für ePayBL 4 im vierten Quartal 2026.\n\nDie schwächsten unverzichtbaren Bausteine, die ePayBL-Plattform und die Bezahlseite, stehen beide auf {{fact:weakest.level}}, vorläufig: Ihr Hersteller ist nicht ermittelt."
     }
    }
   }

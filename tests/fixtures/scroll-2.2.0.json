@@ -1,7 +1,7 @@
 {
  "bundid|recommend|de": {
-  "px": 281,
-  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+  "px": 454,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "online-ausweis|research|de": {
   "px": 82,
@@ -12,124 +12,120 @@
   "why": "V9: the level key with its provisional line sits under the layers; SA-17: short forms written out"
  },
  "online-ausweis|review|de": {
-  "px": 224,
-  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+  "px": 240,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "online-ausweis|recommend|de": {
-  "px": 606,
-  "why": "SA-15: six open questions by priority, four of them high; not every option fits above the Your turn bar at 1280 × 720"
+  "px": 854,
+  "why": "SA-15: six open questions by priority, four of them high; not every option fits above the Your turn bar at 1280 × 720; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "eudi-wallet|review|de": {
-  "px": 151,
-  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+  "px": 210,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "eudi-wallet|recommend|de": {
-  "px": 240,
-  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+  "px": 398,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "muk|research|de": {
-  "px": 39,
-  "why": "SA-16, SA-17: every recognised block stays on screen and short forms are written out at their first use"
+  "px": 55,
+  "why": "SA-16, SA-17: every recognised block stays on screen and short forms are written out at their first use; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "muk|score|de": {
   "px": 23,
   "why": "V9: the level key with its provisional line sits under the layers; SA-17: short forms written out"
  },
  "fit-connect|research|de": {
-  "px": 194,
-  "why": "SA-16: the DVDV and the PKI stand as blocks, nine in all; SA-17: short forms written out"
+  "px": 235,
+  "why": "SA-16: the DVDV and the PKI stand as blocks, nine in all; SA-17: short forms written out; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "fit-connect|score|de": {
   "px": 134,
   "why": "V9: the level key with its provisional line sits under the layers; SA-17: short forms written out"
  },
  "fit-connect|review|de": {
-  "px": 509,
-  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+  "px": 584,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "fit-connect|recommend|de": {
-  "px": 79,
-  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+  "px": 144,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "epaybl|score|de": {
   "px": 11,
   "why": "V9: the level key with its provisional line sits under the layers; SA-17: short forms written out"
  },
  "epaybl|review|de": {
-  "px": 554,
-  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+  "px": 573,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "epaybl|recommend|de": {
-  "px": 209,
-  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+  "px": 254,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "kipitz|recommend|de": {
-  "px": 140,
-  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+  "px": 204,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "opencode|research|de": {
   "px": 45,
   "why": "SA-16, SA-17: every recognised block stays on screen and short forms are written out at their first use"
  },
  "opencode|review|de": {
-  "px": 179,
-  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+  "px": 257,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "opencode|recommend|de": {
-  "px": 193,
-  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
- },
- "dvc|score|de": {
-  "px": 2,
-  "why": "V9: the level key with its provisional line sits under the layers; SA-17: short forms written out"
+  "px": 332,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "dvc|recommend|de": {
-  "px": 157,
-  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+  "px": 221,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "bundesportal|review|de": {
   "px": 110,
   "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
  },
  "bundesportal|recommend|de": {
-  "px": 33,
-  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+  "px": 153,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "deutschland-app|review|de": {
   "px": 369,
   "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
  },
  "deutschland-app|recommend|de": {
-  "px": 211,
-  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+  "px": 350,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "serviceportal-nrw|research|de": {
-  "px": 49,
-  "why": "SA-16, SA-17: every recognised block stays on screen and short forms are written out at their first use"
+  "px": 87,
+  "why": "SA-16, SA-17: every recognised block stays on screen and short forms are written out at their first use; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "serviceportal-nrw|review|de": {
-  "px": 195,
-  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+  "px": 312,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "serviceportal-nrw|recommend|de": {
-  "px": 124,
-  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+  "px": 239,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "sovereignty-assessment|score|de": {
-  "px": 6,
-  "why": "V9: the level key with its provisional line sits under the layers; SA-17: short forms written out"
+  "px": 24,
+  "why": "V9: the level key with its provisional line sits under the layers; SA-17: short forms written out; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "sovereignty-assessment|review|de": {
-  "px": 472,
-  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+  "px": 507,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "sovereignty-assessment|recommend|de": {
-  "px": 29,
-  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+  "px": 110,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "bundid|recommend|en": {
-  "px": 278,
-  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+  "px": 395,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "online-ausweis|research|en": {
   "px": 100,
@@ -144,107 +140,155 @@
   "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
  },
  "online-ausweis|recommend|en": {
-  "px": 587,
-  "why": "SA-15: six open questions by priority, four of them high; not every option fits above the Your turn bar at 1280 × 720"
+  "px": 797,
+  "why": "SA-15: six open questions by priority, four of them high; not every option fits above the Your turn bar at 1280 × 720; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "eudi-wallet|review|en": {
   "px": 151,
   "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
  },
  "eudi-wallet|recommend|en": {
-  "px": 240,
-  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+  "px": 340,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "muk|research|en": {
-  "px": 39,
-  "why": "SA-16, SA-17: every recognised block stays on screen and short forms are written out at their first use"
+  "px": 68,
+  "why": "SA-16, SA-17: every recognised block stays on screen and short forms are written out at their first use; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "muk|recommend|en": {
-  "px": 21,
-  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+  "px": 175,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "fit-connect|research|en": {
-  "px": 209,
-  "why": "SA-16: the DVDV and the PKI stand as blocks, nine in all; SA-17: short forms written out"
+  "px": 251,
+  "why": "SA-16: the DVDV and the PKI stand as blocks, nine in all; SA-17: short forms written out; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "fit-connect|score|en": {
-  "px": 94,
-  "why": "V9: the level key with its provisional line sits under the layers; SA-17: short forms written out"
+  "px": 99,
+  "why": "V9: the level key with its provisional line sits under the layers; SA-17: short forms written out; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "fit-connect|review|en": {
-  "px": 466,
-  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+  "px": 584,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "fit-connect|recommend|en": {
-  "px": 36,
-  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+  "px": 84,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "epaybl|review|en": {
-  "px": 495,
-  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+  "px": 571,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "epaybl|recommend|en": {
-  "px": 181,
-  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+  "px": 227,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "kipitz|recommend|en": {
-  "px": 97,
-  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+  "px": 216,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "marktplatz-deutschland-digital|recommend|en": {
-  "px": 35,
-  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+  "px": 126,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "opencode|research|en": {
   "px": 42,
   "why": "SA-16, SA-17: every recognised block stays on screen and short forms are written out at their first use"
  },
  "opencode|review|en": {
-  "px": 176,
-  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+  "px": 195,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "opencode|recommend|en": {
-  "px": 171,
-  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+  "px": 307,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "dvc|recommend|en": {
-  "px": 97,
-  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+  "px": 216,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "bundesportal|review|en": {
-  "px": 70,
-  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+  "px": 182,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "bundesportal|recommend|en": {
-  "px": 14,
-  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+  "px": 98,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "deutschland-app|review|en": {
   "px": 311,
   "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
  },
  "deutschland-app|recommend|en": {
-  "px": 211,
-  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+  "px": 330,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "serviceportal-nrw|research|en": {
-  "px": 32,
-  "why": "SA-16, SA-17: every recognised block stays on screen and short forms are written out at their first use"
+  "px": 60,
+  "why": "SA-16, SA-17: every recognised block stays on screen and short forms are written out at their first use; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "serviceportal-nrw|review|en": {
-  "px": 156,
-  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+  "px": 273,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "serviceportal-nrw|recommend|en": {
-  "px": 124,
-  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+  "px": 220,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "sovereignty-assessment|review|en": {
-  "px": 472,
-  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+  "px": 507,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
  },
  "sovereignty-assessment|recommend|en": {
-  "px": 29,
-  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+  "px": 91,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
+ },
+ "eudi-wallet|research|en": {
+  "px": 17,
+  "why": "SA-16, SA-17: blocks recorded on their evidence, and short forms and unfamiliar names written out in the table (cold read)"
+ },
+ "noots|research|en": {
+  "px": 19,
+  "why": "SA-16, SA-17: blocks recorded on their evidence, and short forms and unfamiliar names written out in the table (cold read)"
+ },
+ "noots|review|en": {
+  "px": 75,
+  "why": "SA-11, SA-16: each block says which maker or operator is missing; SA-17, SA-20: names explained and quotes translated for readers of the other language (cold read)"
+ },
+ "noots|recommend|en": {
+  "px": 35,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; SA-17, SA-20: the comparable services say what each is, below the decision (cold read)"
+ },
+ "epaybl|research|en": {
+  "px": 63,
+  "why": "SA-16, SA-17: blocks recorded on their evidence, and short forms and unfamiliar names written out in the table (cold read)"
+ },
+ "kipitz|review|en": {
+  "px": 19,
+  "why": "SA-11, SA-16: each block says which maker or operator is missing; SA-17, SA-20: names explained and quotes translated for readers of the other language (cold read)"
+ },
+ "sovereignty-assessment|score|en": {
+  "px": 22,
+  "why": "V9: the level key with its provisional line sits under the layers; SA-17: short forms written out"
+ },
+ "eudi-wallet|research|de": {
+  "px": 17,
+  "why": "SA-16, SA-17: blocks recorded on their evidence, and short forms and unfamiliar names written out in the table (cold read)"
+ },
+ "muk|recommend|de": {
+  "px": 178,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; SA-17, SA-20: the comparable services say what each is, below the decision (cold read)"
+ },
+ "noots|research|de": {
+  "px": 89,
+  "why": "SA-16, SA-17: blocks recorded on their evidence, and short forms and unfamiliar names written out in the table (cold read)"
+ },
+ "noots|recommend|de": {
+  "px": 57,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; SA-17, SA-20: the comparable services say what each is, below the decision (cold read)"
+ },
+ "kipitz|review|de": {
+  "px": 18,
+  "why": "SA-11, SA-16: each block says which maker or operator is missing; SA-17, SA-20: names explained and quotes translated for readers of the other language (cold read)"
  }
 }

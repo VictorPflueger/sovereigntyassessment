@@ -18,8 +18,8 @@
  "steps": [
   {
    "say": {
-    "en": "I look Mein Unternehmenskonto up in the catalogue, read its information page, the Bavarian rules on its operation and the data protection notice, and look for who builds its parts.",
-    "de": "Ich schlage Mein Unternehmenskonto im Katalog nach, lese seine Informationsseite, die bayerischen Regeln zu seinem Betrieb und den Datenschutzhinweis und suche, wer seine Teile baut."
+    "en": "I look Mein Unternehmenskonto up in the prototype's catalogue of services, read its information page, Bavaria's administrative regulation on its operation and the data protection notice, and look for who builds its parts.",
+    "de": "Ich schlage Mein Unternehmenskonto im Dienstekatalog des Prototyps nach, lese seine Informationsseite, die bayerische Verwaltungsvorschrift zu seinem Betrieb und den Datenschutzhinweis und suche, wer seine Teile baut."
    }
   },
   {
@@ -279,8 +279,8 @@
   },
   {
    "say": {
-    "en": "Development, security and operations: the Bavarian rules say the account is operated under the base concept, at the State Office for Taxes.",
-    "de": "Entwicklung, Sicherheit und Betrieb: Die bayerischen Regeln sagen, dass das Konto nach dem Basiskonzept betrieben wird, beim Landesamt für Steuern."
+    "en": "Development and operations: Bavaria's regulation says the account is operated at the State Office for Taxes, under the base concept for a single business account.",
+    "de": "Entwicklung und Betrieb: Die bayerische Verwaltungsvorschrift sagt, dass das Konto beim Landesamt für Steuern betrieben wird, nach dem Basiskonzept Einheitliches Unternehmenskonto."
    }
   },
   {
@@ -318,8 +318,8 @@
      "de": "Betrieb (Landesamt)"
     },
     "role": {
-     "en": "Runs the account under the base concept and is responsible for ELSTER, identities and the mailbox.",
-     "de": "Betreibt das Konto nach dem Basiskonzept und verantwortet ELSTER, Identitäten und das Postfach."
+     "en": "Runs the account under the base concept for a single business account and is responsible for ELSTER, identities and the mailbox.",
+     "de": "Betreibt das Konto nach dem Basiskonzept Einheitliches Unternehmenskonto und verantwortet ELSTER, Identitäten und das Postfach."
     },
     "criticality": "important",
     "tech": {
@@ -450,8 +450,8 @@
   },
   {
    "say": {
-    "en": "Base services: sign-in with ELSTER organisation certificates, the mailbox and the authorisation control. The guide names who developed the mailbox and the authorisation control.",
-    "de": "Basisdienste: Anmeldung mit ELSTER-Organisationszertifikaten, das Postfach und die Berechtigungssteuerung. Die Handreichung nennt, wer Postfach und Berechtigungssteuerung entwickelt hat."
+    "en": "Base services: sign-in with ELSTER organisation certificates, the mailbox and the authorisation control. The guide to registering ELSTER organisation certificates names who developed the mailbox and the authorisation control.",
+    "de": "Basisdienste: Anmeldung mit ELSTER-Organisationszertifikaten, das Postfach und die Berechtigungssteuerung. Die Handreichung zum Registrierungsprozess der ELSTER-Organisationszertifikate nennt, wer Postfach und Berechtigungssteuerung entwickelt hat."
    }
   },
   {
@@ -893,8 +893,8 @@
   {
    "report": {
     "findings": {
-     "en": "# Mein Unternehmenskonto: findings\n\nMein Unternehmenskonto is the account that the state provides for organisations, with an integrated mailbox; it is built on the tax administration's ELSTER technology. Its overall score is {{fact:score.overall}}, indicative. Evidence covers all six layers; maker and operator are both evidenced for seven of the eight blocks.\n\n- **Infrastructure** ({{fact:score.layer.infrastructure}}): the ELSTER services run in the tax administration's own certified IT infrastructure, and the data is stored on servers in Germany.\n- **Development, security and operations** ({{fact:score.layer.devsecops}}): an ordinance entrusts Bavaria and Bremen with operating the account; the Bavarian State Office for Taxes runs it under the base concept and is responsible for ELSTER, identities and the mailbox.\n- **Platform** ({{fact:score.layer.platform}}): no source read names the software platform under ELSTER; who makes it is not determined.\n- **Base services** ({{fact:score.layer.base_service}}): sign-in with ELSTER organisation certificates; the mailbox, developed by Governikus; and the authorisation control, developed by Dataport.\n- **Applications** ({{fact:score.layer.applications}}): the account itself, run by the State Office for Taxes.\n- **Interface and access** ({{fact:score.layer.access}}): the account's web pages, run by the same office.\n\nThe weakest essential block is {{fact:weakest.block}} at {{fact:weakest.level}}, provisional: its maker is not determined.",
-     "de": "# Mein Unternehmenskonto: Befunde\n\nMein Unternehmenskonto ist das staatlich bereitgestellte Nutzerkonto für Organisationen, mit integriertem Postfach; es baut auf der ELSTER-Technologie der Steuerverwaltung auf. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für alle sechs Ebenen; bei sieben der acht Bausteine sind Hersteller und Betreiber belegt.\n\n- **Infrastruktur** ({{fact:score.layer.infrastructure}}): Die ELSTER-Leistungen laufen in einer eigenen zertifizierten IT-Infrastruktur der Steuerverwaltung, und die Daten liegen auf Servern in Deutschland.\n- **Entwicklung, Sicherheit und Betrieb** ({{fact:score.layer.devsecops}}): Eine Verordnung betraut Bayern und Bremen mit dem Betrieb des Kontos; das Bayerische Landesamt für Steuern betreibt es nach dem Basiskonzept und verantwortet ELSTER, Identitäten und das Postfach.\n- **Plattform** ({{fact:score.layer.platform}}): Keine gelesene Quelle nennt die Software-Plattform unter ELSTER; wer sie herstellt, ist nicht ermittelt.\n- **Basisdienste** ({{fact:score.layer.base_service}}): die Anmeldung mit ELSTER-Organisationszertifikaten, das Postfach, entwickelt von Governikus, und die Berechtigungssteuerung, entwickelt von Dataport.\n- **Anwendungen** ({{fact:score.layer.applications}}): das Konto selbst, betrieben vom Landesamt für Steuern.\n- **Oberfläche und Zugang** ({{fact:score.layer.access}}): die Webseiten des Kontos, betrieben vom selben Amt.\n\nDer schwächste unverzichtbare Baustein ist {{fact:weakest.block}} auf {{fact:weakest.level}}, vorläufig: Sein Hersteller ist nicht ermittelt."
+     "en": "# Mein Unternehmenskonto: findings\n\nMein Unternehmenskonto is the account that the state provides for organisations, with an integrated mailbox; it is built on the tax administration's ELSTER technology. Its overall score is {{fact:score.overall}}, indicative. Evidence covers all six layers; maker and operator are both evidenced for seven of the eight blocks.\n\n- **Infrastructure** ({{fact:score.layer.infrastructure}}): the ELSTER services run in the tax administration's own certified IT infrastructure, and the data is stored on servers in Germany.\n- **Development and operations** ({{fact:score.layer.devsecops}}): an ordinance entrusts Bavaria and Bremen with operating the account; the Bavarian State Office for Taxes runs it under the base concept and is responsible for ELSTER, identities and the mailbox.\n- **Platform** ({{fact:score.layer.platform}}): no source read names the software platform under ELSTER; who makes it is not determined.\n- **Base services** ({{fact:score.layer.base_service}}): sign-in with ELSTER organisation certificates; the mailbox, developed by Governikus; and the authorisation control, developed by Dataport.\n- **Applications** ({{fact:score.layer.applications}}): the account itself, run by the State Office for Taxes.\n- **Access** ({{fact:score.layer.access}}): the account's web pages, run by the same office.\n\nThe weakest essential block is {{fact:weakest.block}} at {{fact:weakest.level}}, provisional: its maker is not determined.",
+     "de": "# Mein Unternehmenskonto: Befunde\n\nMein Unternehmenskonto ist das staatlich bereitgestellte Nutzerkonto für Organisationen, mit integriertem Postfach; es baut auf der ELSTER-Technologie der Steuerverwaltung auf. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für alle sechs Ebenen; bei sieben der acht Bausteine sind Hersteller und Betreiber belegt.\n\n- **Infrastruktur** ({{fact:score.layer.infrastructure}}): Die ELSTER-Leistungen laufen in einer eigenen zertifizierten IT-Infrastruktur der Steuerverwaltung, und die Daten liegen auf Servern in Deutschland.\n- **Entwicklung und Betrieb** ({{fact:score.layer.devsecops}}): Eine Verordnung betraut Bayern und Bremen mit dem Betrieb des Kontos; das Bayerische Landesamt für Steuern betreibt es nach dem Basiskonzept und verantwortet ELSTER, Identitäten und das Postfach.\n- **Plattform** ({{fact:score.layer.platform}}): Keine gelesene Quelle nennt die Software-Plattform unter ELSTER; wer sie herstellt, ist nicht ermittelt.\n- **Basisdienste** ({{fact:score.layer.base_service}}): die Anmeldung mit ELSTER-Organisationszertifikaten, das Postfach, entwickelt von Governikus, und die Berechtigungssteuerung, entwickelt von Dataport.\n- **Anwendungen** ({{fact:score.layer.applications}}): das Konto selbst, betrieben vom Landesamt für Steuern.\n- **Zugang** ({{fact:score.layer.access}}): die Webseiten des Kontos, betrieben vom selben Amt.\n\nDer schwächste unverzichtbare Baustein ist {{fact:weakest.block}} auf {{fact:weakest.level}}, vorläufig: Sein Hersteller ist nicht ermittelt."
     }
    }
   }

@@ -12,14 +12,14 @@
  "id": "online-ausweis",
  "entry_id": "online-ausweis",
  "source": "hand_authored",
- "as_of": "2026-11-27",
+ "as_of": "2026-12-07",
  "method_version": "1.0",
  "query": "Online-Ausweis",
  "steps": [
   {
    "say": {
-    "en": "I look the online ID up in the catalogue and read the pages of the responsible federal authorities.",
-    "de": "Ich schlage den Online-Ausweis im Katalog nach und lese die Seiten der zuständigen Bundesbehörden."
+    "en": "I look the online ID up in the prototype's catalogue of services and read the pages of the responsible federal authorities.",
+    "de": "Ich schlage den Online-Ausweis im Dienstekatalog des Prototyps nach und lese die Seiten der zuständigen Bundesbehörden."
    }
   },
   {
@@ -139,8 +139,8 @@
   },
   {
    "say": {
-    "en": "Development, security and operations: the AusweisApp is developed by Governikus on behalf of the BSI.",
-    "de": "Entwicklung, Sicherheit und Betrieb: Die AusweisApp entwickelt Governikus im Auftrag des BSI."
+    "en": "Development and operations: the AusweisApp is developed by Governikus on behalf of the BSI.",
+    "de": "Entwicklung und Betrieb: Die AusweisApp entwickelt Governikus im Auftrag des BSI."
    }
   },
   {
@@ -531,8 +531,8 @@
   },
   {
    "say": {
-    "en": "Interface and access: the card itself, and the app on iPhones.",
-    "de": "Oberfläche und Zugang: die Karte selbst und die App auf iPhones."
+    "en": "Access: the card itself, and the app on iPhones.",
+    "de": "Zugang: die Karte selbst und die App auf iPhones."
    }
   },
   {
@@ -916,8 +916,8 @@
   {
    "report": {
     "findings": {
-     "en": "# Online ID: findings\n\nThe online ID function of the German identity card proves a person's identity to online services. Its overall score is {{fact:score.overall}}, indicative. Evidence covers four of the six layers; maker and operator are both evidenced for three of the seven blocks.\n\n- **Infrastructure**: no source read says where the central background systems are hosted.\n- **Development, security and operations** ({{fact:score.layer.devsecops}}): Governikus develops the AusweisApp on behalf of the BSI.\n- **Platform**: each service runs its own eID server or commissions an eID service; who makes and runs them differs, and according to netzpolitik.org none of the server implementations is open source. Who makes and runs them for a given service is not determined.\n- **Base services** ({{fact:score.layer.base_service}}): the Bundesverwaltungsamt grants the authorisation to read the card; the certificates come from a PKI with revocation management described by D-Trust. Services fetch the revocation list computed for them regularly; the Bundesverwaltungsamt runs the global revocation service, and who makes its software is not determined, so that block's level is provisional.\n- **Applications** ({{fact:score.layer.applications}}): the AusweisApp is open source under the EUPL.\n- **Interface and access** ({{fact:score.layer.access}}): the card is produced by the Bundesdruckerei in Berlin, according to the BSI, but no source read says who runs it for a service, so its level counts as provisional; on iPhones the AusweisApp comes from the App Store, which Apple Distribution International operates for European users as part of the Apple group.\n\nTwo essential blocks share the lowest level, {{fact:weakest.level}}: B-05 and B-06, provisional: the operator of each is not determined. Lower levels sit outside the essential set: B-07 at {{fact:seal.B-07}}. B-02 has no level: no source names its maker or operator. A phone-only credential, the Smart-eID, was stopped at the end of 2023, according to a parliamentary paper.",
-     "de": "# Online-Ausweis: Befunde\n\nDie Online-Ausweisfunktion des deutschen Personalausweises weist die Identität gegenüber Onlinediensten nach. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für vier der sechs Ebenen; bei drei der sieben Bausteine sind Hersteller und Betreiber belegt.\n\n- **Infrastruktur**: Keine gelesene Quelle sagt, wo die zentralen Hintergrundsysteme betrieben werden.\n- **Entwicklung, Sicherheit und Betrieb** ({{fact:score.layer.devsecops}}): Governikus entwickelt die AusweisApp im Auftrag des BSI.\n- **Plattform**: Jeder Dienst betreibt einen eigenen eID-Server oder beauftragt einen eID-Service; wer sie herstellt und betreibt, ist verschieden, und laut netzpolitik.org ist keine Server-Implementierung Open Source. Wer sie für einen bestimmten Dienst herstellt und betreibt, ist nicht ermittelt.\n- **Basisdienste** ({{fact:score.layer.base_service}}): Das Bundesverwaltungsamt erteilt die Berechtigung zum Auslesen; die Zertifikate stammen aus einer PKI mit Sperrmanagement, die D-Trust beschreibt. Die Dienste rufen regelmäßig die für sie errechnete Sperrliste ab; den Globalen Sperrdienst betreibt das Bundesverwaltungsamt, und wer seine Software herstellt, ist nicht ermittelt, daher ist die Stufe dieses Bausteins vorläufig.\n- **Anwendungen** ({{fact:score.layer.applications}}): Die AusweisApp ist Open Source unter der EUPL.\n- **Oberfläche und Zugang** ({{fact:score.layer.access}}): Die Karte stellt laut BSI die Bundesdruckerei in Berlin her, doch keine gelesene Quelle sagt, wer sie für einen Dienst betreibt, daher gilt ihre Stufe als vorläufig; auf iPhones kommt die AusweisApp aus dem App Store, den für europäische Nutzende Apple Distribution International als Teil des Apple-Konzerns betreibt.\n\nZwei unverzichtbare Bausteine teilen die niedrigste Stufe, {{fact:weakest.level}}: B-05 und B-06, vorläufig: Der Betreiber ist jeweils nicht ermittelt. Niedrigere Stufen liegen außerhalb der unverzichtbaren Bausteine: B-07 auf {{fact:seal.B-07}}. B-02 hat keine Stufe: Keine Quelle nennt seinen Hersteller oder Betreiber. Ein reines Smartphone-Verfahren, die Smart-eID, wurde laut einer Bundestagsdrucksache Ende 2023 gestoppt."
+     "en": "# Online ID: findings\n\nThe online ID function of the German identity card proves a person's identity to online services. Its overall score is {{fact:score.overall}}, indicative. Evidence covers four of the six layers; maker and operator are both evidenced for three of the seven blocks.\n\n- **Infrastructure**: no source read says where the central background systems are hosted.\n- **Development and operations** ({{fact:score.layer.devsecops}}): Governikus develops the AusweisApp on behalf of the BSI.\n- **Platform**: each service runs its own eID server or commissions an eID service; who makes and runs them differs, and according to netzpolitik.org none of the server implementations is open source. Who makes and runs them for a given service is not determined.\n- **Base services** ({{fact:score.layer.base_service}}): the Bundesverwaltungsamt grants the authorisation to read the card; the certificates come from a PKI with revocation management described by D-Trust. Services fetch the revocation list computed for them regularly; the Bundesverwaltungsamt runs the global revocation service, and who makes its software is not determined, so that block's level is provisional.\n- **Applications** ({{fact:score.layer.applications}}): the AusweisApp is open source under the EUPL.\n- **Access** ({{fact:score.layer.access}}): the card is produced by the Bundesdruckerei in Berlin, according to the BSI, but no source read says who runs it for a service, so its level counts as provisional; on iPhones the AusweisApp comes from the App Store, which Apple Distribution International operates for European users as part of the Apple group.\n\nTwo essential blocks share the lowest level, {{fact:weakest.level}}: B-05 and B-06, provisional: the operator of each is not determined. Lower levels sit outside the essential set: B-07 at {{fact:seal.B-07}}. B-02 has no level: no source names its maker or operator. A phone-only credential, the Smart-eID, was stopped at the end of 2023, according to a parliamentary paper.",
+     "de": "# Online-Ausweis: Befunde\n\nDie Online-Ausweisfunktion des deutschen Personalausweises weist die Identität gegenüber Onlinediensten nach. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für vier der sechs Ebenen; bei drei der sieben Bausteine sind Hersteller und Betreiber belegt.\n\n- **Infrastruktur**: Keine gelesene Quelle sagt, wo die zentralen Hintergrundsysteme betrieben werden.\n- **Entwicklung und Betrieb** ({{fact:score.layer.devsecops}}): Governikus entwickelt die AusweisApp im Auftrag des BSI.\n- **Plattform**: Jeder Dienst betreibt einen eigenen eID-Server oder beauftragt einen eID-Service; wer sie herstellt und betreibt, ist verschieden, und laut netzpolitik.org ist keine Server-Implementierung Open Source. Wer sie für einen bestimmten Dienst herstellt und betreibt, ist nicht ermittelt.\n- **Basisdienste** ({{fact:score.layer.base_service}}): Das Bundesverwaltungsamt erteilt die Berechtigung zum Auslesen; die Zertifikate stammen aus einer PKI mit Sperrmanagement, die D-Trust beschreibt. Die Dienste rufen regelmäßig die für sie errechnete Sperrliste ab; den Globalen Sperrdienst betreibt das Bundesverwaltungsamt, und wer seine Software herstellt, ist nicht ermittelt, daher ist die Stufe dieses Bausteins vorläufig.\n- **Anwendungen** ({{fact:score.layer.applications}}): Die AusweisApp ist Open Source unter der EUPL.\n- **Zugang** ({{fact:score.layer.access}}): Die Karte stellt laut BSI die Bundesdruckerei in Berlin her, doch keine gelesene Quelle sagt, wer sie für einen Dienst betreibt, daher gilt ihre Stufe als vorläufig; auf iPhones kommt die AusweisApp aus dem App Store, den für europäische Nutzende Apple Distribution International als Teil des Apple-Konzerns betreibt.\n\nZwei unverzichtbare Bausteine teilen die niedrigste Stufe, {{fact:weakest.level}}: B-05 und B-06, vorläufig: Der Betreiber ist jeweils nicht ermittelt. Niedrigere Stufen liegen außerhalb der unverzichtbaren Bausteine: B-07 auf {{fact:seal.B-07}}. B-02 hat keine Stufe: Keine Quelle nennt seinen Hersteller oder Betreiber. Ein reines Smartphone-Verfahren, die Smart-eID, wurde laut einer Bundestagsdrucksache Ende 2023 gestoppt."
     }
    }
   }

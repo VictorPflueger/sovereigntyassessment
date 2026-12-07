@@ -12,14 +12,14 @@
  "id": "bundid",
  "entry_id": "bundid",
  "source": "hand_authored",
- "as_of": "2026-11-27",
+ "as_of": "2026-12-07",
  "method_version": "1.0",
  "query": "BundID",
  "steps": [
   {
    "say": {
-    "en": "I look BundID up in the catalogue and read its own site, whose imprint names who built and who runs it.",
-    "de": "Ich schlage die BundID im Katalog nach und lese ihre eigene Seite, deren Impressum nennt, wer sie gebaut hat und wer sie betreibt."
+    "en": "I look BundID up in the prototype's catalogue of services and read its own site, whose imprint names who built and who runs it.",
+    "de": "Ich schlage die BundID im Dienstekatalog des Prototyps nach und lese ihre eigene Seite, deren Impressum nennt, wer sie gebaut hat und wer sie betreibt."
    }
   },
   {
@@ -121,8 +121,8 @@
   },
   {
    "say": {
-    "en": "Infrastructure: I read the bundled reference facts on the Federation's IT.",
-    "de": "Infrastruktur: Ich lese die mitgelieferten Referenzfakten zur IT des Bundes."
+    "en": "Infrastructure: I read the prototype's reference facts on the Federation's IT, each with its public source.",
+    "de": "Infrastruktur: Ich lese die Referenzfakten des Prototyps zur IT des Bundes, jeden mit seiner öffentlichen Quelle."
    }
   },
   {
@@ -194,8 +194,8 @@
   },
   {
    "say": {
-    "en": "Development, security and operations: a reference from a service partner describes the container platform the account runs on. It is Kubernetes, so I read who stewards Kubernetes and where.",
-    "de": "Entwicklung, Sicherheit und Betrieb: Eine Referenz eines Dienstleisters beschreibt die Container-Plattform, auf der das Konto läuft. Es ist Kubernetes, also lese ich, wer Kubernetes verantwortet und wo."
+    "en": "Development and operations: a reference from a service partner describes the container platform the account runs on. It is Kubernetes, so I read who stewards Kubernetes and where.",
+    "de": "Entwicklung und Betrieb: Eine Referenz eines Dienstleisters beschreibt die Container-Plattform, auf der das Konto läuft. Es ist Kubernetes, also lese ich, wer Kubernetes verantwortet und wo."
    }
   },
   {
@@ -523,8 +523,8 @@
   },
   {
    "say": {
-    "en": "Interface and access: people sign in in the browser, and with the online ID through the AusweisApp, which iPhones get from the App Store.",
-    "de": "Oberfläche und Zugang: Die Anmeldung läuft im Browser, mit dem Online-Ausweis über die AusweisApp, die iPhones aus dem App Store beziehen."
+    "en": "Access: people sign in in the browser, and with the online ID through the AusweisApp, which iPhones get from the App Store.",
+    "de": "Zugang: Die Anmeldung läuft im Browser, mit dem Online-Ausweis über die AusweisApp, die iPhones aus dem App Store beziehen."
    }
   },
   {
@@ -765,8 +765,8 @@
    "tool": "ui_request_review",
    "input": {
     "summary": {
-     "en": "Six building blocks in five layers; no platform evidence. The overall score is {{fact:score.overall}}, indicative. Evidence covers five of the six layers; maker and operator are both evidenced for five of the six blocks. The lowest level is the AusweisApp's distribution on iPhones, {{fact:seal.B-06}}. Please check, correct or confirm.",
-     "de": "Sechs Bausteine in fünf Ebenen; keine Belege zur Plattform. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für fünf der sechs Ebenen; bei fünf der sechs Bausteine sind Hersteller und Betreiber belegt. Die niedrigste Stufe hat die Verteilung der AusweisApp auf iPhones, {{fact:seal.B-06}}. Bitte prüfen, korrigieren oder bestätigen Sie."
+     "en": "Six building blocks in five layers; no platform evidence. The overall score is {{fact:score.overall}}, indicative. Evidence covers five of the six layers; maker and operator are both evidenced for five of the six blocks. The lowest level is the AusweisApp's distribution on iPhones, {{fact:seal.B-06}}. The online ID stands at {{fact:seal.B-03}}, provisional: no source names who runs it. Please check, correct or confirm.",
+     "de": "Sechs Bausteine in fünf Ebenen; keine Belege zur Plattform. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für fünf der sechs Ebenen; bei fünf der sechs Bausteine sind Hersteller und Betreiber belegt. Die niedrigste Stufe hat die Verteilung der AusweisApp auf iPhones, {{fact:seal.B-06}}. Der Online-Ausweis steht vorläufig auf {{fact:seal.B-03}}: Keine Quelle nennt, wer ihn betreibt. Bitte prüfen, korrigieren oder bestätigen Sie."
     },
     "focus": [
      "B-06"
@@ -908,8 +908,8 @@
   {
    "report": {
     "findings": {
-     "en": "# BundID: findings\n\nThe BundID is the federal user account for online administrative services. According to its imprint, the site is offered by the BMDS, implemented by the AKDB and run by the ITZBund. Its overall score is {{fact:score.overall}}, indicative. Evidence covers five of the six layers; maker and operator are both evidenced for five of the six blocks.\n\n- **Infrastructure** ({{fact:score.layer.infrastructure}}): the account runs at the ITZBund, whose data centres carry the Federation's consolidated IT.\n- **Development, security and operations** ({{fact:score.layer.devsecops}}): a service partner's reference names a Kubernetes platform at the ITZBund on which the account runs. Kubernetes is open source and hosted by the Cloud Native Computing Foundation, part of the US-based Linux Foundation, so the platform's technology counts as made in the US.\n- **Platform**: no source read names a platform the account relies on.\n- **Base services** ({{fact:score.layer.base_service}}): signing in with the online ID uses the AusweisApp, developed by Governikus on behalf of the BSI and published as open source.\n- **Applications** ({{fact:score.layer.applications}}): the account software comes from the AKDB.\n- **Interface and access** ({{fact:score.layer.access}}): people sign in in the browser; on iPhones the AusweisApp comes from the App Store, which Apple Distribution International operates for European users as part of the Apple group.\n\nThe weakest essential block is {{fact:weakest.block}} at {{fact:weakest.level}}. Lower levels sit outside the essential set: B-06 at {{fact:seal.B-06}}; B-03 at {{fact:seal.B-03}}, provisional. Exclusive non-EU control of the essential blocks is {{fact:share.exclusive_non_eu}}: all four were checked, and none is run by a company outside the EU; outside the essential set, B-06 is run from outside the EU. Where the data centres are is not stated in the sources read.",
-     "de": "# BundID: Befunde\n\nDie BundID ist das Nutzerkonto des Bundes für Online-Verwaltungsleistungen. Laut Impressum ist die Seite ein Angebot des BMDS, umgesetzt von der AKDB und betrieben vom ITZBund. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für fünf der sechs Ebenen; bei fünf der sechs Bausteine sind Hersteller und Betreiber belegt.\n\n- **Infrastruktur** ({{fact:score.layer.infrastructure}}): Das Konto läuft beim ITZBund, in dessen Rechenzentren die konsolidierte IT des Bundes betrieben wird.\n- **Entwicklung, Sicherheit und Betrieb** ({{fact:score.layer.devsecops}}): Die Referenz eines Dienstleisters nennt eine Kubernetes-Plattform beim ITZBund, auf der das Konto läuft. Kubernetes ist quelloffen und wird von der Cloud Native Computing Foundation getragen, die zur Linux Foundation mit Sitz in den USA gehört; die Technik der Plattform zählt daher als in den USA hergestellt.\n- **Plattform**: Keine gelesene Quelle nennt eine Plattform, auf die das Konto angewiesen ist.\n- **Basisdienste** ({{fact:score.layer.base_service}}): Die Anmeldung mit dem Online-Ausweis nutzt die AusweisApp, die Governikus im Auftrag des BSI entwickelt und als Open Source veröffentlicht.\n- **Anwendungen** ({{fact:score.layer.applications}}): Die Software des Kontos stammt von der AKDB.\n- **Oberfläche und Zugang** ({{fact:score.layer.access}}): Die Anmeldung läuft im Browser; auf iPhones kommt die AusweisApp aus dem App Store, den für europäische Nutzende Apple Distribution International als Teil des Apple-Konzerns betreibt.\n\nDer schwächste unverzichtbare Baustein ist {{fact:weakest.block}} auf {{fact:weakest.level}}. Niedrigere Stufen liegen außerhalb der unverzichtbaren Bausteine: B-06 auf {{fact:seal.B-06}}; B-03 auf {{fact:seal.B-03}}, vorläufig. Die exklusive Nicht-EU-Kontrolle der unverzichtbaren Bausteine beträgt {{fact:share.exclusive_non_eu}}: Alle vier wurden geprüft, und keiner wird von einem Unternehmen außerhalb der EU betrieben; außerhalb der unverzichtbaren Bausteine wird B-06 von außerhalb der EU betrieben. Wo die Rechenzentren stehen, sagen die gelesenen Quellen nicht."
+     "en": "# BundID: findings\n\nThe BundID is the federal user account for online administrative services. According to its imprint, the site is offered by the BMDS, implemented by the AKDB and run by the ITZBund. Its overall score is {{fact:score.overall}}, indicative. Evidence covers five of the six layers; maker and operator are both evidenced for five of the six blocks.\n\n- **Infrastructure** ({{fact:score.layer.infrastructure}}): the account runs at the ITZBund, whose data centres carry the Federation's consolidated IT.\n- **Development and operations** ({{fact:score.layer.devsecops}}): a service partner's reference names a Kubernetes platform at the ITZBund on which the account runs. Kubernetes is open source and hosted by the Cloud Native Computing Foundation, part of the US-based Linux Foundation, so the platform's technology counts as made in the US.\n- **Platform**: no source read names a platform the account relies on.\n- **Base services** ({{fact:score.layer.base_service}}): signing in with the online ID uses the AusweisApp, developed by Governikus on behalf of the BSI and published as open source.\n- **Applications** ({{fact:score.layer.applications}}): the account software comes from the AKDB.\n- **Access** ({{fact:score.layer.access}}): people sign in in the browser; on iPhones the AusweisApp comes from the App Store, which Apple Distribution International operates for European users as part of the Apple group.\n\nThe weakest essential block is {{fact:weakest.block}} at {{fact:weakest.level}}. Lower levels sit outside the essential set: B-06 at {{fact:seal.B-06}}; B-03 at {{fact:seal.B-03}}, provisional. Exclusive non-EU control of the essential blocks is {{fact:share.exclusive_non_eu}}: all four were checked, and none is run by a company outside the EU; outside the essential set, B-06 is run from outside the EU. Where the data centres are is not stated in the sources read.",
+     "de": "# BundID: Befunde\n\nDie BundID ist das Nutzerkonto des Bundes für Online-Verwaltungsleistungen. Laut Impressum ist die Seite ein Angebot des BMDS, umgesetzt von der AKDB und betrieben vom ITZBund. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für fünf der sechs Ebenen; bei fünf der sechs Bausteine sind Hersteller und Betreiber belegt.\n\n- **Infrastruktur** ({{fact:score.layer.infrastructure}}): Das Konto läuft beim ITZBund, in dessen Rechenzentren die konsolidierte IT des Bundes betrieben wird.\n- **Entwicklung und Betrieb** ({{fact:score.layer.devsecops}}): Die Referenz eines Dienstleisters nennt eine Kubernetes-Plattform beim ITZBund, auf der das Konto läuft. Kubernetes ist quelloffen und wird von der Cloud Native Computing Foundation getragen, die zur Linux Foundation mit Sitz in den USA gehört; die Technik der Plattform zählt daher als in den USA hergestellt.\n- **Plattform**: Keine gelesene Quelle nennt eine Plattform, auf die das Konto angewiesen ist.\n- **Basisdienste** ({{fact:score.layer.base_service}}): Die Anmeldung mit dem Online-Ausweis nutzt die AusweisApp, die Governikus im Auftrag des BSI entwickelt und als Open Source veröffentlicht.\n- **Anwendungen** ({{fact:score.layer.applications}}): Die Software des Kontos stammt von der AKDB.\n- **Zugang** ({{fact:score.layer.access}}): Die Anmeldung läuft im Browser; auf iPhones kommt die AusweisApp aus dem App Store, den für europäische Nutzende Apple Distribution International als Teil des Apple-Konzerns betreibt.\n\nDer schwächste unverzichtbare Baustein ist {{fact:weakest.block}} auf {{fact:weakest.level}}. Niedrigere Stufen liegen außerhalb der unverzichtbaren Bausteine: B-06 auf {{fact:seal.B-06}}; B-03 auf {{fact:seal.B-03}}, vorläufig. Die exklusive Nicht-EU-Kontrolle der unverzichtbaren Bausteine beträgt {{fact:share.exclusive_non_eu}}: Alle vier wurden geprüft, und keiner wird von einem Unternehmen außerhalb der EU betrieben; außerhalb der unverzichtbaren Bausteine wird B-06 von außerhalb der EU betrieben. Wo die Rechenzentren stehen, sagen die gelesenen Quellen nicht."
     }
    }
   }

@@ -534,7 +534,8 @@ if (runs("glossary")) {
   const entryProblems = (e) => {
     const out = [];
     if (!e.term) out.push("no term");
-    for (const l of ["en", "de"]) {
+    // An entry one language needs ("Zustelldienst" is plain German) is explained in that language only.
+    for (const l of ["en", "de"].filter((x) => !e.only || e.only === x)) {
       if (!pick(e.explain, l)) out.push(`no ${l} explanation`);
       if (e.kind === "short" && !pick(e.long, l)) out.push(`no ${l} long form`);
     }
@@ -555,11 +556,11 @@ if (runs("glossary")) {
   for (const e of G.entries) for (const p of entryProblems(e)) fail(C, `${e.term || "an entry"}: ${p}`);
   for (const lang of ["en", "de"]) {
     const rows = guideRows(lang);
-    for (const e of G.entries) {
+    for (const e of G.entries.filter((x) => !x.only || x.only === lang)) {
       if (!rows.has(e.term)) fail(C, `${lang}: the guide's glossary lacks ${e.term}`);
       else if (!rows.get(e.term).includes(plainText(lineOf(e, lang)))) fail(C, `${lang}: the guide's row for ${e.term} lacks "${lineOf(e, lang)}"`);
     }
-    for (const term of rows.keys()) if (!G.entries.some((e) => e.term === term)) fail(C, `${lang}: the guide lists ${term}, which data/glossary.js does not`);
+    for (const term of rows.keys()) if (!G.entries.some((e) => e.term === term && (!e.only || e.only === lang))) fail(C, `${lang}: the guide lists ${term}, which data/glossary.js does not hold for this language`);
   }
   counts.push(`${G.entries.length} glossary entries, each with its source and date, in both guides`);
 }
