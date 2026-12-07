@@ -75,4 +75,4 @@ Read on 2026-11-27 (English), for the starting points of version 2.1.0. Popular 
 
 Version 2.2.0 researched the fields that set a key figure or that an action changes, and labels as not determined only what stays so after a search. The searches below were made with the web search tool on 7 December 2026.
 
-- Where the App Store and Google Play are hosted: “Apple App Store Google Play servers hosted data centres EU hosting location app distribution infrastructure”. The results describe how apps are distributed and reviewed, but none says in which data centres or countries the stores run, so the hosting stays not determined and counts as outside the EU.
+- Where the App Store and Google Play are hosted (B-04, B-05): “Apple App Store Google Play servers hosted data centres EU hosting location app distribution infrastructure”. The results describe how apps are distributed and reviewed, but none says in which data centres or countries the stores run, so the hosting stays not determined and counts as outside the EU.

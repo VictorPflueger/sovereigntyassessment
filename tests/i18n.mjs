@@ -154,6 +154,8 @@ const FAMILIES = {
   "p.q.known.layers.": ["one", "many"],
   "p.q.priority.": ["high", "medium", "minor"],
   "p.ar.change.": ["maker", "operator", "hosting", "licence"],
+  "p.ar.set.": ["maker", "operator"],
+  "p.ar.assumed.": ["maker", "operator", "hosting", "licence"],
   "p.ar.stays.": ["maker", "operator"],
   "p.ar.unknown.": ["maker", "operator", "hosting", "licence"]
 };

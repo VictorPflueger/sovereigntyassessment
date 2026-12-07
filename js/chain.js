@@ -236,7 +236,7 @@ export function measureOf(result, lever) {
     const stays = [];
     if (!c.made_in) stays.push({ side: "maker", party: b.tech, cls: b.tech_class || "UNKNOWN", licence: makeup1.tech.licence, level: makeup1.tech.level });
     if (!c.run_by) stays.push({ side: "operator", party: b.operator, cls: b.operator_class || "UNKNOWN", hosting: makeup1.op.hosting, level: makeup1.op.level });
-    return { id, before: b.level ?? null, after: a.level ?? null, rule: makeup1.rule, tech: makeup1.tech.level, op: makeup1.op.level, changed, stays };
+    return { id, before: b.level ?? null, beforeProvisional: !!b.partly_unknown, after: a.level ?? null, afterProvisional: !!a.partly_unknown, rule: makeup1.rule, tech: makeup1.tech.level, op: makeup1.op.level, changed, stays };
   });
   const layerIds = LAYERS.filter((l) => ids.some((id) => result.blocks.find((b) => b.id === id).layer === l));
   const unknowns = [];
@@ -248,13 +248,18 @@ export function measureOf(result, lever) {
     if ((a.operator_class || "UNKNOWN") === "UNKNOWN" && (a.tech_class || "UNKNOWN") !== "UNKNOWN") unknowns.push({ id, field: "operator", counts: "at_most_2" });
   }
   const B = keyFigures(result), A = keyFigures(w);
+  const FIELD = { made_in: "maker", run_by: "operator", hosting: "hosting", licence: "licence" };
   return {
     lever_id: lever.lever_id,
     blocks,
+    // The fields the action sets that the assessment does not know today: the part of the change they carry.
+    assumed: fields.filter((f) => !f.known).map((f) => ({ id: f.block_id, field: FIELD[f.field] })),
     layers: layerIds.map((l) => ({ layer: l, before: layerSum(result, l), after: layerSum(w, l) })),
     overall: { before: overallSum(result), after: overallSum(w) },
     left: overallSum(result).left,
     figures: { overall: [B.overall, A.overall], weakest: [B.weakest, A.weakest], exclusive: [B.exclusive, A.exclusive] },
+    // Whether the weakest essential block's level is provisional before and after (SA-11).
+    provisional: [essentialTile(result).provisional, essentialTile(w).provisional],
     unknowns,
     unknownPart: A.overall !== null && knownOnly.overall !== null ? A.overall - knownOnly.overall : 0
   };

@@ -23,7 +23,8 @@ const CASES = (() => {
 })();
 const failures = [];
 let checks = 0;
-const expect = (ok, what, detail = "") => { checks += 1; if (!ok) failures.push(`${what}${detail ? `\n      ${String(detail).slice(0, 400)}` : ""}`); };
+let plantedChecks = 0;
+const expect = (ok, what, detail = "") => { checks += 1; if (/planted/.test(what)) plantedChecks += 1; if (!ok) failures.push(`${what}${detail ? `\n      ${String(detail).slice(0, 400)}` : ""}`); };
 
 // ---- the rule, on text ------------------------------------------------------------------------------------
 const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -172,16 +173,18 @@ for (const lang of ["en", "de"]) {
   expect(problems(await read(page), lang).stray.includes("XQZ"), `${lang}: the check catches a planted short form in no entry`);
   await visit(page, "fit-connect", 4);
   await page.evaluate(() => document.querySelectorAll(".sf").forEach((s) => s.remove()));
-  expect(problems(await read(page), lang).unwritten.includes("SDK"), `${lang}: the check catches SDK left without its long form`);
+  expect(problems(await read(page), lang).unwritten.includes("SDK"), `${lang}: the check catches SDK left without its long form (planted: the written-out forms taken away)`);
   expect(!errors.length, `${lang}: no error on the page`, errors.join(" | "));
   await ctx.close();
 }
 await browser.close();
 await server.close();
+// The planted faults first: each must be caught, whatever else fails.
+if (plantedChecks > 0 && !failures.some((f) => /planted/.test(f))) console.log("SHORTFORMS OK planted");
 if (failures.length) {
   console.log(failures.map((f) => `FAIL  ${f}`).join("\n"));
   console.log(`\n${failures.length} of ${checks} checks failed (${steps} steps read).`);
   process.exit(1);
 }
 console.log(`${checks} checks passed: ${steps} steps in ${CASES.length} cases and both languages, ${G.entries.length} glossary entries.`);
-console.log("SHORTFORMS OK");
+console.log("SHORTFORMS OK all");

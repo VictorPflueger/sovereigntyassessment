@@ -47,3 +47,10 @@ Read on 2026-11-20 (German).
 Not cited since version 2.2.0: the action it supported only set a field no source names, so code now lists that as an open question with what its answer could change.
 
 > Lösungen werden primär am europäischen Markt eingekauft oder als Open Source entwickelt.
+
+## Searches that left a field not determined (version 2.2.0)
+
+Version 2.2.0 researched the fields that set a key figure or that an action changes, and labels as not determined only what stays so after a search. The searches below were made with the web search tool on 7 December 2026.
+
+- Under which licence openCode's GitLab runs (B-03): “openCode.de GitLab Community Edition oder Enterprise Edition Lizenz Plattform”. GitLab's pages say the Community Edition is open source and the Enterprise Edition has proprietary parts, but no source says which edition openCode runs; the licence stays not determined and counts as not open source.
+- Who makes and who runs openCode's hosting (B-01): “openCode.de Hosting Rechenzentrum Betreiber Plattform wer betreibt”. openCode's own pages announce new IP addresses but name no provider, and a technology profiler's guess is not a source of openCode or its operator; maker and operator stay not determined and the block has no level.

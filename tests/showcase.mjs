@@ -75,26 +75,30 @@ const costOf = async () => {
   return estimateCost({ events: lever.events, lang: "en", query: def.query, entryId: def.entry_id, today: def.as_of, modelId: DEFAULT_MODEL }).eur;
 };
 const COST = await costOf();
+const { essentialTile, exclusiveBase } = await mod("js/chain.js");
 for (const lang of ["en", "de"]) {
   const kept = await playCase(win.SA_RUNS.bundid, lang, { choice: "keep" });
   const gated = kept.blocks.map((b) => ({ id: b.id, ...gateBlock(b, b.evidence, {}).effective }));
   const r = score(gated);
   const layers = LAYERS.filter((l) => r.layers[l].score !== null).length;
-  const weakest = kept.blocks.find((b) => b.id === r.weakest.block_id);
-  const critical = r.blocks.filter((b) => b.criticality === "critical" && !b.unscored).length;
+  // The tile names the weakest essential block by its short name (2.2.0, V10); BundID's is one block.
+  const tile = essentialTile(r);
+  const weakest = kept.blocks.find((b) => b.id === tile.covered[0]);
+  const base = exclusiveBase(r);
   EXPECT[lang] = {
     score: String(Math.round(r.overall)), layers,
     of: lang === "en" ? `on ${layers} of 6 layers` : `auf ${layers} von 6 Ebenen`,
-    weakest: lang === "en" ? `Level ${r.weakest.level}` : `Stufe ${r.weakest.level}`,
-    weakestName: weakest.name,
-    exclusive: `${Math.round(r.exclusive_non_eu * 100)} %`, critical,
+    weakest: lang === "en" ? `Level ${tile.level}` : `Stufe ${tile.level}`,
+    weakestName: weakest.short || weakest.name,
+    exclusive: `${Math.round(r.exclusive_non_eu * 100)} %`,
+    checked: lang === "en" ? `checked: ${base.checked.length} of ${base.essential}` : `geprüft: ${base.checked.length} von ${base.essential}`,
     cost: COST, blocks: kept.blocks.length
   };
 }
 const eurText = (x, lang) => (lang === "en" ? `€${x.toFixed(2)}` : `${x.toFixed(2).replace(".", ",")} €`);
 const LABELS = {
-  en: { steps: ["Understand", "Research", "Score", "Your review", "Recommend"], kpis: ["Overall score", "Weakest critical link", "Exclusive non-EU control", "Session cost"], tiles: ["Overall score", "Weakest critical link", "Exclusive non-EU control", "A live run would cost"], guide: "How it works", turn: "Your turn:", sentence: "real sources", note: "indicative, not an official assessment", foot: "not an official service of the German Federal Government", play: "Play", pause: "Pause", replay: "Replay" },
-  de: { steps: ["Verstehen", "Recherchieren", "Bewerten", "Ihre Prüfung", "Empfehlen"], kpis: ["Gesamtwert", "Schwächstes kritisches Glied", "Exklusive Nicht-EU-Kontrolle", "Sitzungskosten"], tiles: ["Gesamtwert", "Schwächstes kritisches Glied", "Exklusive Nicht-EU-Kontrolle", "Ein Live-Lauf kostet"], guide: "So funktioniert's", turn: "Sie sind dran:", sentence: "echten Quellen", note: "indikativ, keine amtliche Bewertung", foot: "kein offizielles Angebot der Bundesregierung", play: "Abspielen", pause: "Pause", replay: "Neu abspielen" }
+  en: { steps: ["Understand", "Research", "Score", "Your review", "Recommend"], kpis: ["Overall score", "Weakest essential block", "Exclusive non-EU control", "Session cost"], tiles: ["Overall score", "Weakest essential block", "Exclusive non-EU control", "A live run would cost"], guide: "How it works", turn: "Your turn:", sentence: "real sources", note: "indicative, not an official assessment", foot: "not an official service of the German Federal Government", play: "Play", pause: "Pause", replay: "Replay" },
+  de: { steps: ["Verstehen", "Recherchieren", "Bewerten", "Ihre Prüfung", "Empfehlen"], kpis: ["Gesamtwert", "Schwächster unverzichtbarer Baustein", "Exklusive Nicht-EU-Kontrolle", "Sitzungskosten"], tiles: ["Gesamtwert", "Schwächster unverzichtbarer Baustein", "Exklusive Nicht-EU-Kontrolle", "Ein Live-Lauf kostet"], guide: "So funktioniert's", turn: "Sie sind dran:", sentence: "echten Quellen", note: "indikativ, keine amtliche Bewertung", foot: "kein offizielles Angebot der Bundesregierung", play: "Abspielen", pause: "Pause", replay: "Neu abspielen" }
 };
 
 const server = await serveStatic(APP_ROOT, 8400 + Math.floor(Math.random() * 300));
@@ -237,8 +241,8 @@ if (wanted("kpis")) {
       const E = EXPECT[lang];
       const v = tiles.map((t) => nb(t.value));
       expect(name, `${where}: Overall score is the engine's, on its layers`, v[0] === `${E.score} ${E.of}`, v[0]);
-      expect(name, `${where}: Weakest critical link is the engine's, by its name`, v[1] === `${E.weakest} ${lang === "en" ? "of" : "von"} 4` && nb(tiles[1].note) === nb(E.weakestName), `${v[1]} / ${tiles[1].note}`);
-      expect(name, `${where}: Exclusive non-EU control is the engine's share`, v[2] === E.exclusive && nb(tiles[2].note).includes(String(E.critical)), `${v[2]} / ${tiles[2].note}`);
+      expect(name, `${where}: Weakest essential block is the lowest essential level, by the block's short name`, v[1] === `${E.weakest} ${lang === "en" ? "of" : "von"} 4` && nb(tiles[1].note) === nb(E.weakestName), `${v[1]} / ${tiles[1].note}`);
+      expect(name, `${where}: Exclusive non-EU control is the engine's share, with its checked base`, v[2] === E.exclusive && nb(tiles[2].note).startsWith(E.checked), `${v[2]} / ${tiles[2].note}`);
       expect(name, `${where}: Session cost is what a live run would cost, and this replay is free`, v[3] === `≈ ${eurText(E.cost, lang)}` && nb(tiles[3].note) === (lang === "en" ? "this replay: €0" : "diese Wiedergabe: 0 €"), `${v[3]} / ${tiles[3].note}`);
       expect(name, `${where}: no error`, !errors.length, errors.join(" | "));
       await context.close();
@@ -654,7 +658,12 @@ for (const def of Object.values(win.SA_RUNS)) {
     const notService = digest(kept.events).notService;
     const gated = kept.blocks.map((b) => ({ id: b.id, ...gateBlock(b, b.evidence, {}).effective }));
     const result = !notService && gated.length ? score(gated) : null;
-    ENG[def.entry_id][lang] = { result, notService, names: Object.fromEntries(kept.blocks.map((b) => [b.id, nb(b.name)])), links: result ? links(result) : null };
+    ENG[def.entry_id][lang] = {
+      result, notService, names: Object.fromEntries(kept.blocks.map((b) => [b.id, nb(b.name)])), links: result ? links(result) : null,
+      // 2.2.0: the tiles name blocks by their short names (V10); the weakest essential block and the checked base.
+      shorts: Object.fromEntries(kept.blocks.map((b) => [b.id, nb(b.short || b.name)])),
+      tile: result ? essentialTile(result) : null, base: result ? exclusiveBase(result) : null
+    };
   }
 }
 const { t: tr } = await mod("js/i18n/index.js");
@@ -666,8 +675,22 @@ const ENDED = ENTRIES.filter((e) => ENG[e.id].en.notService).map((e) => e.id);
 const SELF = ENTRIES.filter((e) => e.category === "self_assessment").map((e) => e.id);
 const scoredOf = (r) => LAYERS.filter((l) => r.layers[l].score !== null).length;
 const W = {
-  en: { ties: (n) => `and ${n} more at this level`, level: (n) => `Level ${n} of 4`, of: (n) => `on ${n} of 6 layers`, lowest: "Lowest overall", notCritical: "not critical", noneCritical: "none critical", unknown: /critical blocks? not known/, noWeak: /^(No weak link|No block is lower)/, mark: { weakest: "weakest critical link", lowest: "lowest overall", unknown: "not known from the sources" }, crit: { critical: "critical", important: "important", supporting: "supporting" }, label: "Starting points for research, not a recommendation", points: "Level 4 is 100 points", noneLower: "none lower", live: "for a live run", would: "A live run would cost", replay: "this replay: €0", simFree: "the simulation costs nothing", state: "the six layers are the Deutschland-Stack's", viewed: "viewed" },
-  de: { ties: (n) => `und ${n} ${n === 1 ? "weiterer" : "weitere"} auf dieser Stufe`, level: (n) => `Stufe ${n} von 4`, of: (n) => `auf ${n} von 6 Ebenen`, lowest: "Niedrigste insgesamt", notCritical: "nicht kritisch", noneCritical: "keiner kritisch", unknown: /kritische[r]? Bausteine? (aus den Quellen )?nicht bekannt/, noWeak: /^(Kein schwaches Glied|Kein Baustein liegt niedriger)/, mark: { weakest: "schwächstes kritisches Glied", lowest: "niedrigste insgesamt", unknown: "aus den Quellen nicht bekannt" }, crit: { critical: "kritisch", important: "wichtig", supporting: "unterstützend" }, label: "Ansatzpunkte für die Recherche, keine Empfehlung", points: "Stufe 4 sind 100 Punkte", noneLower: "keiner niedriger", live: "im Live-Lauf", would: "Ein Live-Lauf kostet", replay: "diese Wiedergabe: 0 €", simFree: "die Simulation kostet nichts", state: "die sechs Ebenen sind die des Deutschland-Stacks", viewed: "angesehen" }
+  en: {
+    level: (n) => `Level ${n} of 4`, prov: ", provisional", of: (n) => `on ${n} of 6 layers`, lower: "Lower, not essential:", notEssential: "not essential",
+    unscored: "Essential, no level:", noWeak: /^(No weak block|No block is lower)/,
+    mark: { weakest: "weakest essential block", lower: "lower, not essential", unknown: "no level: maker and operator not determined", prov: { maker: "provisional: maker not determined", operator: "provisional: operator not determined" } },
+    crit: { critical: "essential", important: "important", supporting: "supporting" }, label: "Starting points for research, not a recommendation", points: "Level 4 is 100 points",
+    noneLower: "none lower", live: "for a live run", would: "A live run would cost", replay: "this replay: €0", simFree: "the simulation costs nothing", state: "the six layers are the Deutschland-Stack's", viewed: "viewed",
+    checked: (c, n) => `checked ${c} of ${n}`, notCheckable: (n) => `${n} not checkable`
+  },
+  de: {
+    level: (n) => `Stufe ${n} von 4`, prov: ", vorläufig", of: (n) => `auf ${n} von 6 Ebenen`, lower: "Niedriger, nicht unverzichtbar:", notEssential: "nicht unverzichtbar",
+    unscored: "Unverzichtbar, ohne Stufe:", noWeak: /^(Kein schwacher Baustein|Kein Baustein liegt niedriger)/,
+    mark: { weakest: "schwächster unverzichtbarer Baustein", lower: "niedriger, nicht unverzichtbar", unknown: "keine Stufe: Hersteller und Betreiber nicht ermittelt", prov: { maker: "vorläufig: Hersteller nicht ermittelt", operator: "vorläufig: Betreiber nicht ermittelt" } },
+    crit: { critical: "unverzichtbar", important: "wichtig", supporting: "unterstützend" }, label: "Ansatzpunkte für die Recherche, keine Empfehlung", points: "Stufe 4 sind 100 Punkte",
+    noneLower: "keiner niedriger", live: "im Live-Lauf", would: "Ein Live-Lauf kostet", replay: "diese Wiedergabe: 0 €", simFree: "die Simulation kostet nichts", state: "die sechs Ebenen sind die des Deutschland-Stacks", viewed: "angesehen",
+    checked: (c, n) => `geprüft: ${c} von ${n}`, notCheckable: (n) => `${n} nicht prüfbar`
+  }
 };
 /** Opens a case at a step, paused; from Your review on, the findings confirmed as a person would. */
 async function caseAt(page, id, step) {
@@ -680,20 +703,34 @@ async function caseAt(page, id, step) {
   }, [id, step]);
   await settle(page);
 }
-/** The weakest-link tile and the score step's cells, as the page shows them. */
+/** The weakest essential block's tile, the exclusive tile and the score step's cells, as the page shows them (2.2.0). */
 const readChain = (page) => page.evaluate(() => {
-  const t = (el) => (el ? el.innerText.replace(/[  ]/g, " ").replace(/\s+/g, " ").trim() : "");
-  const tile = document.getElementById("kpi-weakest");
+  const t = (el) => (el ? el.innerText.replace(/[\u00a0\u202f]/g, " ").replace(/\s+/g, " ").trim() : "");
+  const lvls = (el) => [...el.querySelectorAll(".lvl")].map((x) => ({ level: x.dataset.level, provisional: x.dataset.provisional === "true" }));
+  const tile = (id) => {
+    const k = document.getElementById(id);
+    return {
+      value: t(k.querySelector(".vc-stat__value")), note: t(k.querySelector(".kpi-note")), noteKeys: [...k.querySelectorAll(".kpi-note [data-makeup]")].map((x) => x.dataset.makeup),
+      also: [...k.querySelectorAll(".kpi-also-line")].map((l) => ({ kind: l.dataset.kind, text: t(l), lvls: lvls(l), keys: [...l.querySelectorAll("[data-makeup]")].map((x) => x.dataset.makeup), visible: l.getBoundingClientRect().height > 0 })),
+      cut: [...k.querySelectorAll(".vc-stat__value, .kpi-note, .kpi-also-line")].some((el) => el.scrollWidth > el.clientWidth + 1 || getComputedStyle(el).textOverflow === "ellipsis" && el.scrollWidth > el.clientWidth)
+    };
+  };
   return {
-    value: t(tile.querySelector(".vc-stat__value")), note: t(tile.querySelector(".kpi-note [data-makeup]") || tile.querySelector(".kpi-note")), ties: t(tile.querySelector(".kpi-note .kpi-ties")), noteBlock: tile.querySelector(".kpi-note [data-makeup]")?.dataset.makeup || null,
-    also: [...tile.querySelectorAll(".kpi-also-line")].map((l) => ({ text: t(l.querySelector("[data-makeup]") || l), level: l.querySelector(".lvl")?.dataset.level ?? null, block: l.querySelector("[data-makeup]")?.dataset.makeup || null, visible: l.getBoundingClientRect().height > 0 })),
-    cells: [...document.querySelectorAll("#stage-body .cell")].map((c) => ({ id: c.dataset.block, marks: (c.dataset.marks || "").split(" ").filter(Boolean), name: t(c.querySelector(".cell-name")), crit: t(c.querySelector(".cell-crit")), flags: [...c.querySelectorAll(".cell-flag")].map(t) }))
+    ...tile("kpi-weakest"), exclusive: tile("kpi-exclusive"),
+    cells: [...document.querySelectorAll("#stage-body .cell")].map((c) => ({ id: c.dataset.block, marks: (c.dataset.marks || "").split(" ").filter(Boolean), name: t(c.querySelector(".cell-name")), crit: c.querySelector(".cell-crit")?.textContent.replace(/\s+/g, " ").trim() || "", flags: [...c.querySelectorAll(".cell-flag")].map(t), level: c.querySelector(".lvl")?.dataset.level, provisional: c.querySelector(".lvl")?.dataset.provisional === "true" }))
   };
 });
 /** The text of the open make-up. */
 const makeupText = (page) => page.evaluate(() => { const p = document.getElementById("makeup"); return p.matches(":popover-open") ? p.innerText.replace(/[  ]/g, " ").replace(/\s+/g, " ").trim() : null; });
 
 // ---- weak-links -------------------------------------------------------------------------------------------------
+// 2.2.0: the tile shows the weakest essential block (SA-12), provisional where a missing side sets its level
+// (SA-11), the lower blocks that are not essential and the essential blocks without a level; Score marks the same.
+const missingOf = (b) => {
+  const maker = (b.tech_class || "UNKNOWN") === "UNKNOWN", operator = (b.operator_class || "UNKNOWN") === "UNKNOWN";
+  return maker && operator ? "both" : maker ? "maker" : operator ? "operator" : null;
+};
+const tp = (key, params, lang) => nb(tr(key, params, lang));
 if (wanted("weak-links")) {
   const name = "weak-links";
   for (const lang of ["en", "de"]) {
@@ -702,27 +739,50 @@ if (wanted("weak-links")) {
     for (const id of ASSESSED) {
       await caseAt(page, id, 2);
       const E = ENG[id][lang];
-      const L = E.links;
+      const T = E.tile;
+      const blocks = E.result.blocks;
       const c = await readChain(page);
       const where = `${lang} ${id}`;
-      const also = c.also.map((a) => a.text).join(" | ");
+      const also = JSON.stringify(c.also.map((a) => [a.kind, a.text]));
       const cell = (bid) => c.cells.find((x) => x.id === bid);
-      if (L.weakest) {
-        expect(name, `${where}: the tile shows the weakest critical link, by name`, c.value === w.level(L.weakest.level) && c.note === E.names[L.weakest.id] && c.noteBlock === `block:${L.weakest.id}`, `${c.value} / ${c.note}`);
-        expect(name, `${where}: the tile counts the other critical blocks at that level`, c.ties === (L.weakest.ties ? w.ties(L.weakest.ties) : ""), `"${c.ties}" with ${L.weakest.ties} ties`);
-        expect(name, `${where}: the step marks the tile's block`, cell(L.weakest.id)?.marks.includes("weakest") && cell(L.weakest.id)?.flags.includes(w.mark.weakest), JSON.stringify(cell(L.weakest.id)));
+      if (T.level !== null) {
+        expect(name, `${where}: the tile's level is the lowest essential level, provisional where every block at it is`, c.value === w.level(T.level) + (T.provisional ? w.prov : ""), c.value);
+        if (T.covered.length === 1) {
+          const b = blocks.find((x) => x.id === T.covered[0]);
+          const side = b.partly_unknown ? tp(`p.side.${missingOf(b)}`, null, lang) : null;
+          expect(name, `${where}: the tile names its one block by its short name${side ? ", and the side not determined" : ""}`, c.note.startsWith(E.shorts[b.id]) && c.noteKeys.join() === `block:${b.id}` && (!side || c.note.endsWith(side)), c.note);
+        } else if (T.covered.length === T.essential) {
+          expect(name, `${where}: the tile says every essential block is at that level`, c.note.startsWith(tp(T.essential === 2 ? "p.kpi.weakest.both" : "p.kpi.weakest.all", { n: T.essential, level: T.level }, lang)) && (T.provisional || !c.note.includes(" · ")), c.note);
+        } else {
+          const sides = [...new Set(T.covered.map((x) => blocks.find((b) => b.id === x)).filter((b) => b.partly_unknown).map(missingOf))].map((m) => tp(`p.side.${m}`, null, lang));
+          // Two or three by name, more by their count (2.2.0).
+          const named = T.covered.length <= 3 ? T.covered.every((x) => c.note.includes(E.shorts[x])) : c.note.startsWith(String(T.covered.length));
+          expect(name, `${where}: the tile names the ${T.covered.length} essential blocks at that level${sides.length ? ", and the side not determined" : ""}`, named && (!sides.length || c.note.endsWith(sides.join("; "))), c.note);
+        }
+        for (const x of T.covered) expect(name, `${where}: Score marks ${x} as the tile does`, cell(x)?.marks.includes("weakest") && cell(x)?.flags.includes(w.mark.weakest), JSON.stringify(cell(x)));
       }
-      if (L.lower.length) {
-        const low = L.lower[0];
-        const line = c.also.find((a) => a.block === `block:${low.id}`);
-        expect(name, `${where}: the tile shows the lower level with its block, not critical`, !!line && line.visible && line.level === String(low.level) && line.text.startsWith(`${w.lowest}: ${E.names[low.id]}, ${w.notCritical}`), also);
-        expect(name, `${where}: the step marks the lowest block as the tile does, and every lower one`, cell(low.id)?.marks.includes("lowest") && cell(low.id)?.flags.includes(w.mark.lowest) && L.lower.slice(1).every((x) => cell(x.id)?.marks.includes("lower")), JSON.stringify(c.cells.filter((x) => x.marks.length)));
+      const lower = c.also.find((a) => a.kind === "lower");
+      if (T.lower.length) {
+        expect(name, `${where}: the tile lists every lower block that is not essential, lowest first, with its level`, !!lower && lower.visible && lower.text.startsWith(w.lower) && lower.keys.join() === T.lower.map((x) => `block:${x.id}`).join(), JSON.stringify(lower));
+        // One hexagon per level the line names: the blocks at one level share it.
+        const levels = [...new Map(T.lower.map((x) => [`${x.level}${x.provisional ? "p" : ""}`, x])).values()];
+        expect(name, `${where}: each level on that line is drawn, provisional where its blocks are`, !!lower && lower.lvls.map((l) => `${l.level}${l.provisional ? "p" : ""}`).join() === levels.map((x) => `${x.level}${x.provisional ? "p" : ""}`).join(), JSON.stringify(lower?.lvls));
+        for (const x of T.lower) expect(name, `${where}: Score marks ${x.id} lower, not essential`, cell(x.id)?.marks.includes("lower") && cell(x.id)?.flags.includes(w.mark.lower), JSON.stringify(cell(x.id)));
+      } else expect(name, `${where}: no lower line where no block is lower`, !lower, also);
+      const unscored = c.also.find((a) => a.kind === "unknown");
+      if (T.unscored.length) {
+        expect(name, `${where}: the tile names the essential blocks without a level`, !!unscored && unscored.text.startsWith(w.unscored) && unscored.keys.join() === T.unscored.map((x) => `block:${x}`).join(), JSON.stringify(unscored));
+        for (const x of T.unscored) expect(name, `${where}: Score says ${x} has no level, maker and operator not determined`, cell(x)?.marks.includes("unknown") && cell(x)?.flags.includes(w.mark.unknown), JSON.stringify(cell(x)));
       }
-      if (L.unknownCritical.length) {
-        expect(name, `${where}: the tile counts the critical blocks no source names`, c.also.some((a) => w.unknown.test(a.text) && a.text.startsWith(String(L.unknownCritical.length))), also);
-        expect(name, `${where}: the step names each of them`, L.unknownCritical.every((u) => cell(u)?.marks.includes("unknown") && cell(u)?.flags.includes(w.mark.unknown)), JSON.stringify(L.unknownCritical.map(cell)));
+      if (T.noWeak && T.level !== null) expect(name, `${where}: nothing lower and nothing without a level, said in words`, c.also.length === 1 && w.noWeak.test(c.also[0].text), also);
+      // SA-11: every provisional block reads provisional with its side, and no evidenced block does.
+      for (const b of blocks) {
+        const x = cell(b.id);
+        const m = missingOf(b);
+        if (b.partly_unknown) expect(name, `${where}: ${b.id} reads provisional, ${m} not determined`, x?.marks.includes("provisional") && x?.flags.includes(w.mark.prov[m]) && x?.provisional, JSON.stringify(x));
+        else expect(name, `${where}: ${b.id} is evidenced or has no level, so nothing reads provisional`, !x?.marks.includes("provisional") && !x?.provisional && !x?.flags.some((f) => f.startsWith(w.mark.prov.maker.split(":")[0])), JSON.stringify(x));
+        expect(name, `${where}: ${b.id} stands at the engine's level`, x?.level === (b.unscored || b.level === null || b.level === undefined ? "gap" : String(b.level)), JSON.stringify(x));
       }
-      if (L.noWeak && L.weakest) expect(name, `${where}: no link is lower, and the tile says so in words`, c.also.length === 1 && w.noWeak.test(c.also[0].text), also);
     }
     expect(name, `${lang}: no error`, !errors.length, errors.join(" | "));
     await context.close();
@@ -731,27 +791,30 @@ if (wanted("weak-links")) {
 }
 
 // ---- fit-connect-agree ----------------------------------------------------------------------------------------
+// SA-12 on FIT-Connect: all five essential blocks at 4 on the tile, the lower blocks named with their levels and
+// "not essential", Score marking the five with the tile's mark, the access row saying why it scores 0, no ellipsis.
 if (wanted("fit-connect-agree")) {
   const name = "fit-connect-agree";
   for (const lang of ["en", "de"]) {
     const { context, page, errors } = await open(`lang=${lang}&case=fit-connect`, { size: [1280, 720] });
     const w = W[lang];
     const E = ENG["fit-connect"][lang];
-    const low = E.links.lower[0];
-    expect(name, `${lang}: FIT-Connect's weakest critical link is at level 4 and a block that is not critical is lower`, E.links.weakest.level === 4 && !!low, JSON.stringify(E.links));
+    const T = E.tile;
+    const maven = T.lower.find((x) => /Maven Central/.test(E.names[x.id]));
+    const auth = T.lower.find((x) => /(Authentication server|Authentifizierungsserver)/.test(E.names[x.id]));
+    expect(name, `${lang}: FIT-Connect's five essential blocks are all at 4, Maven Central lower at 0 and the authentication server at 2 provisional, maker not determined`, T.level === 4 && T.essential === 5 && T.covered.length === 5 && maven?.level === 0 && !maven.provisional && auth?.level === 2 && auth.provisional && auth.missing === "maker", JSON.stringify(T));
     for (const step of [2, 3, 4]) {
       await caseAt(page, "fit-connect", step);
       const c = await readChain(page);
-      const body = nb(await page.evaluate(() => document.body.innerText));
-      const fours = body.split(w.level(4)).length - 1;
-      const line = c.also.find((a) => a.block === `block:${low.id}`);
-      expect(name, `${lang}, step ${step + 1}: "${w.level(4)}" stands once, on the tile, with the lower block that is not critical under it`, fours === 1 && c.value === w.level(4) && !!line && line.visible && line.text.includes(E.names[low.id]) && line.text.includes(w.notCritical), `${fours} × / ${JSON.stringify(c.also)}`);
+      const lower = c.also.find((a) => a.kind === "lower");
+      const item = (x) => tp(x.provisional ? "p.kpi.item.prov" : "p.kpi.item", { crit: w.crit[x.criticality], level: x.level, side: x.provisional ? tp(`p.side.${x.missing}`, null, lang) : "" }, lang);
+      expect(name, `${lang}, step ${step + 1}: the tile says all five essential blocks are at 4`, c.value === w.level(4) && c.note === tp("p.kpi.weakest.all", { n: 5, level: 4 }, lang), `${c.value} / ${c.note}`);
+      expect(name, `${lang}, step ${step + 1}: and names the lower blocks, not essential, with level and criticality: Maven Central at 0, the authentication server at 2 provisional`, !!lower && lower.visible && lower.text.startsWith(w.lower) && lower.text.includes(`${E.shorts[maven.id]}, ${item(maven)}`) && lower.text.includes(E.shorts[auth.id]) && lower.text.includes(item(auth)), lower?.text);
+      expect(name, `${lang}, step ${step + 1}: the tile fits, no ellipsis`, !c.cut, JSON.stringify(c));
       if (step === 2) {
-        const cell = c.cells.find((x) => x.id === low.id);
-        const sum = await text(page, ".sum-line");
-        expect(name, `${lang}: the stage marks the same block lowest overall, at level ${low.level}`, cell?.marks.includes("lowest") && cell?.name === E.names[low.id], JSON.stringify(cell));
-        const access = E.result.layers.access.score;
-        expect(name, `${lang}: the story says the access layer scores ${access} on its block at level ${low.level}`, sum.includes(String(Math.round(E.result.overall))) && new RegExp(`\\b${access}\\b`).test(sum) && sum.includes(String(low.level)), sum);
+        expect(name, `${lang}: Score marks the five essential blocks with the tile's mark`, T.covered.every((x) => c.cells.find((y) => y.id === x)?.flags.includes(w.mark.weakest)) && c.cells.filter((y) => y.flags.includes(w.mark.weakest)).length === 5, JSON.stringify(c.cells));
+        const why = await page.$eval('#stage-body [data-layer="access"] .layer-why', (el) => el.innerText.replace(/[\u00a0\u202f]/g, " ").replace(/\s+/g, " ").trim()).catch(() => null);
+        expect(name, `${lang}: the access row says its 0 comes from one important block, not an essential one`, why === tp("p.layer.why.important.one", { level: 0, prov: "" }, lang), why);
       }
     }
     expect(name, `${lang}: no error`, !errors.length, errors.join(" | "));
@@ -761,6 +824,7 @@ if (wanted("fit-connect-agree")) {
 }
 
 // ---- criticality ----------------------------------------------------------------------------------------------
+// 2.2.0: essential, important, supporting in words on every block of Score; their meaning once, in the story (V9).
 if (wanted("criticality")) {
   const name = "criticality";
   for (const lang of ["en", "de"]) {
@@ -772,15 +836,11 @@ if (wanted("criticality")) {
       const c = await readChain(page);
       const wrong = E.result.blocks.filter((b) => c.cells.find((x) => x.id === b.id)?.crit !== w.crit[b.criticality]).map((b) => b.id);
       expect(name, `${lang} ${id}: every block says its criticality in words`, c.cells.length === E.result.blocks.length && !wrong.length, wrong.join(", "));
-      const tileBlock = c.noteBlock?.slice(6);
-      const lowLine = c.also.find((a) => a.text.startsWith(w.lowest));
-      if (tileBlock) expect(name, `${lang} ${id}: the tile's block carries the tile's name on the step`, c.cells.find((x) => x.id === tileBlock)?.flags.includes(w.mark.weakest), tileBlock);
-      if (lowLine) expect(name, `${lang} ${id}: the lowest block carries the tile's words on the step`, c.cells.find((x) => x.id === lowLine.block?.slice(6))?.flags.includes(w.mark.lowest) && lowLine.text.toLowerCase().startsWith(w.mark.lowest), lowLine.text);
     }
     await caseAt(page, "bundid", 2);
-    const key = await page.evaluate(() => [...document.querySelectorAll("#stage-body .key")].map((k) => k.innerText.replace(/\s+/g, " ")));
+    const key = await page.evaluate(() => ({ story: [...document.querySelectorAll("#story .key-crit")].map((k) => k.innerText.replace(/\s+/g, " ")), elsewhere: document.querySelectorAll("#stage-body .key-crit, .kpis .key-crit").length }));
     const terms = Object.values(w.crit);
-    expect(name, `${lang}: one key on the step says once what critical, important and supporting mean`, key.length === 1 && terms.every((x) => key[0].toLowerCase().split(x).length - 1 >= 1) && (await page.evaluate(() => document.querySelectorAll("#story .key, .kpis .key").length)) === 0, key.join(" / "));
+    expect(name, `${lang}: the story says once what essential, important and supporting mean, and nothing else does`, key.story.length === 1 && terms.every((x) => key.story[0].toLowerCase().includes(x)) && key.elsewhere === 0, JSON.stringify(key));
     expect(name, `${lang}: no error`, !errors.length, errors.join(" | "));
     await context.close();
   }
@@ -869,8 +929,8 @@ if (wanted("overall-makeup")) {
       const expr = `${Math.round(r.overall)} = (${scored.map((l) => Math.round(r.layers[l].score)).join(" + ")}) ÷ ${scored.length}`;
       expect(name, `${lang} ${id}: one click opens its arithmetic, ${expr}`, !!m && m.includes(expr), m);
       await page.keyboard.press("Escape");
-      const points = await text(page, "#stage-body .key-points");
-      expect(name, `${lang} ${id}: the key says once in words how levels become points`, points.startsWith(W[lang].points) && (await page.$$eval(".key-points", (e) => e.length)) === 1, points);
+      const points = await text(page, "#story-extra .key-points");
+      expect(name, `${lang} ${id}: the story says once in words how levels become points`, points.startsWith(W[lang].points) && (await page.$$eval(".key-points", (e) => e.length)) === 1, points);
     }
     expect(name, `${lang}: no error`, !errors.length, errors.join(" | "));
     await context.close();
@@ -881,7 +941,9 @@ if (wanted("overall-makeup")) {
 // ---- alternatives ---------------------------------------------------------------------------------------------
 if (wanted("alternatives")) {
   const name = "alternatives";
-  const want = { bundid: [(n) => /App Store/.test(n)], "fit-connect": [(n) => /Maven Central/.test(n), (n) => /(authentication server|Authentifizierungsserver)/i.test(n) && !/Rechenzentrum|data centre/i.test(n)] };
+  // 2.2.0 (SA-15): starting points stand only under weak blocks whose level the evidence sets; FIT-Connect's
+  // authentication server is provisional, so its open question stands on the stage and it has none.
+  const want = { bundid: [(n) => /App Store/.test(n)], "fit-connect": [(n) => /Maven Central/.test(n)] };
   for (const lang of ["en", "de"]) {
     const { context, page, errors } = await open(`lang=${lang}`, { size: [1280, 720] });
     const collator = new Intl.Collator(lang === "de" ? "de-DE" : "en-GB", { sensitivity: "base" });
@@ -893,7 +955,8 @@ if (wanted("alternatives")) {
         return {
           inStory: !!alts, title: t(alts?.querySelector(".alts-title")),
           blocks: [...(alts?.querySelectorAll(".alt-block") || [])].map((b) => ({ id: b.dataset.block, head: t(b.querySelector(".alt-head")), names: [...b.querySelectorAll(".alt-open")].map(t), keys: [...b.querySelectorAll(".alt-open")].map((x) => x.dataset.makeup), none: t(b.querySelector(".alt-none")) })),
-          comp: [...document.querySelectorAll(".comp-item")].map((i) => ({ id: i.dataset.case, current: i.classList.contains("comp-item--current"), score: t(i.querySelector(".comp-score strong")) }))
+          comp: [...document.querySelectorAll(".comp-item:not(.comp-head)")].map((i) => ({ id: i.dataset.case, current: i.classList.contains("comp-item--current"), score: t(i.querySelector(".comp-score strong")) })),
+          head: document.querySelectorAll(".comp-item.comp-head").length
         };
       });
       const E = ENG[id][lang];
@@ -902,6 +965,8 @@ if (wanted("alternatives")) {
         const b = v.blocks.find((x) => test(E.names[x.id] || ""));
         expect(name, `${lang} ${id}: ${b ? E.names[b.id] : "the block"} has a starting point`, !!b && b.names.length >= 1, JSON.stringify(v.blocks.map((x) => [E.names[x.id], x.names])));
       }
+      const prov = v.blocks.filter((b) => E.result.blocks.find((x) => x.id === b.id)?.partly_unknown);
+      expect(name, `${lang} ${id}: no starting points under a provisional block`, !prov.length, JSON.stringify(prov.map((b) => b.id)));
       for (const b of v.blocks) {
         expect(name, `${lang} ${id} ${b.id}: the list is alphabetical`, b.names.every((n, i) => i === 0 || collator.compare(b.names[i - 1], n) <= 0), b.names.join(", "));
         for (const k of b.keys) {
@@ -915,7 +980,7 @@ if (wanted("alternatives")) {
         const others = v.comp.filter((x) => !x.current);
         expect(name, `${lang}: BundID shows at least two comparable services`, others.length >= 2, JSON.stringify(v.comp));
         for (const x of others) expect(name, `${lang}: ${x.id}'s score is the engine's`, x.score === String(Math.round(ENG[x.id][lang].result.overall)), `${x.score} vs ${ENG[x.id][lang].result.overall}`);
-        expect(name, `${lang}: comparable services go best first`, v.comp.every((x, i) => i === 0 || Number(v.comp[i - 1].score) >= Number(x.score)), JSON.stringify(v.comp));
+        expect(name, `${lang}: comparable services go best first, under one header row`, v.head === 1 && v.comp.every((x, i) => i === 0 || Number(v.comp[i - 1].score) >= Number(x.score)), JSON.stringify(v.comp));
       }
     }
     expect(name, `${lang}: no error`, !errors.length, errors.join(" | "));
@@ -936,7 +1001,7 @@ if (wanted("overview")) {
       return [...document.querySelectorAll("#overview-body tbody")].map((tb) => [...tb.querySelectorAll("tr[data-case]")].map((r) => {
         const td = [...r.children];
         const words = (cell) => t(cell?.querySelector(".ov-link > span:not(.lvl)") || cell);
-        return { id: r.dataset.case, apart: tb.classList.contains("ov-apart"), ended: tb.classList.contains("ov-ended"), name: t(r.querySelector(".ov-open")), score: t(r.querySelector(".ov-score strong")), of: t(r.querySelector(".ov-score .ov-of")), weakest: words(td[3]), weakLevel: td[3]?.querySelector(".lvl")?.dataset.level ?? null, lower: words(td[4]), lowLevel: td[4]?.querySelector(".lvl")?.dataset.level ?? null, exclusive: t(td[5]), group: t(r.querySelector(".ov-group")), asOf: t(r.querySelector(".ov-date")), reason: t(r.querySelector(".ov-reason")) };
+        return { id: r.dataset.case, apart: tb.classList.contains("ov-apart"), ended: tb.classList.contains("ov-ended"), name: t(r.querySelector(".ov-open")), score: t(r.querySelector(".ov-score strong")), of: t(r.querySelector(".ov-score .ov-of")), weakest: words(td[3]), weakText: t(td[3]), weakLevel: td[3]?.querySelector(".lvl")?.dataset.level ?? null, weakProv: td[3]?.querySelector(".lvl")?.dataset.provisional === "true", lower: words(td[4]), lowLevel: td[4]?.querySelector(".lvl")?.dataset.level ?? null, exclusive: t(td[5]), group: t(r.querySelector(".ov-group")), asOf: t(r.querySelector(".ov-date")), reason: t(r.querySelector(".ov-reason")) };
       })).flat();
     });
     const ranked = ASSESSED.filter((id) => !SELF.includes(id)).sort((a, b) => ENG[b][lang].result.overall - ENG[a][lang].result.overall || new Intl.Collator(lang === "de" ? "de-DE" : "en-GB").compare(nb(t2(`p.case.${a}.short`, lang)), nb(t2(`p.case.${b}.short`, lang))));
@@ -944,14 +1009,14 @@ if (wanted("overview")) {
     expect(name, `${lang}: every assessed service with a pre-run, the Serviceportal NRW included, sorted by score`, main.map((r) => r.id).join() === ranked.join() && ranked.includes("serviceportal-nrw"), `${main.map((r) => r.id).join()} vs ${ranked.join()}`);
     for (const r of rows.filter((x) => !x.ended)) {
       const E = ENG[r.id][lang];
-      const L = E.links;
+      const T = E.tile, X = E.base;
       const entry = ENTRIES.find((e) => e.id === r.id);
       const ex = E.result.exclusive_non_eu;
       expect(name, `${lang} ${r.id}: score and layers are the engine's`, r.score === String(Math.round(E.result.overall)) && r.of === W[lang].of(scoredOf(E.result)), `${r.score} ${r.of}`);
-      expect(name, `${lang} ${r.id}: the weakest critical link, by level and name, with the critical blocks no source names`, (L.weakest ? r.weakLevel === String(L.weakest.level) && r.weakest.startsWith(E.names[L.weakest.id]) : true) && (L.unknownCritical.length ? W[lang].unknown.test(r.weakest) : !W[lang].unknown.test(r.weakest)), `${r.weakLevel} ${r.weakest}`);
-      expect(name, `${lang} ${r.id}: the lowest level where lower and not critical, else words`, L.lower.length ? r.lowLevel === String(L.lower[0].level) && r.lower.startsWith(E.names[L.lower[0].id]) && !W[lang].unknown.test(r.lower) : r.lowLevel === null && r.lower === W[lang].noneLower, `${r.lowLevel} ${r.lower}`);
-      const critical = E.result.blocks.filter((b) => !b.unscored && b.criticality === "critical").length;
-      expect(name, `${lang} ${r.id}: exclusive non-EU control of how many critical blocks, group and as-of date`, r.exclusive === (ex === null ? r.exclusive : `${Math.round(ex * 100)} % ${lang === "de" ? "von" : "of"} ${critical} ${lang === "de" ? "kritischen" : "critical"}`) && (entry.group === "self" ? r.group === "" : r.group === t2(`p.group.${entry.group}`, lang)) && r.asOf === nb(fmtDateShort(win.SA_RUNS[r.id].as_of, lang)), `${r.exclusive} / ${r.group} / ${r.asOf}`);
+      // The figures in full are tests/consistency.mjs's; here the levels the tile shows, and words where none.
+      expect(name, `${lang} ${r.id}: the weakest essential block at the tile's level, provisional as the tile is, the blocks without a level counted`, (T.level !== null ? r.weakLevel === String(T.level) && r.weakProv === T.provisional && (T.covered.length !== 1 || r.weakest.startsWith(E.names[T.covered[0]])) : true) && (T.unscored.length ? r.weakText.includes(String(T.unscored.length)) : true), `${r.weakLevel}${r.weakProv ? "p" : ""} ${r.weakText}`);
+      expect(name, `${lang} ${r.id}: the lowest block below it that is not essential, else words`, T.lower.length ? r.lowLevel === String(T.lower[0].level) && r.lower.startsWith(E.names[T.lower[0].id]) : r.lowLevel === null && r.lower === W[lang].noneLower, `${r.lowLevel} ${r.lower}`);
+      expect(name, `${lang} ${r.id}: exclusive non-EU control with its checked base, group and as-of date`, (ex === null || (r.exclusive.startsWith(`${Math.round(ex * 100)} %, ${W[lang].checked(X.checked.length, X.essential)}`) && (X.notCheckable.length ? r.exclusive.endsWith(W[lang].notCheckable(X.notCheckable.length)) : true))) && (entry.group === "self" ? r.group === "" : r.group === t2(`p.group.${entry.group}`, lang)) && r.asOf === nb(fmtDateShort(win.SA_RUNS[r.id].as_of, lang)), `${r.exclusive} / ${r.group} / ${r.asOf}`);
     }
     expect(name, `${lang}: this prototype stands apart`, rows.filter((r) => r.apart && !r.ended).map((r) => r.id).join() === SELF.join(), JSON.stringify(rows.filter((r) => r.apart).map((r) => r.id)));
     const ended = rows.filter((r) => r.ended);
@@ -982,7 +1047,8 @@ if (wanted("compare")) {
     v.cols.forEach((id, i) => {
       const E = ENG[id][lang];
       const f = v.figures;
-      expect(name, `${lang} ${id}: the four figures are the engine's`, f.score[i].score === String(Math.round(E.result.overall)) && f.weakest[i].level === String(E.links.weakest.level) && f.weakest[i].text.includes(E.names[E.links.weakest.id]) && (E.links.lower.length ? f.lower[i].level === String(E.links.lower[0].level) : f.lower[i].level === null) && f.exclusive[i].text === `${Math.round(E.result.exclusive_non_eu * 100)} % ${lang === "de" ? "von" : "of"} ${E.result.blocks.filter((b) => !b.unscored && b.criticality === "critical").length} ${lang === "de" ? "kritischen" : "critical"}`, JSON.stringify(Object.fromEntries(Object.entries(f).map(([k, x]) => [k, x[i]]))));
+      const T = E.tile, X = E.base;
+      expect(name, `${lang} ${id}: the four figures are the engine's, as the tiles read them`, f.score[i].score === String(Math.round(E.result.overall)) && f.weakest[i].level === String(T.level) && (T.covered.length !== 1 || f.weakest[i].text.includes(E.names[T.covered[0]])) && (T.lower.length ? f.lower[i].level === String(T.lower[0].level) : f.lower[i].level === null) && f.exclusive[i].text.startsWith(`${Math.round(E.result.exclusive_non_eu * 100)} %, ${W[lang].checked(X.checked.length, X.essential)}`), JSON.stringify(Object.fromEntries(Object.entries(f).map(([k, x]) => [k, x[i]]))));
       for (const l of LAYERS) {
         const s = layerSum(E.result, l);
         const cell = v.layers[l][i];
@@ -1091,7 +1157,7 @@ if (wanted("nrw")) {
     expect(name, `${lang}: offline, it plays to its end`, end.bar === "done", JSON.stringify(end));
     const E = ENG["serviceportal-nrw"][lang];
     const { v, c } = figures;
-    expect(name, `${lang}: its figures are the engine's`, v.includes(String(Math.round(E.result.overall))) && v.endsWith(W[lang].of(scoredOf(E.result))) && c.note === E.names[E.links.weakest.id], `${v} / ${c.value} ${c.note}`);
+    expect(name, `${lang}: its figures are the engine's`, v.includes(String(Math.round(E.result.overall))) && v.endsWith(W[lang].of(scoredOf(E.result))) && c.value === W[lang].level(E.tile.level) + (E.tile.provisional ? W[lang].prov : "") && c.note.startsWith(E.shorts[E.tile.covered[0]]), `${v} / ${c.value} ${c.note}`);
     await page.click("#overview-open");
     expect(name, `${lang}: it stands in the overview`, (await page.$$eval(`#overview-body tr[data-case="serviceportal-nrw"]`, (e) => e.length)) === 1);
     await page.check(`#overview-body [data-pick="serviceportal-nrw"]`);
@@ -1128,6 +1194,12 @@ if (wanted("cost")) {
 }
 
 // ---- criteria -------------------------------------------------------------------------------------------------
+// 2.2.0 (V9): the level key stands under the layers on the stage, seven levels with the provisional one; the
+// story says what essential, important and supporting mean, how levels become points and what exclusive non-EU
+// control counts, at the story's body size. At 1280 × 720 the score step's stage scrolls by more than 40 px in at
+// most the three largest cases and by at most 150 px (V9 planned about 95; SA-16's two new FIT-Connect blocks and
+// SA-17's written-out short forms add the rest, reported in REVIEW.md), and not at all for BundID.
+const SCORE_SCROLL = { cases: 3, over: 40, px: 150, none: ["bundid"] };
 if (wanted("criteria")) {
   const name = "criteria";
   for (const size of [[1280, 720], [1920, 1080]]) {
@@ -1136,25 +1208,31 @@ if (wanted("criteria")) {
       const where = `${size[0]}×${size[1]} ${lang}`;
       await caseAt(page, "bundid", 2);
       const k = await page.evaluate(() => {
-        const key = document.querySelectorAll("#stage-body .key");
+        const keys = document.querySelectorAll("#stage-body .key");
         const fs = (el) => parseFloat(getComputedStyle(el).fontSize);
         const body = fs(document.getElementById("story-lead"));
-        const texts = [...(key[0]?.querySelectorAll(".key-levels li > span:not(.lvl), .key-crit, .key-points") || [])];
+        const words = document.querySelector("#story-extra .key-words");
+        const texts = [...(keys[0]?.querySelectorAll(".key-levels li > span:not(.lvl)") || []), ...(words?.querySelectorAll(".key-crit, .key-points, .key-exclusive") || [])];
+        const levels = [...(keys[0]?.querySelectorAll(".key-levels .lvl") || [])].map((x) => `${x.dataset.level}${x.dataset.provisional === "true" ? "p" : ""}`);
+        const layers = document.querySelector("#stage-body .layers")?.getBoundingClientRect();
         return {
-          blocks: key.length, parts: ["key-levels", "key-crit", "key-points"].every((c) => key[0]?.querySelector(`.${c}`)), hexes: key[0]?.querySelectorAll(".lvl").length || 0,
-          body, min: Math.min(...texts.map(fs)), over: texts.filter((el) => el.scrollWidth > el.clientWidth + 1 || getComputedStyle(el).textOverflow === "ellipsis").map((el) => el.textContent.slice(0, 30)),
-          stage: (() => { const s = document.querySelector(".stage"); return s.scrollHeight - s.clientHeight; })()
+          keys: keys.length, levels, under: !!layers && keys[0]?.getBoundingClientRect().top >= layers.bottom - 0.5,
+          words: ["key-crit", "key-points", "key-exclusive"].every((c) => words?.querySelector(`.${c}`)), inStage: document.querySelectorAll("#stage-body .key-crit, #stage-body .key-points, #stage-body .key-exclusive").length,
+          body, min: Math.min(...texts.map(fs)), over: texts.filter((el) => el.scrollWidth > el.clientWidth + 1 || getComputedStyle(el).textOverflow === "ellipsis").map((el) => el.textContent.slice(0, 30))
         };
       });
-      expect(name, `${where}: the level criteria, with their hexagons, criticality and points, in one block`, k.blocks === 1 && k.parts && k.hexes === 6, JSON.stringify(k));
-      expect(name, `${where}: at least the story's body size (${k.min} px vs ${k.body} px)`, k.min >= k.body - 0.01, JSON.stringify(k));
+      expect(name, `${where}: the level key under the layers, seven levels with the provisional 2 and the block without a level`, k.keys === 1 && k.under && k.levels.join() === "4,3,2,2p,1,0,gap", JSON.stringify(k));
+      expect(name, `${where}: the story says what the criticality words, the points and exclusive non-EU control mean, and the stage does not`, k.words && k.inStage === 0, JSON.stringify(k));
+      expect(name, `${where}: all of it at least the story's body size (${k.min} px vs ${k.body} px)`, k.min >= k.body - 0.01, JSON.stringify(k));
       expect(name, `${where}: no overflow or ellipsis`, !k.over.length, k.over.join(" | "));
       if (size[0] === 1280) {
+        const scrolls = [];
         for (const id of ASSESSED) {
           await caseAt(page, id, 2);
-          const over = await page.evaluate(() => { const s = document.querySelector(".stage"); return s.scrollHeight - s.clientHeight; });
-          expect(name, `${where} ${id}: the score step's stage does not scroll`, over <= 1, over);
+          scrolls.push([id, await page.evaluate(() => { const s = document.querySelector(".stage"); return s.scrollHeight - s.clientHeight; })]);
         }
+        const over = scrolls.filter(([, x]) => x > SCORE_SCROLL.over);
+        expect(name, `${where}: the score step's stage scrolls by more than ${SCORE_SCROLL.over} px in at most ${SCORE_SCROLL.cases} cases, by at most ${SCORE_SCROLL.px} px, and not for ${SCORE_SCROLL.none.join(", ")}`, over.length <= SCORE_SCROLL.cases && scrolls.every(([, x]) => x <= SCORE_SCROLL.px) && scrolls.filter(([id]) => SCORE_SCROLL.none.includes(id)).every(([, x]) => x <= 1), JSON.stringify(scrolls.filter(([, x]) => x > 1)));
       }
       expect(name, `${where}: no error`, !errors.length, errors.join(" | "));
       await context.close();
@@ -1201,6 +1279,466 @@ if (wanted("guide-figures")) {
   done("guide-figures");
 }
 
+// ---- 2.2.0: the answers to the second review (SA-11 to SA-18), read off the page -----------------------------------
+const PROV = { en: "provisional", de: "vorläufig" };
+const sideWords = (b, lang) => tp(`p.side.${missingOf(b)}`, null, lang);
+/** Each level hexagon on a tile line with the blocks that follow it, as the page draws them. */
+const tileHexes = (page) => page.evaluate(() => [...document.querySelectorAll(".kpis .kpi-also-line")].map((line) => {
+  const items = [];
+  let hex = null;
+  const walk = (el) => {
+    for (const k of el.children) {
+      if (k.matches(".lvl")) hex = { level: k.dataset.level, provisional: k.dataset.provisional === "true" };
+      else if (k.matches("[data-makeup^='block:']")) items.push({ id: k.dataset.makeup.slice(6), hex });
+      else walk(k);
+    }
+  };
+  walk(line);
+  return { kind: line.dataset.kind, text: line.innerText.replace(/[\u00a0\u202f]/g, " ").replace(/\s+/g, " ").trim(), items };
+}));
+/** Opens a measure's arithmetic and returns its words. */
+async function measureText(page, key) {
+  await page.click(`#stage-body [data-makeup="${key}"]`);
+  const m = await makeupText(page);
+  await page.keyboard.press("Escape");
+  await settle(page);
+  return m;
+}
+
+// provisional (SA11-1): every capped block reads provisional with its missing side on every surface that names it,
+// and no evidenced block does.
+if (wanted("provisional")) {
+  const name = "provisional";
+  for (const lang of ["en", "de"]) {
+    const { context, page, errors } = await open(`lang=${lang}`, { size: [1280, 720] });
+    const w = W[lang];
+    for (const id of ASSESSED) {
+      const E = ENG[id][lang];
+      const T = E.tile;
+      const B = Object.fromEntries(E.result.blocks.map((b) => [b.id, b]));
+      const where = `${lang} ${id}`;
+      // The tile: its value, its note and every hexagon on its lines.
+      await caseAt(page, id, 2);
+      const c = await readChain(page);
+      if (T.level !== null) expect(name, `${where}: the tile's level reads provisional exactly when every block it covers is`, c.value.endsWith(w.prov) === T.provisional, c.value);
+      for (const line of await tileHexes(page)) {
+        for (const it of line.items.filter((x) => x.hex && B[x.id])) {
+          const b = B[it.id];
+          expect(name, `${where}: on the tile's ${line.kind} line, ${it.id} reads provisional exactly when its level is${b.partly_unknown ? ", with its side" : ""}`, it.hex.provisional === !!b.partly_unknown && (!b.partly_unknown || line.text.includes(sideWords(b, lang))), JSON.stringify({ it, text: line.text }));
+        }
+      }
+      // Score: every block.
+      for (const b of E.result.blocks) {
+        const x = c.cells.find((y) => y.id === b.id);
+        expect(name, `${where}: Score reads ${b.id} provisional exactly when its level is, naming the side`, !!x && x.provisional === !!b.partly_unknown && x.flags.some((f) => f.startsWith(PROV[lang])) === !!b.partly_unknown && (!b.partly_unknown || x.flags.includes(w.mark.prov[missingOf(b)])), JSON.stringify(x));
+      }
+      // Your review: every block it shows.
+      await caseAt(page, id, 3);
+      const review = await page.$$eval("#stage-body .review-block", (els) => els.map((e) => ({ id: e.dataset.block, provisional: e.querySelector(".lvl")?.dataset.provisional === "true", meta: e.querySelector(".review-meta")?.innerText.replace(/[\u00a0\u202f]/g, " ") || "" })));
+      for (const r of review.filter((x) => B[x.id])) {
+        const b = B[r.id];
+        expect(name, `${where}: Your review reads ${r.id} provisional exactly when its level is, naming the side`, r.provisional === !!b.partly_unknown && r.meta.includes(PROV[lang]) === !!b.partly_unknown && (!b.partly_unknown || r.meta.includes(sideWords(b, lang))), JSON.stringify(r));
+      }
+      // Recommend: comparable services, and the arithmetic of each action.
+      await caseAt(page, id, 4);
+      const comp = await page.$$eval(".comp-item:not(.comp-head)", (els) => els.map((e) => ({ id: e.dataset.case, provisional: e.querySelector(".comp-weak .lvl")?.dataset.provisional === "true", level: e.querySelector(".comp-weak .lvl")?.dataset.level ?? null, text: (e.querySelector(".comp-weak")?.getAttribute("aria-label") || "").replace(/[\u00a0\u202f]/g, " ") })));
+      for (const x of comp.filter((y) => ENG[y.id]?.[lang]?.tile?.level !== null && ENG[y.id]?.[lang]?.tile)) {
+        const X = ENG[x.id][lang];
+        const sides = X.tile.covered.map((bid) => X.result.blocks.find((b) => b.id === bid)).filter((b) => b.partly_unknown).map((b) => sideWords(b, lang));
+        expect(name, `${where}: comparable services read ${x.id}'s weakest essential block provisional exactly when it is, naming the side`, x.level === String(X.tile.level) && x.provisional === X.tile.provisional && sides.every((s) => x.text.includes(s)), JSON.stringify({ x, sides }));
+      }
+      const keys = await page.$$eval("#stage-body [data-makeup^='measure:']", (els) => els.map((e) => e.dataset.makeup));
+      const levers = (await playCase(win.SA_RUNS[id], lang, { choice: "keep" }).then((k) => digest(k.events).levers?.levers)) || [];
+      for (const key of keys) {
+        const m = await measureText(page, key);
+        const lever = levers.find((l) => `measure:${l.lever_id}` === key);
+        for (const bid of new Set((lever?.changes || []).map((x) => x.block_id))) {
+          const b = B[bid];
+          if (!b) continue;
+          const said = `${tp("p.ar.prov", { level: b.level, side: sideWords(b, lang) }, lang)} →`;
+          expect(name, `${where}: ${key}'s arithmetic reads ${bid}'s level before provisional exactly when it is`, !!m && m.includes(said) === !!b.partly_unknown, m);
+        }
+      }
+      // The memo after the first action is approved, and the report.
+      const first = await page.evaluate(() => window.sovereignty.S.view.steps[4].stage?.first || null);
+      if (first && first.startsWith("L")) {
+        await page.evaluate((f) => window.sovereignty.act("approve", f), first);
+        await page.waitForFunction(() => document.querySelector("#stage-body .memo-figures"), null, { timeout: 6000 }).catch(() => {});
+        const memo = await page.$$eval("#stage-body .memo-figures div", (els) => els.map((e) => e.innerText.replace(/[\u00a0\u202f]/g, " ").replace(/\s+/g, " ")));
+        const weak = memo.find((x) => x.startsWith(lang === "en" ? "Weakest essential block" : "Schwächster unverzichtbarer Baustein")) || "";
+        expect(name, `${where}: the memo reads the weakest essential block provisional exactly when it is`, weak.includes(PROV[lang]) === !!T.provisional, weak);
+      }
+      const report = await page.evaluate(async () => {
+        const r = window.sovereignty.S.run.report;
+        if (!r) return null;
+        const { renderFacts } = await import("./js/facts.js");
+        return renderFacts(r.markdown || "", r.values || {}, r.lang).replace(/[\u00a0\u202f]/g, " ");
+      });
+      if (report !== null) {
+        const anyProv = E.result.blocks.some((b) => b.partly_unknown);
+        const re = lang === "en" ? /provisional/i : /vorläufig/i;
+        if (T.provisional) {
+          const side = missingOf(E.result.blocks.find((b) => b.id === T.covered[0]));
+          const sideRe = lang === "en" ? new RegExp(`${side === "maker" ? "maker" : "operator"}[^.]*not determined`, "i") : new RegExp(`${side === "maker" ? "Hersteller" : "Betreiber"}[^.]*nicht ermittelt`, "i");
+          expect(name, `${where}: the report calls the weakest essential block provisional and names the side`, re.test(report) && sideRe.test(report), report.slice(-400));
+        } else if (!anyProv) expect(name, `${where}: no block is provisional, and the report calls none so`, !re.test(report), report.slice(-300));
+      }
+    }
+    // All services and Compare: the weakest essential block and the lowest block below it, and each layer's lowest block.
+    await page.click("#overview-open");
+    await page.waitForSelector("#overview[open]");
+    const rows = await page.$$eval("#overview-body tr[data-case]", (trs) => trs.map((r) => {
+      const td = [...r.children];
+      const cell = (x) => ({ level: x?.querySelector(".lvl")?.dataset.level ?? null, provisional: x?.querySelector(".lvl")?.dataset.provisional === "true", text: (x?.innerText || "").replace(/[\u00a0\u202f]/g, " ").replace(/\s+/g, " ") });
+      return { id: r.dataset.case, weakest: cell(td[3]), lower: cell(td[4]) };
+    }));
+    for (const r of rows.filter((x) => ASSESSED.includes(x.id))) {
+      const E = ENG[r.id][lang];
+      const T = E.tile;
+      const blocks = (ids) => ids.map((bid) => E.result.blocks.find((b) => b.id === bid));
+      if (T.level !== null) expect(name, `${lang} All services ${r.id}: the weakest essential block reads provisional exactly when it is, naming the side`, r.weakest.provisional === T.provisional && blocks(T.covered).filter((b) => b.partly_unknown).every((b) => r.weakest.text.includes(sideWords(b, lang))) && r.weakest.text.includes(PROV[lang]) === T.provisional, JSON.stringify(r.weakest));
+      if (T.lower.length) expect(name, `${lang} All services ${r.id}: the lowest block below it reads provisional exactly when it is`, r.lower.provisional === T.lower[0].provisional && (!T.lower[0].provisional || r.lower.text.includes(sideWords(blocks([T.lower[0].id])[0], lang))), JSON.stringify(r.lower));
+    }
+    for (let i = 0; i < ASSESSED.length; i += 3) {
+      const trio = ASSESSED.slice(i, i + 3);
+      if (trio.length < 2) trio.unshift(ASSESSED[0]);
+      if (!(await page.evaluate(() => !!document.querySelector("#overview[open]")))) { await page.click("#overview-open"); await page.waitForSelector("#overview[open]"); }
+      await page.$$eval("#overview-body [data-pick]", (els) => els.forEach((e) => { if (e.checked) e.click(); }));
+      for (const k of trio) await page.check(`#overview-body [data-pick="${k}"]`);
+      await page.click("#ov-cmp");
+      await page.waitForSelector("#cmp[open]");
+      const v = await page.evaluate(() => {
+        const table = document.querySelector("#cmp-body table");
+        const cols = [...table.querySelectorAll("thead th[data-key]")].map((th) => th.dataset.key);
+        const row = (sel) => [...table.querySelectorAll(`tr${sel} td`)].map((td) => ({ level: td.querySelector(".lvl")?.dataset.level ?? null, provisional: td.querySelector(".lvl")?.dataset.provisional === "true", text: td.innerText.replace(/[\u00a0\u202f]/g, " ").replace(/\s+/g, " ") }));
+        return { cols, weakest: row('[data-figure="weakest"]'), layers: Object.fromEntries(["infrastructure", "devsecops", "platform", "base_service", "applications", "access"].map((l) => [l, row(`[data-layer="${l}"]`)])) };
+      });
+      v.cols.forEach((cid, j) => {
+        const E = ENG[cid][lang];
+        if (E.tile.level !== null) expect(name, `${lang} Compare ${cid}: the weakest essential block reads provisional exactly when it is`, v.weakest[j].provisional === E.tile.provisional && v.weakest[j].text.includes(PROV[lang]) === E.tile.provisional, JSON.stringify(v.weakest[j]));
+        for (const l of LAYERS) {
+          const s = layerSum(E.result, l);
+          if (s.value === null) continue;
+          const low = [...s.terms].sort((a, b) => a.level - b.level || (a.criticality === "critical" ? 0 : 1) - (b.criticality === "critical" ? 0 : 1) || String(a.id).localeCompare(String(b.id)))[0];
+          const b = E.result.blocks.find((x) => x.id === low.id);
+          const cell = v.layers[l][j];
+          expect(name, `${lang} Compare ${cid} ${l}: the layer's lowest block reads provisional exactly when it is, naming the side`, cell.provisional === !!b.partly_unknown && (!b.partly_unknown || cell.text.includes(sideWords(b, lang))), JSON.stringify(cell));
+        }
+      });
+      await page.keyboard.press("Escape");
+      await settle(page);
+    }
+    expect(name, `${lang}: no error`, !errors.length, errors.join(" | "));
+    await context.close();
+  }
+  done("provisional");
+}
+
+// legend (SA11-3): the level key keeps the evidenced 2, the provisional level and the block without a level apart,
+// and no surface says "a side" for a missing maker or operator.
+if (wanted("legend")) {
+  const name = "legend";
+  const SIDE = { en: /\b(a|one|either|the other) side\b/i, de: /\beine[rn]? Seite\b/i };
+  const KEY = {
+    en: { two: "made outside the EU, not open source", prov: "provisional – maker or operator not determined, at most level 2", none: "neither maker nor operator determined" },
+    de: { two: "außerhalb der EU hergestellt, nicht quelloffen", prov: "vorläufig – Hersteller oder Betreiber nicht ermittelt, höchstens Stufe 2", none: "weder Hersteller noch Betreiber ermittelt" }
+  };
+  for (const lang of ["en", "de"]) {
+    const { context, page, errors } = await open(`lang=${lang}`, { size: [1280, 720] });
+    await caseAt(page, "muk", 2);
+    const key = await page.$$eval("#stage-body .key-levels li", (els) => els.map((e) => ({ level: e.querySelector(".lvl")?.dataset.level, provisional: e.querySelector(".lvl")?.dataset.provisional === "true", text: e.innerText.replace(/[\u00a0\u202f]/g, " ").replace(/\s+/g, " ").replace(/^\S+\s/, "") })));
+    const find = (lv, prov) => key.find((k) => k.level === lv && k.provisional === prov);
+    expect(name, `${lang}: three lines keep the evidenced 2, the provisional 2 and the block without a level apart`, find("2", false)?.text === KEY[lang].two && find("2", true)?.text === KEY[lang].prov && find("gap", false)?.text === KEY[lang].none, JSON.stringify(key));
+    // Every step of every case, the tiles and the overview: never "a side".
+    const said = [];
+    for (const id of ENTRIES.map((e) => e.id)) {
+      for (let step = 0; step < 5; step++) {
+        await caseAt(page, id, step);
+        const all = await page.evaluate(() => [".kpis", "#stage-body", "#story", "#makeup"].map((s) => document.querySelector(s)?.innerText || "").join(" \n "));
+        if (SIDE[lang].test(all)) said.push(`${id} ${step + 1}: ${all.match(SIDE[lang])[0]}`);
+      }
+    }
+    for (const k of Object.keys(win.SA_RUNS)) {
+      const texts = JSON.stringify(win.SA_RUNS[k]);
+      const m = texts.match(lang === "en" ? /"en":"[^"]*\b(a|one|either) side\b[^"]*"/i : /"de":"[^"]*\beine[rn]? Seite\b[^"]*"/i);
+      if (m) said.push(`${k} pre-run: ${m[0].slice(0, 80)}`);
+    }
+    expect(name, `${lang}: no screen and no pre-run says "${lang === "en" ? "a side" : "eine Seite"}" for a maker or operator`, !said.length, said.slice(0, 5).join(" | "));
+    expect(name, `${lang}: no error`, !errors.length, errors.join(" | "));
+    await context.close();
+  }
+  done("legend");
+}
+
+// exclusive-meaning (SA13-2): what exclusive non-EU control means, on screen at the story's size; the guide's source,
+// why 0 % is common and what it proves.
+if (wanted("exclusive-meaning")) {
+  const name = "exclusive-meaning";
+  const MEANS = { en: "essential blocks that a company outside the EU runs (level 0 or 1)", de: "unverzichtbare Bausteine, die ein Unternehmen außerhalb der EU betreibt (Stufe 0 oder 1)" };
+  for (const lang of ["en", "de"]) {
+    const { context, page, errors } = await open(`lang=${lang}`, { size: [1280, 720] });
+    for (const id of ["bundid", "fit-connect", "online-ausweis"]) {
+      await caseAt(page, id, 2);
+      const m = await page.evaluate(() => {
+        const el = document.querySelector("#story-extra .key-exclusive");
+        const fs = (e) => parseFloat(getComputedStyle(e).fontSize);
+        const r = el?.getBoundingClientRect();
+        return { text: el ? el.innerText.replace(/[\u00a0\u202f]/g, " ").replace(/\s+/g, " ") : "", size: el ? fs(el) : 0, body: fs(document.getElementById("story-lead")), shown: !!r && r.height > 0 };
+      });
+      expect(name, `${lang} ${id}: the score step says what exclusive non-EU control means, at the story's size`, m.shown && m.text.includes(MEANS[lang]) && m.size >= m.body - 0.01, JSON.stringify(m));
+    }
+    const guide = await page.evaluate((lang) => document.querySelector(`#guide-${lang}`)?.textContent.replace(/[\u00a0\u202f]/g, " ").replace(/\s+/g, " ") || "", lang);
+    expect(name, `${lang}: the guide names the Cloud Sovereignty Framework's SEAL-0 and SEAL-1 as the source`, /Cloud Sovereignty Framework/.test(guide) && /SEAL-0/.test(guide) && /SEAL-1/.test(guide), guide.slice(0, 200));
+    expect(name, `${lang}: the guide says why 0 % is the common result and what it proves`, lang === "en" ? /0 % is the common result/i.test(guide) && /(proves|shows) (only|no more than)/i.test(guide) : /0 % ist das übliche Ergebnis/i.test(guide) && /(belegt|zeigt) nur/i.test(guide), "");
+    expect(name, `${lang}: no error`, !errors.length, errors.join(" | "));
+    await context.close();
+  }
+  done("exclusive-meaning");
+}
+
+// measure-keys (SA14-3): an action's arithmetic opens by click and by Enter, never by hover; Esc closes it and focus returns.
+if (wanted("measure-keys")) {
+  const name = "measure-keys";
+  for (const lang of ["en", "de"]) {
+    const { context, page, errors } = await open(`lang=${lang}`, { size: [1280, 720] });
+    for (const id of ["eudi-wallet", "fit-connect", "bundid"]) {
+      await caseAt(page, id, 4);
+      const keys = await page.$$eval("#stage-body [data-makeup^='measure:']", (els) => els.map((e) => e.dataset.makeup));
+      expect(name, `${lang} ${id}: each action opens its arithmetic`, keys.length >= 1, keys.join(", "));
+      for (const k of keys) {
+        const loc = page.locator(`#stage-body [data-makeup="${k}"]`);
+        await loc.hover();
+        await page.waitForTimeout(400);
+        const byHover = await makeupText(page);
+        await loc.click();
+        const byClick = await makeupText(page);
+        const expanded = await loc.getAttribute("aria-expanded");
+        await page.keyboard.press("Escape");
+        await settle(page);
+        const closed = (await makeupText(page)) === null;
+        const back = await loc.evaluate((el) => document.activeElement === el);
+        await loc.focus();
+        await page.keyboard.press("Enter");
+        const byKey = await makeupText(page);
+        await page.keyboard.press("Escape");
+        await settle(page);
+        const back2 = await loc.evaluate((el) => document.activeElement === el);
+        expect(name, `${lang} ${id} ${k}: hover alone opens nothing`, byHover === null, byHover);
+        expect(name, `${lang} ${id} ${k}: a click opens it`, !!byClick && expanded === "true" && /→/.test(byClick), byClick);
+        expect(name, `${lang} ${id} ${k}: Esc closes it and the focus goes back`, closed && back);
+        expect(name, `${lang} ${id} ${k}: Enter opens the same, and Esc returns the focus`, byKey === byClick && back2, `${byKey} // ${byClick}`);
+      }
+    }
+    expect(name, `${lang}: no error`, !errors.length, errors.join(" | "));
+    await context.close();
+  }
+  done("measure-keys");
+}
+
+// zero-effect (SA14-5): an action that moves no figure says so, is listed with the minor items and never takes the
+// step's title. No pre-run has one now, so one is planted in a copy of Marktplatz Deutschland Digital in the page.
+if (wanted("zero-effect")) {
+  const name = "zero-effect";
+  for (const lang of ["en", "de"]) {
+    const { context, page, errors } = await open(`lang=${lang}`, { size: [1280, 720] });
+    const planted = await page.evaluate(async () => {
+      const id = "marktplatz-deutschland-digital";
+      const def = structuredClone(window.SA_RUNS[id]);
+      const step = def.steps.find((s) => s.tool === "ui_propose_levers");
+      // The first block, run in Germany: running it in Germany again moves nothing.
+      const block = "B-01";
+      step.input.levers = [{
+        lever_id: "L1",
+        title: { en: "Plant: the same operator, run in Germany", de: "Gepflanzt: derselbe Betreiber, in Deutschland betrieben" },
+        assumption: { en: "Nothing changes.", de: "Nichts ändert sich." },
+        rationale: { en: "A check of what an action without effect looks like.", de: "Eine Prüfung, wie eine Maßnahme ohne Wirkung aussieht." },
+        changes: [{ block_id: block, run_by: "DE" }],
+        // A source the run read, as the schema asks for one.
+        evidence: [{ ...def.steps.find((s) => s.tool === "rec_block").input.evidence[0], supports: ["alternative"] }]
+      }];
+      window.SA_RUNS[id] = def;
+      const s = window.sovereignty;
+      await s.openCase(window.SA_CATALOGUE.entries.find((e) => e.id === id), 0);
+      s.pause();
+      if (s.S.run.review && !s.S.run.reviewed) { s.act("confirm"); await new Promise((r) => setTimeout(r, 80)); }
+      s.go(4, { focus: false });
+      await new Promise((r) => setTimeout(r, 200));
+      const card = [...document.querySelectorAll("#stage-body .lever")].find((l) => l.dataset.zero === "true");
+      return {
+        found: !!card, inMinor: !!card?.closest(".q-minor"), says: card?.querySelector(".lever-zero")?.textContent.trim() || "",
+        title: document.getElementById("story-title").innerText, first: s.S.view.steps[4].stage?.first || null, primary: document.getElementById("turn-primary").textContent.trim()
+      };
+    });
+    expect(name, `${lang}: the planted action stands with the minor items`, planted.found && planted.inMinor, JSON.stringify(planted));
+    expect(name, `${lang}: it says it moves no figure`, planted.says === tp("p.lever.zero", null, lang), planted.says);
+    expect(name, `${lang}: it takes neither the step's title nor the primary action`, planted.first !== "L1" && !planted.title.includes(lang === "en" ? "Plant" : "Gepflanzt") && !/(raise|heben)/i.test(planted.title), JSON.stringify(planted));
+    expect(name, `${lang}: no error`, !errors.length, errors.join(" | "));
+    await context.close();
+  }
+  done("zero-effect");
+}
+
+// recommend-order (SA15-3): actions first, then open questions by priority with the minor ones folded behind their
+// count; the title never presents a question's best case as a rise; starting points only under evidenced weak blocks.
+if (wanted("recommend-order")) {
+  const name = "recommend-order";
+  const RANK = { high: 0, medium: 1, minor: 2 };
+  for (const lang of ["en", "de"]) {
+    const { context, page, errors } = await open(`lang=${lang}`, { size: [1280, 720] });
+    for (const id of ASSESSED) {
+      await caseAt(page, id, 4);
+      const E = ENG[id][lang];
+      const v = await page.evaluate(() => {
+        const body = document.getElementById("stage-body");
+        const order = [...body.querySelectorAll(".levers > .lever:not(.lever--keep), .question, .lever--keep")].map((e) => ({ kind: e.matches(".question") ? "q" : e.matches(".lever--keep") ? "keep" : "action", zero: e.dataset.zero === "true", priority: e.dataset.priority || null, minor: !!e.closest(".q-minor") }));
+        const fold = body.querySelector(".q-minor > summary")?.textContent.trim() || "";
+        return { order, fold, folded: !body.querySelector(".q-minor")?.open, title: document.getElementById("story-title").innerText.replace(/[\u00a0\u202f]/g, " "), alts: [...document.querySelectorAll("#story .alt-block")].map((b) => b.dataset.block) };
+      });
+      const main = v.order.filter((x) => !x.minor);
+      const firstQ = main.findIndex((x) => x.kind === "q");
+      const lastA = main.map((x) => x.kind).lastIndexOf("action");
+      expect(name, `${lang} ${id}: actions first, then open questions, keep last`, (firstQ < 0 || lastA < firstQ) && v.order.at(-1)?.kind === "keep", JSON.stringify(v.order));
+      const ps = main.filter((x) => x.kind === "q").map((x) => RANK[x.priority]);
+      expect(name, `${lang} ${id}: open questions by priority, high first, none minor outside the fold`, ps.every((p, i) => i === 0 || ps[i - 1] <= p) && ps.every((p) => p < 2), JSON.stringify(ps));
+      const minors = v.order.filter((x) => x.minor);
+      if (minors.length) expect(name, `${lang} ${id}: the minor items fold behind their count`, minors.every((x) => x.priority === "minor" || x.zero) && v.fold.startsWith(String(minors.length)) && (v.folded || !main.some((x) => x.kind !== "keep")), JSON.stringify({ fold: v.fold, minors }));
+      // The title: a question's best case is never presented as a rise.
+      const effective = v.order.filter((x) => x.kind === "action" && !x.zero).length;
+      if (!effective) expect(name, `${lang} ${id}: without an action the title raises nothing`, !/(would raise|würde[n]? den Wert von .* heben)/i.test(v.title), v.title);
+      // Starting points stand only under weak blocks whose level the evidence sets.
+      const prov = v.alts.filter((b) => E.result.blocks.find((x) => x.id === b)?.partly_unknown);
+      expect(name, `${lang} ${id}: no starting points under a provisional block`, !prov.length, prov.join(", "));
+    }
+    expect(name, `${lang}: no error`, !errors.length, errors.join(" | "));
+    await context.close();
+  }
+  done("recommend-order");
+}
+
+// approve-question (SA15-4): approving an open question turns the memo into a request to clarify, logs it and sends nothing.
+if (wanted("approve-question")) {
+  const name = "approve-question";
+  for (const lang of ["en", "de"]) {
+    for (const id of ["muk", "online-ausweis"]) {
+      const { context, page, errors, requests } = await open(`lang=${lang}`, { size: [1280, 720] });
+      await caseAt(page, id, 4);
+      const q = await page.evaluate(() => window.sovereignty.S.view.steps[4].stage?.questions?.[0] || null);
+      expect(name, `${lang} ${id}: Recommend lists an open question to approve`, !!q, JSON.stringify(q));
+      if (!q) { await context.close(); continue; }
+      const before = requests.length;
+      // The first option is the bar's primary action; any other question has its own button on the stage.
+      const first = await page.evaluate(() => window.sovereignty.S.view.steps[4].stage?.first);
+      if (first === q.id) await page.click("#turn-primary");
+      else await page.click(`#stage-body .question[data-question="${q.id}"] .q-ask-btn`);
+      await page.waitForFunction(() => document.querySelector("#stage-body .memo"), null, { timeout: 8000 }).catch(() => {});
+      await settle(page);
+      const m = await page.evaluate(() => ({
+        memo: document.querySelector("#stage-body .memo")?.innerText.replace(/[\u00a0\u202f]/g, " ").replace(/\s+/g, " ") || "",
+        outcome: document.querySelector("#stage-body .outcome")?.innerText || "",
+        log: [...document.querySelectorAll("#log-list li")].map((l) => l.textContent.trim())
+      }));
+      expect(name, `${lang} ${id}: the memo becomes a request to clarify the question`, (lang === "en" ? /clarif/i : /Klärung|klären/i).test(m.memo) && m.memo.includes(q.ask.replace(/[\u00a0\u202f]/g, " ").slice(0, 25)), m.memo.slice(0, 300));
+      expect(name, `${lang} ${id}: the decision is logged with its time and the question`, m.log.some((l) => /^\d\d:\d\d:\d\d /.test(l) && (lang === "en" ? /clarif/i : /Klärung/i).test(l) && l.replace(/[\u00a0\u202f]/g, " ").includes(q.ask.replace(/[\u00a0\u202f]/g, " ").slice(0, 20))), m.log.join(" | "));
+      expect(name, `${lang} ${id}: nothing is sent`, /nothing leaves this page|Nichts verlässt diese Seite|nothing is sent|nichts wird gesendet/i.test(m.outcome + m.memo) && requests.slice(before).every((u) => u.startsWith(server.base)), m.outcome);
+      expect(name, `${lang} ${id}: no error`, !errors.length, errors.join(" | "));
+      await context.close();
+    }
+  }
+  done("approve-question");
+}
+
+// layer-states (SA16-4): a layer without a score says in words whether no blocks were found or blocks were recognised
+// with maker and operator not determined; none whose reason names a component says no source names one.
+if (wanted("layer-states")) {
+  const name = "layer-states";
+  const OLD = /Keine Quelle nennt hier einen Baustein|No source names a block here/i;
+  for (const lang of ["en", "de"]) {
+    const { context, page, errors } = await open(`lang=${lang}`, { size: [1280, 720] });
+    for (const id of ASSESSED) {
+      const E = ENG[id][lang];
+      for (const step of [1, 2]) {
+        await caseAt(page, id, step);
+        const rows = await page.$$eval("#stage-body [data-layer][data-status]", (els) => els.map((e) => ({ layer: e.dataset.layer, status: e.dataset.status, text: e.innerText.replace(/[\u00a0\u202f]/g, " ").replace(/\s+/g, " ") })));
+        for (const l of LAYERS) {
+          const r = rows.find((x) => x.layer === l);
+          const inLayer = E.result.blocks.filter((b) => b.layer === l);
+          if (E.result.layers[l].score !== null) continue;
+          const want = inLayer.length ? "recognised" : r?.status === "not_applicable" ? "not_applicable" : "no_evidence";
+          expect(name, `${lang} ${id} step ${step + 1} ${l}: ${{ recognised: "blocks recognised, maker and operator not determined", no_evidence: "no blocks found", not_applicable: "does not apply" }[want]}, in words`, !!r && r.status === want && r.text.includes(tp(`p.layer.${want}`, null, lang)), JSON.stringify(r));
+        }
+        const all = await page.evaluate(() => document.getElementById("stage-body").innerText);
+        expect(name, `${lang} ${id} step ${step + 1}: never "no source names a block here"`, !OLD.test(all));
+      }
+    }
+    expect(name, `${lang}: no error`, !errors.length, errors.join(" | "));
+    await context.close();
+  }
+  done("layer-states");
+}
+
+// panel-labels (SA18-1): both panels carry a visible label with the same words on all five steps of every case in
+// both languages at 1280 × 720; the stage scrolls no further than on main at 63d8638, except where 2.2.0 adds
+// required content, listed with its measured scroll in REVIEW.md (amended visibly in the gate ledger).
+if (wanted("panel-labels")) {
+  const name = "panel-labels";
+  const read = (f) => { try { return JSON.parse(fs.readFileSync(path.join(APP_ROOT, "tests/fixtures", f), "utf8")); } catch { return null; } };
+  // main's stage scroll per step, and the steps where 2.2.0's required content scrolls further, each with the
+  // scroll it was measured at and the requirement that adds the content (REVIEW.md lists them).
+  const MAIN = read("scroll-63d8638.json");
+  const ADDED = read("scroll-2.2.0.json") || {};
+  for (const lang of ["en", "de"]) {
+    const { context, page, errors } = await open(`lang=${lang}`, { size: [1280, 720] });
+    const words = { stage: new Set(), story: new Set() };
+    const worse = [];
+    for (const id of ENTRIES.map((e) => e.id)) {
+      for (let step = 0; step < 5; step++) {
+        await caseAt(page, id, step);
+        const m = await page.evaluate(() => {
+          const lab = (sel) => { const el = document.querySelector(sel); const r = el?.getBoundingClientRect(); return el && r.height > 0 && r.width > 0 && getComputedStyle(el).visibility !== "hidden" ? el.textContent.trim() : null; };
+          const s = document.querySelector(".stage");
+          return { stage: lab(".stage > .panel-label"), story: lab(".story > .panel-label"), scroll: s.scrollHeight - s.clientHeight, step: window.sovereignty.S.view.steps[window.sovereignty.S.step].id };
+        });
+        expect(name, `${lang} ${id} ${m.step}: both panels carry a visible label`, !!m.stage && !!m.story, JSON.stringify(m));
+        words.stage.add(m.stage); words.story.add(m.story);
+        const k = `${id}|${m.step}|${lang}`;
+        const base = MAIN?.[k];
+        const allowed = ADDED[k] ? ADDED[k].px + 2 : base + 1;
+        if (base !== undefined && m.scroll > allowed) worse.push(`${k}: ${m.scroll} vs ${base} on main${ADDED[k] ? `, ${ADDED[k].px} listed (${ADDED[k].why})` : ""}`);
+      }
+    }
+    expect(name, `${lang}: the same words on every step`, words.stage.size === 1 && words.story.size === 1 && [...words.stage][0] === tp("p.panel.result", null, lang) && [...words.story][0] === tp("p.panel.agent", null, lang), JSON.stringify({ stage: [...words.stage], story: [...words.story] }));
+    expect(name, `${lang}: main's scroll per step is on file`, !!MAIN && Object.keys(MAIN).length === 180, MAIN ? Object.keys(MAIN).length : "none");
+    expect(name, `${lang}: no step scrolls further than on main, or than listed where 2.2.0 adds required content`, !worse.length, worse.slice(0, 6).join(" | "));
+    expect(name, `${lang}: every listed step names the requirement that adds its content`, Object.entries(ADDED).filter(([k]) => k.endsWith(`|${lang}`)).every(([, v]) => /^(SA-1[1-7]|V9)/.test(v.why) && v.px > 0), "");
+    expect(name, `${lang}: no error`, !errors.length, errors.join(" | "));
+    await context.close();
+  }
+  done("panel-labels");
+}
+
+// panel-relation (SA18-2): the relation between the panels is said once on screen, at Understand, and in the guide.
+if (wanted("panel-relation")) {
+  const name = "panel-relation";
+  for (const lang of ["en", "de"]) {
+    const { context, page, errors } = await open(`lang=${lang}`, { size: [1280, 720] });
+    const want = tp("p.panel.relation", null, lang);
+    const seen = [];
+    for (const id of ["bundid", "serviceportal-nrw", "fit-connect"]) {
+      for (let step = 0; step < 5; step++) {
+        await caseAt(page, id, step);
+        const n = await page.evaluate((w) => [...document.querySelectorAll(".workspace, .talk")].map((e) => e.innerText.replace(/[\u00a0\u202f]/g, " ").replace(/\s+/g, " ")).join(" ").split(w).length - 1, want);
+        seen.push([id, step, n]);
+      }
+    }
+    expect(name, `${lang}: said once at Understand, nowhere else on the steps`, seen.every(([, step, n]) => n === (step === 0 ? 1 : 0)), JSON.stringify(seen));
+    const guide = await page.evaluate((lang) => document.querySelector(`#guide-${lang}`)?.textContent.replace(/[\u00a0\u202f]/g, " ").replace(/\s+/g, " ") || "", lang);
+    expect(name, `${lang}: and in the guide`, guide.includes(want), "");
+    expect(name, `${lang}: no error`, !errors.length, errors.join(" | "));
+    await context.close();
+  }
+  done("panel-relation");
+}
+
 // ---- layout -----------------------------------------------------------------------------------------
 if (wanted("layout")) {
   const name = "layout";
@@ -1230,7 +1768,14 @@ if (wanted("layout")) {
             return { page: document.scrollingElement.scrollHeight - innerHeight, stage: over(document.querySelector(".stage")), story: over(document.querySelector(".story")), header: Math.round(header.height), apart, cut, wide: [...new Set(wide)].slice(0, 4), small: small.slice(0, 4), bar: bar.bottom <= innerHeight + 0.5 && bar.top >= 0 };
           });
           heights.add(m.header);
-          expect(name, `${where}, ${stage}: no page scroll; the stage and the story fit`, m.page <= 0 && m.stage <= 1 && m.story <= 1, JSON.stringify({ page: m.page, stage: m.stage, story: m.story }));
+          // 2.2.0: at Recommend the comparable services may scroll below the decision; every option above them,
+          // doing nothing included, shows in full (Vici's prototype brief).
+          const options = stage.startsWith("recommend, the lever") ? await page.evaluate(() => {
+            const s = document.querySelector(".stage").getBoundingClientRect();
+            const els = [...document.querySelectorAll("#stage-body .levers > .lever, #stage-body .q-list > .question")].filter((e) => !e.closest(".q-minor"));
+            return { n: els.length, out: els.filter((e) => { const r = e.getBoundingClientRect(); return r.top < s.top - 0.5 || r.bottom > s.bottom + 0.5; }).map((e) => e.textContent.trim().slice(0, 30)) };
+          }) : null;
+          expect(name, `${where}, ${stage}: no page scroll; the story fits, and the stage${options ? "'s options" : ""} too`, m.page <= 0 && m.story <= 1 && (options ? options.n >= 2 && !options.out.length : m.stage <= 1), JSON.stringify({ page: m.page, stage: m.stage, story: m.story, options }));
           expect(name, `${where}, ${stage}: the tiles apart and inside the header; no label, value or button cut`, m.apart && !m.cut.length, m.cut.join(", "));
           expect(name, `${where}, ${stage}: nothing wider than the window; the bar in view`, !m.wide.length && m.bar, m.wide.join(", "));
           expect(name, `${where}, ${stage}: every target at least 24 px`, !m.small.length, m.small.join(", "));

@@ -1,0 +1,108 @@
+{
+ "read_on": "2026-12-07",
+ "reasons": {
+  "bundesportal|devsecops": {
+   "reason": "No source read describes how the portal is developed, tested and deployed; the parliamentary answer only says that the Bundesdruckerei built it, and the Bundesdruckerei is recorded as the maker of the portal's software, under applications.",
+   "components": [],
+   "parties": [
+    "Bundesdruckerei"
+   ]
+  },
+  "bundid|platform": {
+   "reason": "No source read names a data, integration or AI platform that the BundID itself relies on.",
+   "components": [],
+   "parties": []
+  },
+  "deutschland-app|access": {
+   "reason": "The app is not in the app stores yet; no source read says how it will reach people's phones.",
+   "components": [],
+   "parties": []
+  },
+  "dvc|base_service": {
+   "reason": "No source read names base services, such as identity or key management, that the DVC provides or relies on.",
+   "components": [],
+   "parties": []
+  },
+  "dvc|access": {
+   "reason": "No source read says how administrations order or reach the DVC's services.",
+   "components": [],
+   "parties": []
+  },
+  "epaybl|infrastructure": {
+   "reason": "No source read says in which data centres the ePayBL instances run.",
+   "components": [],
+   "parties": []
+  },
+  "epaybl|platform": {
+   "reason": "No source read names a platform, such as a container or integration platform, that ePayBL runs on.",
+   "components": [],
+   "parties": []
+  },
+  "eudi-wallet|devsecops": {
+   "reason": "No source read describes how the wallet is built, tested and released, beyond that SPRIND, recorded as the app's maker under applications, leads its development with partners.",
+   "components": [],
+   "parties": [
+    "SPRIND"
+   ]
+  },
+  "eudi-wallet|platform": {
+   "reason": "No source read names the platform the wallet's server side runs on.",
+   "components": [],
+   "parties": []
+  },
+  "kipitz|base_service": {
+   "reason": "No source read names base services, such as sign-in or a directory, that KIPITZ relies on.",
+   "components": [],
+   "parties": []
+  },
+  "kipitz|access": {
+   "reason": "No source read says how staff reach KIPITZ, for example in the browser or from their own applications.",
+   "components": [],
+   "parties": []
+  },
+  "marktplatz-deutschland-digital|infrastructure": {
+   "reason": "No source read says where the marketplace or the Cloud Service Portal is hosted, or by whom.",
+   "components": [
+    "Marktplatz Deutschland Digital",
+    "Cloud Service Portal"
+   ],
+   "parties": []
+  },
+  "marktplatz-deutschland-digital|base_service": {
+   "reason": "No source read names base services, such as sign-in or payment, that the marketplace relies on.",
+   "components": [
+    "Marktplatz Deutschland Digital"
+   ],
+   "parties": []
+  },
+  "marktplatz-deutschland-digital|access": {
+   "reason": "No source read describes the marketplace's web interface or who runs it apart from the portal.",
+   "components": [
+    "Marktplatz Deutschland Digital",
+    "Cloud Service Portal"
+   ],
+   "parties": []
+  },
+  "noots|access": {
+   "reason": "No source read describes an interface of NOOTS itself; people reach it only through the online services connected to it.",
+   "components": [],
+   "parties": []
+  },
+  "online-ausweis|infrastructure": {
+   "reason": "No source read says in which data centres the online ID's central background systems run, such as the authorisation certificates and the revocation service, both recorded under base services.",
+   "components": [
+    "Authorisation certificates",
+    "Revocation service"
+   ],
+   "parties": []
+  },
+  "serviceportal-nrw|devsecops": {
+   "reason": "No source read describes how the portal is developed, tested and deployed; the case study on drupal.org says only that d-NRW and T-Systems MMS developed it; both are recorded as the makers of the portal's software, under applications.",
+   "components": [],
+   "parties": [
+    "d-NRW",
+    "T-Systems MMS"
+   ]
+  }
+ }
+}

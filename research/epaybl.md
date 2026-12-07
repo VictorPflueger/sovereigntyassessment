@@ -90,3 +90,12 @@ Read on 2026-11-27 (German), for the starting points of version 2.1.0. Version 1
 Not cited since version 2.2.0: its starting point stood under a block whose level is provisional, which now shows its open question instead (brief SA-15).
 
 > (v.a. ePayBL, pmPayment, epay21, ePayServiceBayern und SAP Digital Payment)
+
+## Searches that left a field not determined (version 2.2.0)
+
+Version 2.2.0 researched the fields that set a key figure or that an action changes, and labels as not determined only what stays so after a search. The searches below were made with the web search tool on 7 December 2026.
+
+- Who makes the ePayBL platform (B-04): “ePayBL 4 Software Hersteller entwickelt Bezahlplattform Bund Länder PayPage”. The results (Saxony-Anhalt's slides of 2023 and 2026, papers of North Rhine-Westphalia and of Bavaria's audit office, the AKDB's product sheet) say that the developer community of the Federal Government and the states plans and develops ePayBL, while the 2026 slides speak of work done “beim Hersteller der ePayBL” without naming it; who writes the software stays not determined and the level provisional.
+- Who makes the payment page (B-05): the same search. The results show the PayPage as part of ePayBL and name no maker of its own; the maker stays not determined and the level provisional.
+- Where the card payments are hosted and under which licence their software runs (B-02): “Visa Mastercard payment processing data centres Europe location hosting”. Visa and Mastercard say they run data centres in Europe and are building more, but neither says where the card payments of ePayBL are processed or under which licence; the hosting stays not determined and counts as outside the EU, the licence likewise and counts as not open source.
+- Where PayPal is hosted and under which licence its software runs (B-03): “PayPal Europe data hosting servers location EU data centres”. PayPal's help page says it runs on a network of computers and cloud servers, its own and third parties', and its list of third parties names companies inside and outside the EU, but no page says where its services are hosted or under which licence; both stay not determined and count as outside the EU and not open source.

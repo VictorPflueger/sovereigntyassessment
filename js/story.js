@@ -235,7 +235,8 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
     const st = run.layers[l];
     return {
       layer: l, name: t(`p.layer.${l}`, null, lang),
-      status: inLayer.length ? "blocks" : st?.status || "open",
+      // A layer whose blocks have neither maker nor operator determined says so in words (SA-16).
+      status: inLayer.length ? (inLayer.every((b) => (b.tech_class || "UNKNOWN") === "UNKNOWN" && (b.operator_class || "UNKNOWN") === "UNKNOWN") ? "recognised" : "blocks") : st?.status || "open",
       reason: st ? plain(st.reason) : "",
       blocks: inLayer.map((b) => ({
         id: b.id, name: blockName(b.id), critical: b.criticality === "critical", criticality: t(`p.crit.${b.criticality}`, null, lang),
@@ -407,7 +408,7 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
       text: {
         overall: f[`${p}.overall`] === null || f[`${p}.overall`] === undefined ? t("p.noScore", null, lang) : fmtScore(f[`${p}.overall`], lang),
         delta: f[`${p}.delta`] === null || f[`${p}.delta`] === undefined ? "" : (f[`${p}.delta`] > 0.5 ? "+" : f[`${p}.delta`] < -0.5 ? "−" : "±") + fmtScore(Math.abs(f[`${p}.delta`]), lang),
-        weakest: f[`${p}.weakest.level`] === null || f[`${p}.weakest.level`] === undefined ? t("p.noScore", null, lang) : t("p.levelOf", { n: fmtInt(f[`${p}.weakest.level`], lang) }, lang),
+        weakest: f[`${p}.weakest.level`] === null || f[`${p}.weakest.level`] === undefined ? t("p.noScore", null, lang) : t(M?.provisional?.[1] ? "p.levelOf.prov" : "p.levelOf", { n: fmtInt(f[`${p}.weakest.level`], lang) }, lang),
         exclusive: pct(f[`${p}.exclusive_non_eu`], lang)
       },
       zero, open: M ? `measure:${l.lever_id}` : null,
@@ -482,7 +483,7 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
       ? [{ label: t("p.memo.range", null, lang), value: asked.range }, { label: t("p.q.priority.label", { p: asked.priorityWord }, lang), value: asked.keys }]
       : [
         { label: t("p.memo.score", null, lang), value: chosen ? change(fmtScore(keepScore, lang), chosen.overall === null ? t("p.noScore", null, lang) : chosen.text.overall) : fmtScore(keepScore, lang) },
-        ...(chosen ? [{ label: t("p.memo.weakest", null, lang), value: change(tile && tile.level !== null ? t("p.levelOf", { n: fmtInt(tile.level, lang) }, lang) : t("p.noScore", null, lang), chosen.text.weakest) }] : [])
+        ...(chosen ? [{ label: t("p.memo.weakest", null, lang), value: change(tile && tile.level !== null ? t(tile.provisional ? "p.levelOf.prov" : "p.levelOf", { n: fmtInt(tile.level, lang) }, lang) : t("p.noScore", null, lang), chosen.text.weakest) }] : [])
       ],
     meta: t("p.memo.meta", { service: S, date: fmtDate(memo.date || run.asOf || new Date().toISOString().slice(0, 10), lang) }, lang)
   } : null;
@@ -540,11 +541,14 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
     const sideOf = (party, cls, level) => t("p.ar.side", { who: partyName(party, lang) === t("p.party.unknown", null, lang) ? place(cls, lang) : partyName(party, lang), level: level === null ? "–" : fmtInt(level, lang) }, lang);
     const lines = M.blocks.map((B) => {
       const b = blocks.get(B.id);
+      const to = (c) => t("p.ar.side", { who: place(c.to.cls, lang), level: c.to.level === null ? "–" : fmtInt(c.to.level, lang) }, lang);
+      // A side no source names is set, not changed: "the operator, not determined today, would be …" (SA-11).
       const changed = B.changed.map((c) => (c.side === "maker" || c.side === "operator"
-        ? t(`p.ar.change.${c.side}`, { from: sideOf(c.from.party, c.from.cls, c.from.level), to: t("p.ar.side", { who: place(c.to.cls, lang), level: c.to.level === null ? "–" : fmtInt(c.to.level, lang) }, lang) }, lang)
+        ? (c.from.cls === "UNKNOWN" ? t(`p.ar.set.${c.side}`, { to: to(c) }, lang) : t(`p.ar.change.${c.side}`, { from: sideOf(c.from.party, c.from.cls, c.from.level), to: to(c) }, lang))
         : t(`p.ar.change.${c.side}`, { from: t(c.side === "hosting" ? `p.mk.hosting.${c.from}` : `p.mk.licence.${c.from}`, null, lang), to: t(c.side === "hosting" ? `p.mk.hosting.${c.to}` : `p.mk.licence.${c.to}`, null, lang) }, lang)));
       const stays = B.stays.map((x) => t(`p.ar.stays.${x.side}`, { who: partyName(x.party, lang), level: x.level === null ? "–" : fmtInt(x.level, lang) }, lang));
-      return t("p.ar.block", { name: blockName(B.id), from: B.before === null ? "–" : fmtInt(B.before, lang), to: B.after === null ? "–" : fmtInt(B.after, lang), changed: cap(andList(changed, lang)), stays: andList(stays, lang) || "", crit: t(`p.crit.${b?.criticality || "supporting"}`, null, lang) }, lang).replace(/; ;/, ";");
+      const lvl = (n, prov) => (n === null ? "–" : prov ? t("p.ar.prov", { level: fmtInt(n, lang), side: t(`p.side.${missingSide(b) || "maker"}`, null, lang) }, lang) : fmtInt(n, lang));
+      return t("p.ar.block", { name: blockName(B.id), from: lvl(B.before, B.beforeProvisional), to: B.after === null ? "–" : fmtInt(B.after, lang) + (B.afterProvisional ? t("p.layer.why.prov", null, lang) : ""), changed: cap(andList(changed, lang)), stays: andList(stays, lang) || "", crit: t(`p.crit.${b?.criticality || "supporting"}`, null, lang) }, lang).replace(/; ;/, ";");
     });
     const layers = M.layers.map((L) => t("p.ar.layer", { layer: t(`p.layer.${L.layer}`, null, lang), before: layerExpr(L.before), after: layerExpr(L.after) }, lang));
     const leftOut = M.left.filter((x) => x.status !== "not_applicable").map((x) => t(`p.layer.${x.layer}`, null, lang));
@@ -559,7 +563,7 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
       overall: t("p.ar.overall", { before: mean(M.overall.before), after: mean(M.overall.after) }, lang),
       left: [...(leftOut.length ? [t("p.ar.left", { layers: andList(leftOut, lang) }, lang)] : []), ...na],
       unknowns,
-      part: Math.abs(M.unknownPart) > 0.05 ? t("p.lever.unknownPart", { fields: andList(M.unknowns.map((u) => t(`p.ar.unknown.${u.field}`, { name: blockName(u.id) }, lang).replace(/[.]$/, "")), lang) }, lang) : "",
+      part: Math.abs(M.unknownPart) > 0.05 && M.assumed.length ? t("p.lever.unknownPart", { fields: andList(M.assumed.map((u) => t(`p.ar.assumed.${u.field}`, { name: blockName(u.id) }, lang)), lang) }, lang) : "",
       figures: moved.length ? [t("p.ar.moves", { list: andList(moved, lang) }, lang), ...(stayed.length ? [t("p.ar.stays", { list: andList(stayed, lang) }, lang)] : [])] : [t("p.ar.zero", null, lang)]
     };
   }
@@ -630,13 +634,17 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
       else {
         const one = tile.covered.length === 1 ? tile.covered[0] : null;
         const sideOne = one ? missingSide(blocks.get(one)) : null;
+        // Several blocks at a provisional level: the side no source names, once (SA-11).
+        const sidesMany = one ? [] : [...new Set(tile.covered.map((id) => (blocks.get(id)?.partly_unknown ? missingSide(blocks.get(id)) : null)).filter(Boolean))];
         k.weakest = {
           value: t("p.kpi.level", { n: fmtInt(tile.level, lang) }, lang),
           of: tile.provisional ? `${t("p.kpi.of4", null, lang)}, ${t("p.kpi.prov", null, lang)}` : t("p.kpi.of4", null, lang),
           provisional: tile.provisional,
           note: one ? [{ open: `block:${one}`, text: shortName(one) }, ...(sideOne ? [` · ${t(`p.side.${sideOne}`, null, lang)}`] : [])]
-            : [tile.covered.length === tile.essential ? t(tile.essential === 2 ? "p.kpi.weakest.both" : "p.kpi.weakest.all", { n: fmtInt(tile.essential, lang), level: fmtInt(tile.level, lang) }, lang)
-              : t("p.kpi.weakest.some", { n: fmtInt(tile.covered.length, lang), names: andList(tile.covered.map(shortName), lang) }, lang)],
+            : [...(tile.covered.length === tile.essential ? [t(tile.essential === 2 ? "p.kpi.weakest.both" : "p.kpi.weakest.all", { n: fmtInt(tile.essential, lang), level: fmtInt(tile.level, lang) }, lang)]
+              // Two or three blocks by name, each opening its make-up; more by their count.
+              : tile.covered.length <= 3 ? names(tile.covered) : [t("p.kpi.weakest.some", { n: fmtInt(tile.covered.length, lang) }, lang)]),
+            ...(sidesMany.length ? [` · ${sidesMany.map((x) => t(`p.side.${x}`, null, lang)).join("; ")}`] : [])],
           tone: after !== null ? "done" : "",
           also: [...(after !== null ? [{ kind: "lever", segs: [{ lvl: after }, t("p.kpi.weakest.lever", { n: fmtInt(after, lang) }, lang)] }] : []), ...tileLines()]
         };
@@ -677,11 +685,13 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
   function grouped(list) {
     const groups = [];
     for (const x of list) {
-      const g = groups.find((y) => y.criticality === x.criticality && y.level === x.level && y.provisional === x.provisional);
-      if (g) g.ids.push(x.id); else groups.push({ criticality: x.criticality, level: x.level, provisional: x.provisional, ids: [x.id] });
+      // A provisional level names the side no source names (SA-11): blocks group by it too.
+      const side = x.provisional ? missingSide(blocks.get(x.id)) : null;
+      const g = groups.find((y) => y.criticality === x.criticality && y.level === x.level && y.provisional === x.provisional && y.side === side);
+      if (g) g.ids.push(x.id); else groups.push({ criticality: x.criticality, level: x.level, provisional: x.provisional, side, ids: [x.id] });
     }
     return groups.flatMap((g, i) => {
-      const item = t(g.provisional ? "p.kpi.item.prov" : "p.kpi.item", { crit: t(`p.crit.${g.criticality}`, null, lang), level: fmtInt(g.level, lang) }, lang);
+      const item = t(g.provisional ? "p.kpi.item.prov" : "p.kpi.item", { crit: t(`p.crit.${g.criticality}`, null, lang), level: fmtInt(g.level, lang), side: g.side ? t(`p.side.${g.side}`, null, lang) : "" }, lang);
       return [...(i ? ["; "] : []), { lvl: g.level, provisional: g.provisional }, ...names(g.ids), ", " + item];
     });
   }

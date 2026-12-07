@@ -26,12 +26,13 @@ export function formsPattern(list = formsOf()) {
 }
 
 /** What follows a short form's first use: its long form, and for a few a brief gloss; a name's few words. */
-export function expansion(e, lang, { inside = false, named = false } = {}) {
+export function expansion(e, lang, { inside = false, named = false, brief = true } = {}) {
   const pick = (v) => (v && typeof v === "object" ? v[lang] ?? v.en : v || "");
   const head = named ? `${e.term}: ` : "";
   if (e.kind === "short") {
     const long = pick(e.long);
-    const more = e.brief ? pick(e.brief) : "";
+    // A block on Score has one small line: there a short form is written out without its explanation.
+    const more = e.brief && brief ? pick(e.brief) : "";
     return `${head}${long}${more ? (inside || named ? ` – ${more}` : `: ${more}`) : ""}`;
   }
   return `${head}${pick(e.explain)}`;
@@ -101,8 +102,18 @@ export function expandShortForms(roots, lang) {
     const span = document.createElement("span");
     span.className = "sf";
     // One gloss right after the name it explains needs no label; several say which is which.
-    span.textContent = ` (${entries.map((e) => expansion(e, lang, { named: entries.length > 1 })).join("; ")})`;
-    host.after(span);
+    // A block on Score takes it into the small line under its name, with its criticality and marks.
+    const meta = host.closest(".cell")?.querySelector(".cell-meta");
+    span.textContent = ` (${entries.map((e) => expansion(e, lang, { named: entries.length > 1, brief: !meta })).join("; ")})`;
+    if (meta) { span.textContent = `${span.textContent.trim()} `; meta.prepend(span); continue; }
+    // A host that is itself an item of a grid or flex row keeps its place: host and gloss share one item.
+    const shown = host.parentElement ? getComputedStyle(host.parentElement).display : "";
+    if (/grid|flex/.test(shown)) {
+      const item = document.createElement("span");
+      item.className = "sf-item";
+      host.replaceWith(item);
+      item.append(host, span);
+    } else host.after(span);
   }
   return wrote;
 }

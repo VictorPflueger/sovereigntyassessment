@@ -103,3 +103,9 @@ Not cited since version 2.2.0: its starting point stood under a block whose leve
 Not cited since version 2.2.0: its starting point stood under a block whose level is provisional, which now shows its open question instead (brief SA-15).
 
 > Die Digitalisierungsplattform bietet die Möglichkeit Verwaltungsprozesse von der Antragstellung bis zur Genehmigung
+
+## Searches that left a field not determined (version 2.2.0)
+
+Version 2.2.0 researched the fields that set a key figure or that an action changes, and labels as not determined only what stays so after a search. The searches below were made with the web search tool on 7 December 2026.
+
+- Who runs the online forms on the Lucom Interaction Platform (B-05): “Serviceportal.NRW Lucom Interaction Platform Formulare Betrieb Betreiber”. A tender notice of IT.NRW on TED (2023, read with the web fetch tool) says IT.NRW runs numerous form servers on that platform and other authorities run their own, but no source says which one carries the Serviceportal.NRW's forms; the operator stays not determined and the level provisional.

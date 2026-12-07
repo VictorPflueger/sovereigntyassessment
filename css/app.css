@@ -75,6 +75,7 @@ html { font-size: clamp(100%, 0.48vw + 50%, 112.5%); }
 #kpi-exclusive.kpi { flex: 4 1 22rem; max-width: 32rem; }
 .kpi-also { display: grid; align-content: start; gap: 0; min-height: calc(2 * 1.3 * var(--vc-font-size-sm)); margin: 1px 0 0; font-size: var(--vc-font-size-sm); line-height: 1.3; }
 .kpi-also-line { display: block; min-width: 0; text-wrap: pretty; }
+.kpi-keep { white-space: nowrap; }
 .kpi-also-line .lvl--xs { margin-inline: 1px 4px; vertical-align: -0.2em; }
 .kpi[data-tone] .kpi-also { color: var(--vc-text); }
 .lvl.lvl--xs { --s: 1.15rem; font-size: var(--vc-font-size-2xs); }
@@ -174,7 +175,7 @@ html { font-size: clamp(100%, 0.48vw + 50%, 112.5%); }
 .research .src-row > td { padding-top: 0; }
 
 /* Step 3: each block's level in a hexagon on Vici's diverging scale, with its number; each layer's score. */
-.layers--levels .layer { grid-template-columns: 9.5rem minmax(0, 1fr) 8.5rem; align-items: center; }
+.layers--levels .layer { grid-template-columns: 9.5rem minmax(0, 1fr) 11.5rem; align-items: center; }
 .layer-score { margin: 0; font-size: var(--vc-font-size-xl); font-weight: var(--vc-weight-semibold); text-align: right; font-variant-numeric: tabular-nums; }
 .layer-score .muted { font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-regular); }
 .cells { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; list-style: none; }
@@ -206,6 +207,8 @@ button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
 .lvl[data-provisional="true"] { background: repeating-conic-gradient(var(--vc-text) 0 9deg, transparent 9deg 20deg); color: var(--vc-text); }
 .lvl[data-provisional="true"]::before { content: ""; position: absolute; inset: 2px 2.3px; z-index: -1; clip-path: var(--vc-hex); background: var(--vc-surface); }
 .layer-end { display: grid; justify-items: end; align-content: center; gap: 0; min-width: 0; }
+.research .layer-state { font-style: normal; font-weight: var(--vc-weight-semibold); color: var(--vc-text); }
+.research th .layer-state { display: block; margin-top: 2px; color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-regular); line-height: 1.25; }
 .layer-why { margin: 0; color: var(--vc-danger-text); font-size: var(--vc-font-size-xs); line-height: 1.25; text-align: right; }
 .cell-flag--provisional { color: var(--vc-text-muted); font-weight: var(--vc-weight-regular); }
 
@@ -333,6 +336,7 @@ button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
 .key-words p { margin: 0; text-wrap: pretty; }
 /* A short form written out, or a name's few words, beside its first use (2.2.0, SA-17): there, not loud. */
 .sf { color: var(--vc-text-muted); font-size: 0.875em; font-weight: var(--vc-weight-regular); font-style: normal; }
+.cell-meta .sf { font-size: 1em; }
 .panel-label { margin: 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; }
 .finding-tag { display: inline-block; margin-inline-end: 2px; padding: 0 6px; border: 1px solid var(--vc-border-strong); color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); line-height: 1.5; vertical-align: 0.25em; }
 /* At Recommend: starting points for research in the story, each name opening its source; the comparable
@@ -474,7 +478,7 @@ button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
   .story-lead, .story-extra, .key { font-size: var(--vc-font-size-lg); }
   .agent-words { font-size: var(--vc-font-size-md); }
   .layer { grid-template-columns: 12rem minmax(0, 1fr); }
-  .layers--levels .layer { grid-template-columns: 12rem minmax(0, 1fr) 4rem; }
+  .layers--levels .layer { grid-template-columns: 12rem minmax(0, 1fr) 13rem; }
 }
 @media (max-width: 1500px) {
   :root { --fs-kpi: var(--vc-font-size-2xl); }
@@ -511,12 +515,14 @@ button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
   .stage > .panel-label { margin-bottom: -3px; }
   .story > .panel-label { margin-bottom: -2px; }
   .stage-title { font-size: var(--vc-font-size-lg); }
-  .story { gap: 7px; padding: 10px 18px 0; }
+  .story { gap: 5px; padding: 8px 18px 0; }
   .alts { gap: 4px; }
   .alt-blocks { gap: 4px; }
   .story-title { font-size: var(--vc-font-size-xl); }
-  .agent { min-height: 3.75rem; padding: 6px 12px 8px; }
-  .story-extra, .key-words { gap: 6px; }
+  /* The agent's words show at least one whole line; the next fades where more follows. */
+  .agent { min-height: 4.6rem; padding: 6px 12px 8px; }
+  .agent-words[data-more="true"] { mask-image: linear-gradient(to bottom, #000 calc(100% - 0.9rem), transparent); }
+  .story-extra, .key-words { gap: 4px; }
   .kpi-also { min-height: calc(2 * 1.3 * var(--vc-font-size-xs)); font-size: var(--vc-font-size-xs); }
   .research.vc-table--compact :is(th, td) { padding-block: 3px; line-height: 1.22; }
   /* The table's own column heads say what the stage shows, and the key what the levels mean: their title

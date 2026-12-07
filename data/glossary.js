@@ -107,7 +107,7 @@
         src("https://pretalx.com/public-it/talk/L93YNQ/", "DVC – Die neuen Cloud-Betriebsplattformen für die öffentliche Verwaltung", "2026-11-20")),
       N("IT.Niedersachsen", T("Lower Saxony's state IT office", "der IT-Landesbetrieb Niedersachsens"),
         src("https://docs.fitko.de/fit-connect/docs/faq/", "FAQ | FIT-Connect", "2026-11-19")),
-      N("Maven Central", T("the central package registry for Java", "das zentrale Paketverzeichnis (Registry) für Java"),
+      N("Maven Central", T("the central package registry for Java", "das zentrale Paketverzeichnis für Java, eine Registry"),
         src("https://central.sonatype.org/pages/about/", "About - Documentation", "2026-12-07")),
       N("openCode", T("the public sector's code platform", "die Code-Plattform der öffentlichen Verwaltung"),
         src("https://opencode.de/en/about-opencode", "About openCode | openCode.de", "2026-11-20"), { forms: ["openCode", "openCode.de"] }),

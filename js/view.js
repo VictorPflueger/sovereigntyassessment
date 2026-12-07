@@ -15,7 +15,7 @@ export function h(tag, attrs = {}, ...kids) {
   for (const [k, v] of Object.entries(attrs)) {
     if (v === null || v === undefined || v === false) continue;
     if (k === "class") el.className = v;
-    else if (k === "dataset") Object.assign(el.dataset, v);
+    else if (k === "dataset") { for (const [dk, dv] of Object.entries(v)) if (dv !== null && dv !== undefined) el.dataset[dk] = dv; }
     else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
     else el.setAttribute(k, v === true ? "" : v);
   }
@@ -99,11 +99,16 @@ export function renderTile(el, v) {
  * { lvl } is a small hexagon with that level ("?" for none), dashed where it is provisional.
  */
 function segments(list) {
-  return (Array.isArray(list) ? list : [list || ""]).map((x) => {
-    if (!x || typeof x !== "object") return x;
-    if ("lvl" in x) return level(x.lvl, { size: "xs", provisional: !!x.provisional });
-    return opener(x.open, "kpi-open", x.text);
-  });
+  const out = [];
+  for (const x of Array.isArray(list) ? list : [list || ""]) {
+    if (!x || typeof x !== "object") {
+      // Punctuation after a name stays on the name's line: the name and the text's first word never part.
+      const m = typeof x === "string" && out.length && out.at(-1)?.classList?.contains("kpi-open") ? /^([,;]\s*\S+)(.*)$/s.exec(x) : null;
+      if (m) out.push(h("span", { class: "kpi-keep" }, out.pop(), m[1]), m[2]); else out.push(x);
+    } else if ("lvl" in x) out.push(level(x.lvl, { size: "xs", provisional: !!x.provisional }));
+    else out.push(opener(x.open, "kpi-open", x.text));
+  }
+  return out;
 }
 
 /** The decision log under the agent's words: who approved what, and when. Closed until opened. */
@@ -279,14 +284,15 @@ const STAGES = {
         const id = `src-${b.id}`;
         const more = b.sources.length ? quotesToggle(id, b.sources) : null;
         return [
-          h("tr", { dataset: { layer: r.layer, critical: String(b.critical) } },
-            i === 0 ? h("th", { scope: "row" }, r.name) : h("td", { class: "same-layer" }),
+          h("tr", { dataset: { layer: r.layer, critical: String(b.critical), status: i === 0 ? r.status : null } },
+            i === 0 ? h("th", { scope: "row" }, r.name, r.status === "recognised" ? h("span", { class: "layer-state" }, t("p.layer.recognised")) : null) : h("td", { class: "same-layer" }),
             h("td", { class: "block-name" }, b.name, b.critical ? h("span", { class: "crit" }, t("p.crit.critical")) : null, more),
             party(b.made), party(b.run)),
           b.sources.length ? h("tr", { class: "src-row", id, hidden: true }, h("td", {}), h("td", { colspan: "3" }, h("ol", { class: "src-list src-list--short" }, b.sources.map(source)))) : null
         ];
       })
-      : [h("tr", { dataset: { layer: r.layer, status: r.status } }, h("th", { scope: "row" }, r.name), h("td", { class: "layer-none", colspan: "3" }, r.status === "open" ? t("p.layer.open") : r.reason || t(`p.layer.${r.status}`)))]))))),
+      // A layer without blocks says which state it is in, then why (SA-16).
+      : [h("tr", { dataset: { layer: r.layer, status: r.status } }, h("th", { scope: "row" }, r.name), h("td", { class: "layer-none", colspan: "3" }, r.status === "open" ? t("p.layer.open") : [h("span", { class: "layer-state" }, `${t(`p.layer.${r.status}`)}.`), r.reason ? ` ${r.reason}` : ""]))]))))),
   ],
 
   // Each block says its criticality in words and carries the marks the weakest-link tile uses; its name
@@ -309,7 +315,7 @@ const STAGES = {
   s.key ? h("section", { class: "key", "aria-label": t("p.key.title") },
     h("ul", { class: "key-levels" }, s.key.levels.map((l) => h("li", {}, level(l.level, { size: "sm", provisional: l.provisional }), h("span", {}, l.text))))) : null],
 
-  review: (s) => [h("ul", { class: "review" }, s.blocks.map((b) => h("li", { class: "review-block" },
+  review: (s) => [h("ul", { class: "review" }, s.blocks.map((b) => h("li", { class: "review-block", dataset: { block: b.id } },
     h("div", { class: "review-head" }, level(b.level, { size: "lg", provisional: b.partly }),
       h("div", {}, h("p", { class: "review-name" }, b.name), h("p", { class: "review-meta" }, `${b.layer} · ${b.criticality}${b.partly ? ` · ${t("p.kpi.prov")}: ${b.side}` : ""}`))),
     origin(b),

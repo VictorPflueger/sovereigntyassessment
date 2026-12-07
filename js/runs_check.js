@@ -244,6 +244,11 @@ export function staticProblems(def, ctx = {}) {
         const names = [b.input.short?.[lang], b.input.name?.[lang]].filter(Boolean).map((x) => x.toLowerCase());
         if (!names.some((x) => title.includes(x))) add("action_title", `steps[${n}] levers[${k}].title.${lang}`, `does not name the block it changes (${names.join(" or ")})`);
       }
+      // One line states its assumption (SA-14), in each language.
+      for (const lang of ["en", "de"]) {
+        const a = String(l.assumption?.[lang] || "").trim();
+        if (!a || /\n/.test(a)) add("action_assumption", `steps[${n}] levers[${k}].assumption.${lang}`, a ? "the assumption takes one line" : "an action states its assumption in one line");
+      }
       // A change to fields no source names is an open question, not an action (SA-15): one known field at least.
       const knownField = (l.changes || []).some((c) => {
         const b = recorded.find((x) => x.id === c.block_id)?.input;

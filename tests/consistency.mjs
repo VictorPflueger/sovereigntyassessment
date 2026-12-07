@@ -17,7 +17,8 @@ for (const f of fs.readdirSync(path.join(APP_ROOT, "data/runs"))) vm.runInNewCon
 const ENTRIES = (Array.isArray(box.window.SA_CATALOGUE) ? box.window.SA_CATALOGUE : box.window.SA_CATALOGUE.entries).filter((e) => box.window.SA_RUNS[e.id]);
 const failures = [];
 let checks = 0;
-const expect = (ok, what, detail = "") => { checks += 1; if (!ok) failures.push(`${what}${detail ? `\n      ${String(detail).slice(0, 500)}` : ""}`); };
+let plantedChecks = 0;
+const expect = (ok, what, detail = "") => { checks += 1; if (/planted/.test(what)) plantedChecks += 1; if (!ok) failures.push(`${what}${detail ? `\n      ${String(detail).slice(0, 500)}` : ""}`); };
 
 // ---- readers: each runs in the page and returns what one surface claims -------------------------------------
 const READ_TILES = () => {
@@ -82,7 +83,8 @@ const READ_SCORE = () => {
 const READ_RESEARCH = () => {
   const own = (el) => (el ? [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data).join("") : "").replace(/\s+/g, " ").trim();
   return [...document.querySelectorAll("#stage-body tr[data-layer]")].map((tr) => ({
-    layer: tr.dataset.layer, status: tr.dataset.status || null, critical: tr.dataset.critical === "true",
+    // A block's row is a block's; only a layer without blocks has a status here.
+    layer: tr.dataset.layer, status: tr.querySelector(".block-name") ? null : tr.dataset.status || null, critical: tr.dataset.critical === "true",
     name: own(tr.querySelector(".block-name"))
   }));
 };
@@ -389,10 +391,12 @@ for (const lang of ["en", "de"]) {
 }
 await browser.close();
 await server.close();
+// The planted faults first: each must be caught, whatever else fails.
+if (plantedChecks > 0 && !failures.some((f) => /planted/.test(f))) console.log("CONSISTENCY OK planted");
 if (failures.length) {
   console.log(failures.map((f) => `FAIL  ${f}`).join("\n"));
   console.log(`\n${failures.length} of ${checks} checks failed.`);
   process.exit(1);
 }
 console.log(`${checks} checks passed: ${read} steps read in fifteen cases and both languages, six kinds of claim, eight planted contradictions per language.`);
-console.log("CONSISTENCY OK");
+console.log("CONSISTENCY OK all");

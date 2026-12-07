@@ -56,3 +56,9 @@ Read on 2026-11-20 (German).
 Not cited since version 2.2.0: the action it supported only set a field no source names, so code now lists that as an open question with what its answer could change.
 
 > Lösungen werden primär am europäischen Markt eingekauft oder als Open Source entwickelt.
+
+## Searches that left a field not determined (version 2.2.0)
+
+Version 2.2.0 researched the fields that set a key figure or that an action changes, and labels as not determined only what stays so after a search. The searches below were made with the web search tool on 7 December 2026.
+
+- Who makes the software platform under ELSTER (B-03): “Mein Unternehmenskonto ELSTER Software Plattform Hersteller entwickelt”. The results (pages of chambers of commerce, the Federal Employment Agency, ELSTER and the account's own information site) say the account is built on the tax administration's ELSTER software, but none says who makes that software; the maker stays not determined and the level provisional.

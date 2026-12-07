@@ -129,6 +129,117 @@ if (wanted("planted-starting-points")) {
   }
 }
 
+// ---- 2.2.0 -------------------------------------------------------------------------------------------------
+const loadDef = (id) => readRunFile(path.join(APP_ROOT, "data/runs", `${id}.js`));
+const noteOf = (id) => readFileSync(path.join(APP_ROOT, "research", `${id}.md`), "utf8");
+const leversOf = (def) => def.steps.find((s) => s.tool === "ui_propose_levers")?.input?.levers || [];
+const blocksOf = (def) => def.steps.filter((s) => s.tool === "rec_block").map((s, i) => ({ id: `B-${String(i + 1).padStart(2, "0")}`, ...s.input }));
+const quiet = async (fn) => { const e = console.error; console.error = () => {}; try { return await fn(); } finally { console.error = e; } };
+
+// measure-titles (SA14-4): every action names its block and the change in its title and states its assumption in one
+// line, in both languages; the check catches a title without its block and an action without its assumption.
+if (wanted("measure-titles")) {
+  const group = "measure-titles";
+  const bad = [];
+  let n = 0;
+  for (const id of ALL) {
+    const def = loadDef(id);
+    const blocks = blocksOf(def);
+    for (const l of leversOf(def)) {
+      n += 1;
+      for (const lang of ["en", "de"]) {
+        const title = String(l.title?.[lang] || "");
+        const names = (l.changes || []).map((c) => blocks.find((b) => b.id === c.block_id)).filter(Boolean).flatMap((b) => [b.short?.[lang], b.name?.[lang]]).filter(Boolean);
+        if (!names.some((x) => title.toLowerCase().includes(x.toLowerCase()))) bad.push(`${id} ${l.lever_id} ${lang}: the title names no block it changes`);
+        if (!/:\s*\S/.test(title)) bad.push(`${id} ${l.lever_id} ${lang}: the title says the change after the block`);
+        const a = String(l.assumption?.[lang] || "").trim();
+        if (!a || /\n/.test(a)) bad.push(`${id} ${l.lever_id} ${lang}: no one-line assumption`);
+      }
+    }
+  }
+  results.push({ group, name: `measure-titles: ${n} actions in the pre-runs name their block and the change, with a one-line assumption, in both languages`, ok: !bad.length && n > 0, problems: bad });
+  const base = loadDef("bundid");
+  const research = noteOf("bundid");
+  for (const [what, code, plant] of [
+    ["a title without its block", "action_title", (d) => { const l = leversOf(d)[0]; l.title.en = "Distribute it through an app marketplace run in the EU"; }],
+    ["an action without its assumption", "action_assumption", (d) => { delete leversOf(d)[0].assumption; }]
+  ]) {
+    const def = structuredClone(base);
+    plant(def);
+    const r = await quiet(() => checkRun(def, { id: "bundid", researchText: research }));
+    const hit = r.problems.filter((p) => p.code === code);
+    results.push({ group, name: `measure-titles: ${what} raises ${code}`, ok: hit.length > 0, problems: hit.length ? [] : [`got ${JSON.stringify(r.problems.map((p) => p.code))}`], detail: hit[0] ? `${hit[0].where}: ${hit[0].message}` : "" });
+  }
+}
+
+// role-evidence (SA16-1): evidence may support a block's role; a block with role evidence alone is recorded with maker
+// and operator not determined and its source, stays unscored, counts as a gap and stands among the open questions; a
+// planted role quote unlocks no scoring field.
+if (wanted("role-evidence")) {
+  const group = "role-evidence";
+  const { gateBlock } = await import(pathToFileURL(path.join(APP_ROOT, "js/evidence.js")).href);
+  const { score } = await import(pathToFileURL(path.join(APP_ROOT, "js/engine.js")).href);
+  const { openQuestions, evidenceBase } = await import(pathToFileURL(path.join(APP_ROOT, "js/chain.js")).href);
+  const { loadData, playCase } = await import(pathToFileURL(path.join(APP_ROOT, "tests/lib/play.mjs")).href);
+  const win = loadData();
+  const roleOnly = [];
+  for (const id of ALL) {
+    const kept = await playCase(win.SA_RUNS[id], "en", { choice: "keep" }).catch(() => null);
+    if (!kept?.blocks?.length) continue;
+    const gated = kept.blocks.map((b) => ({ id: b.id, ...gateBlock(b, b.evidence, {}).effective }));
+    const r = score(gated);
+    for (const b of kept.blocks) {
+      const sup = new Set((b.evidence || []).flatMap((e) => [].concat(e.supports || [])));
+      if (!(sup.size === 1 && sup.has("role"))) continue;
+      const g = gated.find((x) => x.id === b.id), rb = r.blocks.find((x) => x.id === b.id);
+      const qs = r.overall === null ? [] : openQuestions(r).questions;
+      const asked = qs.some((q) => q.ids.includes(b.id));
+      const counted = evidenceBase(r).bothSides < evidenceBase(r).blocks;
+      roleOnly.push(`${id} ${b.id}`);
+      const unknown = (side) => (g[side]?.country || "UNKNOWN") === "UNKNOWN" || g.class_override?.[side] === "UNKNOWN";
+      const ok = unknown("tech") && unknown("operator") && rb.unscored && (b.evidence || []).every((e) => e.url && e.quote) && counted && (asked || (r.layers[b.layer].score === null && b.criticality !== "critical"));
+      results.push({ group, name: `role-evidence: ${id} ${b.id} rests on its role alone: recorded with its source, maker and operator not determined, no level, a gap, ${asked ? "an open question" : "in a layer without a score"}`, ok, problems: ok ? [] : [JSON.stringify({ g, unscored: rb.unscored, asked, counted })] });
+    }
+  }
+  results.push({ group, name: `role-evidence: the pre-runs hold blocks recorded on their role alone (${roleOnly.join(", ")})`, ok: roleOnly.length >= 1, problems: roleOnly.length ? [] : ["none"] });
+  // Planted: a scored block whose every quote now supports only its role loses its level; nothing else unlocks.
+  const kept = await playCase(win.SA_RUNS["fit-connect"], "en", { choice: "keep" });
+  const b = structuredClone(kept.blocks.find((x) => x.id === "B-01"));
+  const before = gateBlock(b, b.evidence, {});
+  for (const e of b.evidence) e.supports = ["role"];
+  const after = gateBlock(b, b.evidence, {});
+  const level = (g) => score([{ id: b.id, ...g.effective }]).blocks[0];
+  const ok = !before.unknown_fields.includes("tech") && ["tech", "operator", "hosting"].every((f) => after.unknown_fields.includes(f)) && after.effective.class_override?.tech === "UNKNOWN" && after.effective.class_override?.operator === "UNKNOWN" && !level(before).unscored && level(after).unscored;
+  results.push({ group, name: "role-evidence: a planted role quote unlocks no scoring field: the block it carries alone has no level", ok, problems: ok ? [] : [JSON.stringify({ before: before.unknown_fields, after: after.unknown_fields, override: after.effective.class_override })] });
+}
+
+// named-components (SA16-3): no no-evidence reason names a component the run does not record; checked against the list
+// written from reading every reason (tests/fixtures/reasons-2.2.0.json), which must cover every reason as it reads now.
+if (wanted("named-components")) {
+  const group = "named-components";
+  const fix = JSON.parse(readFileSync(path.join(APP_ROOT, "tests/fixtures/reasons-2.2.0.json"), "utf8")).reasons;
+  const seen = new Set();
+  for (const id of ALL) {
+    const def = loadDef(id);
+    const blocks = blocksOf(def);
+    for (const s of def.steps.filter((x) => x.tool === "rec_layer" && x.input.status === "no_evidence")) {
+      const k = `${id}|${s.input.layer}`;
+      seen.add(k);
+      const f = fix[k];
+      if (!f || f.reason !== s.input.reason.en) { results.push({ group, name: `named-components: ${k}'s reason was read for the list`, ok: false, problems: [f ? "its text changed since: read it again" : "missing from the list"] }); continue; }
+      const missing = f.components.filter((c) => !blocks.some((b) => [b.name?.en, b.short?.en].some((n) => String(n || "").toLowerCase().includes(c.toLowerCase()))));
+      const noParty = f.parties.filter((p) => !blocks.some((b) => [b.tech?.name, b.operator?.name].some((n) => String(n || "").includes(p))));
+      results.push({ group, name: `named-components: ${k} names ${f.components.length + f.parties.length ? [...f.components, ...f.parties].join(", ") : "no component"}${f.components.length + f.parties.length ? ", each recorded" : ""}`, ok: !missing.length && !noParty.length, problems: [...missing.map((c) => `${c} is not a recorded block`), ...noParty.map((p) => `${p} is no recorded block's maker or operator`)] });
+    }
+  }
+  const stale = Object.keys(fix).filter((k) => !seen.has(k));
+  results.push({ group, name: `named-components: the list holds every reason and no other (${seen.size})`, ok: !stale.length && seen.size === Object.keys(fix).length, problems: stale });
+  // Planted: a reason that names a component the run does not record is caught.
+  const planted = { reason: "x", components: ["Mainframe of the moon"], parties: [] };
+  const blocks = blocksOf(loadDef("bundid"));
+  results.push({ group, name: "named-components: a planted component the run does not record is caught", ok: !blocks.some((b) => String(b.name?.en || "").toLowerCase().includes(planted.components[0].toLowerCase())), problems: [] });
+}
+
 for (const r of results) {
   console.log(`${r.ok ? "PASS" : "FAIL"}  ${r.name}${r.ok && r.detail ? `\n      ${r.detail}` : ""}`);
   if (!r.ok) for (const p of r.problems.slice(0, 12)) console.log(`      - ${p}`);

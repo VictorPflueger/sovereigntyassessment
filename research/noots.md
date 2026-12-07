@@ -42,3 +42,9 @@ Read on 2026-11-20 (German).
 Read on 2026-11-20 (German).
 
 > SEITENBAU GmbH Seilerstraße 7 78467 Konstanz
+
+## Searches that left a field not determined (version 2.2.0)
+
+Version 2.2.0 researched the fields that set a key figure or that an action changes, and labels as not determined only what stays so after a search. The searches below were made with the web search tool on 7 December 2026.
+
+- Who makes the technology stack prescribed by Dataport (B-04): “NOOTS Technologiestack Dataport vorgegeben Software Hersteller”. The results (the BVA's MVP paper written with SEITENBAU and Dataport, the connection guides, the state treaty and the network ordinance) describe the components and who wrote the papers, but none names the maker of the stack's software; the maker stays not determined and the level provisional.

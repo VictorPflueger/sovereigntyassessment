@@ -35,3 +35,9 @@ Read on 2026-11-20 (German); first read on 2026-11-19, when the two names were q
 Read on 2026-11-19 (German).
 
 > Digitale Authentifizierung der Antragsteller:innen via EUDI-Wallet bzw. BundID
+
+## Searches that left a field not determined (version 2.2.0)
+
+Version 2.2.0 researched the fields that set a key figure or that an action changes, and labels as not determined only what stays so after a search. The searches below were made with the web search tool on 7 December 2026.
+
+- Who makes the software platform of the portal (B-02): “Bundesportal verwaltung.bund.de Software Plattform Hersteller Betrieb”. The results (the portal's own page about itself, a BMDS architecture paper, the GSB 11 product sheet, tender notices on TED) describe the portal and the federal content management system, but none says which software the portal runs on or who makes it; the maker stays not determined and the level provisional.

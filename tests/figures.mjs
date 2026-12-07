@@ -428,6 +428,45 @@ await group("exclusive-base", "exclusive non-EU control keeps method 1.0's share
   }
 });
 
+await group("key-fields", "every field that sets a key figure or that an action changes carries a verified quote where a source states it (the app stores' licence and Maven Central's hosting among them); each that stays not determined has its search, with the block named, in the case's research note", async () => {
+  need22();
+  const { essentialTile, exclusiveBase } = chainModule;
+  const { gateBlock } = await mod("js/evidence.js");
+  const WORDS = { maker: /\b(makes?|maker|Hersteller)\b/i, operator: /\b(runs?|operator|Betreiber)\b/i, licence: /licen[cs]e/i, hosting: /host/i };
+  const listed = (section, bid, field) => section.split("\n").some((line) => line.startsWith("- ") && new RegExp(`\\([^)]*\\b${bid}\\b[^)]*\\)`).test(line) && WORDS[field].test(line.split(":")[0]));
+  for (const id of assessedIds()) {
+    const d = await runOf(id, "en");
+    const r = d.score.result;
+    const T = essentialTile(r), X = exclusiveBase(r);
+    const ids = new Set([...T.covered, ...T.lower.map((x) => x.id), ...T.unscored, ...X.checked, ...X.notCheckable.map((x) => x.id), ...X.outside.map((x) => x.id)]);
+    for (const l of d.levers?.levers || []) for (const c of l.changes || []) ids.add(c.block_id);
+    const section = read(`research/${id}.md`).split("## Searches that left a field not determined")[1] || "";
+    for (const bid of ids) {
+      const b = r.blocks.find((x) => x.id === bid);
+      const lic = b.scored?.licence ?? b.licence ?? "unknown", host = b.scored?.hosting ?? b.hosting ?? "UNKNOWN";
+      const open = [];
+      if ((b.tech_class || "UNKNOWN") === "UNKNOWN") open.push("maker");
+      if ((b.operator_class || "UNKNOWN") === "UNKNOWN") open.push("operator");
+      if (NON_EU(b.tech_class) && lic === "unknown") open.push("licence");
+      if (NON_EU(b.operator_class) && host === "UNKNOWN") open.push("hosting");
+      for (const f of open) check.ok(listed(section, bid, f), `${id} ${bid}: its ${f} stays not determined, and the research note lists the search for it`);
+    }
+  }
+  // The fields the brief names: researched, and now carried by a verified quote.
+  const kept = async (id) => (await playCase(win.SA_RUNS[id], "en", { choice: "keep" })).blocks;
+  const named = [["bundid", /App Store/, "licence"], ["online-ausweis", /App Store/, "licence"], ["eudi-wallet", /Apple/, "licence"], ["eudi-wallet", /Google/, "licence"], ["fit-connect", /Maven Central/, "hosting"]];
+  for (const [id, re, field] of named) {
+    const b = (await kept(id)).find((x) => re.test(typeof x.name === "string" ? x.name : x.name?.en || ""));
+    check.ok(!!b, `${id}: the block ${re} is recorded`);
+    const eff = gateBlock(b, b.evidence, {}).effective;
+    check.ok(field === "licence" ? eff.licence !== "unknown" : eff.hosting !== "UNKNOWN", `${id} ${b.id}: its ${field} is determined`);
+    const supports = (e) => [].concat(e.supports || []).includes(field);
+    check.ok((b.evidence || []).some((e) => supports(e) && e.verified === true && typeof e.quote === "string" && e.quote.length > 10), `${id} ${b.id}: a verified quote carries its ${field}`);
+  }
+  // A planted unknown field without its search is caught.
+  check.ok(!listed("- Who makes the software (B-99): a search.", "B-98", "maker") && listed("- Who makes the software (B-98): a search.", "B-98", "maker"), "the check finds a listed search and misses an absent one");
+});
+
 await group("evidence-base", "the evidence base replaces the coverage percentage: layers with a score, recorded blocks, and blocks with maker and operator evidenced, as a plain count gives them", async () => {
   need22();
   const { evidenceBase } = chainModule;
