@@ -60,18 +60,31 @@ html { font-size: clamp(100%, 0.48vw + 50%, 112.5%); }
 /* The part of a value that says what it rests on ("on 5 of 6 layers", "of 4"): in the value, smaller. */
 .kpi-of { font-size: var(--vc-font-size-sm); font-weight: var(--vc-weight-semibold); color: var(--vc-text); letter-spacing: 0; }
 .kpi-note.vc-stat__note { color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); line-height: 1.3; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.kpi[data-tone="done"] { background: var(--vc-success-bg); border-color: var(--vc-success-border); }
-.kpi[data-tone="done"] .kpi-value { color: var(--vc-success-text); }
+/* An approved action's figures are a what-if: a dashed outline, never the green of something achieved (cold read, 2.2.0). */
+/* A figure "if carried out" has a solid outline: the dashed one means provisional (V2). */
+.kpi[data-tone="done"] { border-color: var(--vc-text-muted); box-shadow: inset 0 0 0 1px var(--vc-text-muted); }
 .kpi[data-tone="risk"] { background: var(--vc-danger-bg); border-color: var(--vc-danger-border); }
 .kpi[data-tone="risk"] .kpi-value { color: var(--vc-danger-text); }
 .kpi[data-tone] :is(.vc-stat__label, .kpi-note.vc-stat__note, .vc-stat__was, .kpi-of) { color: var(--vc-text); }
 /* The weakest link's tile: its value and its block on one line; what it leaves out under them, in words
    (vc-stat__also), two lines whether used or not, so the header keeps its height through a case. */
-#kpi-weakest.kpi { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: 10px; flex: 1 1 32rem; max-width: 46rem; }
-#kpi-weakest .vc-stat__label, #kpi-weakest .kpi-also { grid-column: 1 / -1; }
-#kpi-weakest .kpi-note { font-size: var(--vc-font-size-sm); white-space: normal; }
+/* The two tiles that name blocks: the figure and its note on one row, what lies outside under them. */
+:is(#kpi-weakest, #kpi-exclusive).kpi { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; align-items: baseline; column-gap: 10px; }
+:is(#kpi-weakest, #kpi-exclusive) :is(.vc-stat__label, .kpi-also) { grid-column: 1 / -1; }
+:is(#kpi-weakest, #kpi-exclusive) .kpi-note { font-size: var(--vc-font-size-sm); white-space: normal; text-wrap: pretty; }
+#kpi-weakest.kpi { flex: 5 1 28rem; max-width: 46rem; }
+#kpi-exclusive.kpi { flex: 4 1 22rem; max-width: 32rem; }
+/* English names run longer on the weakest block's tile, German words on the exclusive one's (2.2.0, 1280 × 720). */
+html[data-lang="en"] #kpi-weakest.kpi { flex-basis: 30rem; }
+html[data-lang="en"] #kpi-exclusive.kpi { flex-basis: 20rem; }
+/* Blocks run from outside the EU are named in the share's line: the tile takes the room the weakest block's tile
+   does not need, so the header keeps its height (2.2.0). */
+html .kpis:has(#kpi-exclusive[data-tone="risk"]) #kpi-weakest.kpi { flex: 3 1 18rem; }
+html[data-lang] #kpi-exclusive.kpi[data-tone="risk"] { flex: 6 1 26rem; max-width: 40rem; }
 .kpi-also { display: grid; align-content: start; gap: 0; min-height: calc(2 * 1.3 * var(--vc-font-size-sm)); margin: 1px 0 0; font-size: var(--vc-font-size-sm); line-height: 1.3; }
-.kpi-also-line { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.kpi-also-line { display: block; min-width: 0; text-wrap: pretty; }
+.kpi-keep { white-space: nowrap; }
+.kpi-also-line .lvl--xs { margin-inline: 1px 4px; vertical-align: -0.2em; }
 .kpi[data-tone] .kpi-also { color: var(--vc-text); }
 .lvl.lvl--xs { --s: 1.15rem; font-size: var(--vc-font-size-2xs); }
 .mk-open { padding: 0; background: none; border: 0; color: inherit; font: inherit; text-align: start; text-decoration: underline dotted; text-decoration-color: var(--vc-border-strong); text-underline-offset: 3px; cursor: pointer; }
@@ -136,7 +149,11 @@ html { font-size: clamp(100%, 0.48vw + 50%, 112.5%); }
 .src-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .src { display: grid; gap: 1px; padding: 6px 10px 7px; background: var(--vc-surface); border-left: 3px solid var(--vc-border-strong); border-radius: 0 var(--vc-radius-sm) var(--vc-radius-sm) 0; font-size: var(--vc-font-size-sm); line-height: 1.4; }
 .src-quote { font-style: italic; }
+.src-quote--own { quotes: none; }
 .src-meta { color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); }
+/* A quote's translation: under the quote, plainer and smaller, marked as a translation (2.2.0). */
+.src-tr { display: block; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); line-height: 1.35; }
+.src-tr-label { font-weight: var(--vc-weight-semibold); }
 .src-meta a { color: var(--vc-text-link); }
 .src-list--short .src { padding: 4px 8px 5px; background: transparent; }
 .src-block { display: grid; justify-items: start; gap: 4px; }
@@ -156,11 +173,12 @@ html { font-size: clamp(100%, 0.48vw + 50%, 112.5%); }
 /* Step 2 as a table: one row a block, its layer once, who makes it and who runs it with their country. */
 .research { font-size: var(--vc-font-size-sm); table-layout: fixed; }
 .research col.c-layer { width: 8rem; }
-.research col.c-block { width: 29%; }
+/* A layer's name never breaks inside a word ("Anwendunge/n", cold read 2.2.0): the column fits the longest. */
+.research th[scope="row"] { overflow-wrap: normal; word-break: normal; }
+.research col.c-block { width: 27%; }
 .research th[scope="row"] { font-weight: var(--vc-weight-semibold); vertical-align: top; }
-.research td { vertical-align: top; line-height: 1.3; hyphens: auto; }
+.research td { vertical-align: top; line-height: 1.3; hyphens: auto; hyphenate-limit-chars: 7 3 3; }
 .research .block-name { font-weight: var(--vc-weight-medium); }
-.research .crit { margin-inline-start: 0.4em; color: var(--vc-accent-text); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); white-space: nowrap; }
 .research .party .where { color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); white-space: nowrap; }
 .research .party .where::before { content: " · "; }
 .research .layer-none { color: var(--vc-text-muted); font-style: italic; }
@@ -170,7 +188,7 @@ html { font-size: clamp(100%, 0.48vw + 50%, 112.5%); }
 .research .src-row > td { padding-top: 0; }
 
 /* Step 3: each block's level in a hexagon on Vici's diverging scale, with its number; each layer's score. */
-.layers--levels .layer { grid-template-columns: 9.5rem minmax(0, 1fr) 3.5rem; align-items: center; }
+.layers--levels .layer { grid-template-columns: 9.5rem minmax(0, 1fr) 11.5rem; align-items: center; }
 .layer-score { margin: 0; font-size: var(--vc-font-size-xl); font-weight: var(--vc-weight-semibold); text-align: right; font-variant-numeric: tabular-nums; }
 .layer-score .muted { font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-regular); }
 .cells { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; list-style: none; }
@@ -181,6 +199,7 @@ html { font-size: clamp(100%, 0.48vw + 50%, 112.5%); }
 .cell-crit { color: var(--vc-text-muted); }
 .cell-flag { color: var(--vc-accent-text); font-weight: var(--vc-weight-semibold); }
 .cell-flag--lowest, .cell-flag--lower { color: var(--vc-danger-text); }
+.cell-flag--even { color: var(--vc-text); font-weight: var(--vc-weight-regular); }
 .cell-flag--unknown, .cell-flag--partly { color: var(--vc-text-muted); font-weight: var(--vc-weight-regular); }
 button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
 .lvl { --s: 2.4rem; display: inline-grid; place-items: center; flex: none; width: var(--s); height: calc(var(--s) * 0.866); clip-path: var(--vc-hex); background: var(--vc-div-4); color: var(--vc-text); font-weight: var(--vc-weight-bold); font-variant-numeric: tabular-nums; }
@@ -199,6 +218,13 @@ button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
 .lvl[data-level="gap"]::before { background: var(--vc-surface); }
 /* The weakest critical link and the lowest block carry the tile's marks in words, and a merlot ring. */
 .cell[data-marks~="weakest"] .lvl, .cell[data-marks~="lowest"] .lvl { outline: 3px solid var(--vc-accent); outline-offset: 2px; }
+.lvl[data-provisional="true"] { background: repeating-conic-gradient(var(--vc-text) 0 9deg, transparent 9deg 20deg); color: var(--vc-text); }
+.lvl[data-provisional="true"]::before { content: ""; position: absolute; inset: 2px 2.3px; z-index: -1; clip-path: var(--vc-hex); background: var(--vc-surface); }
+.layer-end { display: grid; justify-items: end; align-content: center; gap: 0; min-width: 0; }
+.research .layer-state { font-style: normal; font-weight: var(--vc-weight-semibold); color: var(--vc-text); }
+.research th .layer-state { display: block; margin-top: 2px; color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-regular); line-height: 1.25; }
+.layer-why { margin: 0; color: var(--vc-danger-text); font-size: var(--vc-font-size-xs); line-height: 1.25; text-align: right; }
+.cell-flag--provisional { color: var(--vc-text-muted); font-weight: var(--vc-weight-regular); }
 
 /* Step 4: the block for review, its level, why, and its sources. */
 .review { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
@@ -218,8 +244,8 @@ button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
 .lever[data-status="approved"] { background: var(--vc-success-bg); border-color: var(--vc-success-border); }
 .lever[data-status="closed"] { opacity: 0.55; }
 .lever-text { display: grid; gap: 6px; min-width: 0; }
-.lever-title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; font-weight: var(--vc-weight-semibold); line-height: 1.3; text-wrap: balance; }
-.lever-title .vc-tag { gap: 5px; font-weight: var(--vc-weight-medium); }
+.lever-title { margin: 0; font-weight: var(--vc-weight-semibold); line-height: 1.3; text-wrap: pretty; }
+.lever-title .vc-tag { gap: 5px; margin-inline-start: 8px; font-weight: var(--vc-weight-medium); vertical-align: 0.1em; }
 .lever-why { margin: 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); line-height: 1.4; }
 .lever-figures { display: grid; gap: 6px; margin: 0; text-align: right; }
 .lever-figures div { display: flex; flex-direction: column; }
@@ -228,6 +254,30 @@ button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
 .lever-figures .delta { color: var(--vc-success-text); font-size: var(--vc-font-size-sm); }
 .lever-state { display: inline-flex; grid-column: 1 / -1; align-items: center; gap: 6px; margin: 0; color: var(--vc-success-text); font-weight: var(--vc-weight-semibold); }
 .lever > .vc-button { grid-column: 1 / -1; justify-self: start; --_h: 40px; }
+.lever-side { display: grid; justify-items: end; gap: 6px; }
+.lever-assume { margin: 0; font-size: var(--vc-font-size-sm); line-height: 1.35; }
+.lever-zero { margin: 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+.lever-sum.mk-open { color: var(--vc-text-link); font-size: var(--vc-font-size-sm); white-space: nowrap; }
+.questions { display: grid; gap: 6px; }
+.q-title { margin: 0; font-size: var(--vc-font-size-md); line-height: 1.3; }
+.q-lead { margin: 0 0 4px; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); line-height: 1.35; }
+.q-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.question { display: block; margin: 0; padding: 6px 12px; background: var(--vc-surface); border: 1px solid var(--vc-border-subtle); border-radius: var(--vc-radius-md); }
+.q-effect :is(.q-ask-btn, .q-state) { float: right; margin: 1px 0 2px 14px; }
+.q-state { display: inline-flex; }
+.question[data-status="approved"] { background: var(--vc-success-bg); border-color: var(--vc-success-border); }
+.question[data-status="closed"] { opacity: 0.55; }
+.q-text { display: grid; gap: 1px; min-width: 0; }
+.q-ask, .q-effect { margin: 0; font-size: var(--vc-font-size-sm); line-height: 1.35; text-wrap: pretty; }
+.q-ask strong { font-weight: var(--vc-weight-semibold); }
+.q-known { color: var(--vc-text-muted); }
+.q-risk--down { color: var(--vc-danger-text); }
+.q-prio { vertical-align: 0.1em; }
+.q-prio--high { background: var(--vc-danger-bg); border-color: var(--vc-danger-border); color: var(--vc-danger-text); }
+.q-minor > summary { cursor: pointer; color: var(--vc-text-link); font-size: var(--vc-font-size-sm); }
+.q-minor[open] > summary { margin-bottom: 6px; }
+.q-minor > ul + ul { margin-top: 6px; }
+.q-still { margin: 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
 
 .memo { display: grid; gap: 6px; padding: 14px 18px 16px; background: var(--vc-surface); border: 1px solid var(--vc-feature-border); border-radius: var(--vc-radius-md); }
 .memo[data-status="approved"] { border-color: var(--vc-success-border); }
@@ -276,7 +326,7 @@ button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
    and stays in view when the story is long. */
 .turn-bar { position: sticky; bottom: 0; z-index: 1; display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; margin: auto 0 0; padding: 10px 14px; background: var(--vc-surface); border: 1px solid var(--vc-border-subtle); border-radius: var(--vc-radius-md) var(--vc-radius-md) 0 0; border-bottom: 0; box-shadow: 0 -8px 16px var(--vc-surface); }
 .turn-bar[data-state="turn"] { background: var(--vc-accent-soft); border-color: var(--vc-accent); }
-.turn-text { flex: 1 1 14rem; margin: 0; line-height: 1.4; }
+.turn-text { flex: 1 1 12rem; margin: 0; line-height: 1.4; }
 .turn-lead { color: var(--vc-text-muted); font-weight: var(--vc-weight-semibold); }
 .turn-bar[data-state="turn"] .turn-lead { color: var(--vc-accent-text); }
 .turn-bar[data-state="turn"] .turn-text { color: var(--vc-on-accent-soft); }
@@ -290,16 +340,30 @@ button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
 
 /* At Score: the key under the layers, at the story's own size (SA-07); the overall score in one line in the story. */
 .key { display: grid; gap: 4px; padding: 8px 12px; background: var(--vc-surface); border: 1px solid var(--vc-border-subtle); border-radius: var(--vc-radius-md); font-size: var(--vc-font-size-md); line-height: 1.4; }
-.key-levels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; margin: 0; padding: 0; list-style: none; }
+/* The key reads down, column by column, 4 to 0 in order ("4, 2, 1 | 3, ≤2, 0" read as a zigzag, cold read 2.2.0); the
+   two unknowns, "?" and the provisional 2, span both columns under them. At the story's size (V9), each level on one
+   line where it can: the first column takes the room its longest line needs. */
+.key-levels { display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, auto); grid-template-columns: max-content minmax(0, 1fr); column-gap: 18px; row-gap: 2px; margin: 0; padding: 0; list-style: none; line-height: 1.35; }
 .key-levels li { display: flex; align-items: center; gap: 8px; margin: 0; }
+.key-levels li:nth-child(6) { grid-column: 1 / -1; grid-row: 4; }
+.key-levels li:nth-child(7) { grid-column: 1 / -1; grid-row: 5; }
 .key-crit, .key-points { margin: 0; text-wrap: pretty; }
 .story-extra { display: grid; gap: 10px; }
 .sum-line { margin: 0; line-height: 1.5; text-wrap: pretty; }
 .sum-open.mk-open { color: var(--vc-text-link); white-space: nowrap; }
+.sum-base, .relation { margin: 0; line-height: 1.45; text-wrap: pretty; }
+.key-words { display: grid; gap: 4px; line-height: 1.4; }
+.key-words p { margin: 0; text-wrap: pretty; }
+/* A short form written out, or a name's few words, beside its first use (2.2.0, SA-17): there, not loud. */
+.sf { color: var(--vc-text-muted); font-size: 0.875em; font-weight: var(--vc-weight-regular); font-style: normal; }
+.cell-meta .sf, .ov-table .sf, .cmp-table .sf, .comp-list .sf { font-size: 1em; }
+.panel-label { margin: 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; }
+.finding-tag { display: inline-block; margin-inline-end: 2px; padding: 0 6px; border: 1px solid var(--vc-border-strong); color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); line-height: 1.5; vertical-align: 0.25em; }
 /* At Recommend: starting points for research in the story, each name opening its source; the comparable
    services under the levers. */
 .alts, .comp { display: grid; gap: 6px; }
 .alts-title, .comp-title { margin: 0; font-size: var(--vc-font-size-md); line-height: 1.3; }
+.comp-verdict { margin: 4px 0 0; font-size: var(--vc-font-size-sm); line-height: 1.4; }
 .alt-blocks, .comp-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .alt-block { display: flex; align-items: flex-start; gap: 8px; margin: 0; }
 .alt-text { margin: 0; line-height: 1.4; }
@@ -309,16 +373,21 @@ button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
 .alt-none { color: var(--vc-text-muted); }
 .comp.panel { padding: 8px 12px; }
 .comp-note { margin: 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
-.comp-list { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; column-gap: 14px; }
+.comp-list { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 11rem) minmax(0, 1fr) auto; column-gap: 14px; }
+.comp-head { min-height: 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); }
 .comp-item { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; min-height: 34px; border-bottom: 1px solid var(--vc-border-subtle); }
 .comp-score { font-size: var(--vc-font-size-sm); }
 .comp-score strong { font-size: var(--vc-font-size-md); }
 .comp-weak { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); line-height: 1.25; }
+.comp-weak > span:last-child { min-width: 0; overflow-wrap: break-word; }
 .comp-item:last-child { border-bottom: 0; }
 .comp-item--current { font-weight: var(--vc-weight-semibold); }
+.comp-who { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding-block: 3px; }
+.comp-what, .ov-what { display: block; color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-regular); line-height: 1.3; text-align: start; }
 .comp-open { min-height: 32px; padding: 0; background: none; border: 0; color: var(--vc-text-link); font: inherit; text-align: start; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .comp-this { color: var(--vc-text-muted); font-weight: var(--vc-weight-regular); }
-.comp-score { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.comp-score { font-variant-numeric: tabular-nums; padding-block: 3px; }
+.comp-score-main { white-space: nowrap; }
 .comp-cmp.vc-button { justify-self: end; }
 .svc-note { display: flex; align-items: flex-start; gap: 8px; margin: 0; color: var(--vc-info-text); font-size: var(--vc-font-size-sm); line-height: 1.4; }
 .svc-note .vc-icon { flex: none; margin-top: 2px; }
@@ -360,14 +429,14 @@ button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
 .ov-table .c-service { width: 17%; }
 .ov-table .c-score { width: 11%; }
 .ov-table .c-weakest { width: 22%; }
-.ov-table .c-lower { width: 20%; }
-.ov-table .c-exclusive { width: 9%; }
+.ov-table .c-lower { width: 17%; }
+.ov-table .c-exclusive { width: 12%; }
 .ov-table .c-group { width: 12%; }
 .ov-table .c-asOf { width: 10%; }
 :is(.ov-table, .cmp-table) thead th { white-space: normal; vertical-align: bottom; color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); letter-spacing: 0; text-transform: none; }
 .ov-table :is(th, td) { padding-inline: 8px; }
-.ov-score .ov-of { white-space: nowrap; }
 .ov-name { overflow-wrap: anywhere; }
+/* "on 4 of 6 layers; 1 does not apply" wraps in its column instead of running into the next (cold read, 2.2.0). */
 .ov-score .ov-of { display: block; }
 .ov-check.vc-checkbox { display: grid; place-items: center; min-width: 40px; min-height: 40px; margin: -6px 0; }
 .ov-name { font-weight: var(--vc-weight-semibold); }
@@ -378,8 +447,10 @@ button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
 .ov-of, .ov-more, .ov-also, .ov-group, .ov-date, .ov-none, .ov-reason { color: var(--vc-text-muted); }
 .ov-of, .ov-also { font-size: var(--vc-font-size-xs); }
 .ov-also { display: block; }
+/* What the layers left out could do, under a score that rests on fewer than six (2.2.0, V4). */
+.ov-range { display: block; color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); }
 .ov-link { display: inline-flex; align-items: center; gap: 8px; }
-.ov-num { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ov-num { font-variant-numeric: tabular-nums; }
 .ov-date { white-space: nowrap; }
 .ov-apart { border-top: 2px solid var(--vc-border); }
 .cmp-table { table-layout: fixed; }
@@ -401,6 +472,9 @@ button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
 .vc-live__key .vc-help:empty { display: none; }
 .ai-notice-full.vc-tag { gap: 6px; }
 .vc-guide .vc-guide__say { font-style: normal; }
+/* The glossary's 50 rows scroll in their own frame, under a sticky header, so its chapter fits 1280 × 720 (2.2.0). */
+.vc-guide .glossary-wrap { --vc-table-height: 19rem; }
+.vc-guide [data-vc-chapter="how"] thead th:last-child { width: 45%; }
 
 /* ---------------------------------------------------------------- boot screen */
 
@@ -434,7 +508,7 @@ button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
   .story-lead, .story-extra, .key { font-size: var(--vc-font-size-lg); }
   .agent-words { font-size: var(--vc-font-size-md); }
   .layer { grid-template-columns: 12rem minmax(0, 1fr); }
-  .layers--levels .layer { grid-template-columns: 12rem minmax(0, 1fr) 4rem; }
+  .layers--levels .layer { grid-template-columns: 12rem minmax(0, 1fr) 13rem; }
 }
 @media (max-width: 1500px) {
   :root { --fs-kpi: var(--vc-font-size-2xl); }
@@ -466,14 +540,21 @@ button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
   .talk .vc-button { --_h: 40px; }
   .steps.vc-stepper { --_m: 1.6rem; }
   .steps .vc-step__button { min-height: 40px; }
-  .stage { gap: 8px; padding: 8px 16px 8px; }
+  .stage { gap: 6px; padding: 3px 16px 8px; }
+  /* The panel's label takes a line of its own, as little of it as it can (2.2.0, SA-18). */
+  .stage > .panel-label { margin-bottom: -3px; line-height: 1.05; }
+  .story > .panel-label { margin-bottom: -2px; }
   .stage-title { font-size: var(--vc-font-size-lg); }
-  .story { gap: 7px; padding: 10px 18px 0; }
+  .story { gap: 5px; padding: 8px 18px 0; }
   .alts { gap: 4px; }
   .alt-blocks { gap: 4px; }
   .story-title { font-size: var(--vc-font-size-xl); }
-  .agent { min-height: 4.5rem; padding: 6px 12px 8px; }
-  .research.vc-table--compact :is(th, td) { padding-block: 3px; line-height: 1.22; }
+  /* The agent's words show at least one whole line; the next fades where more follows. */
+  .agent { min-height: 4.6rem; padding: 6px 12px 8px; }
+  .agent-words[data-more="true"] { mask-image: linear-gradient(to bottom, #000 calc(100% - 0.9rem), transparent); }
+  .story-extra, .key-words { gap: 4px; }
+  .kpi-also { min-height: calc(2 * 1.3 * var(--vc-font-size-xs)); font-size: var(--vc-font-size-xs); }
+  .research.vc-table--compact :is(th, td) { padding-block: 1.5px; line-height: 1.22; }
   /* The table's own column heads say what the stage shows, and the key what the levels mean: their title
      gives its room to the last layer. */
   .stage:has(> .stage-body:is([data-kind="layers"], [data-kind="levels"], [data-kind="levers"], [data-kind="memo"])) .stage-title { display: none; }
@@ -482,16 +563,24 @@ button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
   .turn-actions .vc-button { --_h: 40px; }
   .layer { padding: 2px 10px; gap: 8px; }
   .layers { gap: 4px; }
-  .layers--levels .layer { grid-template-columns: 11.25rem minmax(0, 1fr) 3.5rem; }
+  .layers--levels .layer { grid-template-columns: 8.5rem minmax(0, 1fr) 11.5rem; }
+  .layers--levels button.layer-score { min-height: 28px; }
+  .layer-why { line-height: 1.2; }
   .layers--levels .cells { gap: 3px 14px; }
   .layers--levels .lvl:not(.lvl--sm) { --s: 1.85rem; }
   .stage-body[data-kind="levels"] { gap: 6px; }
   .key { gap: 2px; padding: 4px 10px 5px; line-height: 1.3; }
+  .key-levels { line-height: 1.25; }
   .key .lvl--sm { --s: 1.4rem; }
   .app-header { padding-top: 4px; row-gap: 4px; }
   .svc { padding: 10px 14px; gap: 6px; }
   .review-block { padding: 10px 14px; gap: 6px; }
   .lever { padding: 8px 14px; gap: 4px 14px; }
+  /* At a laptop's height the title, the assumption with its sources and the figures say what an action is;
+     the agent's reasons stay in the memo and at larger heights. */
+  .lever:not(.lever--keep) .lever-why { display: none; }
+  .question { padding: 4px 10px; }
+  .questions, .q-list { gap: 4px; }
   .lever--keep { padding-block: 5px; }
   .lever--keep .lever-text { display: block; }
   .lever--keep :is(.lever-title, .lever-why) { display: inline; }
@@ -539,3 +628,5 @@ button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
 @media (prefers-reduced-motion: reduce) {
   .kpi.vc-stat, .boot { transition: none; }
 }
+/* The marks in a tile's small print stay legible: a dashed outline at the smallest size read as a squiggle. */
+.kpi-also-line .lvl--xs { --s: 1.25rem; font-size: var(--vc-font-size-xs); }

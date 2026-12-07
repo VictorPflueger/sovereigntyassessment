@@ -1,0 +1,266 @@
+{
+ "bundid|recommend|de": {
+  "px": 566,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "online-ausweis|research|de": {
+  "px": 64,
+  "why": "SA-16: the certificate and revocation systems stand as blocks; SA-17: short forms written out"
+ },
+ "online-ausweis|score|de": {
+  "px": 73,
+  "why": "V9: the level key with its provisional line sits under the layers; SA-17: short forms written out"
+ },
+ "online-ausweis|review|de": {
+  "px": 201,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
+ },
+ "online-ausweis|recommend|de": {
+  "px": 967,
+  "why": "SA-15: six open questions by priority, four of them high; not every option fits above the Your turn bar at 1280 × 720; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "eudi-wallet|review|de": {
+  "px": 188,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
+ },
+ "eudi-wallet|recommend|de": {
+  "px": 525,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "muk|research|de": {
+  "px": 64,
+  "why": "SA-16, SA-17: every recognised block stays on screen and short forms are written out at their first use; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
+ },
+ "muk|score|de": {
+  "px": 21,
+  "why": "V9: the level key with its provisional line sits under the layers; SA-17: short forms written out"
+ },
+ "fit-connect|research|de": {
+  "px": 349,
+  "why": "SA-16: the DVDV and the PKI stand as blocks, nine in all; SA-17: short forms written out; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
+ },
+ "fit-connect|score|de": {
+  "px": 99,
+  "why": "V9: the level key with its provisional line sits under the layers; SA-17: short forms written out"
+ },
+ "fit-connect|review|de": {
+  "px": 608,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
+ },
+ "fit-connect|recommend|de": {
+  "px": 286,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "epaybl|review|de": {
+  "px": 520,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
+ },
+ "epaybl|recommend|de": {
+  "px": 288,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "kipitz|recommend|de": {
+  "px": 388,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "opencode|research|de": {
+  "px": 6,
+  "why": "SA-16, SA-17: every recognised block stays on screen and short forms are written out at their first use"
+ },
+ "opencode|review|de": {
+  "px": 218,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
+ },
+ "opencode|recommend|de": {
+  "px": 481,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "dvc|recommend|de": {
+  "px": 411,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "bundesportal|recommend|de": {
+  "px": 305,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "deutschland-app|recommend|de": {
+  "px": 499,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "serviceportal-nrw|research|de": {
+  "px": 171,
+  "why": "SA-16, SA-17: every recognised block stays on screen and short forms are written out at their first use; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
+ },
+ "serviceportal-nrw|review|de": {
+  "px": 313,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
+ },
+ "serviceportal-nrw|recommend|de": {
+  "px": 397,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "sovereignty-assessment|review|de": {
+  "px": 419,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
+ },
+ "sovereignty-assessment|recommend|de": {
+  "px": 138,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "bundid|recommend|en": {
+  "px": 544,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "online-ausweis|research|en": {
+  "px": 72,
+  "why": "SA-16: the certificate and revocation systems stand as blocks; SA-17: short forms written out"
+ },
+ "online-ausweis|score|en": {
+  "px": 41,
+  "why": "V9: the level key with its provisional line sits under the layers; SA-17: short forms written out"
+ },
+ "online-ausweis|review|en": {
+  "px": 143,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+ },
+ "online-ausweis|recommend|en": {
+  "px": 873,
+  "why": "SA-15: six open questions by priority, four of them high; not every option fits above the Your turn bar at 1280 × 720; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "eudi-wallet|recommend|en": {
+  "px": 488,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "muk|research|en": {
+  "px": 95,
+  "why": "SA-16, SA-17: every recognised block stays on screen and short forms are written out at their first use; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
+ },
+ "muk|recommend|en": {
+  "px": 315,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "fit-connect|research|en": {
+  "px": 410,
+  "why": "SA-16: the DVDV and the PKI stand as blocks, nine in all; SA-17: short forms written out; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
+ },
+ "fit-connect|score|en": {
+  "px": 107,
+  "why": "V9: the level key with its provisional line sits under the layers; SA-17: short forms written out; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
+ },
+ "fit-connect|review|en": {
+  "px": 608,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
+ },
+ "fit-connect|recommend|en": {
+  "px": 262,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "epaybl|review|en": {
+  "px": 499,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
+ },
+ "epaybl|recommend|en": {
+  "px": 269,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "kipitz|recommend|en": {
+  "px": 365,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "marktplatz-deutschland-digital|recommend|en": {
+  "px": 238,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "opencode|research|en": {
+  "px": 13,
+  "why": "SA-16, SA-17: every recognised block stays on screen and short forms are written out at their first use"
+ },
+ "opencode|review|en": {
+  "px": 159,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
+ },
+ "opencode|recommend|en": {
+  "px": 456,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "dvc|recommend|en": {
+  "px": 368,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "bundesportal|review|en": {
+  "px": 146,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
+ },
+ "bundesportal|recommend|en": {
+  "px": 266,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "deutschland-app|recommend|en": {
+  "px": 479,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "serviceportal-nrw|research|en": {
+  "px": 126,
+  "why": "SA-16, SA-17: every recognised block stays on screen and short forms are written out at their first use; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
+ },
+ "serviceportal-nrw|review|en": {
+  "px": 251,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
+ },
+ "serviceportal-nrw|recommend|en": {
+  "px": 374,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "sovereignty-assessment|review|en": {
+  "px": 419,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
+ },
+ "sovereignty-assessment|recommend|en": {
+  "px": 119,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them; SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "eudi-wallet|research|en": {
+  "px": 8,
+  "why": "SA-16, SA-17: blocks recorded on their evidence, and short forms and unfamiliar names written out in the table (cold read)"
+ },
+ "noots|research|en": {
+  "px": 47,
+  "why": "SA-16, SA-17: blocks recorded on their evidence, and short forms and unfamiliar names written out in the table (cold read)"
+ },
+ "noots|review|en": {
+  "px": 62,
+  "why": "SA-11, SA-16: each block says which maker or operator is missing; SA-17, SA-20: names explained and quotes translated for readers of the other language (cold read)"
+ },
+ "noots|recommend|en": {
+  "px": 256,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; SA-17, SA-20: the comparable services say what each is, below the decision (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "epaybl|research|en": {
+  "px": 20,
+  "why": "SA-16, SA-17: blocks recorded on their evidence, and short forms and unfamiliar names written out in the table (cold read)"
+ },
+ "eudi-wallet|research|de": {
+  "px": 40,
+  "why": "SA-16, SA-17: blocks recorded on their evidence, and short forms and unfamiliar names written out in the table (cold read)"
+ },
+ "muk|recommend|de": {
+  "px": 330,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; SA-17, SA-20: the comparable services say what each is, below the decision (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "noots|research|de": {
+  "px": 133,
+  "why": "SA-16, SA-17: blocks recorded on their evidence, and short forms and unfamiliar names written out in the table (cold read)"
+ },
+ "noots|recommend|de": {
+  "px": 280,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; SA-17, SA-20: the comparable services say what each is, below the decision (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ },
+ "serviceportal-nrw|understand|en": {
+  "px": 24,
+  "why": "SA-17, SA-20: names explained and quotes translated where the cold read asked (cold read)"
+ },
+ "marktplatz-deutschland-digital|recommend|de": {
+  "px": 298,
+  "why": "SA-15: the open questions follow by priority, with what each answer could change; SA-17, SA-20: the comparable services say what each is, below the decision (cold read); V4: beside every score that rests on fewer than six layers, the comparable services give its range (cold read)"
+ }
+}

@@ -1,8 +1,8 @@
 // Checks every pre-run assessment (data/runs/<entry>.js) under the rules of section 8 of the brief, with
 // its research notes (research/<entry>.md), and sets each quote's verified flag from them. The static
 // checks are in js/runs_check.js; the play check runs each pre-run through the real simulation player and
-// tool executors in English and in German, along every lever choice, so a pre-run that passes here plays
-// in the browser with the same figures and texts.
+// tool executors in English and in German, along every lever choice and every open question (2.2.0), so a
+// pre-run that passes here plays in the browser with the same figures and texts.
 // Usage: node tools/check-runs.mjs [entry…]          check (exit 1 on any problem)
 //        node tools/check-runs.mjs --write [entry…]  set the verified flags from research/, then check
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
@@ -48,10 +48,13 @@ export async function checkRun(def, { id = def?.id, researchText = null } = {}) 
   // A run that is not well-formed is not played: its static problems say why.
   if (!problems.some((p) => ["shape", "step", "key_like", "thinking"].includes(p.code))) {
     for (const lang of ["en", "de"]) {
-      for (const choice of leverChoices(def)) {
-        const r = await playProblems(def, { lang, choice, createPlayer: createSimulationPlayer });
+      const choices = leverChoices(def);
+      for (let k = 0; k < choices.length; k += 1) {
+        const r = await playProblems(def, { lang, choice: choices[k], createPlayer: createSimulationPlayer });
         plays += 1;
         for (const p of r.problems) if (!problems.some((q) => q.code === p.code && q.where === p.where && q.message === p.message)) problems.push(p);
+        // Every open question code lists can be approved like an action (V8): play each one too.
+        for (const q of r.questions || []) if (!choices.includes(q)) choices.push(q);
       }
     }
   }

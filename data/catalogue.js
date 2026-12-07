@@ -102,8 +102,8 @@
         names: { en: "FIT-Connect", de: "FIT-Connect" },
         aliases: ["FIT Connect", "Zustelldienst", "FITKO FIT-Connect"],
         description: {
-          en: "A base infrastructure for the exchange of data between systems of the Federation, the Länder and the municipalities.",
-          de: "Eine Basisinfrastruktur für den Datenaustausch zwischen Systemen von Bund, Ländern und Kommunen."
+          en: "A base infrastructure for the exchange of data between systems of the Federation, the federal states and the municipalities, made by the Föderale IT-Kooperation (FITKO).",
+          de: "Eine Basisinfrastruktur für den Datenaustausch zwischen Systemen von Bund, Ländern und Kommunen, von der FITKO, kurz für Föderale IT-Kooperation."
         },
         status: {
           en: "In operation; developed and run by the FITKO on behalf of the IT-Planungsrat.",
@@ -167,11 +167,11 @@
         names: { en: "ePayBL", de: "ePayBL" },
         aliases: ["ePayment Bund-Länder", "ePay BL", "ePayBL 4", "Basiskomponente Zahlungsverkehr"],
         description: {
-          en: "Software of the Federation and the Länder for paying administrative fees online.",
+          en: "Software of the Federation and the federal states for paying administrative fees online.",
           de: "Software von Bund und Ländern, um Verwaltungsgebühren online zu bezahlen."
         },
         status: {
-          en: "In use; developed by a community of the Federation and twelve Länder, whose office sits at the Staatsbetrieb Sächsische Informatik Dienste.",
+          en: "In use; developed by a community of the Federation and twelve federal states, whose office sits at the Staatsbetrieb Sächsische Informatik Dienste.",
           de: "Im Einsatz; entwickelt von einer Gemeinschaft aus Bund und zwölf Ländern, deren Geschäftsstelle beim Staatsbetrieb Sächsische Informatik Dienste sitzt."
         },
         urls: [url("https://www.epaybl.de/", "Online bezahlen in der öffentlichen Verwaltung - ePayBL", "de"), BMDS]
@@ -210,7 +210,7 @@
         names: { en: "Marktplatz Deutschland Digital (MDD)", de: "Marktplatz Deutschland Digital (MDD)" },
         aliases: ["MDD", "Marktplatz Deutschland Digital", "Marktplatz der Zukunft"],
         description: {
-          en: "The procurement platform that brings together the federal marketplaces of the Federation, the Länder and the municipalities.",
+          en: "The procurement platform that brings together the federal marketplaces of the Federation, the federal states and the municipalities.",
           de: "Die Beschaffungsplattform, die die föderalen Marktplätze von Bund, Ländern und Kommunen zusammenführt."
         },
         status: {
@@ -324,8 +324,8 @@
         names: { en: "Sovereignty Assessment (this prototype)", de: "Souveränitätsbewertung (dieser Prototyp)" },
         aliases: ["Sovereignty Assessment", "Souveränitätsbewertung", "this prototype", "dieser Prototyp", "self-assessment", "Selbstbewertung", "sovereigntyassessment"],
         description: {
-          en: "This prototype: a static site on GitHub Pages whose Live mode runs on Anthropic's Claude API with web search and web fetch on Anthropic's servers.",
-          de: "Dieser Prototyp: eine statische Website auf GitHub Pages, deren Live-Modus auf der Claude-API von Anthropic läuft, mit Websuche und Web-Abruf auf den Servern von Anthropic."
+          en: "This prototype: web pages that GitHub Pages serves; its Live mode runs on Anthropic's Claude API, with web search and web fetch on Anthropic's servers.",
+          de: "Dieser Prototyp: Webseiten, die GitHub Pages ausliefert; sein Live-Modus läuft auf der Claude-API von Anthropic, mit Websuche und Web-Abruf auf den Servern von Anthropic."
         },
         status: {
           en: "A prototype built by Victor Pflüger and published on GitHub Pages; not an official service.",

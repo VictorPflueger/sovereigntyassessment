@@ -402,7 +402,13 @@ await group("presenter", "every pre-run played in both languages: five steps, na
       check.equal(v.kpis.score.of.trim(), t("p.kpi.layers", { n: fmtInt(layers, lang) }, lang).trim(), `${def.id} ${lang}: the score says on how many layers it rests`);
       check.match(v.kpis.score.of, lang === "en" ? / of 6 layers$/ : / von 6 Ebenen$/, `${def.id} ${lang}: "of 6" in the value`);
       if (r.weakest) {
-        check.equal(v.kpis.weakest.value, t("p.kpi.level", { n: fmtInt(r.weakest.level, lang) }, lang), `${def.id} ${lang}: weakest critical link`);
+        // The tile leads with the weakest block of all (V1's alternative, 2.2.0): the lowest level of any block, or
+        // "All at level n" where every essential block shares the lowest level and no other block is lower.
+        const { essentialTile } = await mod("js/chain.js");
+        const tile = essentialTile(r);
+        const min = Math.min(...r.blocks.filter((b) => !b.unscored && b.level !== null && b.level !== undefined).map((b) => b.level));
+        const even = !tile.lower.length && tile.covered.length === tile.essential && tile.essential > 1;
+        check.equal(v.kpis.weakest.value, t(even ? "p.kpi.level.all" : "p.kpi.level", { n: fmtInt(min, lang) }, lang), `${def.id} ${lang}: the weakest block of all`);
         check.ok(v.kpis.weakest.note && !ID.test(v.kpis.weakest.note), `${def.id} ${lang}: the weakest link by its name (${v.kpis.weakest.note})`);
       }
       check.equal(v.kpis.exclusive.value, r.exclusive_non_eu === null ? t("p.kpi.none", null, lang) : pct(r.exclusive_non_eu, lang), `${def.id} ${lang}: exclusive non-EU control`);

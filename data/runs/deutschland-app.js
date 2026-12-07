@@ -18,8 +18,8 @@
  "steps": [
   {
    "say": {
-    "en": "I look the Deutschland-App up in the catalogue and read the Bundestag's report on the Federal Government's answer, a pilot municipality's announcement and the press reports on who builds and runs the app.",
-    "de": "Ich schlage die Deutschland-App im Katalog nach und lese die Meldung des Bundestages zur Antwort der Bundesregierung, die Mitteilung einer Pilotkommune und die Presseberichte dazu, wer die App baut und betreibt."
+    "en": "I look up the Deutschland-App in the prototype's catalogue of services and read the Bundestag's report on the Federal Government's answer, a pilot municipality's announcement and the press reports on who builds and runs the app.",
+    "de": "Ich schlage die Deutschland-App im Dienstekatalog des Prototyps nach und lese die Meldung des Bundestages zur Antwort der Bundesregierung, die Mitteilung einer Pilotkommune und die Presseberichte dazu, wer die App baut und betreibt."
    }
   },
   {
@@ -189,6 +189,10 @@
      "en": "Cloud and data storage of T-Systems",
      "de": "Cloud und Datenspeicherung bei T-Systems"
     },
+    "short": {
+     "en": "T-Systems cloud",
+     "de": "T-Systems-Cloud"
+    },
     "role": {
      "en": "Hosts the app's software and stores its data.",
      "de": "Betreibt die Software der App und speichert ihre Daten."
@@ -238,8 +242,8 @@
   },
   {
    "say": {
-    "en": "Development, security and operations: the Federal Government names T-Systems as general contractor.",
-    "de": "Entwicklung, Sicherheit und Betrieb: Die Bundesregierung nennt T-Systems als Generalunternehmerin."
+    "en": "Development and operations: the Federal Government names T-Systems as general contractor.",
+    "de": "Entwicklung und Betrieb: Die Bundesregierung nennt T-Systems als Generalunternehmerin."
    }
   },
   {
@@ -249,6 +253,10 @@
     "name": {
      "en": "Development by the general contractor T-Systems",
      "de": "Entwicklung durch die Generalunternehmerin T-Systems"
+    },
+    "short": {
+     "en": "Development (T-Systems)",
+     "de": "Entwicklung (T-Systems)"
     },
     "role": {
      "en": "Develops the prototype and chooses the further subcontractors and suppliers.",
@@ -358,6 +366,10 @@
      "en": "SAP Business Technology Platform",
      "de": "SAP Business Technology Platform"
     },
+    "short": {
+     "en": "SAP platform",
+     "de": "SAP-Plattform"
+    },
     "role": {
      "en": "The technical platform on which the app is built.",
      "de": "Die technische Plattform, auf der die App gebaut wird."
@@ -448,6 +460,10 @@
     "name": {
      "en": "Sign-in with the online ID",
      "de": "Anmeldung mit dem Online-Ausweis"
+    },
+    "short": {
+     "en": "Online ID",
+     "de": "Online-Ausweis"
     },
     "role": {
      "en": "Proves a person's identity in the app.",
@@ -597,6 +613,10 @@
      "en": "Prototype of the Deutschland-App",
      "de": "Prototyp der Deutschland-App"
     },
+    "short": {
+     "en": "App prototype",
+     "de": "App-Prototyp"
+    },
     "role": {
      "en": "Leads people to administrative services and their applications.",
      "de": "Führt Menschen zu Verwaltungsleistungen und ihren Anträgen."
@@ -685,8 +705,8 @@
    "tool": "ui_request_review",
    "input": {
     "summary": {
-     "en": "Six building blocks; the access layer has no evidence, and three blocks rest on press reports only. The overall score is {{fact:score.overall}}, indicative; evidence coverage is {{fact:coverage}}. The messenger is at {{fact:seal.B-05}} because its operator is unknown. Please check, correct or confirm.",
-     "de": "Sechs Bausteine; für die Ebene Oberfläche und Zugang fehlen Belege, und drei Bausteine beruhen nur auf Presseberichten. Der Gesamtwert ist {{fact:score.overall}}, indikativ; die Belegabdeckung beträgt {{fact:coverage}}. Der Messenger steht auf {{fact:seal.B-05}}, weil sein Betreiber unbekannt ist. Bitte prüfen, korrigieren oder bestätigen Sie."
+     "en": "Six building blocks; the access layer has no evidence, and three blocks rest on press reports only. The overall score is {{fact:score.overall}}, indicative. Evidence covers five of the six layers; maker and operator are both evidenced for four of the six blocks. The messenger stands at {{fact:seal.B-05}}, provisional: its operator is not determined. Please check them and confirm.",
+     "de": "Sechs Bausteine; für die Ebene Zugang fehlen Belege, und drei Bausteine beruhen nur auf Presseberichten. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für fünf der sechs Ebenen; bei vier der sechs Bausteine sind Hersteller und Betreiber belegt. Der Messenger steht vorläufig auf {{fact:seal.B-05}}: Sein Betreiber ist nicht ermittelt. Bitte prüfen und bestätigen Sie."
     },
     "focus": [
      "B-01",
@@ -722,12 +742,16 @@
      {
       "lever_id": "L1",
       "title": {
-       "en": "Send messages from the authorities through the BundID postbox",
-       "de": "Nachrichten der Behörden über das BundID-Postfach senden"
+       "en": "Messenger Wire: send the authorities' messages through a postbox made and run in Germany",
+       "de": "Messenger Wire: Nachrichten der Behörden über ein in Deutschland hergestelltes und betriebenes Postfach senden"
+      },
+      "assumption": {
+       "en": "A postbox the Federation already plans would carry the authorities' messages in place of the messenger.",
+       "de": "Ein Postfach, das der Bund bereits plant, trüge die Nachrichten der Behörden anstelle des Messengers."
       },
       "rationale": {
-       "en": "Who runs the messenger for the app is not stated. The Federation's plans already foresee the legally binding delivery of decisions through the BundID postbox, with notifications. If the channel were made and run in Germany, the overall score would be {{fact:whatif.L1.overall}}.",
-       "de": "Wer den Messenger für die App betreibt, ist nicht genannt. Die Pläne des Bundes sehen schon die rechtsverbindliche Zustellung von Bescheiden über das BundID-Postfach vor, mit Benachrichtigungen. Würde der Kanal in Deutschland hergestellt und betrieben, läge der Gesamtwert bei {{fact:whatif.L1.overall}}."
+       "en": "Who runs the messenger for the app is not stated. The Federation's plans already foresee the legally binding delivery of decisions through a federal postbox, with notifications. If the channel were made and run in Germany, the overall score would be {{fact:whatif.L1.overall}}.",
+       "de": "Wer den Messenger für die App betreibt, ist nicht genannt. Die Pläne des Bundes sehen schon die rechtsverbindliche Zustellung von Bescheiden über ein Postfach des Bundes vor, mit Benachrichtigungen. Würde der Kanal in Deutschland hergestellt und betrieben, läge der Gesamtwert bei {{fact:whatif.L1.overall}}."
       },
       "changes": [
        {
@@ -759,8 +783,8 @@
   {
    "report": {
     "findings": {
-     "en": "# Deutschland-App: findings\n\nThe Deutschland-App is the Federation's planned app for administrative services; a prototype is tested in six pilot municipalities and is not in the app stores. Its overall score is {{fact:score.overall}}, indicative, with evidence coverage of {{fact:coverage}}.\n\n- **Infrastructure** ({{fact:score.layer.infrastructure}}): according to heise, T-Systems handles the cloud infrastructure and data storage; the Federal Government's answer names no hosting.\n- **Development, security and operations** ({{fact:score.layer.devsecops}}): T-Systems is the general contractor and chooses further subcontractors and suppliers, according to the Federal Government.\n- **Platform** ({{fact:score.layer.platform}}): the press names SAP's Business Technology Platform; SAP has its seat in Walldorf, Germany. The Federal Government's answer does not confirm SAP's part.\n- **Base services** ({{fact:score.layer.base_service}}): people are to sign in with the eID function of the identity card, among other means; Schwarz Digits integrates the messenger Wire, whose operator for the app is not stated.\n- **Applications** ({{fact:score.layer.applications}}): the prototype, with the renewal of child benefit and housing allowance among its use cases.\n- **Interface and access**: the app is not in the app stores yet; no source read says how it will reach people's phones.\n\nMuch of the picture rests on press reports; the Federal Government's answer leaves the parts of SAP and Schwarz Digits open.",
-     "de": "# Deutschland-App: Befunde\n\nDie Deutschland-App ist die geplante App des Bundes für Verwaltungsleistungen; ein Prototyp wird in sechs Pilotkommunen erprobt und ist nicht in den App-Stores. Der Gesamtwert ist {{fact:score.overall}}, indikativ, bei einer Belegabdeckung von {{fact:coverage}}.\n\n- **Infrastruktur** ({{fact:score.layer.infrastructure}}): Laut heise übernimmt T-Systems Cloud-Infrastruktur und Datenspeicherung; die Antwort der Bundesregierung nennt kein Hosting.\n- **Entwicklung, Sicherheit und Betrieb** ({{fact:score.layer.devsecops}}): T-Systems ist Generalunternehmerin und wählt laut Bundesregierung weitere Nachunternehmer und Lieferanten aus.\n- **Plattform** ({{fact:score.layer.platform}}): Die Presse nennt die Business Technology Platform von SAP; SAP hat seinen Sitz in Walldorf. Die Antwort der Bundesregierung bestätigt die Rolle von SAP nicht.\n- **Basisdienste** ({{fact:score.layer.base_service}}): Die Anmeldung soll unter anderem über die eID-Funktion des Personalausweises laufen; Schwarz Digits integriert den Messenger Wire, dessen Betreiber für die App nicht genannt ist.\n- **Anwendungen** ({{fact:score.layer.applications}}): der Prototyp, zu dessen Anwendungsfällen die Verlängerung von Kindergeld und Wohngeld gehört.\n- **Oberfläche und Zugang**: Die App ist noch nicht in den App-Stores; keine gelesene Quelle sagt, wie sie auf die Smartphones kommen soll.\n\nVieles beruht auf Presseberichten; die Antwort der Bundesregierung lässt die Rolle von SAP und Schwarz Digits offen."
+     "en": "# Deutschland-App: findings\n\nThe Deutschland-App is the Federation's planned app for administrative services; a prototype is tested in six pilot municipalities and is not in the app stores. Its overall score is {{fact:score.overall}}, indicative. Evidence covers five of the six layers; maker and operator are both evidenced for four of the six blocks.\n\n- **Infrastructure** ({{fact:score.layer.infrastructure}}): according to heise, T-Systems handles the cloud infrastructure and data storage; the Federal Government's answer names no hosting.\n- **Development and operations** ({{fact:score.layer.devsecops}}): T-Systems is the general contractor and chooses further subcontractors and suppliers, according to the Federal Government.\n- **Platform** ({{fact:score.layer.platform}}): the press names SAP's Business Technology Platform; SAP has its seat in Walldorf, Germany. The Federal Government's answer does not confirm SAP's part.\n- **Base services** ({{fact:score.layer.base_service}}): people are to sign in with the eID function of the identity card, among other means; Schwarz Digits integrates the messenger Wire, whose operator for the app is not stated.\n- **Applications** ({{fact:score.layer.applications}}): the prototype, with the renewal of child benefit and housing allowance among its use cases.\n- **Access**: the app is not in the app stores yet; no source read says how it will reach people's phones.\n\nMuch of the picture rests on press reports; the Federal Government's answer leaves the parts of SAP and Schwarz Digits open.\n\nThe lowest essential block is {{fact:weakest.block}} at {{fact:weakest.level}}, provisional: its operator is not determined.",
+     "de": "# Deutschland-App: Befunde\n\nDie Deutschland-App ist die geplante App des Bundes für Verwaltungsleistungen; ein Prototyp wird in sechs Pilotkommunen erprobt und ist nicht in den App-Stores. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für fünf der sechs Ebenen; bei vier der sechs Bausteine sind Hersteller und Betreiber belegt.\n\n- **Infrastruktur** ({{fact:score.layer.infrastructure}}): Laut heise übernimmt T-Systems Cloud-Infrastruktur und Datenspeicherung; die Antwort der Bundesregierung nennt kein Hosting.\n- **Entwicklung und Betrieb** ({{fact:score.layer.devsecops}}): T-Systems ist Generalunternehmerin und wählt laut Bundesregierung weitere Nachunternehmer und Lieferanten aus.\n- **Plattform** ({{fact:score.layer.platform}}): Die Presse nennt die Business Technology Platform von SAP; SAP hat seinen Sitz in Walldorf. Die Antwort der Bundesregierung bestätigt die Rolle von SAP nicht.\n- **Basisdienste** ({{fact:score.layer.base_service}}): Die Anmeldung soll unter anderem über die eID-Funktion des Personalausweises laufen; Schwarz Digits integriert den Messenger Wire, dessen Betreiber für die App nicht genannt ist.\n- **Anwendungen** ({{fact:score.layer.applications}}): der Prototyp, zu dessen Anwendungsfällen die Verlängerung von Kindergeld und Wohngeld gehört.\n- **Zugang**: Die App ist noch nicht in den App-Stores; keine gelesene Quelle sagt, wie sie auf die Smartphones kommen soll.\n\nVieles beruht auf Presseberichten; die Antwort der Bundesregierung lässt die Rolle von SAP und Schwarz Digits offen.\n\nDer niedrigste unverzichtbare Baustein ist {{fact:weakest.block}} auf {{fact:weakest.level}}, vorläufig: Sein Betreiber ist nicht ermittelt."
     }
    }
   }

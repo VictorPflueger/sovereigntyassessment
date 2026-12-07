@@ -18,8 +18,8 @@
  "steps": [
   {
    "say": {
-    "en": "I look low-code and workflow automation up in the catalogue and read the IT-Planungsrat's standards for the Deutschland-Stack, which name it.",
-    "de": "Ich schlage Low-Code und Workflow-Automatisierung im Katalog nach und lese die Standards des IT-Planungsrats zum Deutschland-Stack, die sie nennen."
+    "en": "I look up low-code and workflow automation in the prototype's catalogue of services and read the IT-Planungsrat's standards for the Deutschland-Stack, which name it.",
+    "de": "Ich schlage Low-Code und Workflow-Automatisierung im Dienstekatalog des Prototyps nach und lese die Standards des IT-Planungsrats zum Deutschland-Stack, die sie nennen."
    }
   },
   {

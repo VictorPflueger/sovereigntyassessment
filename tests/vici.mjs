@@ -78,7 +78,7 @@ check(!g.length, `the two guides follow Vici's standard, a row in How it works f
 check(/<dialog class="vc-dialog vc-guide" id="guide-en" lang="en-GB"[\s\S]*?<h2[^>]*>How the prototype works<\/h2>/.test(html), "the English guide is titled How the prototype works, in English");
 check(/<dialog class="vc-dialog vc-guide" id="guide-de" lang="de"[\s\S]*?<h2[^>]*>So funktioniert der Prototyp<\/h2>/.test(html), "the German guide is titled So funktioniert der Prototyp, in German");
 const kpis = [...html.matchAll(/\bdata-vc-kpi="([^"]+)" data-vc-kpi-de="([^"]+)"/g)].map((m) => `${m[1]} / ${m[2]}`);
-check(kpis.join("|") === "Overall score / Gesamtwert|Weakest critical link / Schwächstes kritisches Glied|Exclusive non-EU control / Exklusive Nicht-EU-Kontrolle|Session cost / Sitzungskosten", `the header marks four key figures, each in both languages (${kpis.join(", ")})`);
+check(kpis.join("|") === "Overall score / Gesamtwert|Weakest block / Schwächster Baustein|Exclusive non-EU control / Exklusive Nicht-EU-Kontrolle|Session cost / Sitzungskosten", `the header marks four key figures, each in both languages (${kpis.join(", ")})`);
 const b = bylineProblems(html);
 check(!b.length, `the byline follows Vici's standard${b.length ? `: ${b.join("; ")}` : ""}`);
 const w = writingProblems(html);
@@ -164,8 +164,9 @@ const { digest } = await mod("js/run.js");
 const { story } = await mod("js/story.js");
 const entries = win.SA_CATALOGUE.entries;
 const said = { en: new Set(), de: new Set() };
-// The fields that only key the page's elements: ids, kinds, and (2.1.0) a make-up's or a row's key.
-const SKIP = new Set(["id", "kind", "status", "layer", "decision", "act", "secondaryAct", "url", "lang", "index", "key", "blockId"]);
+// The fields that only key the page's elements: ids, kinds, (2.1.0) a make-up's or a row's key, and (2.2.0) the
+// make-up a name on a tile or a measure's title opens, and the option Approve takes first.
+const SKIP = new Set(["id", "kind", "status", "layer", "decision", "act", "secondaryAct", "url", "lang", "index", "key", "blockId", "open", "first"]);
 // A source (a quote with its page's title and address) is the page's own words, not the presenter's.
 const collect = (set, v) => {
   if (typeof v === "string") { if (/\p{L}/u.test(v)) set.add(v); return; }

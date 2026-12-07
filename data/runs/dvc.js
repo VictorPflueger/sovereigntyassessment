@@ -18,8 +18,8 @@
  "steps": [
   {
    "say": {
-    "en": "I look the German Administration Cloud up in the catalogue, read its website and a conference talk on its operating platforms, and look for who the cloud providers and the operator are.",
-    "de": "Ich schlage die Deutsche Verwaltungscloud im Katalog nach, lese ihre Website und einen Konferenzvortrag zu ihren Betriebsplattformen und suche, wer die Cloud-Anbieter und wer die Betreiberin sind."
+    "en": "I look up the German Administration Cloud in the prototype's catalogue of services, read its website and a conference talk on its operating platforms, and look for who the cloud providers and the operator are.",
+    "de": "Ich schlage die Deutsche Verwaltungscloud im Dienstekatalog des Prototyps nach, lese ihre Website und einen Konferenzvortrag zu ihren Betriebsplattformen und suche, wer die Cloud-Anbieter und wer die Betreiberin sind."
    }
   },
   {
@@ -204,6 +204,10 @@
      "en": "DVC operating platform on STACKIT",
      "de": "DVC-Betriebsplattform auf StackIT"
     },
+    "short": {
+     "en": "STACKIT platform",
+     "de": "StackIT-Plattform"
+    },
     "role": {
      "en": "One of the two operating platforms, based on STACKIT's cloud offering.",
      "de": "Eine der beiden Betriebsplattformen, auf Basis des Cloud-Angebots von StackIT."
@@ -282,6 +286,10 @@
     "name": {
      "en": "DVC operating platform on IONOS",
      "de": "DVC-Betriebsplattform auf IONOS"
+    },
+    "short": {
+     "en": "IONOS platform",
+     "de": "IONOS-Plattform"
     },
     "role": {
      "en": "The other operating platform, based on IONOS's cloud offering.",
@@ -367,8 +375,8 @@
   },
   {
    "say": {
-    "en": "Development, security and operations: govdigital, the cooperative of public IT service providers, operates the DVC.",
-    "de": "Entwicklung, Sicherheit und Betrieb: govdigital, die Genossenschaft öffentlicher IT-Dienstleister, betreibt die DVC."
+    "en": "Development and operations: govdigital, the cooperative of public IT service providers, operates the DVC.",
+    "de": "Entwicklung und Betrieb: govdigital, die Genossenschaft öffentlicher IT-Dienstleister, betreibt die DVC."
    }
   },
   {
@@ -378,6 +386,10 @@
     "name": {
      "en": "Operation of the DVC by govdigital",
      "de": "Betrieb der DVC durch govdigital"
+    },
+    "short": {
+     "en": "Operation (govdigital)",
+     "de": "Betrieb (govdigital)"
     },
     "role": {
      "en": "Operates the DVC together with the public IT service providers that run the platforms.",
@@ -451,13 +463,17 @@
      "en": "Platform software of the DVC",
      "de": "Plattform-Software der DVC"
     },
+    "short": {
+     "en": "Platform software",
+     "de": "Plattform-Software"
+    },
     "role": {
      "en": "Carries the services that run on the operating platforms.",
      "de": "Trägt die Dienste, die auf den Betriebsplattformen laufen."
     },
     "note": {
-     "en": "The sources read do not name the platform software, so who makes it is a gap; public IT service providers run the platforms.",
-     "de": "Die gelesenen Quellen nennen die Plattform-Software nicht; wer sie herstellt, ist daher eine Lücke. Öffentliche IT-Dienstleister betreiben die Plattformen."
+     "en": "The sources read do not name the platform software, so who makes it is not determined; public IT service providers run the platforms.",
+     "de": "Die gelesenen Quellen nennen die Plattform-Software nicht; wer sie herstellt, ist daher nicht ermittelt. Öffentliche IT-Dienstleister betreiben die Plattformen."
     },
     "criticality": "critical",
     "tech": {
@@ -552,16 +568,16 @@
   },
   {
    "say": {
-    "en": "Every layer has blocks or a status. German providers make the clouds, and German public IT service providers run them; who makes the platform software is a gap.",
-    "de": "Jede Ebene hat Bausteine oder einen Status. Deutsche Anbieter stellen die Clouds, und deutsche öffentliche IT-Dienstleister betreiben sie; wer die Plattform-Software herstellt, ist eine Lücke."
+    "en": "Every layer has blocks or a status. German providers make the clouds, and German public IT service providers run them; who makes the platform software is not determined.",
+    "de": "Jede Ebene hat Bausteine oder einen Status. Deutsche Anbieter stellen die Clouds, und deutsche öffentliche IT-Dienstleister betreiben sie; wer die Plattform-Software herstellt, ist nicht ermittelt."
    }
   },
   {
    "tool": "ui_request_review",
    "input": {
     "summary": {
-     "en": "Four building blocks; base services and access have no evidence, and applications do not apply to a cloud foundation. The overall score is {{fact:score.overall}}, indicative; evidence coverage is {{fact:coverage}}. The platform software is at {{fact:seal.B-04}} because no source read names it. Please check, correct or confirm.",
-     "de": "Vier Bausteine; für Basisdienste und Zugang fehlen Belege, und Anwendungen gehören nicht zu einem Cloud-Fundament. Der Gesamtwert ist {{fact:score.overall}}, indikativ; die Belegabdeckung beträgt {{fact:coverage}}. Die Plattform-Software steht auf {{fact:seal.B-04}}, weil keine gelesene Quelle sie nennt. Bitte prüfen, korrigieren oder bestätigen Sie."
+     "en": "Four building blocks; base services and access have no evidence, and applications do not apply to a cloud foundation. The overall score is {{fact:score.overall}}, indicative. Evidence covers three of the six layers, and one does not apply; maker and operator are both evidenced for three of the four blocks. The platform software stands at {{fact:seal.B-04}}, provisional: no source read names it or its maker. Please check them and confirm.",
+     "de": "Vier Bausteine; für Basisdienste und Zugang fehlen Belege, und Anwendungen gehören nicht zu einem Cloud-Fundament. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für drei der sechs Ebenen, eine trifft nicht zu; bei drei der vier Bausteine sind Hersteller und Betreiber belegt. Die Plattform-Software steht vorläufig auf {{fact:seal.B-04}}: Keine gelesene Quelle nennt sie oder ihren Hersteller. Bitte prüfen und bestätigen Sie."
     },
     "focus": [
      "B-04"
@@ -569,59 +585,15 @@
    }
   },
   {
-   "fetch": {
-    "url": "https://bmds.bund.de/fileadmin/BMDS/Dokumente/260129_Deutschland-Stack_Standard_barrierefrei.pdf",
-    "title": "Deutschland-Stack, Sachstand",
-    "pdf": true
-   }
-  },
-  {
-   "tool": "eng_whatif",
-   "input": {
-    "lever_id": "L1",
-    "changes": [
-     {
-      "block_id": "B-04",
-      "made_in": "EU"
-     }
-    ]
+   "say": {
+    "en": "No action yet: no source names the platform software or its maker, and it keeps the level down. I recommend having that clarified first; the open questions say what each answer could change.",
+    "de": "Noch keine Maßnahme: Keine Quelle nennt die Plattform-Software oder ihren Hersteller, und sie drückt die Stufe. Ich empfehle, das zuerst klären zu lassen; die offenen Fragen sagen, was jede Antwort ändern könnte."
    }
   },
   {
    "tool": "ui_propose_levers",
    "input": {
-    "levers": [
-     {
-      "lever_id": "L1",
-      "title": {
-       "en": "Name the platform software and build it from European or open-source components",
-       "de": "Die Plattform-Software benennen und aus europäischen oder quelloffenen Komponenten bauen"
-      },
-      "rationale": {
-       "en": "The sources do not say which platform software runs on the operating platforms. The Deutschland-Stack asks that solutions be bought mainly on the European market or developed as open source. If the platform software were made in the EU, the overall score would be {{fact:whatif.L1.overall}}.",
-       "de": "Die Quellen sagen nicht, welche Plattform-Software auf den Betriebsplattformen läuft. Der Deutschland-Stack sieht vor, Lösungen vorrangig am europäischen Markt einzukaufen oder als Open Source zu entwickeln. Wäre die Plattform-Software in der EU hergestellt, läge der Gesamtwert bei {{fact:whatif.L1.overall}}."
-      },
-      "changes": [
-       {
-        "block_id": "B-04",
-        "made_in": "EU"
-       }
-      ],
-      "evidence": [
-       {
-        "url": "https://bmds.bund.de/fileadmin/BMDS/Dokumente/260129_Deutschland-Stack_Standard_barrierefrei.pdf",
-        "title": "Deutschland-Stack, Sachstand",
-        "quote": "Lösungen werden primär am europäischen Markt eingekauft oder als Open Source entwickelt.",
-        "lang": "de",
-        "supports": [
-         "alternative"
-        ],
-        "verified": true,
-        "read_on": "2026-11-20"
-       }
-      ]
-     }
-    ]
+    "levers": []
    }
   },
   {
@@ -630,8 +602,8 @@
   {
    "report": {
     "findings": {
-     "en": "# German Administration Cloud: findings\n\nThe DVC is the sovereign cloud foundation of the public administration in Germany, steered by the FITKO as a product of the IT-Planungsrat. Its overall score is {{fact:score.overall}}, indicative, with evidence coverage of {{fact:coverage}}.\n\n- **Infrastructure** ({{fact:score.layer.infrastructure}}): two operating platforms, based on the cloud offerings of STACKIT and IONOS, both German providers; public IT service providers run them, but the sources read do not name them or say where the data centres are.\n- **Development, security and operations** ({{fact:score.layer.devsecops}}): govdigital, the cooperative of public IT service providers in Germany, operates the DVC.\n- **Platform** ({{fact:score.layer.platform}}): no source read names the platform software; who makes it is a gap.\n- **Base services**: no source read names any.\n- **Applications**: they do not apply to the cloud foundation itself; each application on it is assessed on its own.\n- **Interface and access**: no source read says how administrations order or reach the services.\n\nThe weakest critical link is {{fact:weakest.block}} at {{fact:weakest.level}}.",
-     "de": "# Deutsche Verwaltungscloud: Befunde\n\nDie DVC ist das souveräne Cloud-Fundament der öffentlichen Verwaltung in Deutschland, als Produkt des IT-Planungsrats von der FITKO gesteuert. Der Gesamtwert ist {{fact:score.overall}}, indikativ, bei einer Belegabdeckung von {{fact:coverage}}.\n\n- **Infrastruktur** ({{fact:score.layer.infrastructure}}): zwei Betriebsplattformen auf Basis der Cloud-Angebote von StackIT und IONOS, beides deutsche Anbieter; öffentliche IT-Dienstleister betreiben sie, doch die gelesenen Quellen nennen sie nicht namentlich und sagen nicht, wo die Rechenzentren stehen.\n- **Entwicklung, Sicherheit und Betrieb** ({{fact:score.layer.devsecops}}): govdigital, die Genossenschaft öffentlicher IT-Dienstleister in Deutschland, betreibt die DVC.\n- **Plattform** ({{fact:score.layer.platform}}): Keine gelesene Quelle nennt die Plattform-Software; wer sie herstellt, ist eine Lücke.\n- **Basisdienste**: Keine gelesene Quelle nennt welche.\n- **Anwendungen**: Sie gehören nicht zum Cloud-Fundament selbst; jede Anwendung darauf wird für sich bewertet.\n- **Oberfläche und Zugang**: Keine gelesene Quelle sagt, wie Verwaltungen die Dienste bestellen oder erreichen.\n\nDas schwächste kritische Glied ist {{fact:weakest.block}} auf {{fact:weakest.level}}."
+     "en": "# German Administration Cloud: findings\n\nThe DVC is the sovereign cloud foundation of the public administration in Germany, steered by the FITKO as a product of the IT-Planungsrat. Its overall score is {{fact:score.overall}}, indicative. Evidence covers three of the six layers, and one does not apply; maker and operator are both evidenced for three of the four blocks.\n\n- **Infrastructure** ({{fact:score.layer.infrastructure}}): two operating platforms, based on the cloud offerings of STACKIT and IONOS, both German providers; public IT service providers run them, but the sources read do not name them or say where the data centres are.\n- **Development and operations** ({{fact:score.layer.devsecops}}): govdigital, the cooperative of public IT service providers in Germany, operates the DVC.\n- **Platform** ({{fact:score.layer.platform}}): no source read names the platform software; who makes it is not determined.\n- **Base services**: no source read names any.\n- **Applications**: they do not apply to the cloud foundation itself; each application on it is assessed on its own.\n- **Access**: no source read says how administrations order or reach the services.\n\nThe lowest essential block is {{fact:weakest.block}} at {{fact:weakest.level}}, provisional: its maker is not determined.",
+     "de": "# Deutsche Verwaltungscloud: Befunde\n\nDie DVC ist das souveräne Cloud-Fundament der öffentlichen Verwaltung in Deutschland, als Produkt des IT-Planungsrats von der FITKO gesteuert. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für drei der sechs Ebenen, eine trifft nicht zu; bei drei der vier Bausteine sind Hersteller und Betreiber belegt.\n\n- **Infrastruktur** ({{fact:score.layer.infrastructure}}): zwei Betriebsplattformen auf Basis der Cloud-Angebote von StackIT und IONOS, beides deutsche Anbieter; öffentliche IT-Dienstleister betreiben sie, doch die gelesenen Quellen nennen sie nicht namentlich und sagen nicht, wo die Rechenzentren stehen.\n- **Entwicklung und Betrieb** ({{fact:score.layer.devsecops}}): govdigital, die Genossenschaft öffentlicher IT-Dienstleister in Deutschland, betreibt die DVC.\n- **Plattform** ({{fact:score.layer.platform}}): Keine gelesene Quelle nennt die Plattform-Software; wer sie herstellt, ist nicht ermittelt.\n- **Basisdienste**: Keine gelesene Quelle nennt welche.\n- **Anwendungen**: Sie gehören nicht zum Cloud-Fundament selbst; jede Anwendung darauf wird für sich bewertet.\n- **Zugang**: Keine gelesene Quelle sagt, wie Verwaltungen die Dienste bestellen oder erreichen.\n\nDer niedrigste unverzichtbare Baustein ist {{fact:weakest.block}} auf {{fact:weakest.level}}, vorläufig: Sein Hersteller ist nicht ermittelt."
     }
    }
   }

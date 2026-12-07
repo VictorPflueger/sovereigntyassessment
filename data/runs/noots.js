@@ -18,8 +18,8 @@
  "steps": [
   {
    "say": {
-    "en": "I look NOOTS up in the catalogue, read the state treaty that sets it up and the federal office's description of its minimal version, and look for who builds and who runs its parts.",
-    "de": "Ich schlage NOOTS im Katalog nach, lese den Staatsvertrag, der es errichtet, und die Beschreibung seiner Minimalversion durch das Bundesverwaltungsamt und suche, wer seine Teile baut und betreibt."
+    "en": "I look up NOOTS in the prototype's catalogue of services, read the state treaty that sets it up and the federal office's description of its minimal version, and look for who builds and who runs its parts.",
+    "de": "Ich schlage NOOTS im Dienstekatalog des Prototyps nach, lese den Staatsvertrag, der es errichtet, und die Beschreibung seiner Minimalversion durch das Bundesverwaltungsamt und suche, wer seine Teile baut und betreibt."
    }
   },
   {
@@ -82,7 +82,7 @@
     ],
     "category": "base_service",
     "what": {
-     "en": "A common IT system of the Federation and the Länder, made of components, interfaces and standards, through which public bodies retrieve and send electronic evidence and data.",
+     "en": "A common IT system of the Federation and the federal states, made of components, interfaces and standards, through which public bodies retrieve and send electronic evidence and data.",
      "de": "Ein gemeinsames IT-System von Bund und Ländern aus Komponenten, Schnittstellen und Standards, über das öffentliche Stellen elektronische Nachweise und Daten abrufen und übermitteln."
     },
     "how": {
@@ -104,7 +104,7 @@
      "de": "Laut Bundesregierung für den Datenabruf nutzbar."
     },
     "legal_basis": {
-     "en": "The NOOTS state treaty of the Federation and the Länder.",
+     "en": "The NOOTS state treaty of the Federation and the federal states.",
      "de": "Der NOOTS-Staatsvertrag von Bund und Ländern."
     },
     "evidence": [
@@ -231,6 +231,10 @@
      "en": "Dataport's Twin Data Center",
      "de": "Twin Data Center von Dataport"
     },
+    "short": {
+     "en": "Dataport data centre",
+     "de": "Dataport-Rechenzentrum"
+    },
     "role": {
      "en": "Hosts the production environment of NOOTS.",
      "de": "Beherbergt die Produktionsumgebung von NOOTS."
@@ -295,8 +299,8 @@
   },
   {
    "say": {
-    "en": "Development, security and operations: SEITENBAU develops the software components, Dataport builds and supports them, and the state treaty makes the Bundesverwaltungsamt responsible for operations.",
-    "de": "Entwicklung, Sicherheit und Betrieb: SEITENBAU entwickelt die Softwarekomponenten, Dataport baut und betreut sie, und der Staatsvertrag macht das Bundesverwaltungsamt für den Betrieb verantwortlich."
+    "en": "Development and operations: SEITENBAU develops the software components, Dataport builds and supports them, and the state treaty makes the Bundesverwaltungsamt responsible for operations.",
+    "de": "Entwicklung und Betrieb: SEITENBAU entwickelt die Softwarekomponenten, Dataport baut und betreut sie, und der Staatsvertrag macht das Bundesverwaltungsamt für den Betrieb verantwortlich."
    }
   },
   {
@@ -327,6 +331,10 @@
     "name": {
      "en": "Development by SEITENBAU, build and support by Dataport",
      "de": "Entwicklung durch SEITENBAU, Bau und Betreuung durch Dataport"
+    },
+    "short": {
+     "en": "Development (SEITENBAU, Dataport)",
+     "de": "Entwicklung (SEITENBAU, Dataport)"
     },
     "role": {
      "en": "SEITENBAU develops software components and delivers them to Dataport, which builds them and gives first- and second-level support.",
@@ -404,6 +412,10 @@
      "en": "Operational responsibility of the Bundesverwaltungsamt",
      "de": "Betriebsverantwortung des Bundesverwaltungsamts"
     },
+    "short": {
+     "en": "Operational responsibility",
+     "de": "Betriebsverantwortung"
+    },
     "role": {
      "en": "Carries out the setting up, the operation and the further development of NOOTS, under the state treaty.",
      "de": "Setzt die Errichtung, den Betrieb und die Weiterentwicklung von NOOTS um, nach dem Staatsvertrag."
@@ -465,13 +477,17 @@
      "en": "Technology stack prescribed by Dataport",
      "de": "Von Dataport vorgegebener Technologiestack"
     },
+    "short": {
+     "en": "Technology stack",
+     "de": "Technologiestack"
+    },
     "role": {
      "en": "Carries the register data navigation and the other central components.",
      "de": "Trägt die Registerdatennavigation und die übrigen zentralen Komponenten."
     },
     "note": {
-     "en": "The sources read do not name the stack's products, so who makes them is a gap; the federal office's stated aim is independence from vendors and the use of open source.",
-     "de": "Die gelesenen Quellen nennen die Produkte des Stacks nicht; wer sie herstellt, ist daher eine Lücke. Erklärtes Ziel des Bundesverwaltungsamts sind Herstellerunabhängigkeit und Open Source."
+     "en": "The sources read do not name the stack's products, so who makes them is not determined; the federal office's stated aim is independence from vendors and the use of open source.",
+     "de": "Die gelesenen Quellen nennen die Produkte des Stacks nicht; wer sie herstellt, ist daher nicht ermittelt. Erklärtes Ziel des Bundesverwaltungsamts sind Herstellerunabhängigkeit und Open Source."
     },
     "criticality": "critical",
     "tech": {
@@ -538,6 +554,10 @@
     "name": {
      "en": "Central NOOTS components",
      "de": "Zentrale NOOTS-Komponenten"
+    },
+    "short": {
+     "en": "NOOTS components",
+     "de": "NOOTS-Komponenten"
     },
     "role": {
      "en": "Let authorities identify themselves and find the register that holds a piece of evidence.",
@@ -651,16 +671,16 @@
   },
   {
    "say": {
-    "en": "Every layer has blocks or a status. German public bodies and a German company build and run what the sources name; the products of the technology stack are a gap.",
-    "de": "Jede Ebene hat Bausteine oder einen Status. Deutsche öffentliche Stellen und ein deutsches Unternehmen bauen und betreiben, was die Quellen nennen; die Produkte des Technologiestacks sind eine Lücke."
+    "en": "Every layer has blocks or a status. German public bodies and a German company build and run what the sources name; the products of the technology stack are not determined.",
+    "de": "Jede Ebene hat Bausteine oder einen Status. Deutsche öffentliche Stellen und ein deutsches Unternehmen bauen und betreiben, was die Quellen nennen; die Produkte des Technologiestacks sind nicht ermittelt."
    }
   },
   {
    "tool": "ui_request_review",
    "input": {
     "summary": {
-     "en": "Five building blocks; applications do not apply and access has no evidence. The overall score is {{fact:score.overall}}, indicative; evidence coverage is {{fact:coverage}}. The technology stack is at {{fact:seal.B-04}} because no source read names its products. Please check, correct or confirm.",
-     "de": "Fünf Bausteine; Anwendungen entfallen, und für den Zugang fehlen Belege. Der Gesamtwert ist {{fact:score.overall}}, indikativ; die Belegabdeckung beträgt {{fact:coverage}}. Der Technologiestack steht auf {{fact:seal.B-04}}, weil keine gelesene Quelle seine Produkte nennt. Bitte prüfen, korrigieren oder bestätigen Sie."
+     "en": "Five building blocks; applications do not apply and access has no evidence. The overall score is {{fact:score.overall}}, indicative. Evidence covers four of the six layers, and one does not apply; maker and operator are both evidenced for four of the five blocks. The technology stack stands at {{fact:seal.B-04}}, provisional: no source read names its products or their makers. Please check them and confirm.",
+     "de": "Fünf Bausteine; Anwendungen entfallen, und für den Zugang fehlen Belege. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für vier der sechs Ebenen, eine trifft nicht zu; bei vier der fünf Bausteine sind Hersteller und Betreiber belegt. Der Technologiestack steht vorläufig auf {{fact:seal.B-04}}: Keine gelesene Quelle nennt seine Produkte oder deren Hersteller. Bitte prüfen und bestätigen Sie."
     },
     "focus": [
      "B-04"
@@ -668,52 +688,15 @@
    }
   },
   {
-   "tool": "eng_whatif",
-   "input": {
-    "lever_id": "L1",
-    "changes": [
-     {
-      "block_id": "B-04",
-      "made_in": "EU"
-     }
-    ]
+   "say": {
+    "en": "No action yet: no source names the products of the technology stack or their makers, and it keeps the level down. I recommend having that clarified first; the open questions say what each answer could change.",
+    "de": "Noch keine Maßnahme: Keine Quelle nennt die Produkte des Technologiestacks oder deren Hersteller, und er drückt die Stufe. Ich empfehle, das zuerst klären zu lassen; die offenen Fragen sagen, was jede Antwort ändern könnte."
    }
   },
   {
    "tool": "ui_propose_levers",
    "input": {
-    "levers": [
-     {
-      "lever_id": "L1",
-      "title": {
-       "en": "Name the technology stack and build it from European or open-source products",
-       "de": "Den Technologiestack benennen und aus europäischen oder quelloffenen Produkten bauen"
-      },
-      "rationale": {
-       "en": "The sources do not name the products of the stack that the operator prescribes. The federal office's document states the aim of independence from vendors and the use of open source. If the stack were made in the EU, the overall score would be {{fact:whatif.L1.overall}}.",
-       "de": "Die Quellen nennen die Produkte des Stacks nicht, den der Betreiber vorgibt. Das Dokument des Bundesverwaltungsamts nennt als Ziel Herstellerunabhängigkeit und Open Source. Wäre der Stack in der EU hergestellt, läge der Gesamtwert bei {{fact:whatif.L1.overall}}."
-      },
-      "changes": [
-       {
-        "block_id": "B-04",
-        "made_in": "EU"
-       }
-      ],
-      "evidence": [
-       {
-        "url": "https://nova.noots.gov.de/fileadmin/Redaktion_NOVA/Anleitungen/NOOTS_MVP_v1.4.0.pdf",
-        "title": "NOOTS MVP v1.4.0",
-        "quote": "dabei wird das Ziel der Herstellerunabhängigkeit und die Verwendung von Open Source berücksichtigt",
-        "lang": "de",
-        "supports": [
-         "alternative"
-        ],
-        "verified": true,
-        "read_on": "2026-11-20"
-       }
-      ]
-     }
-    ]
+    "levers": []
    }
   },
   {
@@ -722,8 +705,8 @@
   {
    "report": {
     "findings": {
-     "en": "# NOOTS: findings\n\nNOOTS is the common IT system of the Federation and the Länder through which public bodies retrieve and send electronic evidence; under the state treaty the Bundesverwaltungsamt is responsible for running it. Its overall score is {{fact:score.overall}}, indicative, with evidence coverage of {{fact:coverage}}.\n\n- **Infrastructure** ({{fact:score.layer.infrastructure}}): Dataport provides the production environment in its Twin Data Center; where the data centre is, the sources read do not say.\n- **Development, security and operations** ({{fact:score.layer.devsecops}}): SEITENBAU develops the software components, Dataport builds and supports them, and the Bundesverwaltungsamt carries the operational responsibility.\n- **Platform** ({{fact:score.layer.platform}}): a technology stack that Dataport prescribes; no source read names its products, so who makes them is a gap.\n- **Base services** ({{fact:score.layer.base_service}}): the central components, such as the identity and access management for authorities and the register data navigation; the minimal version has no Vermittlungsstelle yet.\n- **Applications**: they do not apply; the online services and registers that use NOOTS are assessed on their own.\n- **Interface and access**: NOOTS has no interface of its own that the sources describe.\n\nThe weakest critical link is {{fact:weakest.block}} at {{fact:weakest.level}}.",
-     "de": "# NOOTS: Befunde\n\nNOOTS ist das gemeinsame IT-System von Bund und Ländern, über das öffentliche Stellen elektronische Nachweise abrufen und übermitteln; nach dem Staatsvertrag ist das Bundesverwaltungsamt für seinen Betrieb verantwortlich. Der Gesamtwert ist {{fact:score.overall}}, indikativ, bei einer Belegabdeckung von {{fact:coverage}}.\n\n- **Infrastruktur** ({{fact:score.layer.infrastructure}}): Dataport stellt die Produktionsumgebung in seinem Twin Data Center bereit; wo das Rechenzentrum steht, sagen die gelesenen Quellen nicht.\n- **Entwicklung, Sicherheit und Betrieb** ({{fact:score.layer.devsecops}}): SEITENBAU entwickelt die Softwarekomponenten, Dataport baut und betreut sie, und das Bundesverwaltungsamt trägt die Betriebsverantwortung.\n- **Plattform** ({{fact:score.layer.platform}}): ein Technologiestack, den Dataport vorgibt; keine gelesene Quelle nennt seine Produkte, daher ist ihr Hersteller eine Lücke.\n- **Basisdienste** ({{fact:score.layer.base_service}}): die zentralen Komponenten, etwa das Identitäts- und Zugriffsmanagement für Behörden und die Registerdatennavigation; die Minimalversion hat noch keine Vermittlungsstelle.\n- **Anwendungen**: Sie entfallen; die Onlinedienste und Register, die NOOTS nutzen, werden für sich bewertet.\n- **Oberfläche und Zugang**: NOOTS hat keine eigene Oberfläche, die die Quellen beschreiben.\n\nDas schwächste kritische Glied ist {{fact:weakest.block}} auf {{fact:weakest.level}}."
+     "en": "# NOOTS: findings\n\nNOOTS is the common IT system of the Federation and the federal states through which public bodies retrieve and send electronic evidence; under the state treaty the Bundesverwaltungsamt is responsible for running it. Its overall score is {{fact:score.overall}}, indicative. Evidence covers four of the six layers, and one does not apply; maker and operator are both evidenced for four of the five blocks.\n\n- **Infrastructure** ({{fact:score.layer.infrastructure}}): Dataport provides the production environment in its Twin Data Center; where the data centre is, the sources read do not say.\n- **Development and operations** ({{fact:score.layer.devsecops}}): SEITENBAU develops the software components, Dataport builds and supports them, and the Bundesverwaltungsamt carries the operational responsibility.\n- **Platform** ({{fact:score.layer.platform}}): a technology stack that Dataport prescribes; no source read names its products, so who makes them is not determined.\n- **Base services** ({{fact:score.layer.base_service}}): the central components, such as the identity and access management for authorities and the register data navigation; the minimal version has no Vermittlungsstelle yet.\n- **Applications**: they do not apply; the online services and registers that use NOOTS are assessed on their own.\n- **Access**: NOOTS has no interface of its own that the sources describe.\n\nThe lowest essential block is {{fact:weakest.block}} at {{fact:weakest.level}}, provisional: its maker is not determined.",
+     "de": "# NOOTS: Befunde\n\nNOOTS ist das gemeinsame IT-System von Bund und Ländern, über das öffentliche Stellen elektronische Nachweise abrufen und übermitteln; nach dem Staatsvertrag ist das Bundesverwaltungsamt für seinen Betrieb verantwortlich. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für vier der sechs Ebenen, eine trifft nicht zu; bei vier der fünf Bausteine sind Hersteller und Betreiber belegt.\n\n- **Infrastruktur** ({{fact:score.layer.infrastructure}}): Dataport stellt die Produktionsumgebung in seinem Twin Data Center bereit; wo das Rechenzentrum steht, sagen die gelesenen Quellen nicht.\n- **Entwicklung und Betrieb** ({{fact:score.layer.devsecops}}): SEITENBAU entwickelt die Softwarekomponenten, Dataport baut und betreut sie, und das Bundesverwaltungsamt trägt die Betriebsverantwortung.\n- **Plattform** ({{fact:score.layer.platform}}): ein Technologiestack, den Dataport vorgibt; keine gelesene Quelle nennt seine Produkte, daher ist ihr Hersteller nicht ermittelt.\n- **Basisdienste** ({{fact:score.layer.base_service}}): die zentralen Komponenten, etwa das Identitäts- und Zugriffsmanagement für Behörden und die Registerdatennavigation; die Minimalversion hat noch keine Vermittlungsstelle.\n- **Anwendungen**: Sie entfallen; die Onlinedienste und Register, die NOOTS nutzen, werden für sich bewertet.\n- **Zugang**: NOOTS hat keine eigene Oberfläche, die die Quellen beschreiben.\n\nDer niedrigste unverzichtbare Baustein ist {{fact:weakest.block}} auf {{fact:weakest.level}}, vorläufig: Sein Hersteller ist nicht ermittelt."
     }
    }
   }

@@ -75,3 +75,14 @@ Read on 2026-11-20 (English).
 Read on 2026-11-20 (English).
 
 > For Europe, you can select country-specific deployment options through AWS Bedrock, GCP Vertex, and Microsoft Foundry
+
+## Searches that left a field not determined (version 2.2.0)
+
+Version 2.2.0 researched the fields that set a key figure or that an action changes, and labels as not determined only what stays so after a search. The searches below were made with the web search tool on 7 December 2026.
+
+- Under which licence GitHub Pages runs (B-01): “GitHub Pages GitHub Actions source code licence open source proprietary platform”. GitHub's documentation and terms describe the service, but none states a licence for the service's own software; it stays not determined and counts as not open source.
+- Under which licence the GitHub repository and GitHub Actions run (B-02): the same search, with the same result.
+- Under which licence the Claude API runs (B-03): “Anthropic Claude API web search tool source code licence open source”. Anthropic's documentation describes the API and its tools, but none states a licence for the service's software; it stays not determined and counts as not open source.
+- Under which licence web search and web fetch run (B-04): the same search, with the same result.
+- Who runs the prototype's code (B-05): no search can name it. The code runs in the browser of whoever opens the page, so its operator is not determined by design and the level provisional.
+- Who runs the visitor's browser (B-07): no search can name it, for the same reason; the operator stays not determined.

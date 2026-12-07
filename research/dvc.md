@@ -38,4 +38,12 @@ Read on 2026-11-20 (German).
 ### [Deutschland-Stack, Sachstand](https://bmds.bund.de/fileadmin/BMDS/Dokumente/260129_Deutschland-Stack_Standard_barrierefrei.pdf)
 Read on 2026-11-20 (German).
 
+Not cited since version 2.2.0: the action it supported only set a field no source names, so code now lists that as an open question with what its answer could change.
+
 > Lösungen werden primär am europäischen Markt eingekauft oder als Open Source entwickelt.
+
+## Searches that left a field not determined (version 2.2.0)
+
+Version 2.2.0 researched the fields that set a key figure or that an action changes, and labels as not determined only what stays so after a search. The searches below were made with the web search tool on 7 December 2026.
+
+- Who makes the platform software of the DVC (B-04): “Deutsche Verwaltungscloud DVC Plattform Software Hersteller Kubernetes”. The results (the IT-Planungsrat's target architecture, the FITKO's DVC standards and guides, the BMI's launch notice) set rules for the cloud's platform operators and assume Kubernetes, but none names the maker of the platform software; the maker stays not determined and the level provisional.

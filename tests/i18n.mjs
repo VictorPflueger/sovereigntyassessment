@@ -35,7 +35,7 @@ check(!uneven.length, "the same placeholders in both languages", uneven.map((k) 
 // A text that reads the same in both languages is fine for names and codes; anything longer than a
 // word is probably untranslated. These keys are the same in German on purpose.
 const SAME_ALLOWED = new Set([
-  "p.class.CN",                                  // China is China
+  "p.class.CN", "p.in.CN",                       // China is China
   "p.case.bundid", "p.case.bundid.short",        // service names stay as they are
   "p.case.online-ausweis.short", "p.case.eudi-wallet.short", "p.case.fit-connect", "p.case.fit-connect.short",
   "p.case.epaybl.short", "p.case.kipitz.short", "p.case.opencode.short", "p.case.opencode", "p.case.dvc.short",
@@ -127,10 +127,14 @@ const FAMILIES = {
   "p.step.": STEP_IDS,
   "p.layer.": [...LAYERS, ...LAYERS.map((l) => `${l}.in`), "open", "no_evidence", "not_applicable"],
   "p.class.": [...CLASSES, "UNKNOWN"],
+  // 2.2.0, cold read: the place a new party is in, the new party itself, and why an answer could lower a figure.
+  "p.in.": CLASSES,
+  "p.ar.to.": ["maker", "operator"],
+  "p.q.risk.why.": ["layers", "operator", "maker", "other"],
   "p.crit.": ["critical", "important", "supporting"],
   "p.mk.licence.": ["open_source", "proprietary", "unknown"],
   "p.mk.hosting.": ["EU", "NON_EU", "UNKNOWN"],
-  "p.mk.rule.": ["lower", "capped", "unscored"],
+  "p.mk.rule.": ["lower", "capped.maker", "capped.operator", "unscored"],
   "p.mk.crit.": ["critical", "important", "supporting"],
   "p.key.": ["critical", "important", "supporting", "critical.term", "important.term", "supporting.term"],
   "p.group.": ["identity", "payments", "data_exchange", "platforms", "portals"],
@@ -142,7 +146,23 @@ const FAMILIES = {
   "p.case.": catalogue.flatMap((id) => [id, `${id}.short`, `${id}.tip`]),
   "p.ov.col.": ["service", "score", "weakest", "lower", "exclusive", "group", "asOf"],
   // The cases whose pre-run ends without an assessment, each with its reason in All services.
-  "p.ov.reason.": ["zbds", "zapuk", "low-code"]
+  "p.ov.reason.": ["zbds", "zapuk", "low-code"],
+  // 2.2.0: the side no source names (or the unknown hosting or licence that sets a level, on the tile), a layer's
+  // reason beside its score, an open question's words, and a measure's arithmetic (SA-11, SA-12, SA-14, SA-15).
+  "p.side.": ["maker", "operator", "hosting", "licence"],
+  "p.flag.prov.": ["maker", "operator"],
+  "p.layer.why.": ["important.one", "important.other", "supporting.one", "supporting.other"],
+  "p.q.ask.": ["maker", "operator", "block", "licence", "hosting"],
+  "p.q.stillItem.": ["block", "maker", "operator", "licence", "hosting"],
+  "p.q.ask.layers.": ["one", "many"],
+  "p.q.known.": ["block", "licence", "hosting"],
+  "p.q.known.layers.": ["one", "many"],
+  "p.q.priority.": ["high", "medium", "minor"],
+  "p.ar.change.": ["maker", "operator", "hosting", "licence"],
+  "p.ar.set.": ["maker", "operator"],
+  "p.ar.assumed.": ["maker", "operator", "hosting", "licence"],
+  "p.ar.stays.": ["maker", "operator"],
+  "p.ar.unknown.": ["maker", "operator", "hosting", "licence"]
 };
 const families = [];
 for (const [prefix, values] of Object.entries(FAMILIES)) {

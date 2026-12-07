@@ -25,6 +25,10 @@
 //                   but vc-theme, sa.lang and Vici's guide note (storedKeyProblems)
 //   cost-tile       in a live run the tile says Session cost and shows the measured cost, in both languages,
 //                   and nothing of a replay's words
+//   coverage-scope  (2.2.0) a cited coverage share shows its scope, never bare, in both languages
+//   measures-evidenced (2.2.0) an action on a field no source names is refused with an instructive error, code
+//                   lists the open questions, approving one makes the memo a request to clarify, and the system
+//                   prompt asks for actions only on what the evidence shows
 //   (caps also keeps the visitor's own cap from the live-run dialog)
 // Every case fails on a page error, an unexpected console error, a policy violation, a request to any host
 // but the stand-in, or a protocol violation the stand-in found.
@@ -152,7 +156,7 @@ if (wanted("protocol")) {
   const score = tool("eng_score", {});
   const review = tool("ui_request_review", { summary: "Please review the findings. The weakest critical link is {{fact:weakest.block}}." });
   const whatif = tool("eng_whatif", { lever_id: "L1", changes: [{ block_id: "B-02", made_in: "EU" }] });
-  const levers = tool("ui_propose_levers", { levers: [{ lever_id: "L1", title: "A European technology provider", rationale: "With a provider from the EU the score would reach {{fact:whatif.L1.overall}}.", changes: [{ block_id: "B-02", made_in: "EU" }], evidence: [{ url: AKDB.url, title: AKDB.title, lang: "en", supports: ["alternative"] }] }] });
+  const levers = tool("ui_propose_levers", { levers: [{ lever_id: "L1", title: "Container platform software: a European technology provider", assumption: "The ITZBund would still run the platform.", rationale: "With a provider from the EU the score would reach {{fact:whatif.L1.overall}}.", changes: [{ block_id: "B-02", made_in: "EU" }], evidence: [{ url: AKDB.url, title: AKDB.title, lang: "en", supports: ["alternative"] }] }] });
   const memo = tool("ui_draft_memo", { lever_id: "L1", subject: "Proposal: a European technology provider", body: "We propose to check a provider from the EU for the container platform." });
   const report = tool("ui_final_report", { outcome: "assessed", markdown: "# BundID\n\nThe overall score is {{fact:score.overall}}, indicative. The weakest critical link is {{fact:weakest.block}}." });
   const fake = createFakeClaude([
@@ -231,7 +235,7 @@ if (wanted("protocol")) {
     [/ of 6 layers$/.test(checks.complete?.[0] || "") && !checks.complete?.slice(1).includes("…"), `at the end every figure is in (${JSON.stringify(checks.complete)})`],
     [checks.cost?.value === eur(checks.cost?.eur) && /^measured, Sonnet 5\.5$/.test(checks.cost?.note || ""), `the session cost is measured (${JSON.stringify(checks.cost)})`],
     [checks.memo === "approved" && /Draft/.test(checks.memoText || "") && /nothing leaves this page/i.test(checks.memoText || ""), `the memo is a draft, approved, and nothing is sent (${(checks.memoText || "").slice(0, 120)})`],
-    [checks.log?.length >= 3 && checks.log.every((l) => /^\d\d:\d\d:\d\d /.test(l)), `the decision log has every decision with its time (${JSON.stringify(checks.log)})`]
+    [checks.log?.length >= 3 && checks.log.every((l) => /^\S.*\b\d\d:\d\d:\d\d /.test(l)), `the decision log has every decision with its time (${JSON.stringify(checks.log)})`]
   ]);
 }
 
@@ -326,7 +330,7 @@ if (wanted("evidence")) {
     [checks.good && !checks.good.error && JSON.stringify(checks.good.via) === JSON.stringify(["fetched_text", "none:unverified", "citation"]), `fetched text, nowhere, and a PDF through its mapped citation (${JSON.stringify(checks.good?.via)})`],
     [JSON.stringify(checks.good?.unknown) === JSON.stringify(["tech", "licence", "exit"]) && checks.good?.made === "UNKNOWN" && checks.good?.level === 2 && checks.good?.partly === true, `the fields without a verified quote count as unknown and mark the block (${JSON.stringify(checks.good)})`],
     [checks.stray?.error && JSON.stringify(checks.stray.refused) === JSON.stringify(["https://never-returned.example/page"]) && Array.isArray(checks.stray.allowed) && checks.stray.allowed.length >= 2 && !checks.stray.allowed.includes("https://never-returned.example/page"), `an unreturned URL is refused with is_error and the allowed URLs (${JSON.stringify(checks.stray)})`],
-    [/Integration platform/.test(checks.row || "") && /Nobody Corp\.\s*·?\s*country unknown/.test(checks.row || "") && /Example GmbH\s*·?\s*Germany/.test(checks.row || ""), `the table gives the operator its country from the quote and the maker none without one (${checks.row})`]
+    [/Integration platform/.test(checks.row || "") && /Nobody Corp\.\s*·?\s*country not determined/.test(checks.row || "") && /Example GmbH\s*·?\s*Germany/.test(checks.row || ""), `the table gives the operator its country from the quote and the maker none without one (${checks.row})`]
   ]);
 }
 
@@ -541,15 +545,18 @@ if (wanted("key")) {
 /** A whole assessment for the stand-in: a profile, two blocks, four layer statuses, the score, the review, a lever, the memo, the report. */
 function wholeRun() {
   const ev = [{ url: ID_URL, title: "BundID", quote: "operated by the ITZBund in its data centres in Germany", lang: "en", supports: ["tech", "operator", "hosting"] }];
+  // The account software is made outside the EU (level 2), so the measure moves a figure and takes the step (SA14-5).
+  const made = "The account software comes from Example Inc. in the United States";
+  const ev2 = [{ url: ID_URL, title: "BundID", quote: made, lang: "en", supports: ["tech"] }, { ...ev[0], supports: ["operator", "hosting"] }];
   return [
-    { blocks: [...fetchText(ID_URL, "BundID", PAGE), tool("rec_profile", FACTS_PROFILE(ID_URL, "The account is operated by the ITZBund"))], stop: "tool_use", usage: { input_tokens: 3000, output_tokens: 200, web_fetch_requests: 1 } },
+    { blocks: [...fetchText(ID_URL, "BundID", `${PAGE} ${made}.`), tool("rec_profile", FACTS_PROFILE(ID_URL, "The account is operated by the ITZBund"))], stop: "tool_use", usage: { input_tokens: 3000, output_tokens: 200, web_fetch_requests: 1 } },
     { blocks: [tool("rec_block", { layer: "infrastructure", name: "Data centres of the ITZBund", role: "Hosts the account", criticality: "critical", tech: { name: "ITZBund", country: "DE", parent: null }, operator: { name: "ITZBund", country: "DE", parent: null }, hosting: "EU", licence: "unknown", exit: "possible", confidence: "high", evidence: ev }),
-      tool("rec_block", { layer: "applications", name: "Account software", role: "Runs the account", criticality: "critical", tech: { name: "ITZBund", country: "DE", parent: null }, operator: { name: "ITZBund", country: "DE", parent: null }, hosting: "EU", licence: "unknown", exit: "possible", confidence: "high", evidence: ev })], stop: "tool_use", usage: { input_tokens: 4000, output_tokens: 600 } },
+      tool("rec_block", { layer: "applications", name: "Account software", role: "Runs the account", criticality: "critical", tech: { name: "Example Inc.", country: "US", parent: null }, operator: { name: "ITZBund", country: "DE", parent: null }, hosting: "EU", licence: "unknown", exit: "possible", confidence: "high", evidence: ev2 })], stop: "tool_use", usage: { input_tokens: 4000, output_tokens: 600 } },
     { blocks: ["devsecops", "platform", "base_service", "access"].map((layer) => tool("rec_layer", { layer, status: "no_evidence", reason: "No public source was found for this layer." })), stop: "tool_use", usage: { input_tokens: 5000, output_tokens: 300 } },
     { blocks: [tool("eng_score", {})], stop: "tool_use", usage: { input_tokens: 5500, output_tokens: 50 } },
     { blocks: [tool("ui_request_review", { summary: "Please review the findings." })], stop: "tool_use", usage: { input_tokens: 6000, output_tokens: 100 } },
     { blocks: [tool("eng_whatif", { lever_id: "L1", changes: [{ block_id: "B-02", made_in: "EU" }] })], stop: "tool_use", usage: { input_tokens: 6500, output_tokens: 100 } },
-    { blocks: [tool("ui_propose_levers", { levers: [{ lever_id: "L1", title: "A second operator in the EU", rationale: "With it the score would reach {{fact:whatif.L1.overall}}.", changes: [{ block_id: "B-02", made_in: "EU" }], evidence: [{ url: ID_URL, title: "BundID", lang: "en", supports: ["alternative"] }] }] })], stop: "tool_use", usage: { input_tokens: 7000, output_tokens: 200 } },
+    { blocks: [tool("ui_propose_levers", { levers: [{ lever_id: "L1", title: "Account software: a second maker in the EU", assumption: "The ITZBund would still run the account.", rationale: "With it the score would reach {{fact:whatif.L1.overall}}.", changes: [{ block_id: "B-02", made_in: "EU" }], evidence: [{ url: ID_URL, title: "BundID", lang: "en", supports: ["alternative"] }] }] })], stop: "tool_use", usage: { input_tokens: 7000, output_tokens: 200 } },
     { blocks: [tool("ui_draft_memo", { lever_id: "L1", subject: "Proposal: a second operator", body: "We propose to check a second operator in the EU." })], stop: "tool_use", usage: { input_tokens: 7500, output_tokens: 200 } },
     { blocks: [tool("ui_final_report", { outcome: "assessed", markdown: "# BundID\n\nThe overall score is {{fact:score.overall}}, indicative." })], stop: "tool_use", usage: { input_tokens: 8000, output_tokens: 200 } },
     { blocks: [text("The assessment is published.")], stop: "end_turn", usage: { input_tokens: 8500, output_tokens: 20 } }
@@ -629,6 +636,127 @@ if (wanted("cost-tile")) {
       [checks.tile?.label === L.label && checks.tile.value === checks.want && L.note.test(checks.tile.note) && !L.replay.test(`${checks.tile.value} ${checks.tile.note}`), `after it, ${L.label} shows the measured cost (${JSON.stringify(checks.tile)} vs ${checks.want})`]
     ]);
   }
+}
+
+// ---- coverage-scope (SA11-7) ------------------------------------------------------------------------------------------------
+// The agent may still cite {{fact:coverage}} in a live run; the page never shows that share bare: its scope follows it.
+if (wanted("coverage-scope")) {
+  for (const lang of ["en", "de"]) {
+    const W = lang === "en"
+      ? { say: "So far the coverage is {{fact:coverage}}.", report: "# BundID\n\nThe coverage is {{fact:coverage}}.", scope: "(by weight, of the recorded blocks on 2 of 6 layers)" }
+      : { say: "Bisher liegt die Abdeckung bei {{fact:coverage}}.", report: "# BundID\n\nDie Abdeckung liegt bei {{fact:coverage}}.", scope: "(nach Gewicht, bezogen auf die erfassten Bausteine auf 2 von 6 Ebenen)" };
+    const cat = tool("cat_lookup", { query: "BundID" });
+    const f1 = fetchText(ID_URL, "BundID", PAGE);
+    const profile = tool("rec_profile", FACTS_PROFILE(ID_URL, "The account is operated by the ITZBund"));
+    const b1 = tool("rec_block", { layer: "infrastructure", name: "Data centres of the ITZBund", role: "Hosts the account", criticality: "critical", tech: { name: "ITZBund", country: "DE", parent: null }, operator: { name: "ITZBund", country: "DE", parent: null }, hosting: "EU", licence: "unknown", exit: "possible", confidence: "high", evidence: [{ url: ID_URL, title: "BundID", quote: "operated by the ITZBund in its data centres in Germany", lang: "en", supports: ["tech", "operator", "hosting"] }] });
+    const b2 = tool("rec_block", { layer: "applications", name: "Account software", role: "The account itself", criticality: "critical", tech: { name: "AKDB", country: "DE", parent: null }, operator: { name: "ITZBund", country: "DE", parent: null }, hosting: "EU", licence: "unknown", exit: "possible", confidence: "high", evidence: [{ url: ID_URL, title: "BundID", quote: "Imprint: implementation by the AKDB", lang: "en", supports: ["tech"] }, { url: ID_URL, title: "BundID", quote: "The account is operated by the ITZBund", lang: "en", supports: ["operator", "hosting"] }] });
+    const layers = ["devsecops", "platform", "base_service", "access"].map((layer) => tool("rec_layer", { layer, status: "no_evidence", reason: "No public source was found for this layer." }));
+    const score = tool("eng_score", {});
+    const say = tool("ui_progress", { text: W.say });
+    const report = tool("ui_final_report", { outcome: "stopped", markdown: W.report });
+    const usage = { input_tokens: 4000, output_tokens: 200 };
+    const fake = createFakeClaude([
+      { blocks: [cat], stop: "tool_use", usage },
+      { blocks: [...f1, profile], stop: "tool_use", usage: { ...usage, web_fetch_requests: 1 } },
+      { blocks: [b1, b2, ...layers], stop: "tool_use", usage },
+      { blocks: [score], stop: "tool_use", usage },
+      { blocks: [say], stop: "tool_use", usage },
+      { blocks: [report], stop: "tool_use", usage },
+      { blocks: [text(lang === "en" ? "Stopped." : "Angehalten.")], stop: "end_turn", usage }
+    ]);
+    const t = await newPage(fake, { lang });
+    const { page } = t;
+    const checks = {};
+    try {
+      await startLive(page);
+      await ended(page);
+      await page.waitForTimeout(300);
+      // Every text the page shows of the agent's: its words on every step, and the report.
+      checks.texts = await page.evaluate(() => [...window.sovereignty.S.view.steps.flatMap((st) => (st.agent || []).map((a) => a.text)), document.querySelector("#stage-body")?.innerText || "", document.querySelector(".story")?.innerText || ""].map((x) => String(x).replace(/[  ]/g, " ").replace(/\s+/g, " ")));
+      checks.audit = (await run(page)).narration.filter((m) => /fact:coverage/.test(m.text)).map((m) => m.audit);
+    } catch (err) { checks.FAILED = String(err.message).split("\n")[0]; }
+    const said = (checks.texts || []).filter((x) => (lang === "en" ? /coverage is/ : /Abdeckung/).test(x));
+    // A bare share: a percentage the scope does not follow, in a sentence about the coverage.
+    const bareIn = (x) => [...x.matchAll(/(\d+(?:[.,]\d+)?) ?%(?! \((by weight|nach Gewicht))/g)].map((m) => m[0]);
+    const bare = said.flatMap(bareIn);
+    await finish(`coverage-scope: ${lang}: a cited coverage share shows its scope, never bare`, t, checks, [
+      // The negative control: the check finds a planted bare share and passes the scoped one.
+      [bareIn("So far the coverage is 100 %.").length === 1 && !bareIn(`So far the coverage is 100 % ${W.scope}.`).length, "the check tells a bare share from a scoped one (planted)"],
+      [said.length > 0 && said.every((x) => x.includes(W.scope)), `the agent's sentence carries the scope "${W.scope}" (${JSON.stringify(said.map((x) => x.slice(0, 160)))})`],
+      [!bare.length, `no coverage share stands bare (${JSON.stringify(bare)})`]
+    ]);
+  }
+}
+
+// ---- measures-evidenced (SA15-5) ------------------------------------------------------------------------------------------
+// A live run's action that only sets fields no source names is refused with an instructive error; code lists the open
+// questions; approving one turns the memo into a request to clarify; and the system prompt asks for actions on evidence.
+if (wanted("measures-evidenced")) {
+  const cat = tool("cat_lookup", { query: "BundID" });
+  const f1 = fetchText(ID_URL, "BundID", PAGE);
+  const profile = tool("rec_profile", FACTS_PROFILE(ID_URL, "The account is operated by the ITZBund"));
+  const b1 = tool("rec_block", { layer: "infrastructure", name: "Data centres of the ITZBund", role: "Hosts the account", criticality: "critical", tech: { name: "ITZBund", country: "DE", parent: null }, operator: { name: "ITZBund", country: "DE", parent: null }, hosting: "EU", licence: "unknown", exit: "possible", confidence: "high", evidence: [{ url: ID_URL, title: "BundID", quote: "operated by the ITZBund in its data centres in Germany", lang: "en", supports: ["tech", "operator", "hosting"] }] });
+  // The portal platform: its operator evidenced, its maker named by no quote, so it is provisional at 2.
+  const b2 = tool("rec_block", { layer: "applications", name: "Portal platform", role: "Serves the account's pages", criticality: "critical", tech: { name: "Vendor Inc.", country: "US", parent: null }, operator: { name: "ITZBund", country: "DE", parent: null }, hosting: "EU", licence: "unknown", exit: "possible", confidence: "medium", evidence: [{ url: ID_URL, title: "BundID", quote: "The account is operated by the ITZBund", lang: "en", supports: ["operator", "hosting"] }] });
+  const layers = ["devsecops", "platform", "base_service", "access"].map((layer) => tool("rec_layer", { layer, status: "no_evidence", reason: "No public source was found for this layer." }));
+  const score = tool("eng_score", {});
+  const review = tool("ui_request_review", { summary: "Please review the findings. The weakest essential block is {{fact:weakest.block}}." });
+  const whatif = tool("eng_whatif", { lever_id: "L1", changes: [{ block_id: "B-02", made_in: "EU" }] });
+  const guess = tool("ui_propose_levers", { levers: [{ lever_id: "L1", title: "Portal platform: a European maker", assumption: "The ITZBund would still run it.", rationale: "With a maker from the EU the score would reach {{fact:whatif.L1.overall}}.", changes: [{ block_id: "B-02", made_in: "EU" }], evidence: [{ url: ID_URL, title: "BundID", quote: "BundID is the federal user account", lang: "en", supports: ["alternative"] }] }] });
+  const none = tool("ui_propose_levers", { levers: [] });
+  // Its question id is set once the person picks one on the page, before the stand-in answers with it.
+  const memo = tool("ui_draft_memo", { lever_id: "Q1", subject: "Request to clarify: who makes the portal platform", body: "Please find out who makes the portal platform and under which licence." });
+  const fake = createFakeClaude([
+    { blocks: [cat], stop: "tool_use", usage: { input_tokens: 4000, output_tokens: 200 } },
+    { blocks: [...f1, profile], stop: "tool_use", usage: { input_tokens: 6000, output_tokens: 300, web_fetch_requests: 1 } },
+    { blocks: [b1, b2, ...layers], stop: "tool_use", usage: { input_tokens: 7000, output_tokens: 600 } },
+    { blocks: [score], stop: "tool_use", usage: { input_tokens: 7500, output_tokens: 100 } },
+    { blocks: [review], stop: "tool_use", usage: { input_tokens: 8000, output_tokens: 150 } },
+    { blocks: [whatif], stop: "tool_use", usage: { input_tokens: 8500, output_tokens: 150 } },
+    { blocks: [guess], stop: "tool_use", usage: { input_tokens: 9000, output_tokens: 300 } },
+    // Refused: the agent proposes no action; code lists the open questions.
+    { blocks: [none], stop: "tool_use", usage: { input_tokens: 9500, output_tokens: 100 },
+      expect: (req, { check }) => { const r = resultFor(req, guess.id); check(!!r && r.is_error === true && /open question/i.test(String(r.content)) && /no source names/i.test(String(r.content)), `the action on an unknown field is refused with an instructive error (${String(r?.content || "").slice(0, 160)})`); } },
+    { blocks: [memo], stop: "tool_use", usage: { input_tokens: 10000, output_tokens: 300 } },
+    { blocks: [tool("ui_final_report", { outcome: "assessed", markdown: "# BundID\n\nThe overall score is {{fact:score.overall}}, indicative; the portal platform's maker is not determined." })], stop: "tool_use", usage: { input_tokens: 10500, output_tokens: 300 } },
+    { blocks: [text("Done.")], stop: "end_turn", usage: { input_tokens: 11000, output_tokens: 20 } }
+  ]);
+  const t = await newPage(fake);
+  const { page } = t;
+  const checks = {};
+  try {
+    await startLive(page);
+    await reviewConfirm(page);
+    // At Recommend: no action, and code's open questions; the person asks to clarify the portal platform's maker.
+    await page.waitForFunction(() => document.querySelectorAll("#stage-body .question").length > 0, null, { timeout: 30000 });
+    checks.recommend = await page.evaluate(() => ({ actions: document.querySelectorAll("#stage-body .levers > .lever:not(.lever--keep)").length, questions: [...document.querySelectorAll("#stage-body .question")].map((q) => ({ id: q.dataset.question, text: q.innerText.replace(/\s+/g, " ").trim() })) }));
+    const target = checks.recommend.questions.find((q) => /Portal platform/.test(q.text) && /\bmakes\b|\bmaker\b/i.test(q.text));
+    checks.asked = target?.id || null;
+    // The memo the stand-in drafts names the question the person picks.
+    memo.input.lever_id = checks.asked;
+    const button = await page.$(`#stage-body .question[data-question="${checks.asked}"] .q-ask-btn`);
+    if (button) await button.click();
+    else await page.click("#turn-primary");
+    await approveMemo(page);
+    await ended(page);
+    await page.waitForTimeout(300);
+    const r = await run(page);
+    checks.pill = PILL[r.end];
+    checks.memo = r.memo;
+    checks.memoText = await page.evaluate(() => [document.querySelector(".memo")?.innerText || "", document.querySelector("#stage-body .outcome")?.innerText || ""].join(" | ").replace(/\s+/g, " "));
+    checks.system = JSON.stringify(fake.requests[0]?.req?.system || "");
+    checks.log = await page.$$eval("#log-list li", (els) => els.map((e) => e.textContent.trim()));
+  } catch (err) { checks.FAILED = String(err.message).split("\n")[0]; }
+  // What the tools answered, for the record: the refused action and the empty proposal.
+  const answer = (block) => { for (const x of fake.requests) { const r = resultFor(x.req, block.id); if (r) return `${r.is_error ? "error: " : ""}${String(r.content).slice(0, 200)}`; } return null; };
+  checks.answers = { guess: answer(guess), none: answer(none), memo: answer(memo) };
+  await finish("measures-evidenced: an action on an unknown field is refused, code lists the open questions, and approving one asks to clarify", t, checks, [
+    [/actions only for weaknesses the evidence shows, never for a field no source names/.test(checks.system || ""), "the system prompt asks for actions only on weaknesses the evidence shows"],
+    [checks.recommend?.actions === 0 && checks.recommend.questions.length >= 1 && !!checks.asked, `Recommend lists code's open questions and no action (${JSON.stringify(checks.recommend)})`],
+    [checks.pill === "Done" && checks.memo === "approved", `the run ends with the memo approved (${checks.pill}, ${checks.memo})`],
+    [/clarify/i.test(checks.memoText || "") && /not sent/i.test(checks.memoText || "") && /nothing leaves this page/i.test(checks.memoText || ""), `the memo is a request to clarify, a draft that nothing sends (${(checks.memoText || "").slice(0, 200)})`],
+    [(checks.log || []).some((l) => /clarif/i.test(l)), `the decision log records the question asked (${JSON.stringify(checks.log)})`]
+  ]);
 }
 
 // ---- report ---------------------------------------------------------------------------------------------------------------------

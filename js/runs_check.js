@@ -6,6 +6,11 @@
 // missing from research/; a key-like string; a thinking block. The research notes set each quote's
 // verified flag. The play check runs the pre-run through the real simulation player and the real tool
 // executors, in both languages and along every lever choice, so what passes here plays in the browser.
+// Version 2.2.0 adds: no text cites the bare coverage percentage (V7); an action may name the block it
+// changes and that block's parties, never a replacement company or product (V11); its title names its
+// block; it changes at least one field a source names, as an action that only sets unknown fields is an
+// open question (SA-15); starting points stand only under blocks whose level the evidence sets; and the
+// play runs along every open question too (V8).
 
 import { normaliseUrl, normaliseText, MAX_QUOTE } from "./evidence.js";
 import { factKeysIn } from "./tools.js";
@@ -34,13 +39,13 @@ const TEXT_PATHS = {
   say: (s) => [["say", s.say]],
   report: (s) => [["findings", s.report?.findings]],
   rec_profile: (i) => ["what", "how", "status", "legal_basis", "governance"].filter((f) => i[f] !== undefined).map((f) => [f, i[f]]),
-  rec_block: (i) => ["name", "role", "note"].filter((f) => i[f] !== undefined).map((f) => [f, i[f]]),
+  rec_block: (i) => ["name", "short", "role", "note"].filter((f) => i[f] !== undefined).map((f) => [f, i[f]]),
   rec_block_update: (i) => [...["name", "role", "note"].filter((f) => i.changes?.[f] !== undefined).map((f) => [`changes.${f}`, i.changes[f]]), ["reason", i.reason]],
   rec_block_remove: (i) => [["reason", i.reason]],
   rec_layer: (i) => [["reason", i.reason]],
   ui_request_review: (i) => [["summary", i.summary]],
   ui_propose_levers: (i) => [
-    ...(i.levers || []).flatMap((l, k) => [[`levers[${k}].title`, l.title], [`levers[${k}].rationale`, l.rationale]]),
+    ...(i.levers || []).flatMap((l, k) => [[`levers[${k}].title`, l.title], [`levers[${k}].assumption`, l.assumption], [`levers[${k}].rationale`, l.rationale]]),
     // A starting point's name is written as its source writes it, in one language; its note is the model's.
     ...(i.starting_points || []).flatMap((p, k) => (p.note !== undefined ? [[`starting_points[${k}].note`, p.note]] : []))
   ],
@@ -201,41 +206,89 @@ export function staticProblems(def, ctx = {}) {
     for (const [recorded, field, what] of need) if (recorded && !sup.has(field)) add("unsupported_field", `steps[${n}] rec_block`, `${what} has no evidence that supports "${field}"`);
   });
 
-  // A lever names categories, never a company or a product (brief §6.5 and §6.6); the names stay in its
-  // evidence. Checked against the companies the run's blocks record and the products its sources name.
+  // An action names categories for what would replace a block's parties, never a company or a product
+  // (brief §6.5 and §6.6); the names stay in its evidence. Since 2.2.0 (V11) it may name the block it changes
+  // and that block's current parties, so its title can say which block it means ("d-you im Store von Apple")
+  // and its assumption what stays ("die App liefe weiter auf Apples Plattform"). Checked against the
+  // companies the run's blocks record and the products its sources name.
+  const companyOf = (p) => {
+    const name = String(p?.name || "").replace(/\s*\(.*?\)\s*/g, " ").trim();
+    const form = name.match(LEGAL_FORM);
+    return form ? name.slice(0, form.index).replace(/,$/, "").trim() : null;
+  };
   const companies = new Set(LEVER_NAMES);
+  const recorded = [];
+  let n0 = 0;
   for (const step of def.steps || []) {
     if (step.tool !== "rec_block" || !step.input) continue;
-    for (const p of [step.input.tech, step.input.operator, step.input.tech?.parent, step.input.operator?.parent]) {
-      const name = String(p?.name || "").replace(/\s*\(.*?\)\s*/g, " ").trim();
-      const form = name.match(LEGAL_FORM);
-      if (form) companies.add(name.slice(0, form.index).replace(/,$/, "").trim());
-    }
+    recorded.push({ id: step.input.id || `B-${String(++n0).padStart(2, "0")}`, input: step.input });
+    for (const p of [step.input.tech, step.input.operator, step.input.tech?.parent, step.input.operator?.parent]) { const c = companyOf(p); if (c) companies.add(c); }
   }
+  const hasName = (text, c) => new RegExp(`(^|[^\\p{L}\\p{N}])${c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^\\p{L}\\p{N}])`, "u").test(text);
   (def.steps || []).forEach((step, n) => {
     if (step.tool !== "ui_propose_levers") return;
     (step.input?.levers || []).forEach((l, k) => {
-      for (const field of ["title", "rationale"]) for (const lang of ["en", "de"]) {
+      const changed = (l.changes || []).map((c) => recorded.find((b) => b.id === c.block_id)).filter(Boolean);
+      // The block's own names and parties: its name and short name in both languages, and its makers' and operators' names.
+      const own = changed.flatMap((b) => [b.input.name?.en, b.input.name?.de, b.input.short?.en, b.input.short?.de,
+        ...[b.input.tech, b.input.operator, b.input.tech?.parent, b.input.operator?.parent].map((p) => String(p?.name || ""))]).filter(Boolean).join(" | ");
+      const allowed = new Set([...companies].filter((c) => hasName(own, c)));
+      for (const field of ["title", "assumption", "rationale"]) for (const lang of ["en", "de"]) {
         const text = String(l[field]?.[lang] || "");
-        const hit = [...companies].filter((c) => new RegExp(`(^|[^\\p{L}\\p{N}])${c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^\\p{L}\\p{N}])`, "u").test(text));
-        if (hit.length) add("lever_names_company", `steps[${n}] levers[${k}].${field}.${lang}`, `names ${hit.join(", ")}`);
+        const hit = [...companies].filter((c) => !allowed.has(c) && hasName(text, c));
+        if (hit.length) add("lever_names_company", `steps[${n}] levers[${k}].${field}.${lang}`, `names ${hit.join(", ")}, which is not a party of the block it changes`);
       }
+      // Its title names the block it changes (SA-14): the block's short or full name, in each language.
+      for (const b of changed) for (const lang of ["en", "de"]) {
+        const title = String(l.title?.[lang] || "").toLowerCase();
+        const names = [b.input.short?.[lang], b.input.name?.[lang]].filter(Boolean).map((x) => x.toLowerCase());
+        if (!names.some((x) => title.includes(x))) add("action_title", `steps[${n}] levers[${k}].title.${lang}`, `does not name the block it changes (${names.join(" or ")})`);
+      }
+      // One line states its assumption (SA-14), in each language.
+      for (const lang of ["en", "de"]) {
+        const a = String(l.assumption?.[lang] || "").trim();
+        if (!a || /\n/.test(a)) add("action_assumption", `steps[${n}] levers[${k}].assumption.${lang}`, a ? "the assumption takes one line" : "an action states its assumption in one line");
+      }
+      // A change to fields no source names is an open question, not an action (SA-15): one known field at least.
+      const knownField = (l.changes || []).some((c) => {
+        const b = recorded.find((x) => x.id === c.block_id)?.input;
+        if (!b) return false;
+        return (c.made_in && b.tech?.country !== "UNKNOWN") || (c.run_by && b.operator?.country !== "UNKNOWN")
+          || (c.hosting && b.hosting !== "UNKNOWN") || (c.licence && b.licence !== "unknown");
+      });
+      if (!knownField) add("action_unknown_only", `steps[${n}] levers[${k}]`, "only sets fields no source names: that is an open question, which code lists; propose actions only for weaknesses the evidence shows");
     });
+  });
+
+  // The agent's words never cite the bare coverage percentage (V7): they say the evidence base in words.
+  (def.steps || []).forEach((step, n) => {
+    const kinds = Object.keys(step).filter((k) => KNOWN_STEPS.includes(k));
+    const kind = kinds[0];
+    const texts = kind === "tool" ? (TEXT_PATHS[step.tool] ? TEXT_PATHS[step.tool](step.input || {}) : []) : TEXT_PATHS[kind] ? TEXT_PATHS[kind](step) : [];
+    for (const [where, value] of texts) for (const lang of ["en", "de"]) {
+      if (/\{\{fact:coverage\}\}/.test(String(value?.[lang] || ""))) add("coverage", `steps[${n}] ${kind === "tool" ? step.tool : kind} ${where}.${lang}`, "cites {{fact:coverage}}: say the evidence base in words instead (layers with evidence, blocks with both sides evidenced)");
+    }
   });
 
   // Starting points for research (2.1.0, brief SA-03): each one stands under a recorded block; the source
   // that names it as an alternative writes its name, in the quote or in its title, so no name is the
   // model's own choice; and each block's list is alphabetical, so the order ranks nothing.
-  const recorded = new Set();
+  const recordedIds = new Set();
+  const evidenced = new Set();
   let blockNo = 0;
-  for (const st of def.steps || []) if (st.tool === "rec_block") recorded.add(st.input?.id || `B-${String(++blockNo).padStart(2, "0")}`);
+  for (const st of def.steps || []) if (st.tool === "rec_block") {
+    const id = st.input?.id || `B-${String(++blockNo).padStart(2, "0")}`;
+    recordedIds.add(id);
+    if (st.input?.tech?.country !== "UNKNOWN" && st.input?.operator?.country !== "UNKNOWN") evidenced.add(id);
+  }
   const collator = new Intl.Collator("en-GB", { sensitivity: "base" });
   (def.steps || []).forEach((step, n) => {
     if (step.tool !== "ui_propose_levers") return;
     const list = step.input?.starting_points || [];
     list.forEach((p, k) => {
       const where = `steps[${n}] starting_points[${k}]`;
-      if (!recorded.has(p.block_id)) add("starting_point", where, `names block ${p.block_id}, which the run does not record`);
+      if (!recordedIds.has(p.block_id)) add("starting_point", where, `names block ${p.block_id}, which the run does not record`);
+      else if (!evidenced.has(p.block_id)) add("starting_point_provisional", where, `stands under ${p.block_id}, whose maker or operator no source names: that block shows its open question instead`);
       const name = normaliseText(p.name || "").toLowerCase();
       if (!name) { add("starting_point", where, "a starting point needs its name"); return; }
       const named = (p.evidence || []).some((e) => (e.supports || []).includes("alternative") && e.quote
@@ -263,7 +316,8 @@ export function staticProblems(def, ctx = {}) {
   return problems;
 }
 
-/** The lever choices a pre-run offers: its recorded lever ids and "keep". */
+/** The lever choices a pre-run offers: its recorded lever ids and "keep". The open questions (Q1 and on)
+ * come from code; playProblems returns their ids, so the caller plays them too. */
 export function leverChoices(def) {
   const step = (def.steps || []).find((s) => s.tool === "ui_propose_levers");
   return [...(step?.input?.levers || []).map((l) => l.lever_id), "keep"];
@@ -280,7 +334,12 @@ export async function playProblems(def, { lang, choice = "keep", createPlayer })
   const expected = (def?.steps || []).some((s) => s.report?.outcome === "not_a_service") ? "not_a_service" : "done";
   const offs = [
     bus.on("review_request", (ev) => bus.emit("review_decision", { request_id: ev.payload.request_id, action: "confirm", by: "user" })),
-    bus.on("levers", (ev) => bus.emit("lever_decision", { options_seq: ev.payload.options_seq, lever_id: choice, by: "user" })),
+    // A choice the step does not offer would leave the run waiting: it is a problem, and the play keeps things as they are.
+    bus.on("levers", (ev) => {
+      const offered = new Set([...(ev.payload.levers || []).map((l) => l.lever_id), ...(ev.payload.questions || []).map((q) => q.question_id), "keep"]);
+      if (!offered.has(choice)) problems.push({ code: "play", where: `${lang} ${choice}`, message: `${choice} is not offered` });
+      bus.emit("lever_decision", { options_seq: ev.payload.options_seq, lever_id: offered.has(choice) ? choice : "keep", by: "user" });
+    }),
     bus.on("choice_request", (ev) => bus.emit("choice_decision", { request_id: ev.payload.request_id, chosen: 0, by: "user" })),
     bus.on("notice", (ev) => { if (ev.payload.level === "error") problems.push({ code: "play", where: `${lang} ${choice}`, message: `${ev.payload.key}: ${ev.payload.vars?.message || ""}` }); }),
     bus.on("run_end", (ev) => { if (ev.payload.status !== expected) problems.push({ code: "play", where: `${lang} ${choice}`, message: `the run ended with ${ev.payload.status}, not ${expected}` }); })
@@ -308,5 +367,6 @@ export async function playProblems(def, { lang, choice = "keep", createPlayer })
     if (!result?.layers?.[l]) continue;
     if (result.layers[l].status === "open") problems.push({ code: "play", where: `${lang} ${l}`, message: "a layer has neither blocks nor a status" });
   }
-  return { problems, state, result, blocks: toolbox.blocks() };
+  const questions = (toolbox.leverSet?.()?.questions || []).map((q) => q.question_id);
+  return { problems, state, result, blocks: toolbox.blocks(), questions };
 }

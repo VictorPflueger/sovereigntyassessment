@@ -1,6 +1,6 @@
 # Sovereignty Assessment: data sources
 
-Version 2.1.0. Where the page's facts come from and when each source was opened with web tools. [research/sources.md](research/sources.md) lists every page, case by case; `research/<case>.md` holds every quote with its page and date.
+Version 2.2.0. Where the page's facts come from and when each source was opened with web tools. [research/sources.md](research/sources.md) lists every page, case by case; `research/<case>.md` holds every quote with its page and date.
 
 ## 1. At run time
 
@@ -13,7 +13,8 @@ Only a live run calls out: Anthropic's API (`api.anthropic.com`) with your key, 
 | [Deutschland-Stack, Aufbau](https://deutschland-stack.gov.de/aufbau/) | 2026-11-19 | The six layers and their order |
 | [Deutschland-Stack, Kriterien](https://deutschland-stack.gov.de/kriterien/) | 2026-11-19 | The exit path between operators and providers; the preference for the European single market |
 | [BMDS, Deutschland-Stack, Sachstand](https://bmds.bund.de/fileadmin/BMDS/Dokumente/260129_Deutschland-Stack_Standard_barrierefrei.pdf) | 2026-11-19 | The catalogue's services |
-| [EU Cloud Sovereignty Framework v1.2.1](https://ppc.land/content/files/2025/11/Cloud-Sovereignty-Framework.pdf) (a copy; the Commission's own download was not opened) | 2026-11-19 | The SEAL scale 0 to 4; levels 0 and 1 as exclusive non-EU control |
+| [EU Cloud Sovereignty Framework v1.2.1](https://ppc.land/content/files/2025/11/Cloud-Sovereignty-Framework.pdf) (a copy) | 2026-11-19 | The SEAL scale 0 to 4; levels 0 and 1 as exclusive non-EU control |
+| [The same, the Commission's download](https://commission.europa.eu/document/download/09579818-64a6-4dd5-9577-446ab6219113_en?filename=Cloud-Sovereignty-Framework.pdf) (served by the fetch tool from its copy of 2026-10-19) | 2026-12-07 | SEAL's long form and the five levels' names, for the guide and the glossary |
 | [EU countries](https://european-union.europa.eu/principles-countries-history/eu-countries_en?page=1) | 2026-11-19 | The 26 member states besides Germany (`js/classes.js`) |
 
 ## 3. The catalogue and the reference facts
@@ -22,9 +23,13 @@ Only a live run calls out: Anthropic's API (`api.anthropic.com`) with your key, 
 
 ## 4. The pre-runs
 
-Eighteen runs written by hand in both languages, one per entry, as of 20 or 27 November 2026. Each cites only pages its research read, the catalogue lists or the reference facts hold; research/sources.md counts each run's pages and quotes. ZBDS, ZaPuK and low-code end without an assessment: their sources describe a component still in design, a target architecture and a category, not a running service.
+Eighteen runs written by hand in both languages, one per entry, as of 20 or 27 November or 7 December 2026. Each cites only pages its research read, the catalogue lists or the reference facts hold. ZBDS, ZaPuK and low-code end without an assessment: their sources describe a component still in design, a target architecture and a category, not a running service.
 
-For version 2.1.0, BundID, the Online ID, the EUDI wallet, FIT-Connect and ePayBL gained starting points for research: each stands on a page that names it as an alternative, quoted with the date read. The Serviceportal.NRW's run cites these pages:
+For version 2.2.0, research on 7 December 2026 added the blocks that sources name and the quotes behind fields that set a key figure: FIT-Connect's directory (DVDV) and administration certificates, from FITKO's documentation, its 2021 status report, the DVDV's procedure description, an EU tender notice and Telekom Security's site, with Maven Central's hosting from Sonatype; d-you's key store from heise online; the Online ID's revocation service from the Identity Card Act and the BVA; the App Store's licence from its terms. A starting point now stands only under a block whose maker and operator are evidenced. `data/glossary.js` gives each short form's long form and each name's few words with a source and the date checked, 19 November to 7 December 2026; on 7 December the fetch tool was refused for new pages, so that day's entries were checked against web search results.
+
+Quotes stay as their sources wrote them. Where a quote is in the other language, the screens add a translation under it, marked "In English:" or "Auf Deutsch:", and an English reader gets German page titles translated after them (`data/translations.js`, 2.2.0). Each translation was written for this prototype; it is no source of its own and never stands in for the quote.
+
+Each starting point for research (2.1.0) stands on a page that names it as an alternative, quoted with the date read. The Serviceportal.NRW's run cites these pages:
 
 | Page | Read |
 |---|---|

@@ -9,6 +9,9 @@ Read on 2026-11-20 (German).
 
 > Auf Bundesebene hat das Informationstechnikzentrum Bund (ITZBund) eine KI-Plattform geschaffen: KIPITZ.
 > Innerhalb von KIPITZ werden ausschließlich Open-Source-Sprachmodelle genutzt
+
+Not cited since version 2.2.0: the action it supported only set a field no source names, so code now lists that as an open question with what its answer could change.
+
 > nutzt das Sprachmodell des französischen Anbieters Mistral, gehostet auf der deutschen Cloud-Infrastruktur von Stackit
 
 ### [Invisible Revolution: Federal Government Flooding Administration with AI](https://heise.de/-11127774)
@@ -30,3 +33,9 @@ Read on 2026-11-20 (German).
 > Darauf aufbauend entwickelte das Team um Serrette das KI-Portal KIPITZ.
 > verantwortlich für die technische Leitung des Informationstechnikzentrum Bund
 > Zum Einsatz kommen Open-Source-basierte Sprachmodelle, proprietäre Modelle können aber auch verwendet werden.
+
+## Searches that left a field not determined (version 2.2.0)
+
+Version 2.2.0 researched the fields that set a key figure or that an action changes, and labels as not determined only what stays so after a search. The searches below were made with the web search tool on 7 December 2026.
+
+- Who makes the language models (B-04): “KIPITZ KI-Plattform ITZBund Sprachmodelle welche Modelle Hersteller”. The results (the Federal Government's page on the platform, the OECD's policy entry, a report that KIPITZ uses only open-source language models, the BMDS paper on language models) say the platform is independent of single models, but none names the models or who makes them; the maker stays not determined and the level provisional.

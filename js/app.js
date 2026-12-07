@@ -187,7 +187,8 @@ function act(what) {
       S.decisions.review = { action: "confirm", at };
       bus.emit("review_decision", { request_id: r.review.request_id, action: "confirm", by: "user" });
       break;
-    case "approve": return approve(r.levers?.levers?.[0]?.lever_id);
+    // The bar approves what Recommend puts first: its first action, or its first open question when nothing can be changed.
+    case "approve": return approve(S.view?.steps?.[4]?.stage?.first);
     case "keep": return approve("keep");
     case "memo-approve":
     case "memo-reject":
@@ -202,6 +203,7 @@ function act(what) {
   focusStory();
 }
 
+/** Approves an action (`L1`…), an open question to be clarified (`Q1`…) or keeping things as they are. */
 function approve(leverId) {
   const r = S.run;
   if (!leverId || !r?.levers || r.decision) return;
@@ -516,23 +518,23 @@ function fillGuides(lang = getLang()) {
   const events = played.get(FIRST)?.events || [];
   const review = events.findIndex((e) => e.type === "review_request");
   const early = review < 0 ? events : events.slice(0, review);
-  const res = r.score?.result;
-  const lever = played.get(FIRST)?.run?.levers?.levers?.[0];
-  const overall = lever?.whatif?.facts?.[`whatif.${lever.lever_id}.overall`];
+  // The tiles' words as text: a note or a line is a list of words and openers (2.2.0).
+  const words = (list) => (Array.isArray(list) ? list : [list]).map((x) => (x && typeof x === "object" ? x.text ?? "" : x ?? "")).join("").replace(/\s+/g, " ").trim();
+  const essentialLine = k.weakest.also?.find((a) => a.kind === "essential");
   const figs = {
-    score: k.score.value, layers: k.score.of.trim(), weakest: `${k.weakest.value} ${k.weakest.of}`.trim(), "weakest-name": k.weakest.note,
-    exclusive: k.exclusive.value, critical: String(res ? res.blocks.filter((b) => b.criticality === "critical" && !b.unscored).length : ""),
+    score: k.score.value, layers: k.score.of.trim(), weakest: `${k.weakest.value} ${k.weakest.of}`.trim(), "weakest-name": words(k.weakest.note),
+    exclusive: k.exclusive.value, checked: words(k.exclusive.note),
     cost: eur(costOf(FIRST).eur, lang), blocks: String(r.blockList.length || ""),
     // What the research read and kept before Your review, as the Research step says it: counted in the
     // pre-run as played once at start, so the figure does not change while the replay on screen moves on.
     pages: String(new Set(early.filter((e) => e.type === "research_step" && e.payload?.kind === "fetch" && e.payload?.ok).map((e) => e.payload.url)).size || ""),
     quotes: String(new Set(early.filter((e) => e.type === "evidence_check" && e.payload?.verified && e.payload?.quote).map((e) => `${e.payload.url}|${e.payload.quote}`)).size || ""),
-    lever: Number.isFinite(overall) ? String(Math.round(overall)) : "",
     "as-of": fmtDate(RUNS()[FIRST].as_of, lang),
-    // What the tile leaves out, the critical blocks no source names, and the free replay (2.1.0).
-    lowest: k.weakest.also?.find((a) => a.kind === "lower")?.text || "", unknown: v.unknownCritical === null ? "" : String(v.unknownCritical),
-    "lowest-level": ((x) => (Number.isFinite(x) ? fmtInt(x, lang) : ""))(k.weakest.also?.find((a) => a.kind === "lower")?.level),
-    replay: t("p.kpi.cost.replay", null, lang)
+    // The essential set, as the tile's second line says it (V1's alternative, 2.2.0), and the free replay.
+    essential: essentialLine ? words(essentialLine.segs) : "",
+    replay: t("p.kpi.cost.replay", null, lang),
+    // The glossary's size, as its chapter's heading says it.
+    terms: String(window.SA_GLOSSARY?.entries?.filter((e) => !e.only || e.only === lang).length || "")
   };
   // The other cases the talk track names, from their own pre-runs: score@id and layers@id.
   const other = (key) => {

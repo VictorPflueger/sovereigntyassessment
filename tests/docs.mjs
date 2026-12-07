@@ -1,30 +1,43 @@
 // The documentation set is lean and consistent with the code. Cases, each runnable alone:
-//   docs         README has at most 900 words, DEMO_SCRIPT.md at most 1,400 (its English and German halves),
-//                DESIGN.md at most 700 and DATA_SOURCES.md at most 600; a word is anything between spaces,
+//   docs         README has at most 900 words, DEMO_SCRIPT.md at most 2,000 (its English and German halves),
+//                DESIGN.md at most 1,000 and DATA_SOURCES.md at most 750; a word is anything between spaces,
 //                table bars included; each carries its sections and names the version js/config.js does.
-//                PLAN.md is only in the git history; REVIEW.md is version 2.1.0's cold read and reviews
+//                PLAN.md is only in the git history; REVIEW.md is this version's cold read and reviews
 //                (1.0.0's is in the history at 1dc145e). Every section the code cites ("TECH_NOTES §3")
 //                exists, every repository path a document names exists, and every pre-run's sources are
 //                accounted for: a heading in research/<id>.md for every page it cites, no quote a note
 //                lists that the pre-run does not cite unless marked "Not cited", and research/sources.md
 //                with each pre-run's counts, its note and exactly its pages.
 //   talk-track   DEMO_SCRIPT.md's five minutes are the guide's last chapter, step by step, in English and
-//                in German: three to seven timed steps of about five minutes that show a weak link that
-//                isn't critical, its make-up, its starting points, BundID against the ID wallet in Compare
-//                and the Serviceportal.NRW; and DEMO_SCRIPT.md answers the review's six questions in both
-//                languages.
+//                in German: three to seven timed steps of about five minutes that show FIT-Connect's tile and
+//                its five essential blocks, Mein Unternehmenskonto's provisional level and open question, the
+//                d-you action's arithmetic with the layers left out and FIT-Connect's base services, every
+//                figure the engine's; the guide's How it works explains the provisional level, essential
+//                blocks, the checked base and the evidence base, and the guide holds the glossary; and
+//                DEMO_SCRIPT.md still answers 2.1.0's six questions in both languages (prints the version)
+//   review-questions  DEMO_SCRIPT.md answers the second review's six questions in English and German
 //   nrw-sources  research/sources.md and DATA_SOURCES.md list every page the Serviceportal.NRW's pre-run
 //                cites, each with the date it was read.
-//   pinned       TECH_NOTES.md §25 gives a reason for every file whose hash 2.1.0 changed against 1.0.0
-//                (tests/lib/baseline.mjs), the engine's rules are not among them, and decisions D1 to D8
-//                stand there with the choice in force.
-//   cold-read    REVIEW.md's cold read: for BundID and FIT-Connect in English and German every one of the
-//                eight questions has an expected and a given answer, and question 6 also from the
-//                overview alone; every given answer names what the expected one must (the "Must name"
-//                column), the figures among them are the engine's, every row says "yes", and no person is
-//                named. Narrow it with question ids: q1 to q8, or q6-overview.
+//   pinned       TECH_NOTES.md §25 gives a reason for every file whose hash 2.1.0 changed against 1.0.0, and
+//                §26 for every file 2.2.0 changed against 2.1.0 (tests/lib/baseline.mjs); the engine's rules
+//                are among neither; D1 to D8 and V1 to V11 stand there with the choice in force (prints the
+//                version)
+//   cold-read    REVIEW.md's cold read: for FIT-Connect, Mein Unternehmenskonto, the d-you wallet and the
+//                Serviceportal.NRW in English and German, 2.1.0's eight questions, the one on short forms and
+//                the second review's questions on their cases, q3 for BundID too, and q6 and q14 from All
+//                services: every row has an expected and a given answer, the given one names what the
+//                expected one must (the "Must name" column) and the engine's figures, with high confidence,
+//                every row says "yes", and no person is named. Narrow it with question ids: q1 to q15.
+//   wordlist     DESIGN.md's word list holds the words for what a source shows and how an unknown counts, in
+//                both languages, and the dictionaries and the guide use them
+//   glossary     data/glossary.js: every entry has its term, its long form or explanation in both languages
+//                and a primary source with the date it was checked; the guide's glossary table lists every
+//                entry, in both languages, with its long form
+//   terms        DESIGN.md's term list, and one word per thing on the screens, in the guides, DEMO_SCRIPT.md
+//                and README.md: no lever or Hebel, no weakest link or Glied, no "a side" for a maker or an
+//                operator, and the package registry and the administration's directory named as listed
 // Each case first catches a planted fault. Prints DOCS OK <case> per case that passed (for the cold read,
-// DOCS OK cold-read <q> per question asked, or "all"), and DOCS OK when every case ran and passed.
+// DOCS OK cold-read <q> <version> per question asked, or "all"), and DOCS OK when every case ran and passed.
 // Usage: node tests/docs.mjs [case …] [q3 …]
 import fs from "node:fs";
 import path from "node:path";
@@ -33,8 +46,8 @@ import { pathToFileURL } from "node:url";
 import vm from "node:vm";
 import { APP_ROOT } from "./lib/harness.mjs";
 
-const Q_ARG = /^q[1-8](?:-overview)?$/;
-const CASES = ["docs", "talk-track", "nrw-sources", "pinned", "cold-read"];
+const Q_ARG = /^q(?:[1-9]|1[0-5])$/;
+const CASES = ["docs", "talk-track", "review-questions", "nrw-sources", "pinned", "cold-read", "wordlist", "glossary", "terms"];
 const ARGS = process.argv.slice(2);
 const askedCases = ARGS.filter((a) => !Q_ARG.test(a));
 const askedQs = ARGS.filter((a) => Q_ARG.test(a));
@@ -45,12 +58,13 @@ const { APP } = await import(pathToFileURL(path.join(APP_ROOT, "js/config.js")).
 const RELEASE_1 = "1dc145e";
 const DOCS = {
   "README.md": { max: 900, sections: ["The four figures", "The talk track", "Start agent", "What is real", "How it works", "Run it", "Tests", "History", "Author"], version: `version ${APP.version}` },
-  "DEMO_SCRIPT.md": { max: 1400, sections: ["The four figures at the top", "Before the call", "The five minutes", "Questions you will get", "If something goes wrong", "Auf Deutsch", "Die fünf Minuten", "Fragen, die kommen"], version: `Version ${APP.version}` },
-  "DESIGN.md": { max: 700, sections: ["The screen", "Colour", "Play, words and languages", "The figures", "What stayed and what went"], version: `Version ${APP.version}` },
-  "DATA_SOURCES.md": { max: 600, numbered: 5, version: `Version ${APP.version}` },
-  // Version 1.0.0's record, with 2.1.0's §25: the code that stayed still cites its sections, and its first
-  // paragraph says which parts 2.0.0 removed, so the paths and citations inside it are not held to the tree.
-  "TECH_NOTES.md": { numbered: 25, history: true },
+  "DEMO_SCRIPT.md": { max: 2000, sections: ["The four figures at the top", "Before the call", "The five minutes", "Questions you will get", "If something goes wrong", "Auf Deutsch", "Die fünf Minuten", "Fragen, die kommen"], version: `Version ${APP.version}` },
+  "DESIGN.md": { max: 1000, sections: ["The screen", "Colour", "Play, words and languages", "The word list", "The term list", "The figures", "What stayed and what went"], version: `Version ${APP.version}` },
+  "DATA_SOURCES.md": { max: 750, numbered: 5, version: `Version ${APP.version}` },
+  // Version 1.0.0's record, with 2.1.0's §25 and 2.2.0's §26: the code that stayed still cites its sections,
+  // and its first paragraph says which parts 2.0.0 removed, so the paths and citations inside it are not held
+  // to the tree.
+  "TECH_NOTES.md": { numbered: 26, history: true },
   "tests/README.md": { sections: ["What runs", "Setup for the browser suites", "The private term list"] },
   "research/sources.md": { sections: ["The catalogue", "The reference facts", "The pre-runs"] },
   "REVIEW.md": { sections: ["Cold read", "Partner review", "Design review", "Usability audit", "Critique of every changed screen"], version: `version ${APP.version}` }
@@ -218,49 +232,116 @@ if (runs("docs")) {
   counts.push(`${Object.keys(DOCS).length} documents, ${cited} section citations, ${named} named paths and ${entries} pre-runs' sources checked`);
 }
 
+// ---- the engine's figures the documents quote ------------------------------------------------------------------
+/** Each assessed case played once in English: its result, its actions with their arithmetic, its open questions. */
+let ENGINE = null;
+async function engine() {
+  if (ENGINE) return ENGINE;
+  const { loadData, playCase } = await import(pathToFileURL(path.join(APP_ROOT, "tests/lib/play.mjs")).href);
+  const chain = await import(pathToFileURL(path.join(APP_ROOT, "js/chain.js")).href);
+  const win = loadData();
+  const entries = win.SA_CATALOGUE.entries;
+  const cases = {};
+  const scores = {};
+  for (const e of entries) {
+    const played = await playCase(win.SA_RUNS[e.id], "en", { choice: "keep" });
+    const r = played.result;
+    if (!r || r.overall === null || r.overall === undefined) { scores[e.id] = { notService: true }; continue; }
+    scores[e.id] = { overall: r.overall, layers: Object.values(r.layers).filter((l) => l.score !== null).length };
+    const levers = played.events.find((ev) => ev.type === "levers")?.payload?.levers || [];
+    cases[e.id] = { result: r, tile: chain.essentialTile(r), base: chain.exclusiveBase(r), measures: levers.map((l) => chain.measureOf(r, l)), questions: chain.openQuestions(r).questions, scores: scores[e.id] };
+  }
+  for (const id of Object.keys(cases)) cases[id].higher = chain.comparable(entries, scores, id).filter((x) => x.overall > scores[id].overall);
+  ENGINE = { cases, entries };
+  return ENGINE;
+}
+const DICT = {
+  en: (await import(pathToFileURL(path.join(APP_ROOT, "js/i18n/en.js")).href)).default,
+  de: (await import(pathToFileURL(path.join(APP_ROOT, "js/i18n/de.js")).href)).default
+};
+const round = (x) => String(Math.round(x));
+const fixed1 = (x, lang) => (Math.round(x * 10) / 10).toFixed(1).replace(".", lang === "de" ? "," : ".");
+
 // ---- talk-track ------------------------------------------------------------------------------------------------
+const GUIDE_HTML = fs.readFileSync(path.join(APP_ROOT, "index.html"), "utf8");
+const guideOf = (lang) => (GUIDE_HTML.match(new RegExp(`<dialog[^>]*id="guide-${lang}"[\\s\\S]*?</dialog>`)) || [""])[0];
+const chapterOf = (lang, id) => (guideOf(lang).match(new RegExp(`<section[^>]*data-vc-chapter="${id}"[\\s\\S]*?</section>`)) || [""])[0];
+const plainText = (x) => x.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/[  ]/g, " ").replace(/\s+/g, " ").trim();
+const SCRIPT = text["DEMO_SCRIPT.md"] || "";
+const [SCRIPT_EN, SCRIPT_DE] = [SCRIPT.split(/^## Auf Deutsch/m)[0], section(SCRIPT, "Auf Deutsch")];
+/** A question's answer in DEMO_SCRIPT.md, by its words; 0 when it is not there. */
+const answered = (md, q) => { const m = md.match(new RegExp(`^\\*\\*${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\*\\* (.+)$`, "m")); return m ? m[1].split(/\s+/).length : 0; };
+
 if (runs("talk-track")) {
   const C = "talk-track";
-  const html = fs.readFileSync(path.join(APP_ROOT, "index.html"), "utf8");
   const clean = (x) => x.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
   const guideSteps = (lang) => {
-    const guide = (html.match(new RegExp(`<dialog[^>]*id="guide-${lang}"[\\s\\S]*?</dialog>`)) || [""])[0];
-    const present = (guide.match(/data-vc-chapter="present"[\s\S]*?<\/ol>/) || [""])[0];
+    const present = (chapterOf(lang, "present").match(/<ol[\s\S]*?<\/ol>/) || [""])[0];
     return [...present.matchAll(/<li><strong>([\s\S]*?)<\/strong>\s*<span class="vc-guide__say">([\s\S]*?)<\/span>\s*<span class="vc-guide__time">([\s\S]*?)<\/span>/g)].map((m) => ({ step: clean(m[1]), say: clean(m[2]), time: clean(m[3]) }));
   };
-  const script = text["DEMO_SCRIPT.md"] || "";
-  const [en, de] = [script.split(/^## Auf Deutsch/m)[0], section(script, "Auf Deutsch")];
   const scriptSteps = (md, heading, level, open, close) => [...section(md, heading, level).matchAll(new RegExp(`^\\d\\. \\*\\*([^*]+)\\*\\*[^\\n]*\\n\\s+(${open}[^\\n]+${close})`, "gm"))].map((m) => ({ step: m[1].trim(), say: m[2].trim() }));
   const same = (g, d) => g.length === d.length && g.every((x, i) => x.step === d[i].step && x.say === d[i].say);
-  const minutes = (steps) => steps.reduce((n, s) => n + (Number((s.time.match(/^(\d+(?:[.,]\d+)?) min$/) || [])[1]?.replace(",", ".")) || NaN), 0);
-  // The new parts the script must show, by what its steps say.
-  const SHOWS = {
-    en: [["a weak link that isn't critical", /App Store[^.]*(runs without it|not critical|isn't critical)/i], ["its make-up", /open the App Store block/i], ["its starting points", /starting point/i], ["BundID against the ID wallet in Compare", /compare BundID with the ID wallet|Compare puts/i], ["the Serviceportal.NRW", /Serviceportal\.NRW/]],
-    de: [["a weak link that isn't critical", /App Store[^.]*(ohne ihn|nicht kritisch)/i], ["its make-up", /App-Store-Baustein öffnen/i], ["its starting points", /Ansatzpunkt/i], ["BundID against the ID wallet in Compare", /mit der Wallet d-you vergleichen|Vergleich stellt/i], ["the Serviceportal.NRW", /Serviceportal\.NRW/]]
+  const minutes = (steps) => steps.reduce((n, st) => n + (Number((st.time.match(/^(\d+(?:[.,]\d+)?) min$/) || [])[1]?.replace(",", ".")) || NaN), 0);
+  // What the script must show (the second review's list), by what its steps say, and the engine's figures in it.
+  const E = await engine();
+  const fit = E.cases["fit-connect"], muk = E.cases.muk, dyou = E.cases["eudi-wallet"];
+  const lower = [...new Set(fit.tile.lower.map((x) => x.level))].sort((a, b) => a - b);
+  const mukQ = muk.questions.find((q) => q.ids?.includes(muk.tile.covered[0]));
+  const M = dyou.measures[0];
+  const access = M?.layers.find((l) => l.layer === "access");
+  const n = { en: ["zero", "one", "two", "three", "four", "five", "six"], de: ["null", "einer", "zwei", "drei", "vier", "fünf", "sechs"] };
+  const SHOWS = (lang) => {
+    const en = lang === "en";
+    return [
+      // The tile leads with the weakest block of all, the SDK, then the essential set (V1's alternative, 2.2.0).
+      ["FIT-Connect's tile and its five essential blocks", new RegExp(`FIT-Connect[^]*?${en ? `Weakest block: the SDK at ${lower[0]}, important; all ${fit.tile.covered.length} essential blocks are at ${fit.tile.level}` : `Schwächster Baustein: das SDK auf ${lower[0]}, wichtig; alle ${fit.tile.covered.length} unverzichtbaren auf ${fit.tile.level}`}`)],
+      ["Mein Unternehmenskonto's provisional level and its open question", new RegExp(`Mein Unternehmenskonto[^]*?${en ? `at ${muk.tile.level}, provisional` : `auf ${muk.tile.level}, vorläufig`}[^]*?${en ? "open question" : "offene Frage"}: ${round(mukQ.overall[0])}, ${en ? "at best" : "bestenfalls"} ${round(mukQ.overall[2])}`)],
+      ["the d-you action's arithmetic, with the layers left out", new RegExp(`d-you[^]*?${en ? "from" : "von"} ${M.blocks[0].before} ${en ? "to" : "auf"} ${M.blocks[0].after}[^]*?${en ? "from" : "von"} ${round(access.before.score)} ${en ? "to" : "auf"} ${round(access.after.score)}[^]*?${en ? "from" : "von"} ${fixed1(M.overall.before.score, lang)} ${en ? "to" : "auf"} ${fixed1(M.overall.after.score, lang)} ${en ? "on" : "auf"} ${n[lang][M.overall.after.layers.length]} ${en ? "layers" : "Ebenen"}; ${n[lang][M.left.length]} ${en ? "are left out" : "bleiben außen vor"}`, "i")],
+      ["FIT-Connect's base services, recognised but not determined", new RegExp(`DVDV[^]*?PKI[^]*?${en ? "not determined" : "nicht ermittelt"}`)]
+    ];
   };
   const QUESTIONS = {
     en: ["Why does the tile say 4 of 4 when a block shows 0?", "Are blocks without sources left out?", "Why aren't the alternatives ranked?", "Did the replay cost money?", "Does it work for a state's platform?", "Is this an official assessment?"],
     de: ["Warum zeigt die Kachel 4 von 4, wenn ein Baustein 0 hat?", "Fallen Bausteine ohne Quellen weg?", "Warum sind die Alternativen nicht gereiht?", "Hat die Wiedergabe Geld gekostet?", "Funktioniert das auch für die Plattform eines Landes?", "Ist das eine amtliche Bewertung?"]
   };
-  const answered = (md, q) => { const m = md.match(new RegExp(`^\\*\\*${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\*\\* (.+)$`, "m")); return m ? m[1].split(/\s+/).length : 0; };
-  // Planted faults: a changed line, and a question without its answer.
+  // What the How it works chapter must explain, and the glossary the guide holds.
+  const EXPLAINS = { en: [["the provisional level", /provisional/], ["essential blocks", /essential/], ["the checked base", /checked base/], ["the evidence base", /evidence base/]], de: [["the provisional level", /vorläufig/], ["essential blocks", /unverzichtbar/], ["the checked base", /geprüfte Basis/], ["the evidence base", /Belegbasis/]] };
+  // Planted faults: a changed line, a question without its answer, a figure that is not the engine's.
   {
     const g = guideSteps("en");
-    const planted = scriptSteps(en.replace("costs nothing.”", "costs nothing at all.”"), "The five minutes", 2, "“", "”");
+    const planted = scriptSteps(SCRIPT_EN.replace("costs nothing.”", "costs nothing at all.”"), "The five minutes", 2, "“", "”");
     if (g.length && same(g, planted)) fail(C, "self-test: the comparison missed a planted difference");
-    if (answered(en.replace(QUESTIONS.en[3], "Did it cost?"), QUESTIONS.en[3]) > 0) fail(C, "self-test: the question check missed a planted missing question");
+    if (answered(SCRIPT_EN.replace(QUESTIONS.en[3], "Did it cost?"), QUESTIONS.en[3]) > 0) fail(C, "self-test: the question check missed a planted missing question");
+    const all = g.map((st) => `${st.step} ${st.say}`).join(" ").replace(/66\.7/g, "66.8");
+    if (SHOWS("en").every(([, re]) => re.test(all))) fail(C, "self-test: the figure check missed a planted figure that is not the engine's");
   }
-  for (const [lang, md, heading, level, open, close] of [["en", en, "The five minutes", 2, "“", "”"], ["de", de, "Die fünf Minuten", 3, "„", "“"]]) {
+  for (const [lang, md, heading, level, open, close] of [["en", SCRIPT_EN, "The five minutes", 2, "“", "”"], ["de", SCRIPT_DE, "Die fünf Minuten", 3, "„", "“"]]) {
     const g = guideSteps(lang);
     const d = scriptSteps(md, heading, level, open, close);
     if (!(g.length >= 3 && g.length <= 7)) fail(C, `${lang}: the guide's talk track has ${g.length} steps; three to seven`);
     if (!same(g, d)) fail(C, `${lang}: DEMO_SCRIPT.md's five minutes differ from the guide's talk track: ${JSON.stringify(g.map(({ step, say }) => [step, say]))} vs ${JSON.stringify(d.map(({ step, say }) => [step, say]))}`);
     const total = minutes(g);
     if (!(total >= 4 && total <= 6)) fail(C, `${lang}: the talk track's steps add up to ${total} minutes; about five`);
-    const all = g.map((s) => `${s.step} ${s.say}`).join(" ");
-    for (const [what, re] of SHOWS[lang]) if (!re.test(all)) fail(C, `${lang}: the talk track does not show ${what}`);
+    const all = g.map((st) => `${st.step} ${st.say}`).join(" ");
+    for (const [what, re] of SHOWS(lang)) if (!re.test(all)) fail(C, `${lang}: the talk track does not show ${what} with the engine's figures (${re})`);
     for (const q of QUESTIONS[lang]) if (answered(md, q) < 8) fail(C, `${lang}: DEMO_SCRIPT.md does not answer "${q}"`);
+    const how = plainText(chapterOf(lang, "how"));
+    for (const [what, re] of EXPLAINS[lang]) if (!re.test(how)) fail(C, `${lang}: the guide's How it works does not explain ${what}`);
+    const rows = (guideOf(lang).match(/<table class="[^"]*\bglossary\b[\s\S]*?<\/table>/) || [""])[0].match(/<tr data-term=/g)?.length || 0;
+    if (!rows) fail(C, `${lang}: the guide holds no glossary table`);
   }
+  counts.push(`the talk track's figures checked against the engine: FIT-Connect, Mein Unternehmenskonto, d-you`);
+}
+
+// ---- review-questions ------------------------------------------------------------------------------------------
+const REVIEW_QUESTIONS = {
+  en: ["Why does the tile say 4 of 4 when a block shows 0?", "Is a 2 a finding or a gap?", "How is +8 worked out, with half the layers missing?", "Was exclusive non-EU control checked?", "What is an SDK?", "What does the right-hand side show?"],
+  de: ["Warum zeigt die Kachel 4 von 4, wenn ein Baustein 0 hat?", "Ist eine 2 ein Befund oder eine Lücke?", "Wie kommt das +8 zustande, wenn die Hälfte der Ebenen fehlt?", "Wurde die exklusive Nicht-EU-Kontrolle geprüft?", "Was ist ein SDK?", "Was zeigt die rechte Seite?"]
+};
+if (runs("review-questions")) {
+  const C = "review-questions";
+  if (answered(SCRIPT_EN.replace(REVIEW_QUESTIONS.en[4], "What's that?"), REVIEW_QUESTIONS.en[4]) > 0) fail(C, "self-test: the question check missed a planted missing question");
+  for (const [lang, md] of [["en", SCRIPT_EN], ["de", SCRIPT_DE]]) for (const q of REVIEW_QUESTIONS[lang]) if (answered(md, q) < 8) fail(C, `${lang}: DEMO_SCRIPT.md does not answer "${q}" in at least eight words`);
 }
 
 // ---- nrw-sources ---------------------------------------------------------------------------------------------
@@ -294,11 +375,8 @@ if (runs("nrw-sources")) {
 // ---- pinned --------------------------------------------------------------------------------------------------
 if (runs("pinned")) {
   const C = "pinned";
-  const { SHA256_1, SHA256 } = await import(pathToFileURL(path.join(APP_ROOT, "tests/lib/baseline.mjs")).href);
-  const changed = Object.keys(SHA256).filter((f) => SHA256_1[f] !== SHA256[f]);
-  const ENGINE = ["js/engine.js", "js/classes.js", "js/weights.js", "js/facts.js", "js/audit.js"];
-  for (const f of ENGINE) if (SHA256_1[f] !== SHA256[f]) fail(C, `${f} changed against 1.0.0: the engine's rules must stay`);
-  const s25 = section(text["TECH_NOTES.md"], "25. ");
+  const B = await import(pathToFileURL(path.join(APP_ROOT, "tests/lib/baseline.mjs")).href);
+  const ENGINE_FILES = ["js/engine.js", "js/classes.js", "js/weights.js", "js/facts.js", "js/audit.js"];
   const reasons = (md) => {
     const out = new Map();
     for (const line of (md || "").split("\n")) {
@@ -308,59 +386,63 @@ if (runs("pinned")) {
     }
     return out;
   };
-  const given = reasons(s25);
-  // A planted fault: a file without its row is caught.
-  if (changed.length && reasons(s25.split("\n").filter((l) => !l.includes(`\`${changed[0]}\``)).join("\n")).has(changed[0])) fail(C, "self-test: a file without its row passed");
-  if (!s25) fail(C, "TECH_NOTES.md has no §25");
-  for (const f of changed) {
-    const why = given.get(f);
-    if (!why || why.split(/\s+/).length < 4) fail(C, `TECH_NOTES.md §25 gives no reason for ${f}, which 2.1.0 changed`);
+  // Each revision's section gives a reason for every pinned file whose hash it changed, and records its decisions.
+  const REVISIONS = [
+    { n: 25, from: B.SHA256_1, to: B.SHA256_2_1, version: "2.1.0", decisions: Array.from({ length: 8 }, (_, i) => `D${i + 1}`) },
+    { n: 26, from: B.SHA256_2_1, to: B.SHA256, version: "2.2.0", decisions: Array.from({ length: 11 }, (_, i) => `V${i + 1}`) }
+  ];
+  for (const R of REVISIONS) {
+    if (!R.from || !R.to) { fail(C, `tests/lib/baseline.mjs has no baseline for ${R.version}`); continue; }
+    const sec = section(text["TECH_NOTES.md"], `${R.n}. `);
+    if (!sec) { fail(C, `TECH_NOTES.md has no §${R.n}`); continue; }
+    const changed = Object.keys(R.to).filter((f) => R.from[f] !== R.to[f]);
+    for (const f of ENGINE_FILES) if (B.SHA256_1[f] !== R.to[f]) fail(C, `${f} changed against 1.0.0 in ${R.version}: the engine's rules must stay`);
+    const given = reasons(sec);
+    // A planted fault: a file without its row is caught.
+    if (changed.length && reasons(sec.split("\n").filter((l) => !l.includes(`\`${changed[0]}\``)).join("\n")).has(changed[0])) fail(C, `self-test: a file without its row passed (§${R.n})`);
+    for (const f of changed) {
+      const why = given.get(f);
+      if (!why || why.split(/\s+/).length < 4) fail(C, `TECH_NOTES.md §${R.n} gives no reason for ${f}, which ${R.version} changed`);
+    }
+    for (const f of given.keys()) if (/^(js|data|research|tools)\//.test(f) && Object.hasOwn(R.to, f) && !changed.includes(f)) fail(C, `TECH_NOTES.md §${R.n} lists ${f} as changed, but its hash is the same in ${R.version}`);
+    for (const d of R.decisions) {
+      const row = (sec.match(new RegExp(`^\\| ${d} \\|(.+)\\|\\s*$`, "m")) || [])[1];
+      if (!row || row.split("|").filter((c) => c.trim()).length < 3) fail(C, `TECH_NOTES.md §${R.n} does not record decision ${d} with its default and the choice in force`);
+    }
+    counts.push(`${changed.length} pinned files changed in ${R.version}, each with its reason in §${R.n}`);
   }
-  for (const f of given.keys()) if (/^(js|data|research|tools)\//.test(f) && Object.hasOwn(SHA256, f) && !changed.includes(f)) fail(C, `TECH_NOTES.md §25 lists ${f} as changed, but its hash is 1.0.0's`);
-  for (let n = 1; n <= 8; n++) {
-    const row = (s25.match(new RegExp(`^\\| D${n} \\|(.+)\\|\\s*$`, "m")) || [])[1];
-    if (!row || row.split("|").filter((c) => c.trim()).length < 3) fail(C, `TECH_NOTES.md §25 does not record decision D${n} with its default and the choice in force`);
-  }
-  counts.push(`${changed.length} pinned files changed against 1.0.0, each with its reason`);
 }
 
 // ---- cold-read -----------------------------------------------------------------------------------------------
 if (runs("cold-read")) {
   const C = "cold-read";
   const review = text["REVIEW.md"] || "";
-  const rows = tableRows(section(review, "Cold read").split(/^### Answers/m)[1] || "").map(([q, kase, lang, expected, given, must, match]) => ({ q, kase, lang, expected, given, must, match }));
-  // The engine's figures the answers name: overall score, lever, and the comparable service that scores higher.
-  const { loadData, playCase } = await import(pathToFileURL(path.join(APP_ROOT, "tests/lib/play.mjs")).href);
-  const { comparable } = await import(pathToFileURL(path.join(APP_ROOT, "js/chain.js")).href);
-  const EN = (await import(pathToFileURL(path.join(APP_ROOT, "js/i18n/en.js")).href)).default;
-  const DE = (await import(pathToFileURL(path.join(APP_ROOT, "js/i18n/de.js")).href)).default;
-  const win = loadData();
-  const entries = win.SA_CATALOGUE.entries;
-  const scores = {};
-  const facts = {};
-  for (const e of entries) {
-    const played = await playCase(win.SA_RUNS[e.id], "en", { choice: "keep" });
-    const res = played.result;
-    if (!res || res.overall === null || res.overall === undefined) { scores[e.id] = { notService: true }; continue; }
-    scores[e.id] = { overall: res.overall, layers: Object.values(res.layers).filter((l) => l.score !== null).length };
-    if (e.id === "bundid" || e.id === "fit-connect") {
-      const lever = played.events.find((ev) => ev.type === "levers")?.payload?.levers?.[0];
-      facts[e.id] = { overall: Math.round(res.overall), lever: lever ? Math.round(lever.whatif.facts[`whatif.${lever.lever_id}.overall`]) : null };
-    }
-  }
-  for (const id of Object.keys(facts)) {
-    const higher = comparable(entries, scores, id).filter((x) => x.overall > scores[id].overall);
-    facts[id].higher = higher[0] ? { score: Math.round(higher[0].overall), en: EN[`p.case.${higher[0].id}.short`], de: DE[`p.case.${higher[0].id}.short`] } : null;
-  }
-  const CASE_ID = { "BundID": "bundid", "FIT-Connect": "fit-connect", "Overview: BundID": "bundid", "Overview: FIT-Connect": "fit-connect" };
+  const rows = tableRows(section(review, "Cold read").split(/^### Answers/m)[1] || "").map(([q, kase, lang, expected, given, must, confidence, match]) => ({ q, kase, lang, expected, given, must, confidence, match }));
+  const E = await engine();
+  const CASE_ID = { "BundID": "bundid", "FIT-Connect": "fit-connect", "Mein Unternehmenskonto": "muk", "d-you": "eudi-wallet", "Serviceportal.NRW": "serviceportal-nrw" };
+  const CASES_READ = ["FIT-Connect", "Mein Unternehmenskonto", "d-you", "Serviceportal.NRW"];
+  // Who answers what: 2.1.0's eight questions and the one on short forms for the four cases; the second review's
+  // questions on the cases it names; q3 for BundID too; and from All services the comparable service and the
+  // short forms.
+  const MATRIX = [
+    ...CASES_READ.flatMap((kase) => ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q14"].map((q) => [q, kase])),
+    ["q3", "BundID"], ["q9", "Mein Unternehmenskonto"], ["q10", "Mein Unternehmenskonto"], ["q11", "FIT-Connect"],
+    ["q12", "d-you"], ["q13", "d-you"], ["q15", "Serviceportal.NRW"], ["q6", "All services"], ["q14", "All services"]
+  ];
   // What a row's answers must name beyond its own column: the engine's figures.
   const engineKeys = (r) => {
-    const f = facts[CASE_ID[r.kase]];
-    const lang = r.lang.toLowerCase();
-    if (!f) return [];
-    if (r.q === "q2") return [String(f.overall)];
-    if (r.q === "q5") return [String(f.lever)];
-    if (r.q === "q6") return f.higher ? [f.higher[lang], String(f.higher.score)] : [];
+    const id = CASE_ID[r.kase] || (r.kase === "All services" ? "fit-connect" : null);
+    const k = E.cases[id];
+    const lang = (r.lang || "").toLowerCase();
+    if (!k) return [];
+    if (r.q === "q2") return [round(k.result.overall)];
+    if (r.q === "q5") return k.measures[0] ? [round(k.measures[0].overall.after.score)] : [round(Math.max(...k.questions.map((q) => q.overall[2])))];
+    if (r.q === "q6") { const h = k.higher[0]; return h ? [DICT[lang === "de" ? "de" : "en"][`p.case.${h.id}.short`], round(h.overall)] : []; }
+    if (r.q === "q10") { const q = k.questions.find((x) => x.ids?.includes(k.tile.covered[0])); return q ? [round(q.overall[0]), round(q.overall[2])] : []; }
+    // "5 of 5", or as the tile says it when every essential block was checked: "all 5" (2.2.0).
+    if (r.q === "q11") return [`${k.base.checked.length} ${lang === "de" ? "von" : "of"} ${k.base.essential}${k.base.checked.length === k.base.essential ? `/${lang === "de" ? "alle" : "all"} ${k.base.essential}` : ""}`];
+    if (r.q === "q12") { const q = k.questions.find((x) => x.kind === "layers"); return q ? [round(q.overall[1]), round(q.overall[2])] : []; }
+    if (r.q === "q13") { const M = k.measures[0]; return M ? [String(M.blocks[0].before), String(M.blocks[0].after), round(M.overall.after.score)] : []; }
     return [];
   };
   const rowProblems = (r) => {
@@ -368,27 +450,24 @@ if (runs("cold-read")) {
     if (!r.expected || !r.given) out.push("an empty answer");
     const keys = [...(r.must || "").split(";").map((k) => k.trim()).filter(Boolean), ...engineKeys(r)];
     if (!keys.length) out.push("nothing it must name");
+    // A must-name with a slash takes either word ("source/quote"): readers name the same thing in their own words.
+    const has = (text, k) => k.split("/").map((x) => x.trim()).filter(Boolean).some((x) => norm(text).includes(norm(x)));
     for (const k of keys) {
-      if (!norm(r.expected).includes(norm(k))) out.push(`the expected answer lacks "${k}"`);
-      if (!norm(r.given).includes(norm(k))) out.push(`the given answer lacks "${k}"`);
+      if (!has(r.expected, k)) out.push(`the expected answer lacks "${k}"`);
+      if (!has(r.given, k)) out.push(`the given answer lacks "${k}"`);
     }
+    if (!/^(high|hoch)$/i.test((r.confidence || "").trim())) out.push(`confidence is "${r.confidence}"`);
     if (norm(r.match) !== "yes") out.push(`match is "${r.match}"`);
     return out;
   };
   // A planted fault: a given answer without its figure fails.
   {
-    const probe = rows.find((r) => r.q === "q2" && r.kase === "BundID" && r.lang === "EN");
-    if (probe && !rowProblems({ ...probe, given: probe.given.replaceAll(String(facts.bundid?.overall), "") }).length) fail(C, "self-test: a given answer without the engine's score passed");
+    const probe = rows.find((r) => r.q === "q2" && r.kase === "FIT-Connect" && r.lang === "EN");
+    if (probe && !rowProblems({ ...probe, given: probe.given.replaceAll(round(E.cases["fit-connect"].result.overall), "") }).length) fail(C, "self-test: a given answer without the engine's score passed");
   }
-  const want = [];
   const qs = askedQs.length ? askedQs : ["all"];
-  for (const q of qs) {
-    const ids = q === "all" ? ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q6-overview"] : [q];
-    for (const id of ids) {
-      const [qq, overview] = [id.replace("-overview", ""), id.endsWith("-overview")];
-      for (const kase of overview ? ["Overview: BundID", "Overview: FIT-Connect"] : ["BundID", "FIT-Connect"]) for (const lang of ["EN", "DE"]) want.push({ asked: q, q: qq, kase, lang });
-    }
-  }
+  const want = [];
+  for (const q of qs) for (const [qq, kase] of MATRIX) if (q === "all" || q === qq) for (const lang of ["EN", "DE"]) want.push({ asked: q, q: qq, kase, lang });
   const bad = new Map(qs.map((q) => [q, []]));
   for (const w of want) {
     const r = rows.find((x) => x.q === w.q && x.kase === w.kase && x.lang === w.lang);
@@ -396,10 +475,121 @@ if (runs("cold-read")) {
     for (const p of rowProblems(r)) bad.get(w.asked).push(`${w.q}, ${w.kase}, ${w.lang}: ${p}`);
   }
   if (/\bVictor\b|Pflüger|Pflueger/.test(review)) bad.get(qs[0]).push("REVIEW.md names a person");
-  for (const [q, list] of bad) for (const p of list) fail(C, p);
+  for (const [, list] of bad) for (const p of list) fail(C, p);
   counts.push(`${want.length} cold-read answers checked against ${rows.length} rows`);
   problems.set(`${C}:qs`, qs);
   problems.set(`${C}:bad`, bad);
+}
+
+// ---- the dictionaries, the pre-runs' texts and the guides, as the screens show them ---------------------------
+/** Every text a pre-run shows in a language: the values of its { en, de } objects, quotes and page titles left out. */
+const runTexts = (() => {
+  const out = { en: [], de: [] };
+  const box = { window: {} };
+  for (const f of fs.readdirSync(path.join(APP_ROOT, "data/runs"))) vm.runInNewContext(fs.readFileSync(path.join(APP_ROOT, "data/runs", f), "utf8"), box);
+  const walk = (v, key) => {
+    if (Array.isArray(v)) return v.forEach((x) => walk(x, key));
+    if (!v || typeof v !== "object") return;
+    if (typeof v.quote === "string" && typeof v.url === "string") return;
+    if (typeof v.en === "string" && typeof v.de === "string") { out.en.push(v.en); out.de.push(v.de); return; }
+    for (const [k, x] of Object.entries(v)) if (k !== "title" || typeof x !== "string") walk(x, k);
+  };
+  walk(Object.values(box.window.SA_RUNS));
+  return out;
+})();
+const SURFACES = (lang) => [
+  ["the dictionary", Object.values(DICT[lang]).filter((x) => typeof x === "string")],
+  ["the guide", [plainText(guideOf(lang))]],
+  ["the pre-runs", runTexts[lang]],
+  ["DEMO_SCRIPT.md", [lang === "en" ? SCRIPT_EN : SCRIPT_DE]],
+  ...(lang === "en" ? [["README.md", [text["README.md"] || ""]]] : [])
+];
+
+// ---- wordlist ---------------------------------------------------------------------------------------------------
+if (runs("wordlist")) {
+  const C = "wordlist";
+  // English, German: what a source shows, and how the method counts what it doesn't.
+  const WORDS = [["evidenced", "belegt"], ["not determined", "nicht ermittelt"], ["capped at level 2", "auf Stufe 2 begrenzt"], ["counted as not open source", "gewertet wie nicht quelloffen"], ["counted as hosted outside the EU", "gewertet wie außerhalb der EU gehostet"], ["not counted", "nicht mitgezählt"]];
+  const listed = (md) => tableRows(section(md, "The word list", 3)).map((r) => [r[0] || "", r[1] || ""]);
+  const missing = (md) => WORDS.filter(([en, de]) => !listed(md).some(([a, b]) => a.includes(en) && b.includes(de)));
+  if (!missing((text["DESIGN.md"] || "").replace(/\| not counted \|/, "| uncounted |")).length) fail(C, "self-test: a planted missing word passed");
+  for (const [en, de] of missing(text["DESIGN.md"])) fail(C, `DESIGN.md's word list lacks "${en}" / "${de}"`);
+  for (const [en, de] of WORDS) {
+    if (!Object.values(DICT.en).some((x) => typeof x === "string" && x.includes(en))) fail(C, `no English text says "${en}"`);
+    if (!Object.values(DICT.de).some((x) => typeof x === "string" && x.includes(de))) fail(C, `no German text says "${de}"`);
+  }
+  // The guide's words chapter names the three states, and no screen word calls them unknown.
+  for (const [lang, words] of [["en", ["Evidenced", "Not determined", "Provisional"]], ["de", ["Belegt", "Nicht ermittelt", "Vorläufig"]]]) {
+    const ch = plainText(chapterOf(lang, "words"));
+    for (const w of words) if (!ch.includes(w)) fail(C, `${lang}: the guide's chapter on the words lacks "${w}"`);
+    const re = lang === "en" ? /\bunknown\b/i : /\bunbekannt/i;
+    for (const [where, texts] of SURFACES(lang).filter(([w]) => w !== "README.md")) for (const x of texts) if (re.test(x)) fail(C, `${lang}: ${where} says "${x.match(re)[0]}" where the word list says ${lang === "en" ? "not determined" : "nicht ermittelt"}: "${x.slice(0, 90)}"`);
+  }
+}
+
+// ---- glossary ---------------------------------------------------------------------------------------------------
+if (runs("glossary")) {
+  const C = "glossary";
+  const box = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(APP_ROOT, "data/glossary.js"), "utf8"), box);
+  const G = box.window.SA_GLOSSARY;
+  const today = new Date().toISOString().slice(0, 10);
+  const pick = (v, l) => (v && typeof v === "object" ? v[l] : v);
+  const entryProblems = (e) => {
+    const out = [];
+    if (!e.term) out.push("no term");
+    // An entry one language needs ("Zustelldienst" is plain German) is explained in that language only.
+    for (const l of ["en", "de"].filter((x) => !e.only || e.only === x)) {
+      if (!pick(e.explain, l)) out.push(`no ${l} explanation`);
+      if (e.kind === "short" && !pick(e.long, l)) out.push(`no ${l} long form`);
+    }
+    if (!/^https:\/\//.test(e.source?.url || "") || !e.source?.title) out.push("no primary source");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(e.source?.read_on || "") || e.source.read_on > today) out.push(`no date it was checked (${e.source?.read_on})`);
+    return out;
+  };
+  const guideRows = (lang) => new Map([...(guideOf(lang).match(/<table class="[^"]*\bglossary\b[\s\S]*?<\/table>/) || [""])[0].matchAll(/<tr data-term="([^"]+)"><th[^>]*>[\s\S]*?<\/th><td>([\s\S]*?)<\/td><\/tr>/g)].map((m) => [m[1].replace(/&amp;/g, "&"), plainText(m[2])]));
+  const lineOf = (e, l) => (e.kind === "short" ? pick(e.long, l) : pick(e.explain, l));
+  // Planted faults: an entry without its source, a guide row missing.
+  if (!entryProblems({ ...G.entries[0], source: { url: "", title: "", read_on: "" } }).length) fail(C, "self-test: an entry without its source passed");
+  {
+    const rows = guideRows("en");
+    rows.delete(G.entries[0].term);
+    if (G.entries.every((e) => rows.has(e.term))) fail(C, "self-test: a missing guide row passed");
+  }
+  if (G.entries.length < 40) fail(C, `the glossary holds ${G.entries.length} entries`);
+  for (const e of G.entries) for (const p of entryProblems(e)) fail(C, `${e.term || "an entry"}: ${p}`);
+  for (const lang of ["en", "de"]) {
+    const rows = guideRows(lang);
+    for (const e of G.entries.filter((x) => !x.only || x.only === lang)) {
+      if (!rows.has(e.term)) fail(C, `${lang}: the guide's glossary lacks ${e.term}`);
+      else if (!rows.get(e.term).includes(plainText(lineOf(e, lang)))) fail(C, `${lang}: the guide's row for ${e.term} lacks "${lineOf(e, lang)}"`);
+    }
+    for (const term of rows.keys()) if (!G.entries.some((e) => e.term === term && (!e.only || e.only === lang))) fail(C, `${lang}: the guide lists ${term}, which data/glossary.js does not hold for this language`);
+  }
+  counts.push(`${G.entries.length} glossary entries, each with its source and date, in both guides`);
+}
+
+// ---- terms ------------------------------------------------------------------------------------------------------
+if (runs("terms")) {
+  const C = "terms";
+  // The term list: each thing with its English and German word.
+  const THINGS = [["action", "Maßnahme"], ["open question", "offene Frage"], ["building block", "Baustein"], ["maker, operator", "Hersteller, Betreiber"], ["package registry", "Paketverzeichnis (Registry)"], ["Administration directory (DVDV)", "Verzeichnis der Verwaltung (DVDV)"]];
+  const listed = tableRows(section(text["DESIGN.md"], "The term list", 3));
+  for (const [en, de] of THINGS) if (!listed.some((r) => (r[1] || "").includes(en) && (r[2] || "").includes(de))) fail(C, `DESIGN.md's term list lacks ${en} / ${de}`);
+  // Words for the same things that the list replaces, on every surface.
+  const NOT = {
+    en: [["lever", /\blevers?\b/i], ["weakest link", /\b(weakest|critical) links?\b/i], ["a side for a maker or an operator", /\b(a|one|either|each|both|neither) sides?\b(?=[^.]{0,60}\b(unknown|evidenced|not determined|in the sources|missing)\b)/i], ["critical for a block's criticality", /\bcritical (blocks?|links?)\b/i]],
+    de: [["Hebel", /Hebel/], ["Glied", /Glied/], ["eine Seite for a maker or an operator", /\b(eine|einer|beide|beiden|keine) Seiten?\b(?=[^.]{0,60}\b(nicht in den Quellen|unbekannt|belegt|ermittelt|fehlt))/], ["kritisch for a block's criticality", /\bkritische[nrs]? (Baustein|Glied)/], ["Registry without Paketverzeichnis", /(?<!Paketverzeichnis \()Registry/]]
+  };
+  // Planted: each pattern finds its word.
+  const plant = { en: ["the levers", "the weakest link", "one side is unknown", "two critical blocks"], de: ["der Hebel", "das schwächste Glied", "eine Seite nicht in den Quellen", "kritischer Baustein", "eine Registry"] };
+  for (const lang of ["en", "de"]) NOT[lang].forEach(([what, re], i) => { if (!re.test(plant[lang][i])) fail(C, `self-test: the check for ${what} missed "${plant[lang][i]}"`); });
+  let looked = 0;
+  for (const lang of ["en", "de"]) for (const [where, texts] of SURFACES(lang)) for (const x of texts) {
+    looked += 1;
+    for (const [what, re] of NOT[lang]) if (re.test(x)) fail(C, `${lang}: ${where} says ${what}: "${x.match(re)[0]}" in "${x.slice(Math.max(0, x.search(re) - 40), x.search(re) + 50)}"`);
+  }
+  counts.push(`${looked} texts checked for one word per thing`);
 }
 
 for (const c of counts) console.log(`      ${c}`);
@@ -409,8 +599,9 @@ for (const c of CASES) {
   const list = problems.get(c);
   for (const p of list) console.log(`FAIL  ${c}: ${p}`);
   failed += list.length;
-  if (c === "cold-read") { for (const q of problems.get(`${c}:qs`)) if (!problems.get(`${c}:bad`).get(q).length && !list.some((p) => p.startsWith("self-test"))) console.log(`DOCS OK cold-read ${q}`); }
-  else if (!list.length) console.log(`DOCS OK ${c}`);
+  // The talk track, the pinned files and the cold read print the version they were checked for.
+  if (c === "cold-read") { for (const q of problems.get(`${c}:qs`)) if (!problems.get(`${c}:bad`).get(q).length && !list.some((p) => p.startsWith("self-test"))) console.log(`DOCS OK cold-read ${q} ${APP.version}`); }
+  else if (!list.length) console.log(`DOCS OK ${c}${["talk-track", "pinned"].includes(c) ? ` ${APP.version}` : ""}`);
 }
 console.log(`${failed} problem${failed === 1 ? "" : "s"}.`);
 if (!failed && !askedCases.length && !askedQs.length) console.log("DOCS OK");

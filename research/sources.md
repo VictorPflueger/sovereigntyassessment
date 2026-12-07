@@ -63,28 +63,28 @@ Pages and quotes count what each run cites besides the reference facts.
 
 | Case | Pages | Quotes | Note |
 |---|---|---|---|
-| BundID | 13 | 24 | [bundid.md](bundid.md) |
-| Online ID | 12 | 21 | [online-ausweis.md](online-ausweis.md) |
-| EUDI Wallet | 10 | 16 | [eudi-wallet.md](eudi-wallet.md) |
-| Business account (MUK) | 9 | 15 | [muk.md](muk.md) |
-| FIT-Connect | 11 | 17 | [fit-connect.md](fit-connect.md) |
-| NOOTS | 5 | 16 | [noots.md](noots.md) |
-| ePayBL | 14 | 21 | [epaybl.md](epaybl.md) |
+| BundID | 12 | 23 | [bundid.md](bundid.md) |
+| Online ID | 13 | 22 | [online-ausweis.md](online-ausweis.md) |
+| EUDI Wallet | 12 | 19 | [eudi-wallet.md](eudi-wallet.md) |
+| Business account (MUK) | 8 | 14 | [muk.md](muk.md) |
+| FIT-Connect | 15 | 26 | [fit-connect.md](fit-connect.md) |
+| NOOTS | 5 | 15 | [noots.md](noots.md) |
+| ePayBL | 13 | 20 | [epaybl.md](epaybl.md) |
 | ZBDS | 2 | 4 | [zbds.md](zbds.md) |
 | ZaPuK | 3 | 7 | [zapuk.md](zapuk.md) |
-| KIPITZ | 4 | 11 | [kipitz.md](kipitz.md) |
+| KIPITZ | 4 | 10 | [kipitz.md](kipitz.md) |
 | Low-code | 1 | 4 | [low-code.md](low-code.md) |
-| Marktplatz Deutschland Digital | 8 | 14 | [marktplatz-deutschland-digital.md](marktplatz-deutschland-digital.md) |
-| openCode | 7 | 14 | [opencode.md](opencode.md) |
-| German Administration Cloud | 6 | 12 | [dvc.md](dvc.md) |
-| Federal Portal | 5 | 9 | [bundesportal.md](bundesportal.md) |
+| Marktplatz Deutschland Digital | 7 | 13 | [marktplatz-deutschland-digital.md](marktplatz-deutschland-digital.md) |
+| openCode | 6 | 13 | [opencode.md](opencode.md) |
+| German Administration Cloud | 5 | 11 | [dvc.md](dvc.md) |
+| Federal Portal | 5 | 8 | [bundesportal.md](bundesportal.md) |
 | Deutschland-App | 8 | 16 | [deutschland-app.md](deutschland-app.md) |
-| Serviceportal.NRW | 15 | 33 | [serviceportal-nrw.md](serviceportal-nrw.md) |
+| Serviceportal.NRW | 14 | 31 | [serviceportal-nrw.md](serviceportal-nrw.md) |
 | This prototype | 12 | 23 | [sovereignty-assessment.md](sovereignty-assessment.md) |
 
 ### BundID (`data/runs/bundid.js`)
 
-14 sources read, 13 of them with the 24 quotes cited; the reference facts on the Federation's IT and app distribution. The AusweisApp's page in the App Store is read for the app's distribution but, since the review (R-01), no longer cited: it does not say who runs the store.
+13 sources read, 12 of them with the 23 quotes cited; the reference facts on the Federation's IT and app distribution. The AusweisApp's page in the App Store is read for the app's distribution but, since the review (R-01), no longer cited: it does not say who runs the store. Version 2.2.0 adds Apple's terms for the App Store's licence. The starting points for the online ID left with the two pages read for them: that block's level is provisional, so it shows its open question instead.
 
 | Source | Language | Read |
 |---|---|---|
@@ -99,9 +99,8 @@ Pages and quotes count what each run cites besides the reference facts.
 | [GitHub - kubernetes/kubernetes: Production-Grade Container Scheduling and Management](https://github.com/kubernetes/kubernetes) | English | 2026-11-20 |
 | [Who we are](https://cncf.io/about/who-we-are/) | English | 2026-11-20 |
 | [Privacy Policy \| Linux Foundation](https://linuxfoundation.org/legal/privacy-policy) | English | 2026-11-20 |
-| [Deutschland-Stack – Wohin geht die Reise?](https://www.it-planungsrat.de/fileadmin/it-planungsrat/der-it-planungsrat/fachkongress/fachkongress_2026/pr%C3%A4sentationen/Tag2_Deutschland-Stack_Hartenstein.pdf) | German | 2026-11-27 |
-| [Open eCard: Platform independent and highly extensible Open eCard App released](https://www.openecard.org/en/news/details/platform-independent-and-highly-extensible-open-ecard-app-released/) | English | 2026-11-27 |
 | [Move over, Apple: Meet the alternative app stores available in the EU and elsewhere](https://techcrunch.com/2026/02/22/move-over-apple-meet-the-alternative-app-stores-available-in-the-eu-and-elsewhere/) | English | 2026-11-27 |
+| [Legal - Apple Media Services - Apple](https://www.apple.com/legal/internet-services/itunes/ie/terms.html) | English | 2026-12-07 |
 
 ### Deutschland-App (`data/runs/deutschland-app.js`)
 
@@ -120,7 +119,7 @@ Pages and quotes count what each run cites besides the reference facts.
 
 ### Online-Ausweis (`data/runs/online-ausweis.js`)
 
-15 sources read, 12 of them with the 21 quotes cited; the reference facts on app distribution. Since the review (R-01), two pages read are no longer cited, as their quotes did not state what they were cited for: the BVA's page on the authorisation certificates and the AusweisApp's page in the App Store. The eID service's page, where the catalogue starts, is read to reach the eID server's page and not cited.
+15 sources read, 13 of them with the 22 quotes cited; the reference facts on app distribution. Since the review (R-01), two pages read are no longer cited, as their quotes did not state what they were cited for: the BVA's page on the authorisation certificates and the AusweisApp's page in the App Store. The eID service's page, where the catalogue starts, is read to reach the eID server's page and not cited. Version 2.2.0 adds § 10 PAuswG and the BVA's page naming its revocation service, for the revocation lists, and Apple's terms for the App Store's licence. The starting points for the AusweisApp left with the two pages read for them: that block's level is provisional, so it shows its open question instead.
 
 | Source | Language | Read |
 |---|---|---|
@@ -135,13 +134,14 @@ Pages and quotes count what each run cites besides the reference facts.
 | [Copyright and trademarks - Apple Support](https://support.apple.com/guide/apple-invites/copyright-and-trademarks-dev2727afbbc/ios) | English | 2026-11-19 |
 | [AusweisApp Bund App - App Store](https://apps.apple.com/us/app/id948660805) | English | 2026-11-19 |
 | [Legal - Privacy Policy Affiliated Company - Apple](https://www.apple.com/legal/privacy/en/affiliated-company/) | English | 2026-11-20 |
-| [Deutschland-Stack – Wohin geht die Reise?](https://www.it-planungsrat.de/fileadmin/it-planungsrat/der-it-planungsrat/fachkongress/fachkongress_2026/pr%C3%A4sentationen/Tag2_Deutschland-Stack_Hartenstein.pdf) | German | 2026-11-27 |
-| [Open eCard: Platform independent and highly extensible Open eCard App released](https://www.openecard.org/en/news/details/platform-independent-and-highly-extensible-open-ecard-app-released/) | English | 2026-11-27 |
 | [Move over, Apple: Meet the alternative app stores available in the EU and elsewhere](https://techcrunch.com/2026/02/22/move-over-apple-meet-the-alternative-app-stores-available-in-the-eu-and-elsewhere/) | English | 2026-11-27 |
+| [§ 10 PAuswG - Einzelnorm](https://www.gesetze-im-internet.de/pauswg/__10.html) | German | 2026-12-07 |
+| [BVA - Vergabestelle für Berechtigungszertifikate](https://www.bva.bund.de/DE/Das-BVA/Aufgaben/P/Personalausweis/PA_VfB/PA_Vergabestelle_node.html) | German | 2026-12-07 |
+| [Legal - Apple Media Services - Apple](https://www.apple.com/legal/internet-services/itunes/ie/terms.html) | English | 2026-12-07 |
 
 ### FIT-Connect (`data/runs/fit-connect.js`)
 
-12 sources read, 11 of them with the 17 quotes cited. The FITKO's one-pager is read for the SDKs but, since the verification of the review's fixes noted the registry's maker, no longer cited: it says who develops FIT-Connect, not who makes the registry that distributes its SDK.
+16 sources read, 15 of them with the 26 quotes cited. The FITKO's one-pager is read for the SDKs but, since the verification of the review's fixes noted the registry's maker, no longer cited: it says who develops FIT-Connect, not who makes the registry that distributes its SDK. Version 2.2.0 adds, for the base services, the status report, the DVDV's procedure description, a notice on TED, the documentation's page on certificates and the trust center's home page, and for Maven Central's hosting, Sonatype's page on the Central Repository. The starting points for the authentication server left with the two pages read for them: that block's level is provisional, so it shows its open question instead.
 
 | Source | Language | Read |
 |---|---|---|
@@ -154,13 +154,17 @@ Pages and quotes count what each run cites besides the reference facts.
 | [FIT-Connect Onepager (FITKO)](https://docs.fitko.de/fit-connect/assets/files/FITConnect_Onepager-1a613eda6435943cc90f0b214bc7321f.pdf) | German | 2026-11-19 |
 | [About Sonatype \| Our Company & Mission \| Sonatype](https://sonatype.com/about) | English | 2026-11-19 |
 | [Sonatype Relocates Headquarters to Maryland](https://www.sonatype.com/blog/2010/09/sonatype-headquarters-moves-to-maryland?hs_amp=true) | English | 2026-11-19 |
-| [Keycloak \| Munich Open Source](https://opensource.muenchen.de/software/keycloak.html) | English | 2026-11-27 |
-| [The sovereign alternative to Microsoft Entra: Nubus from Univention for access and identity management](https://nextcloud.com/blog/the-sovereign-alternative-to-microsoft-entra-nubus-from-univention-for-access-and-identity-management/) | English | 2026-11-27 |
 | [GitHub - dzikoysk/reposilite: Lightweight and easy-to-use repository management software](https://github.com/dzikoysk/reposilite) | English | 2026-11-27 |
+| [Sachstandsbericht FIT-Connect, Langfassung V1.1 (FITKO, Stand 20.10.2021)](https://www.fitko.de/fileadmin/fitko/projektmanagement/fit-connect/20211021_Sachstandsbericht-FIT-Connect_Langfassung_V1.1.pdf) | German | 2026-12-07 |
+| [DVDV-Verfahrensbeschreibung, Version 2.02 (Stand 26.03.2024)](https://docs.fitko.de/dvdv/assets/files/DVDVVerfahrensbeschreibung_V2.2-55aae9135f2bb386657cfd74a07e7e6f.pdf) | German | 2026-12-07 |
+| [Pflege und Weiterentwicklung des Deutschen Verwaltungsdiensteverzeichnisses (TED, Bekanntmachung 426387-2025)](https://ted.europa.eu/de/notice/426387-2025/pdf) | German | 2026-12-07 |
+| [Zertifikate beantragen \| FIT-Connect](https://docs.fitko.de/fit-connect/docs/organisation-tasks/certificates/) | German | 2026-12-07 |
+| [HOME » Telekom Trust Center](https://telesec.de/en) | English | 2026-12-07 |
+| [About - Documentation](https://central.sonatype.org/pages/about/) | English | 2026-12-07 |
 
 ### ePayBL (`data/runs/epaybl.js`)
 
-15 sources read, 14 of them with the 21 quotes cited. The SID's slides on the award are read for the development block but, since the re-check of the review's fixes, no longer cited: they state the SID's responsibility for Saxony's payment component, not who runs the joint development.
+14 sources read, 13 of them with the 20 quotes cited. The SID's slides on the award are read for the development block but, since the re-check of the review's fixes, no longer cited: they state the SID's responsibility for Saxony's payment component, not who runs the joint development. Version 2.2.0 drops the starting points for ePayBL 4 and the page read only for them: that block's level is provisional, so it shows its open question instead.
 
 | Source | Language | Read |
 |---|---|---|
@@ -178,11 +182,10 @@ Pages and quotes count what each run cites besides the reference facts.
 | [European Payments Initiative CEO says Trump fears are boosting its appeal](https://www.thestar.com.my/tech/tech-news/2026/03/26/european-payments-initiative-ceo-says-trump-fears-are-boosting-its-appeal) | English | 2026-11-27 |
 | [Wero: Neuer Zahlungsdienst jetzt auch fürs Online-Shopping](https://www.verbraucherzentrale.de/wissen/digitale-welt/onlinedienste/wero-neuer-zahlungsdienst-jetzt-auch-fuers-onlineshopping-97042) | German | 2026-11-27 |
 | [Paypal-Alternative Wero: Deshalb hakt es](https://www.zdfheute.de/wirtschaft/unternehmen/wero-zahlungsdienst-alternative-eu-paypal-100.html) | German | 2026-11-27 |
-| [Bedarfsbeschreibung zum Folgeprojekt Standardschnittstelle Bezahldienste (IT-Planungsrat)](https://www.it-planungsrat.de/fileadmin/beschluesse/2022/Beschluss2022-33_Folgeprojekt.pdf) | German | 2026-11-27 |
 
 ### Bundesportal (`data/runs/bundesportal.js`)
 
-5 sources with 9 quotes; the reference facts on the Federation's IT.
+5 sources with 8 quotes; the reference facts on the Federation's IT. Since version 2.2.0 the pre-run proposes no action: the one it proposed only set a field no source names, so code lists it as an open question, and its quote is no longer cited.
 
 | Source | Language | Read |
 |---|---|---|
@@ -194,7 +197,7 @@ Pages and quotes count what each run cites besides the reference facts.
 
 ### EUDI Wallet (`data/runs/eudi-wallet.js`)
 
-11 sources read, 10 of them with the 16 quotes cited; the reference facts on app distribution. The second heise report was read for the infrastructure layer, which the pre-run records as "no evidence found" without a quote.
+12 sources with 19 quotes; the reference facts on app distribution. Version 2.2.0 cites the second heise report for the planned key store, which it records as a block, and Apple's and Google's terms for the two stores' licences.
 
 | Source | Language | Read |
 |---|---|---|
@@ -209,10 +212,11 @@ Pages and quotes count what each run cites besides the reference facts.
 | [Move over, Apple: Meet the alternative app stores available in the EU and elsewhere](https://techcrunch.com/2026/02/22/move-over-apple-meet-the-alternative-app-stores-available-in-the-eu-and-elsewhere/) | English | 2026-11-27 |
 | [Aptoide Launching Alternative iOS Game Marketplace in EU](https://www.macrumors.com/2024/06/04/aptoide-marketplace-games-ios) | English | 2026-11-27 |
 | [What is F-Droid and how to set it up \| Popular Science](https://www.popsci.com/diy/f-droid-download/) | English | 2026-11-27 |
+| [Legal - Apple Media Services - Apple](https://www.apple.com/legal/internet-services/itunes/ie/terms.html) | English | 2026-12-07 |
 
 ### Mein Unternehmenskonto (`data/runs/muk.js`)
 
-9 sources with 15 quotes.
+8 sources with 14 quotes. Since version 2.2.0 the pre-run proposes no action: the one it proposed only set a field no source names, so code lists it as an open question, and its quote is no longer cited. The Deutschland-Stack's status paper, read only for that action, left with it.
 
 | Source | Language | Read |
 |---|---|---|
@@ -224,11 +228,10 @@ Pages and quotes count what each run cites besides the reference facts.
 | [Handreichung zum Registrierungsprozess von ELSTER-Organisationszertifikaten im Rahmen von Mein Unternehmenskonto](https://itvsh.de/fileadmin/user_upload/Dokumente/DiPlan_SH/Handreichung_zum_Registrierungsprozess_von_ELSTER_zentrale_Stelle_1.2.pdf) | German | 2026-11-20 |
 | [AusweisApp: About us](https://www.ausweisapp.bund.de/en/about-us) | English | 2026-11-20 |
 | [Ziel: PUE-Wert von 1,4: Dataport konsolidiert 5 Rechenzentren \| CIO DE](https://www.cio.de/article/3666246/dataport-konsolidiert-5-rechenzentren.html) | German | 2026-11-20 |
-| [Deutschland-Stack, Sachstand](https://bmds.bund.de/fileadmin/BMDS/Dokumente/260129_Deutschland-Stack_Standard_barrierefrei.pdf) | German | 2026-11-20 |
 
 ### KIPITZ (`data/runs/kipitz.js`)
 
-4 sources with 11 quotes; the reference facts on the Federation's IT.
+4 sources with 10 quotes; the reference facts on the Federation's IT. Since version 2.2.0 the pre-run proposes no action: the one it proposed only set a field no source names, so code lists it as an open question, and its quote is no longer cited.
 
 | Source | Language | Read |
 |---|---|---|
@@ -239,7 +242,7 @@ Pages and quotes count what each run cites besides the reference facts.
 
 ### openCode (`data/runs/opencode.js`)
 
-7 sources with 14 quotes.
+6 sources with 13 quotes. Since version 2.2.0 the pre-run proposes no action: the one it proposed only set a field no source names, so code lists it as an open question, and its quote is no longer cited. The Deutschland-Stack's status paper, read only for that action, left with it.
 
 | Source | Language | Read |
 |---|---|---|
@@ -249,11 +252,10 @@ Pages and quotes count what each run cites besides the reference facts.
 | [GitLab To Announce Third Quarter Fiscal 2026 Financial Results](https://about.gitlab.com/press/releases/2025-11-18-gitlab-to-announce-third-quarter-2026-financial-results/) | English | 2026-11-20 |
 | [Keycloak joins CNCF as an incubating project \| CNCF](https://www.cncf.io/blog/2023/04/11/keycloak-joins-cncf-as-an-incubating-project/) | English | 2026-11-20 |
 | [Privacy Policy \| Linux Foundation](https://linuxfoundation.org/legal/privacy-policy) | English | 2026-11-20 |
-| [Deutschland-Stack, Sachstand](https://bmds.bund.de/fileadmin/BMDS/Dokumente/260129_Deutschland-Stack_Standard_barrierefrei.pdf) | German | 2026-11-20 |
 
 ### German Administration Cloud (DVC) (`data/runs/dvc.js`)
 
-6 sources with 12 quotes.
+5 sources with 11 quotes. Since version 2.2.0 the pre-run proposes no action: the one it proposed only set a field no source names, so code lists it as an open question, and its quote is no longer cited. The Deutschland-Stack's status paper, read only for that action, left with it.
 
 | Source | Language | Read |
 |---|---|---|
@@ -262,7 +264,6 @@ Pages and quotes count what each run cites besides the reference facts.
 | [Sechs Bundesländer starten Open-Source-Bildungsplattform \| ChannelPartner](https://www.channelpartner.de/article/4243773/sechs-bundeslander-starten-open-source-bildungsplattform.html) | German | 2026-11-20 |
 | [SVA ist beim KI-Projekt des Bundes dabei \| ChannelPartner](https://www.channelpartner.de/article/4176536/sva-ist-beim-ki-projekt-des-bundes-dabei.html) | German | 2026-11-20 |
 | [Air Gapping: Bundesverwaltung vergibt Cloud-Großauftrag an Ionos \| CIO DE](https://www.cio.de/article/3696729/bundesverwaltung-vergibt-cloud-grossauftrag-an-ionos.html) | German | 2026-11-20 |
-| [Deutschland-Stack, Sachstand](https://bmds.bund.de/fileadmin/BMDS/Dokumente/260129_Deutschland-Stack_Standard_barrierefrei.pdf) | German | 2026-11-20 |
 
 ### This prototype, the self-assessment (`data/runs/sovereignty-assessment.js`)
 
@@ -285,7 +286,7 @@ Pages and quotes count what each run cites besides the reference facts.
 
 ### NOOTS (National Once-Only Technical System) (`data/runs/noots.js`)
 
-5 sources with 16 quotes.
+5 sources with 15 quotes. Since version 2.2.0 the pre-run proposes no action: the one it proposed only set a field no source names, so code lists it as an open question, and its quote is no longer cited.
 
 | Source | Language | Read |
 |---|---|---|
@@ -297,7 +298,7 @@ Pages and quotes count what each run cites besides the reference facts.
 
 ### Marktplatz Deutschland Digital (MDD) (`data/runs/marktplatz-deutschland-digital.js`)
 
-8 sources with 14 quotes. For the independent review, the IT-Planungsrat's news of the start replaces a FITKO handout of 2024 and the German Administration Cloud's homepage as the source on the marketplace's operator.
+7 sources with 13 quotes. For the independent review, the IT-Planungsrat's news of the start replaces a FITKO handout of 2024 and the German Administration Cloud's homepage as the source on the marketplace's operator. Since version 2.2.0 the pre-run proposes no action: the one it proposed only set a field no source names, so code lists it as an open question, and its quote is no longer cited. The Deutschland-Stack's status paper, read only for that action, left with it.
 
 | Source | Language | Read |
 |---|---|---|
@@ -307,7 +308,6 @@ Pages and quotes count what each run cites besides the reference facts.
 | [dbb magazin 10/2026 – Page 27](https://www.dbb.de/fileadmin/user_upload/dbb/epaper/2026/dbb_magazin_26_10/27/) | German | 2026-11-20 |
 | [Sechs Bundesländer starten Open-Source-Bildungsplattform \| ChannelPartner](https://www.channelpartner.de/article/4243773/sechs-bundeslander-starten-open-source-bildungsplattform.html) | German | 2026-11-20 |
 | [Shopware 6: Vom klassischen Shopsystem zur E-Commerce-Plattform](https://t3n.de/news/shopware-6-version-1165877/) | German | 2026-11-20 |
-| [Deutschland-Stack, Sachstand](https://bmds.bund.de/fileadmin/BMDS/Dokumente/260129_Deutschland-Stack_Standard_barrierefrei.pdf) | German | 2026-11-20 |
 | [Privacy \| Shopware](https://www.shopware.com/en/privacy/website/) | English | 2026-11-20 |
 
 ### ZBDS (central payment component) (`data/runs/zbds.js`)
@@ -339,7 +339,7 @@ Pages and quotes count what each run cites besides the reference facts.
 
 ### Serviceportal.NRW (`data/runs/serviceportal-nrw.js`)
 
-15 sources with 33 quotes, all read on 27 November 2026 for version 2.1.0 (`as_of: "2026-11-27"`): the state's ordinance on the portal and its amendment, the state government's announcements of the new Nordrhein-Westfalen-Portal and its press release on signing in with the BundID, the portal's imprint, the pages on drupal.org, IT.NRW's statute, the BundID's imprint, a contractor's post and the forms platform's maker's imprint; for the starting points, the federal content management system's product sheet and a press release of ekom21. A state's platform, assessed on the Deutschland-Stack's six layers by the same method as the federal services.
+14 sources with 31 quotes, all read on 27 November 2026 for version 2.1.0 (`as_of: "2026-11-27"`): the state's ordinance on the portal and its amendment, the state government's announcements of the new Nordrhein-Westfalen-Portal and its press release on signing in with the BundID, the portal's imprint, the pages on drupal.org, IT.NRW's statute, the BundID's imprint, a contractor's post and the forms platform's maker's imprint; for the starting points, the federal content management system's product sheet and a press release of ekom21. A state's platform, assessed on the Deutschland-Stack's six layers by the same method as the federal services. Version 2.2.0 drops the starting point for the forms platform and the page read only for it: that block's level is provisional, so it shows its open question instead.
 
 | Source | Language | Read |
 |---|---|---|
@@ -357,4 +357,3 @@ Pages and quotes count what each run cites besides the reference facts.
 | [This is how public services work: Serviceportal.NRW as a one-stop shop for all administrative matters](https://www.materna.de/en/newshub/blog/verwaltung-digital/this-is-how-public-services-work-serviceportalnrw-as-a-one-stop-shop-for-all-administrative-matters/) | English | 2026-11-27 |
 | [Impressum - Lucom GmbH](https://www.lucom.com/impressum) | German | 2026-11-27 |
 | [GSB 11 – Ein modernes CMS für die öffentliche Verwaltung auf Basis von TYPO3](https://produkt.gsb.bund.de/fileadmin/PDF/20250820_GSB_11_Produktblatt_final.pdf) | German | 2026-11-27 |
-| [ekom21-Lösungen in der Deutschen Verwaltungscloud](https://www.ekom21.de/infocenter/presse/2026/01-2026-ekom21-losungen-in-der-dvc.pdf?cid=5fy) | German | 2026-11-27 |
