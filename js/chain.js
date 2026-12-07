@@ -102,7 +102,7 @@ export function comparable(entries, scores, id) {
   if (!me || !me.group || me.group === "self") return [];
   return entries
     .filter((e) => e.id !== id && e.group === me.group && scores?.[e.id] && !scores[e.id].notService && scores[e.id].overall !== null && scores[e.id].overall !== undefined)
-    .map((e) => ({ id: e.id, overall: scores[e.id].overall, layers: scores[e.id].layers, weakest: scores[e.id].weakest ?? null }))
+    .map((e) => ({ id: e.id, overall: scores[e.id].overall, layers: scores[e.id].layers, na: scores[e.id].na ?? 0, weakest: scores[e.id].weakest ?? null, range: scores[e.id].range ?? null }))
     .sort((a, b) => b.overall - a.overall || a.id.localeCompare(b.id));
 }
 
@@ -186,7 +186,8 @@ export const inputsOf = (result) => (result?.blocks || []).map((b) => ({
   tech: b.scored?.tech ?? b.tech, operator: b.scored?.operator ?? b.operator, hosting: hostingOf(b), licence: licenceOf(b)
 }));
 const statusOf = (result) => Object.fromEntries(LAYERS.filter((l) => result?.layers?.[l] && result.layers[l].status !== "scored").map((l) => [l, result.layers[l].status]));
-const keyFigures = (r) => ({ overall: r.overall, weakest: r.weakest ? r.weakest.level : null, exclusive: r.exclusive_non_eu });
+const lowestLevel = (r) => { const v = (r.blocks || []).filter((x) => !x.unscored && x.level !== null && x.level !== undefined).map((x) => x.level); return v.length ? Math.min(...v) : null; };
+const keyFigures = (r) => ({ overall: r.overall, weakest: r.weakest ? r.weakest.level : null, exclusive: r.exclusive_non_eu, lowest: lowestLevel(r) });
 
 /** Each field a lever change sets, and whether the assessment knows it now: [{ block_id, field, known }]. */
 function leverFields(result, lever) {
@@ -249,10 +250,13 @@ export function measureOf(result, lever) {
     if ((a.operator_class || "UNKNOWN") === "UNKNOWN" && (a.tech_class || "UNKNOWN") !== "UNKNOWN") unknowns.push({ id, field: "operator", counts: "at_most_2" });
   }
   const B = keyFigures(result), A = keyFigures(w);
+  // The lowest level of any block before and after: the tile's weakest block (V1's alternative, 2.2.0).
+  const lowestOf = (list) => { const v = (list || []).filter((x) => !x.unscored && x.level !== null && x.level !== undefined).map((x) => x.level); return v.length ? Math.min(...v) : null; };
   const FIELD = { made_in: "maker", run_by: "operator", hosting: "hosting", licence: "licence" };
   return {
     lever_id: lever.lever_id,
     blocks,
+    lowest: [lowestOf(result.blocks), lowestOf(w.blocks)],
     // The fields the action sets that the assessment does not know today: the part of the change they carry.
     assumed: fields.filter((f) => !f.known).map((f) => ({ id: f.block_id, field: FIELD[f.field] })),
     layers: layerIds.map((l) => ({ layer: l, before: layerSum(result, l), after: layerSum(w, l) })),
@@ -276,29 +280,42 @@ const RANK = { high: 0, medium: 1, minor: 2 };
  * without evidence scores anywhere from 0 to 100, V4). Best means in the EU; worst means outside the EU, not open
  * source and hosted outside. Priority (V3): high when an answer could lower the overall by 5 points or more,
  * lower the weakest essential block or raise exclusive non-EU control; medium when it could otherwise move the
- * overall by 5 or more or raise the weakest essential block; minor otherwise. still: how many open fields move no figure.
+ * overall by 5 or more or raise the weakest essential block; minor otherwise. still: how many open fields move no figure;
+ * stillItems: those fields, { kind, ids }, so the screen can name them.
  */
+/**
+ * What the layers left out could do to the overall (V4): { lo, hi, k } from the open question on them, the engine's
+ * on copies, or null. Shown where scores are ranked: "88 on 4 of 6 layers" beside "76 on 6 of 6" read as like for
+ * like, and the range stood only in the make-up (cold read, 2.2.0).
+ */
+export function rangeOf(result) {
+  const q = result && result.overall !== null && result.overall !== undefined ? openQuestions(result).questions.find((x) => x.kind === "layers") : null;
+  return q ? { lo: q.overall[1], hi: q.overall[2], k: q.layers.length } : null;
+}
+
 export function openQuestions(result) {
-  if (!result || result.overall === null || result.overall === undefined) return { questions: [], still: 0 };
+  if (!result || result.overall === null || result.overall === undefined) return { questions: [], still: 0, stillItems: [] };
   const opts = { layerStatus: statusOf(result) };
   const base = keyFigures(result);
   const questions = [];
   let still = 0;
+  const stillItems = [];
   const outcome = (edit) => { const copy = structuredClone(inputsOf(result)); edit(copy); return keyFigures(score(copy, opts)); };
   const span = (xs) => { const v = xs.filter((x) => x !== null && x !== undefined); return v.length ? [Math.min(...v), Math.max(...v)] : [null, null]; };
   const consider = (kind, ids, layers, edits, extra = {}) => {
     const outs = edits.map(outcome);
     const moves = outs.some((o) => Math.abs(o.overall - base.overall) > 1e-9 || o.weakest !== base.weakest || (o.exclusive ?? -1) !== (base.exclusive ?? -1));
-    if (!moves) { still += 1; return; }
+    if (!moves) { still += 1; stillItems.push({ kind, ids }); return; }
     const [lo, hi] = span(outs.map((o) => o.overall));
     const [wlo, whi] = span(outs.map((o) => o.weakest));
     const [xlo, xhi] = span(outs.map((o) => o.exclusive));
+    const [llo, lhi] = span(outs.map((o) => o.lowest));
     const lowersWeakest = base.weakest !== null && wlo !== null && wlo < base.weakest;
     const raisesExclusive = xhi !== null && xhi > (base.exclusive ?? 0) + 1e-9;
     const canLower = base.overall - lo > 1e-9 || lowersWeakest || raisesExclusive;
     const priority = base.overall - lo >= 5 - 1e-9 || lowersWeakest || raisesExclusive ? "high"
       : hi - base.overall >= 5 - 1e-9 || (base.weakest !== null && whi !== null && whi > base.weakest) ? "medium" : "minor";
-    questions.push({ kind, ids, layers, overall: [base.overall, lo, hi], weakest: [base.weakest, wlo, whi], exclusive: [base.exclusive, xlo, xhi], canLower, priority, ...extra });
+    questions.push({ kind, ids, layers, overall: [base.overall, lo, hi], weakest: [base.weakest, wlo, whi], exclusive: [base.exclusive, xlo, xhi], lowest: [base.lowest, llo, lhi], canLower, priority, ...extra });
   };
   // An answer as a class: in the EU ("DE"), or outside ("US") with the licence and hosting that go with it.
   const set = (id, patch) => (copy) => {
@@ -339,5 +356,5 @@ export function openQuestions(result) {
     consider("layers", recognised, open, [fill(BEST, open), fill(WORST, open)], { each: [Math.min(...each.map((e) => e[0])), Math.max(...each.map((e) => e[1]))] });
   }
   questions.sort((a, b) => RANK[a.priority] - RANK[b.priority] || (b.overall[2] - b.overall[1]) - (a.overall[2] - a.overall[1]));
-  return { questions, still };
+  return { questions, still, stillItems };
 }

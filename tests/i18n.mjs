@@ -147,12 +147,13 @@ const FAMILIES = {
   "p.ov.col.": ["service", "score", "weakest", "lower", "exclusive", "group", "asOf"],
   // The cases whose pre-run ends without an assessment, each with its reason in All services.
   "p.ov.reason.": ["zbds", "zapuk", "low-code"],
-  // 2.2.0: the side no source names, a layer's reason beside its score, an open question's words, and a
-  // measure's arithmetic (SA-11, SA-12, SA-14, SA-15).
-  "p.side.": ["maker", "operator"],
+  // 2.2.0: the side no source names (or the unknown hosting or licence that sets a level, on the tile), a layer's
+  // reason beside its score, an open question's words, and a measure's arithmetic (SA-11, SA-12, SA-14, SA-15).
+  "p.side.": ["maker", "operator", "hosting", "licence"],
   "p.flag.prov.": ["maker", "operator"],
   "p.layer.why.": ["important.one", "important.other", "supporting.one", "supporting.other"],
   "p.q.ask.": ["maker", "operator", "block", "licence", "hosting"],
+  "p.q.stillItem.": ["block", "maker", "operator", "licence", "hosting"],
   "p.q.ask.layers.": ["one", "many"],
   "p.q.known.": ["block", "licence", "hosting"],
   "p.q.known.layers.": ["one", "many"],

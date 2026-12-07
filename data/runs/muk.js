@@ -18,7 +18,7 @@
  "steps": [
   {
    "say": {
-    "en": "I look Mein Unternehmenskonto up in the prototype's catalogue of services, read its information page, Bavaria's administrative regulation on its operation and the data protection notice, and look for who builds its parts.",
+    "en": "I look up Mein Unternehmenskonto in the prototype's catalogue of services, read its information page, Bavaria's administrative regulation on its operation and the data protection notice, and look for who builds its parts.",
     "de": "Ich schlage Mein Unternehmenskonto im Dienstekatalog des Prototyps nach, lese seine Informationsseite, die bayerische Verwaltungsvorschrift zu seinem Betrieb und den Datenschutzhinweis und suche, wer seine Teile baut."
    }
   },
@@ -387,8 +387,8 @@
   },
   {
    "say": {
-    "en": "Platform: ELSTER and the account run on some software platform. No source read names it.",
-    "de": "Plattform: ELSTER und das Konto laufen auf einer Software-Plattform. Keine gelesene Quelle nennt sie."
+    "en": "Platform: ELSTER and the account run on a software platform. No source read names who makes it.",
+    "de": "Plattform: ELSTER und das Konto laufen auf einer Software-Plattform. Keine gelesene Quelle nennt, wer sie herstellt."
    }
   },
   {
@@ -867,8 +867,8 @@
    "tool": "ui_request_review",
    "input": {
     "summary": {
-     "en": "Eight building blocks. The overall score is {{fact:score.overall}}, indicative. Evidence covers all six layers; maker and operator are both evidenced for seven of the eight blocks. The software platform under ELSTER stands at {{fact:seal.B-03}}, provisional: no source read names who makes it. Please check, correct or confirm.",
-     "de": "Acht Bausteine. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für alle sechs Ebenen; bei sieben der acht Bausteine sind Hersteller und Betreiber belegt. Die Software-Plattform unter ELSTER steht vorläufig auf {{fact:seal.B-03}}: Keine gelesene Quelle nennt, wer sie herstellt. Bitte prüfen, korrigieren oder bestätigen Sie."
+     "en": "Eight building blocks. The overall score is {{fact:score.overall}}, indicative. Evidence covers all six layers; maker and operator are both evidenced for seven of the eight blocks. The software platform under ELSTER stands at {{fact:seal.B-03}}, provisional: no source read names who makes it. Please check them and confirm.",
+     "de": "Acht Bausteine. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für alle sechs Ebenen; bei sieben der acht Bausteine sind Hersteller und Betreiber belegt. Die Software-Plattform unter ELSTER steht vorläufig auf {{fact:seal.B-03}}: Keine gelesene Quelle nennt, wer sie herstellt. Bitte prüfen und bestätigen Sie."
     },
     "focus": [
      "B-03"
@@ -877,8 +877,8 @@
   },
   {
    "say": {
-    "en": "I propose no action: the software platform under ELSTER keeps the level down, and no source names who makes it. The open question says what the answer could change.",
-    "de": "Ich schlage keine Maßnahme vor: Die Software-Plattform unter ELSTER drückt die Stufe, und keine Quelle nennt, wer sie herstellt. Die offene Frage sagt, was die Antwort ändern könnte."
+    "en": "No action yet: no source names who makes the software platform under ELSTER, which keeps the level down. I recommend having that clarified first; the open question says what the answer could change.",
+    "de": "Noch keine Maßnahme: Keine Quelle nennt, wer die Software-Plattform unter ELSTER herstellt, die die Stufe drückt. Ich empfehle, das zuerst klären zu lassen; die offene Frage sagt, was die Antwort ändern könnte."
    }
   },
   {
@@ -893,8 +893,8 @@
   {
    "report": {
     "findings": {
-     "en": "# Mein Unternehmenskonto: findings\n\nMein Unternehmenskonto is the account that the state provides for organisations, with an integrated mailbox; it is built on the tax administration's ELSTER technology. Its overall score is {{fact:score.overall}}, indicative. Evidence covers all six layers; maker and operator are both evidenced for seven of the eight blocks.\n\n- **Infrastructure** ({{fact:score.layer.infrastructure}}): the ELSTER services run in the tax administration's own certified IT infrastructure, and the data is stored on servers in Germany.\n- **Development and operations** ({{fact:score.layer.devsecops}}): an ordinance entrusts Bavaria and Bremen with operating the account; the Bavarian State Office for Taxes runs it under the base concept and is responsible for ELSTER, identities and the mailbox.\n- **Platform** ({{fact:score.layer.platform}}): no source read names the software platform under ELSTER; who makes it is not determined.\n- **Base services** ({{fact:score.layer.base_service}}): sign-in with ELSTER organisation certificates; the mailbox, developed by Governikus; and the authorisation control, developed by Dataport.\n- **Applications** ({{fact:score.layer.applications}}): the account itself, run by the State Office for Taxes.\n- **Access** ({{fact:score.layer.access}}): the account's web pages, run by the same office.\n\nThe weakest essential block is {{fact:weakest.block}} at {{fact:weakest.level}}, provisional: its maker is not determined.",
-     "de": "# Mein Unternehmenskonto: Befunde\n\nMein Unternehmenskonto ist das staatlich bereitgestellte Nutzerkonto für Organisationen, mit integriertem Postfach; es baut auf der ELSTER-Technologie der Steuerverwaltung auf. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für alle sechs Ebenen; bei sieben der acht Bausteine sind Hersteller und Betreiber belegt.\n\n- **Infrastruktur** ({{fact:score.layer.infrastructure}}): Die ELSTER-Leistungen laufen in einer eigenen zertifizierten IT-Infrastruktur der Steuerverwaltung, und die Daten liegen auf Servern in Deutschland.\n- **Entwicklung und Betrieb** ({{fact:score.layer.devsecops}}): Eine Verordnung betraut Bayern und Bremen mit dem Betrieb des Kontos; das Bayerische Landesamt für Steuern betreibt es nach dem Basiskonzept und verantwortet ELSTER, Identitäten und das Postfach.\n- **Plattform** ({{fact:score.layer.platform}}): Keine gelesene Quelle nennt die Software-Plattform unter ELSTER; wer sie herstellt, ist nicht ermittelt.\n- **Basisdienste** ({{fact:score.layer.base_service}}): die Anmeldung mit ELSTER-Organisationszertifikaten, das Postfach, entwickelt von Governikus, und die Berechtigungssteuerung, entwickelt von Dataport.\n- **Anwendungen** ({{fact:score.layer.applications}}): das Konto selbst, betrieben vom Landesamt für Steuern.\n- **Zugang** ({{fact:score.layer.access}}): die Webseiten des Kontos, betrieben vom selben Amt.\n\nDer schwächste unverzichtbare Baustein ist {{fact:weakest.block}} auf {{fact:weakest.level}}, vorläufig: Sein Hersteller ist nicht ermittelt."
+     "en": "# Mein Unternehmenskonto: findings\n\nMein Unternehmenskonto is the account that the state provides for organisations, with an integrated mailbox; it is built on the tax administration's ELSTER technology. Its overall score is {{fact:score.overall}}, indicative. Evidence covers all six layers; maker and operator are both evidenced for seven of the eight blocks.\n\n- **Infrastructure** ({{fact:score.layer.infrastructure}}): the ELSTER services run in the tax administration's own certified IT infrastructure, and the data is stored on servers in Germany.\n- **Development and operations** ({{fact:score.layer.devsecops}}): an ordinance entrusts Bavaria and Bremen with operating the account; the Bavarian State Office for Taxes runs it under the base concept and is responsible for ELSTER, identities and the mailbox.\n- **Platform** ({{fact:score.layer.platform}}): no source read names the software platform under ELSTER; who makes it is not determined.\n- **Base services** ({{fact:score.layer.base_service}}): sign-in with ELSTER organisation certificates; the mailbox, developed by Governikus; and the authorisation control, developed by Dataport.\n- **Applications** ({{fact:score.layer.applications}}): the account itself, run by the State Office for Taxes.\n- **Access** ({{fact:score.layer.access}}): the account's web pages, run by the same office.\n\nThe lowest essential block is {{fact:weakest.block}} at {{fact:weakest.level}}, provisional: its maker is not determined.",
+     "de": "# Mein Unternehmenskonto: Befunde\n\nMein Unternehmenskonto ist das staatlich bereitgestellte Nutzerkonto für Organisationen, mit integriertem Postfach; es baut auf der ELSTER-Technologie der Steuerverwaltung auf. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für alle sechs Ebenen; bei sieben der acht Bausteine sind Hersteller und Betreiber belegt.\n\n- **Infrastruktur** ({{fact:score.layer.infrastructure}}): Die ELSTER-Leistungen laufen in einer eigenen zertifizierten IT-Infrastruktur der Steuerverwaltung, und die Daten liegen auf Servern in Deutschland.\n- **Entwicklung und Betrieb** ({{fact:score.layer.devsecops}}): Eine Verordnung betraut Bayern und Bremen mit dem Betrieb des Kontos; das Bayerische Landesamt für Steuern betreibt es nach dem Basiskonzept und verantwortet ELSTER, Identitäten und das Postfach.\n- **Plattform** ({{fact:score.layer.platform}}): Keine gelesene Quelle nennt die Software-Plattform unter ELSTER; wer sie herstellt, ist nicht ermittelt.\n- **Basisdienste** ({{fact:score.layer.base_service}}): die Anmeldung mit ELSTER-Organisationszertifikaten, das Postfach, entwickelt von Governikus, und die Berechtigungssteuerung, entwickelt von Dataport.\n- **Anwendungen** ({{fact:score.layer.applications}}): das Konto selbst, betrieben vom Landesamt für Steuern.\n- **Zugang** ({{fact:score.layer.access}}): die Webseiten des Kontos, betrieben vom selben Amt.\n\nDer niedrigste unverzichtbare Baustein ist {{fact:weakest.block}} auf {{fact:weakest.level}}, vorläufig: Sein Hersteller ist nicht ermittelt."
     }
    }
   }

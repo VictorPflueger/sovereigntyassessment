@@ -18,7 +18,7 @@
  "steps": [
   {
    "say": {
-    "en": "I look the ZBDS up in the prototype's catalogue of services, read the Deutschland-Stack papers that name it and the Federal Government's latest answer on the stack's base components.",
+    "en": "I look up the ZBDS in the prototype's catalogue of services, read the Deutschland-Stack papers that name it and the Federal Government's latest answer on the stack's base components.",
     "de": "Ich schlage die ZBDS im Dienstekatalog des Prototyps nach, lese die Papiere zum Deutschland-Stack, die sie nennen, und die jüngste Antwort der Bundesregierung zu den Basiskomponenten des Stacks."
    }
   },

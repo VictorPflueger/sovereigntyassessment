@@ -7,8 +7,8 @@ Version 2.2.0. **For** a CIO, a head of digitalisation or an IT strategist in go
 | Figure | What it shows | In the demo |
 |---|---|---|
 | Overall score | The mean of the layers with evidence, out of 100, and its evidence base | 77 on 5 of 6 layers, 81 with BundID's action |
-| Weakest essential block | The lowest level among the blocks the service stops without, provisional where a missing maker or operator sets it; under it, what lies lower and isn't essential | Level 3 of 4; the App Store lower, at 0 |
-| Exclusive non-EU control | Essential blocks a company outside the EU runs (level 0 or 1), with the base it could check | 0 %, checked: 4 of 4 |
+| Weakest block | The lowest level of all blocks, and whether that block is essential; under it, the lowest level among the blocks the service stops without, provisional where a missing maker or operator sets it, and what else lies below it | Level 0, the App Store, important; Kubernetes, the lowest essential block, at 3 |
+| Exclusive non-EU control | The share of essential blocks at level 0 or 1, run by a company from outside the EU, with the base it could check | 0 % of the essential blocks, all 4 checked |
 | Session cost | What a live run would cost; the replay is free | "A live run would cost ≈ €0.60", "this replay: €0" |
 
 ## Before the call
@@ -25,21 +25,21 @@ The guide's last chapter, *Show it in five minutes*. Closing the guide starts Pl
 1. **BundID, Understand: the two panels and the four figures.** (1 min)
    “77 on 5 of 6 layers, and this replay costs nothing.”
 2. **FIT-Connect, Research, then Score.** Point at the base services, then at the tile. (2 min)
-   “DVDV and PKI show their sources; the PKI's maker is not determined. All 5 essential blocks are at level 4; the blocks at 0 and 2 aren't essential.”
+   “DVDV and PKI show their sources; the PKI's maker is not determined. Weakest block: the SDK at 0, important; all 5 essential blocks are at 4.”
 3. **Mein Unternehmenskonto, Score, then Recommend.** (1 min)
-   “The platform under ELSTER is at 2, provisional: no source names its maker. The open question: 92, at most 100; it can't fall.”
+   “The platform under ELSTER is at 2, provisional: no source names its maker. The open question: 92, at best 100; it can't fall.”
 4. **ID wallet d-you, Recommend: open the action's arithmetic.** (1 min)
    “The block goes from 0 to 2, access from 0 to 25, the overall from 66.7 to 75.0 on three layers; three are left out.”
 
 ## Questions you will get
 
-**Why does the tile say 4 of 4 when a block shows 0?** The tile counts only essential blocks, the ones FIT-Connect stops without, and all five reach 4. Maven Central, at 0, is important, not essential; the line under the tile names it, and it takes the access layer to 0.
+**Why does the tile say 4 of 4 when a block shows 0?** The tile counts only essential blocks, the ones FIT-Connect stops without, and all five reach 4. Maven Central, at 0, is important, not essential: the tile leads with it as the weakest block, the line under it says all five essential blocks are at 4, and Maven Central takes the access layer to 0.
 
-**Is a 2 a finding or a gap?** A solid 2 is a finding: made outside the EU and not open source. A dashed 2 marked provisional is a gap: no source names the maker or the operator, so the block counts at most 2. Mein Unternehmenskonto's platform is one; clarifying it could lift 92 to at most 100.
+**Is a 2 a finding or a gap?** A solid 2 is a finding: made outside the EU and not open source. A dashed 2 marked provisional is a gap: no source names the maker or the operator, so the block is capped at 2 until both are known. Mein Unternehmenskonto's platform is one; clarifying it could lift 92 to 100 at best.
 
 **How is +8 worked out, with half the layers missing?** Open the action's arithmetic on d-you's Recommend step. The store block goes from 0 to 2, access from 0 to 25, and the overall is the mean of the three layers with evidence: (100 + 100 + 25) ÷ 3 = 75, up from 66.7. The three layers without evidence are left out; known, they could put the overall anywhere from 33 to 83.
 
-**Was exclusive non-EU control checked?** Yes, on every essential block whose operator a source names, and the tile says how many: FIT-Connect shows 0 %, checked: 5 of 5 essential blocks, none. Maven Central is run from outside the EU, but isn't essential. A block whose operator no source names can't be checked and never counts as passed; the Online ID has three.
+**Was exclusive non-EU control checked?** Yes, on every essential block whose operator a source names, and the tile says how many: FIT-Connect shows 0 % of the essential blocks, all 5 checked. Maven Central is run from outside the EU, but isn't essential; the line under the share names it among the other blocks run from outside the EU. A block whose operator no source names can't be checked and never counts as passed; the Online ID has three.
 
 **What is an SDK?** A software development kit: ready-made building blocks with which developers connect their software to a service. FIT-Connect's Java SDK comes through Maven Central, the central package registry for Java, which the US company Sonatype runs.
 
@@ -73,21 +73,21 @@ Das letzte Kapitel des Guides, *In fünf Minuten vorführen*. Schließt der Guid
 1. **BundID, Verstehen: die zwei Bereiche und die vier Kennzahlen.** (1 min)
    „77 auf 5 von 6 Ebenen, und diese Wiedergabe kostet nichts.“
 2. **FIT-Connect, Recherchieren, dann Bewerten.** Erst auf die Basisdienste zeigen, dann auf die Kachel. (2 min)
-   „DVDV und PKI zeigen ihre Quellen; der Hersteller der PKI ist nicht ermittelt. Alle 5 unverzichtbaren Bausteine stehen auf 4, die mit 0 und 2 sind es nicht.“
+   „DVDV und PKI zeigen Quellen; der PKI-Hersteller ist nicht ermittelt. Schwächster Baustein: das SDK auf 0, wichtig; alle 5 unverzichtbaren auf 4.“
 3. **Mein Unternehmenskonto, Bewerten, dann Empfehlen.** (1 min)
-   „Die Plattform unter ELSTER steht auf 2, vorläufig: Keine Quelle nennt ihren Hersteller. Die offene Frage: 92, höchstens 100; sinken kann der Wert nicht.“
+   „Die Plattform unter ELSTER steht auf 2, vorläufig: Keine Quelle nennt ihren Hersteller. Die offene Frage: 92, bestenfalls 100; sinken kann der Wert nicht.“
 4. **Wallet d-you, Empfehlen: die Rechnung der Maßnahme öffnen.** (1 min)
    „Der Baustein geht von 0 auf 2, der Zugang von 0 auf 25, der Gesamtwert von 66,7 auf 75,0 auf drei Ebenen; drei bleiben außen vor.“
 
 ### Fragen, die kommen
 
-**Warum zeigt die Kachel 4 von 4, wenn ein Baustein 0 hat?** Die Kachel zählt nur unverzichtbare Bausteine, ohne die FIT-Connect stillsteht, und alle fünf erreichen 4. Maven Central, bei 0, ist wichtig, nicht unverzichtbar; die Zeile unter der Kachel nennt es, und es zieht die Zugangsebene auf 0.
+**Warum zeigt die Kachel 4 von 4, wenn ein Baustein 0 hat?** Die Kachel zählt nur unverzichtbare Bausteine, ohne die FIT-Connect stillsteht, und alle fünf erreichen 4. Maven Central, bei 0, ist wichtig, nicht unverzichtbar: Die Kachel nennt es als schwächsten Baustein, die Zeile darunter sagt, dass alle fünf unverzichtbaren auf 4 stehen, und Maven Central zieht die Zugangsebene auf 0.
 
-**Ist eine 2 ein Befund oder eine Lücke?** Eine durchgezogene 2 ist ein Befund: außerhalb der EU hergestellt und nicht quelloffen. Eine gestrichelte 2 mit „vorläufig“ ist eine Lücke: Keine Quelle nennt Hersteller oder Betreiber, also zählt der Baustein höchstens 2. Die Plattform des Unternehmenskontos ist so eine; die Klärung könnte 92 auf höchstens 100 heben.
+**Ist eine 2 ein Befund oder eine Lücke?** Eine durchgezogene 2 ist ein Befund: außerhalb der EU hergestellt und nicht quelloffen. Eine gestrichelte 2 mit „vorläufig“ ist eine Lücke: Keine Quelle nennt Hersteller oder Betreiber, also ist der Baustein auf 2 begrenzt, bis beide bekannt sind. Die Plattform des Unternehmenskontos ist so eine; die Klärung könnte 92 bestenfalls auf 100 heben.
 
 **Wie kommt das +8 zustande, wenn die Hälfte der Ebenen fehlt?** Öffnen Sie die Rechnung der Maßnahme im Schritt Empfehlen der d-you. Der Store-Baustein geht von 0 auf 2, der Zugang von 0 auf 25, und der Gesamtwert ist das Mittel der drei Ebenen mit Belegen: (100 + 100 + 25) ÷ 3 = 75, nach 66,7. Die drei Ebenen ohne Belege bleiben außen vor; ermittelt, könnten sie den Gesamtwert irgendwo zwischen 33 und 83 setzen.
 
-**Wurde die exklusive Nicht-EU-Kontrolle geprüft?** Ja, an jedem unverzichtbaren Baustein, dessen Betreiber eine Quelle nennt, und die Kachel sagt, an wie vielen: FIT-Connect zeigt 0 %, geprüft: 5 von 5 unverzichtbaren Bausteinen, keiner. Maven Central wird von außerhalb der EU betrieben, ist aber nicht unverzichtbar. Ein Baustein, dessen Betreiber keine Quelle nennt, ist nicht prüfbar und zählt nie als bestanden; der Online-Ausweis hat drei.
+**Wurde die exklusive Nicht-EU-Kontrolle geprüft?** Ja, an jedem unverzichtbaren Baustein, dessen Betreiber eine Quelle nennt, und die Kachel sagt, an wie vielen: FIT-Connect zeigt 0 % der unverzichtbaren Bausteine, alle 5 geprüft. Maven Central wird von außerhalb der EU betrieben, ist aber nicht unverzichtbar; die Zeile unter dem Anteil nennt es bei den weiteren Bausteinen, die von außerhalb der EU betrieben werden. Ein Baustein, dessen Betreiber keine Quelle nennt, ist nicht prüfbar und zählt nie als bestanden; der Online-Ausweis hat drei.
 
 **Was ist ein SDK?** Ein Software Development Kit: fertige Programmbausteine, mit denen Entwickler ihre Software an einen Dienst anbinden. Das Java-SDK von FIT-Connect kommt über Maven Central, das zentrale Paketverzeichnis (Registry) für Java, das das US-Unternehmen Sonatype betreibt.
 

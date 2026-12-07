@@ -104,8 +104,9 @@ function segments(list) {
   const out = [];
   for (const x of Array.isArray(list) ? list : [list || ""]) {
     if (!x || typeof x !== "object") {
-      // Punctuation after a name stays on the name's line: the name and the text's first word never part.
-      const m = typeof x === "string" && out.length && out.at(-1)?.classList?.contains("kpi-open") ? /^([,;]\s*\S+)(.*)$/s.exec(x) : null;
+      // Punctuation after a name stays on the name's line; the words after it wrap ("…ELSTER, unverzichtbar" ran out
+      // of the tile when the first word was kept with the name, 2.2.0).
+      const m = typeof x === "string" && out.length && out.at(-1)?.classList?.contains("kpi-open") ? /^([,;])(.*)$/s.exec(x) : null;
       if (m) out.push(h("span", { class: "kpi-keep" }, out.pop(), m[1]), m[2]); else out.push(x);
     } else if ("lvl" in x) out.push(level(x.lvl, { size: "xs", provisional: !!x.provisional }));
     else out.push(opener(x.open, "kpi-open", x.text));
@@ -135,7 +136,8 @@ function source(s) {
   const quoteIn = tr.quotes?.[s.quote]?.[lang];
   const titleIn = tr.titles?.[s.title]?.[lang];
   return h("li", { class: "src" },
-    h("q", { class: "src-quote", lang: s.lang || null }, s.quote),
+    // A quote that opens with the source's own quotation mark gets no second one ("„„Serviceportal.NRW“" read as a typo).
+    h("q", { class: `src-quote${/^[„“"‚‘']/.test(s.quote || "") ? " src-quote--own" : ""}`, lang: s.lang || null }, s.quote),
     quoteIn ? h("span", { class: "src-tr", lang }, h("span", { class: "src-tr-label" }, t("p.src.tr")), quoteIn) : null,
     h("span", { class: "src-meta" }, link, titleIn ? h("span", { class: "src-title-tr", lang }, ` (${titleIn})`) : null, s.read ? ` · ${t("p.src.read", { date: s.read })}` : ""));
 }
@@ -207,7 +209,7 @@ function comparableList(c) {
     c.verdict ? h("p", { class: "comp-verdict" }, c.verdict) : null,
     c.pending ? h("p", { class: "comp-note" }, t("p.comp.pending"))
       : c.none ? h("p", { class: "comp-note" }, t("p.comp.none"))
-        : h("ol", { class: "comp-list" },
+        : h("ol", { class: "comp-list", dataset: { sfNames: "off" } },
           h("li", { class: "comp-item comp-head", "aria-hidden": "true" }, h("span", {}, t("p.comp.head.service")), h("span", {}, t("p.kpi.score.label")), h("span", {}, t("p.kpi.weakest.label")), h("span", {})),
           c.items.map((x) => h("li", { class: `comp-item${x.current ? " comp-item--current" : ""}`, dataset: { case: x.id } },
           // Each other service with its one line, so a name like "Business account" says what it is (cold read,
@@ -216,7 +218,7 @@ function comparableList(c) {
             x.current ? h("span", { class: "comp-name" }, x.name, h("span", { class: "comp-this" }, ` (${t("p.comp.this")})`))
               : h("button", { type: "button", class: "comp-name comp-open", dataset: { openCase: x.id, sf: x.what ? "off" : null }, "aria-label": t("p.ov.openCase.label", { name: x.name }) }, x.name),
             x.what && !x.current ? h("span", { class: "comp-what" }, x.what) : null),
-          h("span", { class: "comp-score" }, h("strong", {}, x.score), ` ${x.of}`),
+          h("span", { class: "comp-score" }, h("span", { class: "comp-score-main" }, h("strong", {}, x.score), ` ${x.of}`), x.na ? h("span", { class: "ov-range" }, x.na) : "", x.range ? h("span", { class: "ov-range" }, x.range) : ""),
           x.weakest ? h("span", { class: "comp-weak", "aria-label": x.weakest.label }, level(x.weakest.level, { size: "sm", provisional: x.weakest.provisional }), h("span", { "aria-hidden": "true" }, x.weakest.name)) : h("span", {}),
           x.current ? h("span", { class: "comp-gap" }) : h("button", { type: "button", class: "vc-button vc-button--outline vc-button--sm comp-cmp", dataset: { cmpWith: x.id }, "aria-label": t("p.cmp.with", { name: x.name }) }, t("p.comp.compare"))))));
 }
@@ -246,7 +248,10 @@ export function renderMakeup(pop, m) {
   } else if (m.kind === "measure") {
     if (m.assumption) kids.push(h("p", { class: "mk-rule" }, h("strong", {}, t("p.lever.assume")), m.assumption));
     kids.push(h("ul", { class: "mk-terms mk-blocks" }, m.blocks.map((x) => h("li", {}, x))));
-    kids.push(h("ul", { class: "mk-terms" }, m.layers.map((x) => h("li", {}, h("code", {}, x)))));
+    // Each layer's sum and the overall, one formula a line, none behind a bullet (cold read, 2.2.0).
+    for (const x of m.layers) kids.push(h("p", { class: "mk-expr" }, h("code", {}, x)));
+    // What × 2, ÷ 4 and × 25 stand for: unlabelled weights had to be worked out (cold read, 2.2.0; SA-14).
+    kids.push(h("p", { class: "mk-rule" }, t("p.ar.weights")));
     kids.push(h("p", { class: "mk-expr" }, h("code", {}, m.overall)));
     if (m.left.length || m.unknowns.length) kids.push(h("ul", { class: "mk-terms" }, [...m.left, ...m.unknowns].map((x) => h("li", {}, x))));
     if (m.part) kids.push(h("p", { class: "mk-rule" }, m.part));
@@ -254,6 +259,7 @@ export function renderMakeup(pop, m) {
   } else {
     kids.push(h("p", { class: "mk-expr" }, h("code", {}, m.detail)));
     if (m.left?.length) kids.push(h("ul", { class: "mk-terms" }, m.left.map((x) => h("li", {}, x))));
+    if (m.range) kids.push(h("p", { class: "mk-rule" }, m.range));
     if (m.base) kids.push(h("p", { class: "mk-rule" }, m.base));
     kids.push(h("p", { class: "mk-rule" }, t("p.key.points")));
   }
@@ -310,7 +316,7 @@ const STAGES = {
         const more = b.sources.length ? quotesToggle(id, b.sources) : null;
         return [
           h("tr", { dataset: { layer: r.layer, critical: String(b.critical), status: i === 0 ? r.status : null } },
-            i === 0 ? h("th", { scope: "row" }, r.name, r.status === "recognised" ? h("span", { class: "layer-state" }, t("p.layer.recognised")) : null) : h("td", { class: "same-layer" }),
+            i === 0 ? h("th", { scope: "row" }, r.name, r.status === "recognised" ? h("span", { class: "layer-state" }, t(r.blocks.length === 1 ? "p.layer.recognised.one" : "p.layer.recognised")) : null) : h("td", { class: "same-layer" }),
             // Research says who makes and runs each block; Score says how much each counts. Tagging only the essential
             // ones here read as a gap (cold read, 2.2.0), and tagging all of them cost the table its fit at 1280 × 720.
             h("td", { class: "block-name" }, b.name, more),
@@ -338,7 +344,7 @@ const STAGES = {
       r.score !== null
         ? opener(`layer:${r.layer}`, "layer-score", r.score, t("p.mk.layerOpen", { layer: r.name, score: r.score }))
         : h("p", { class: "layer-score" }, h("span", { class: "muted" }, t("p.noScore"))),
-      r.why ? h("p", { class: "layer-why" }, r.why) : r.status === "recognised" ? h("p", { class: "layer-why" }, t("p.layer.recognised")) : null)))),
+      r.why ? h("p", { class: "layer-why" }, r.why) : r.status === "recognised" ? h("p", { class: "layer-why" }, t(r.blocks.length === 1 ? "p.layer.recognised.one" : "p.layer.recognised")) : null)))),
   s.key ? h("section", { class: "key", "aria-label": t("p.key.title") },
     h("ul", { class: "key-levels" }, s.key.levels.map((l) => h("li", {}, level(l.level, { size: "sm", provisional: l.provisional }), h("span", {}, l.text))))) : null],
 
@@ -348,7 +354,8 @@ const STAGES = {
     origin(b),
     h("p", { class: "review-why" }, cap(b.why)),
     b.sources.length ? h("section", { class: "sources", "aria-label": t("p.sources") }, h("p", { class: "sources-head" }, t("p.sources.n", { n: b.sources.length })), sourceList(b.sources, b.show)) : null))),
-  s.status !== "open" ? h("p", { class: "outcome" }, icon("check"), t(s.status === "skip" ? "p.review.skipped" : "p.review.confirmed")) : null],
+  // The story's title says the person confirmed or skipped; the stage keeps its room for the findings (1280 × 720).
+  null],
 
   levers: (s, act) => {
     const card = (l) => h("li", { class: "lever", dataset: { status: l.status, zero: String(l.zero) } },
@@ -361,8 +368,9 @@ const STAGES = {
         l.sources.length ? h("ol", { class: "src-list src-list--short", id: `src-${l.id}`, hidden: true }, l.sources.map(source)) : null),
       h("div", { class: "lever-side" },
         h("dl", { class: "lever-figures" },
-          h("div", {}, h("dt", {}, t("p.lever.score")), h("dd", {}, l.text.overall, l.text.delta ? h("span", { class: "delta" }, ` (${l.text.delta})`) : null)),
-          h("div", {}, h("dt", {}, t("p.lever.weakest")), h("dd", {}, l.text.weakest))),
+          // What the figure would be if the action were carried out, never as if it already were (cold read, 2.2.0).
+          h("div", {}, h("dt", {}, t("p.lever.scoreIf")), h("dd", {}, l.text.overall, l.text.delta ? h("span", { class: "delta" }, ` (${l.text.delta})`) : null)),
+          l.text.block ? h("div", {}, h("dt", {}, l.text.block.name), h("dd", {}, l.text.block.level)) : h("div", {}, h("dt", {}, t("p.lever.weakest")), h("dd", {}, l.text.weakest))),
         l.open ? opener(l.open, "lever-sum", t("p.act.howAdds")) : null,
         l.status === "approved" ? h("p", { class: "lever-state" }, icon("check"), t("p.lever.approved"))
           : l.status === "open" && l.id !== s.first ? h("button", { type: "button", class: "vc-button vc-button--outline vc-button--sm", onclick: () => act.approve(l.id) }, t("p.act.approveThis")) : null));

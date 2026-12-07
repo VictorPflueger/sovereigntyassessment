@@ -26,16 +26,22 @@ const READ_TILES = () => {
   const ws = (el) => (el?.textContent || "").replace(/\s+/g, " ").trim();
   const k = (id) => document.getElementById(id);
   const ids = (el) => [...(el?.querySelectorAll("[data-makeup^='block:']") || [])].map((b) => b.dataset.makeup.slice(6));
-  // A line's blocks with the hexagon that stands before them: { id: { level, provisional } }.
+  // A line's blocks with the level its words give them (2.2.0: the lines say each level in words, "A and B, level 2
+  // provisional, …; C, level 0"): { id: { level, provisional } }.
+  const LEVEL = /(?:level|Stufe)\u00a0?\s*(\d+)(?:[\s\u00a0]*(provisional|vorläufig))?/;
   const lineBlocks = (line) => {
     const out = {};
-    let cur = null;
-    for (const el of line.querySelectorAll(".lvl, [data-makeup^='block:']")) {
-      if (el.classList.contains("lvl")) cur = { level: el.dataset.level === "gap" ? null : +el.dataset.level, provisional: el.dataset.provisional === "true" };
-      else if (cur) out[el.dataset.makeup.slice(6)] = cur;
+    let pending = [];
+    const w = document.createTreeWalker(line, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      if (n.nodeType === 1) { if (n.matches("[data-makeup^='block:']")) pending.push(n.dataset.makeup.slice(6)); continue; }
+      if (n.parentElement?.closest("[data-makeup^='block:']")) continue;
+      const m = n.data.match(LEVEL);
+      if (m && pending.length) { for (const id of pending) out[id] = { level: +m[1], provisional: !!m[2] }; pending = []; }
     }
     return out;
   };
+  const lineLevel = (line) => { const m = ws(line).replace(/^[^:]*:\s*/, "").match(LEVEL); return m ? { level: +m[1], provisional: !!m[2] || /(provisional|vorläufig)/.test(ws(line)) } : { level: null, provisional: false }; };
   const w = k("kpi-weakest"), x = k("kpi-exclusive");
   const wNote = ws(w.querySelector(".kpi-note"));
   const lines = [...w.querySelectorAll(".kpi-also-line")];
@@ -44,27 +50,42 @@ const READ_TILES = () => {
   const nc = xLines.filter((l) => l.dataset.kind === "unknown").map((l) => int(ws(l)))[0] || 0;
   const pct = ws(x.querySelector(".kpi-main")).match(/(\d+)\s*%/);
   const nums = (xNote.match(/\d+/g) || []).map(Number);
+  // The tile leads with the weakest block of all (V1's alternative, 2.2.0). When that block is not essential, the
+  // essential set stands in the second line: its hexagon, its blocks by name or "all 5"/"both", and the lead's
+  // blocks count among those lower outside it.
+  const essLine = lines.find((l) => l.dataset.kind === "essential");
+  const lead = { level: int(ws(w.querySelector(".kpi-main"))), provisional: w.dataset.provisional === "true" };
+  // The line's words: "Essential blocks: all 5 at level 4", "Lowest essential block: Drupal, level 3".
+  const essText = essLine ? ws(essLine) : "";
+  const essWords = essText.replace(/^[^:]*:\s*/, "");
+  const essLvl = essLine ? lineLevel(essLine) : null;
   return {
     overall: int(ws(k("kpi-score").querySelector(".kpi-main"))), layers: int(ws(k("kpi-score").querySelector(".kpi-of"))),
-    weakest: {
-      level: int(ws(w.querySelector(".kpi-main"))), provisional: w.dataset.provisional === "true",
+    weakest: essLine ? {
+      level: essLvl.level, provisional: essLvl.provisional,
+      ids: ids(essLine),
+      count: ids(essLine).length || (/^(beide|both)\b/i.test(essWords) ? 2 : int(essWords.replace(/^(alle|all)\s*/i, ""))),
+      lower: Object.assign(Object.fromEntries(ids(w.querySelector(".kpi-note")).map((id) => [id, lead])), ...lines.filter((l) => l.dataset.kind === "lower").map(lineBlocks)),
+      unscored: lines.filter((l) => l.dataset.kind === "unknown").flatMap((l) => ids(l)),
+      lead: ids(w.querySelector(".kpi-note"))
+    } : {
+      level: lead.level, provisional: lead.provisional,
       ids: ids(w.querySelector(".kpi-note")),
       count: ids(w.querySelector(".kpi-note")).length || (/^(beide|both)\b/i.test(wNote) ? 2 : int(wNote)),
       lower: Object.assign({}, ...lines.filter((l) => l.dataset.kind === "lower").map(lineBlocks)),
-      unscored: lines.filter((l) => l.dataset.kind === "unknown").flatMap((l) => ids(l))
+      unscored: lines.filter((l) => l.dataset.kind === "unknown").flatMap((l) => ids(l)),
+      lead: []
     },
     exclusive: {
       pct: pct ? +pct[1] : null,
-      // "checked: 2 of 5 essential blocks", then "; run from outside the EU: " and those blocks by name; the ones it
-      // could not check apart.
+      // "of the essential blocks: A, B and C · checked: 3 of 5" (2.2.0): the blocks run from outside the EU by name,
+      // then the checked base; the ones it could not check apart.
+      // "all 5 checked", "4 of 5 checked", "both checked", or one block "checked".
       ...(() => {
-        const [base, hitsPart = ""] = xNote.split(";");
-        const n = (base.match(/\d+/g) || []).map(Number);
-        const partial = /^(checked|geprüft):/i.test(base);
-        const essential = partial ? n[1] : n[0];
-        const checked = partial ? n[0] : essential;
-        const hits = hitsPart ? x.querySelectorAll(".kpi-note [data-makeup^='block:']").length : 0;
-        return { checked, hits, essential };
+        const part = xNote.match(/(\d+) (?:of|von) (\d+) (?:checked|geprüft)/), all = xNote.match(/(?:all|alle) (\d+) (?:checked|geprüft)/);
+        const n = part ? [+part[1], +part[2]] : all ? [+all[1], +all[1]] : /both checked|beide geprüft/.test(xNote) ? [2, 2] : /(checked|geprüft)$/.test(xNote) ? [1, 1] : [null, null];
+        const hits = x.querySelectorAll(".kpi-note [data-makeup^='block:']").length;
+        return { checked: n[0], hits, essential: n[1] };
       })(),
       notCheckable: nc,
       outside: Object.assign({}, ...xLines.filter((l) => l.dataset.kind === "outside").map(lineBlocks))
@@ -141,10 +162,14 @@ async function readMakeup(page, key) {
 const READ_OVERVIEW = () => {
   const ws = (el) => (el?.textContent || "").replace(/\s+/g, " ").trim();
   const exOf = (x) => {
-    // "60 %: 3 of 5 essential blocks; 2 not checkable" or "0 %: none of 4 essential blocks; all checked" (2.2.0):
-    // the checked base is the essential blocks less those not checkable.
+    // "60 %: 3 of 5 essential blocks; 2 not checkable", "0 %: none of 4 essential blocks; all checked", or, where none
+    // checked is run from outside the EU, "0 %: none of the 4 checked; 1 not checkable" (2.2.0): the checked base is
+    // the essential blocks less those not checkable.
     const num = (re) => { const m = x.match(re); return m ? +m[1] : null; };
-    const essential = num(/(?:of|von) (\d+)/), nc = num(/(\d+) (?:not checkable|nicht prüfbar)/);
+    const nc = num(/(\d+) (?:of them |of the \d+ |der \d+ )?(?:not checkable|nicht prüfbar)/);
+    const part = num(/(?:none of the|keiner der) (\d+)/);
+    if (part !== null) return { pct: num(/(\d+)\s*%/), essential: part + (nc ?? 0), checked: part };
+    const essential = num(/(?:of|von) (\d+)/);
     const all = /all checked|alle geprüft/.test(x);
     return { pct: num(/(\d+)\s*%/), essential, checked: essential === null ? null : all ? essential : nc !== null ? essential - nc : null };
   };
@@ -169,10 +194,14 @@ const READ_OVERVIEW = () => {
 
 const READ_COMPARE = () => {
   const exOf = (x) => {
-    // "60 %: 3 of 5 essential blocks; 2 not checkable" or "0 %: none of 4 essential blocks; all checked" (2.2.0):
-    // the checked base is the essential blocks less those not checkable.
+    // "60 %: 3 of 5 essential blocks; 2 not checkable", "0 %: none of 4 essential blocks; all checked", or, where none
+    // checked is run from outside the EU, "0 %: none of the 4 checked; 1 not checkable" (2.2.0): the checked base is
+    // the essential blocks less those not checkable.
     const num = (re) => { const m = x.match(re); return m ? +m[1] : null; };
-    const essential = num(/(?:of|von) (\d+)/), nc = num(/(\d+) (?:not checkable|nicht prüfbar)/);
+    const nc = num(/(\d+) (?:of them |of the \d+ |der \d+ )?(?:not checkable|nicht prüfbar)/);
+    const part = num(/(?:none of the|keiner der) (\d+)/);
+    if (part !== null) return { pct: num(/(\d+)\s*%/), essential: part + (nc ?? 0), checked: part };
+    const essential = num(/(?:of|von) (\d+)/);
     const all = /all checked|alle geprüft/.test(x);
     return { pct: num(/(\d+)\s*%/), essential, checked: essential === null ? null : all ? essential : nc !== null ? essential - nc : null };
   };
@@ -230,6 +259,11 @@ function compare(c, lang) {
     const cell = S.cells.find((x) => x.id === id);
     say("weakest", cell && cell.level === b.level && cell.provisional === b.provisional && cell.marks.includes("lower"), `tile's lower ${id} ${b.level}${b.provisional ? "p" : ""} vs Score ${cell ? `${cell.level}${cell.provisional ? "p" : ""} ${cell.marks}` : "none"}`);
   }
+  // The tile leads with the lowest level of all blocks on Score (V1's alternative, 2.2.0).
+  const scoredCells = S.cells.filter((x) => x.level !== null);
+  const minAll = scoredCells.length ? Math.min(...scoredCells.map((x) => x.level)) : null;
+  if (T.weakest.lead.length) say("weakest", T.weakest.lead.every((id) => S.cells.find((x) => x.id === id)?.level === minAll), `the tile leads with ${T.weakest.lead} but the lowest level on Score is ${minAll}`);
+  else if (T.weakest.level !== null) say("weakest", T.weakest.level === minAll, `the tile leads with the essential level ${T.weakest.level} but the lowest level on Score is ${minAll}`);
   const lowerOnScore = S.cells.filter((x) => x.marks.includes("lower")).map((x) => x.id);
   say("weakest", lowerOnScore.every((id) => id in T.weakest.lower), `Score marks lower ${lowerOnScore} but the tile names ${Object.keys(T.weakest.lower)}`);
   for (const [where, x] of Object.entries(c.elsewhere)) if (x?.weakest !== undefined && T.weakest.level !== null) say("weakest", x.weakest && x.weakest.level === T.weakest.level && x.weakest.provisional === T.weakest.provisional, `tile ${T.weakest.level}${T.weakest.provisional ? "p" : ""} vs ${where} ${x.weakest ? `${x.weakest.level}${x.weakest.provisional ? "p" : ""}` : "none"}`);

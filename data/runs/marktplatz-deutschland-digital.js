@@ -18,7 +18,7 @@
  "steps": [
   {
    "say": {
-    "en": "I look the Marktplatz Deutschland Digital up in the prototype's catalogue of services, read the conference slides and the news of its start, and look for who develops and runs it and what it is built on.",
+    "en": "I look up the Marktplatz Deutschland Digital in the prototype's catalogue of services, read the conference slides and the news of its start, and look for who develops and runs it and what it is built on.",
     "de": "Ich schlage den Marktplatz Deutschland Digital im Dienstekatalog des Prototyps nach, lese die Konferenzfolien und die Meldung zu seinem Start und suche, wer ihn entwickelt und betreibt und worauf er aufbaut."
    }
   },
@@ -608,8 +608,8 @@
    "tool": "ui_request_review",
    "input": {
     "summary": {
-     "en": "Three building blocks; infrastructure, base services and access have no evidence. The overall score is {{fact:score.overall}}, indicative. Evidence covers three of the six layers; maker and operator are both evidenced for all three blocks. The open question is the hosting, which no source read names. Please check, correct or confirm.",
-     "de": "Drei Bausteine; für Infrastruktur, Basisdienste und Zugang fehlen Belege. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für drei der sechs Ebenen; bei allen drei Bausteinen sind Hersteller und Betreiber belegt. Offen ist das Hosting, das keine gelesene Quelle nennt. Bitte prüfen, korrigieren oder bestätigen Sie."
+     "en": "Three building blocks; infrastructure, base services and access have no evidence. The overall score is {{fact:score.overall}}, indicative. Evidence covers three of the six layers; maker and operator are both evidenced for all three blocks. The open question is the hosting, which no source read names. Please check them and confirm.",
+     "de": "Drei Bausteine; für Infrastruktur, Basisdienste und Zugang fehlen Belege. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für drei der sechs Ebenen; bei allen drei Bausteinen sind Hersteller und Betreiber belegt. Offen ist das Hosting, das keine gelesene Quelle nennt. Bitte prüfen und bestätigen Sie."
     },
     "focus": [
      "B-02"
@@ -618,8 +618,8 @@
   },
   {
    "say": {
-    "en": "I propose no action: every block the sources name is made and run in Germany. What this assessment lacks are sources, above all on the hosting; the open questions say what each answer could change.",
-    "de": "Ich schlage keine Maßnahme vor: Jeder Baustein, den die Quellen nennen, wird in Deutschland hergestellt und betrieben. Was dieser Bewertung fehlt, sind Quellen, vor allem zum Hosting; die offenen Fragen sagen, was jede Antwort ändern könnte."
+    "en": "No action needed: every block the sources name is made and run in Germany. What this assessment lacks are sources, above all on the hosting; I recommend having them clarified, and the open questions say what each answer could change.",
+    "de": "Keine Maßnahme nötig: Jeder Baustein, den die Quellen nennen, wird in Deutschland hergestellt und betrieben. Was dieser Bewertung fehlt, sind Quellen, vor allem zum Hosting; ich empfehle, sie klären zu lassen, und die offenen Fragen sagen, was jede Antwort ändern könnte."
    }
   },
   {

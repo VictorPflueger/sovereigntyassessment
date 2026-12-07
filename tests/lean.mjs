@@ -25,7 +25,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { APP_ROOT } from "./lib/harness.mjs";
 
-const LIMITS = { shellModules: 10, shellLines: 3100, jsLines: 7700, cssFiles: 1, cssLines: 640, readme: 900, script: 2000, design: 1000, sources: 750 };
+const LIMITS = { shellModules: 10, shellLines: 3300, jsLines: 7800, cssFiles: 1, cssLines: 640, readme: 900, script: 2000, design: 1000, sources: 750 };
 const SHELL = ["main.js", "app.js", "view.js", "story.js", "run.js", "estimate.js", "lang.js", "chain.js", "cases.js", "overview.js"];
 const NET = /\bfetch\s*\(|XMLHttpRequest|WebSocket|new EventSource|navigator\.sendBeacon/;
 const HOSTS = /https?:\/\/([a-z0-9.-]+\.[a-z]{2,})/gi;

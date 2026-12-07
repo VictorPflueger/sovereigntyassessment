@@ -102,8 +102,8 @@
         names: { en: "FIT-Connect", de: "FIT-Connect" },
         aliases: ["FIT Connect", "Zustelldienst", "FITKO FIT-Connect"],
         description: {
-          en: "A base infrastructure for the exchange of data between systems of the Federation, the federal states and the municipalities, made by the Föderale IT-Kooperation (FITKO), whose first three letters its name carries.",
-          de: "Eine Basisinfrastruktur für den Datenaustausch zwischen Systemen von Bund, Ländern und Kommunen, von der Föderalen IT-Kooperation (FITKO), deren erste drei Buchstaben ihr Name trägt."
+          en: "A base infrastructure for the exchange of data between systems of the Federation, the federal states and the municipalities, made by the Föderale IT-Kooperation (FITKO).",
+          de: "Eine Basisinfrastruktur für den Datenaustausch zwischen Systemen von Bund, Ländern und Kommunen, von der FITKO, kurz für Föderale IT-Kooperation."
         },
         status: {
           en: "In operation; developed and run by the FITKO on behalf of the IT-Planungsrat.",
@@ -324,8 +324,8 @@
         names: { en: "Sovereignty Assessment (this prototype)", de: "Souveränitätsbewertung (dieser Prototyp)" },
         aliases: ["Sovereignty Assessment", "Souveränitätsbewertung", "this prototype", "dieser Prototyp", "self-assessment", "Selbstbewertung", "sovereigntyassessment"],
         description: {
-          en: "This prototype: a static site on GitHub Pages whose Live mode runs on Anthropic's Claude API with web search and web fetch on Anthropic's servers.",
-          de: "Dieser Prototyp: eine statische Website auf GitHub Pages, deren Live-Modus auf der Claude-API von Anthropic läuft, mit Websuche und Web-Abruf auf den Servern von Anthropic."
+          en: "This prototype: web pages that GitHub Pages serves; its Live mode runs on Anthropic's Claude API, with web search and web fetch on Anthropic's servers.",
+          de: "Dieser Prototyp: Webseiten, die GitHub Pages ausliefert; sein Live-Modus läuft auf der Claude-API von Anthropic, mit Websuche und Web-Abruf auf den Servern von Anthropic."
         },
         status: {
           en: "A prototype built by Victor Pflüger and published on GitHub Pages; not an official service.",

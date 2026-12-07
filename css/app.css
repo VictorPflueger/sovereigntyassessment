@@ -74,6 +74,13 @@ html { font-size: clamp(100%, 0.48vw + 50%, 112.5%); }
 :is(#kpi-weakest, #kpi-exclusive) .kpi-note { font-size: var(--vc-font-size-sm); white-space: normal; text-wrap: pretty; }
 #kpi-weakest.kpi { flex: 5 1 28rem; max-width: 46rem; }
 #kpi-exclusive.kpi { flex: 4 1 22rem; max-width: 32rem; }
+/* English names run longer on the weakest block's tile, German words on the exclusive one's (2.2.0, 1280 × 720). */
+html[data-lang="en"] #kpi-weakest.kpi { flex-basis: 30rem; }
+html[data-lang="en"] #kpi-exclusive.kpi { flex-basis: 20rem; }
+/* Blocks run from outside the EU are named in the share's line: the tile takes the room the weakest block's tile
+   does not need, so the header keeps its height (2.2.0). */
+html .kpis:has(#kpi-exclusive[data-tone="risk"]) #kpi-weakest.kpi { flex: 3 1 18rem; }
+html[data-lang] #kpi-exclusive.kpi[data-tone="risk"] { flex: 6 1 26rem; max-width: 40rem; }
 .kpi-also { display: grid; align-content: start; gap: 0; min-height: calc(2 * 1.3 * var(--vc-font-size-sm)); margin: 1px 0 0; font-size: var(--vc-font-size-sm); line-height: 1.3; }
 .kpi-also-line { display: block; min-width: 0; text-wrap: pretty; }
 .kpi-keep { white-space: nowrap; }
@@ -142,6 +149,7 @@ html { font-size: clamp(100%, 0.48vw + 50%, 112.5%); }
 .src-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .src { display: grid; gap: 1px; padding: 6px 10px 7px; background: var(--vc-surface); border-left: 3px solid var(--vc-border-strong); border-radius: 0 var(--vc-radius-sm) var(--vc-radius-sm) 0; font-size: var(--vc-font-size-sm); line-height: 1.4; }
 .src-quote { font-style: italic; }
+.src-quote--own { quotes: none; }
 .src-meta { color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); }
 /* A quote's translation: under the quote, plainer and smaller, marked as a translation (2.2.0). */
 .src-tr { display: block; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); line-height: 1.35; }
@@ -332,10 +340,13 @@ button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
 
 /* At Score: the key under the layers, at the story's own size (SA-07); the overall score in one line in the story. */
 .key { display: grid; gap: 4px; padding: 8px 12px; background: var(--vc-surface); border: 1px solid var(--vc-border-subtle); border-radius: var(--vc-radius-md); font-size: var(--vc-font-size-md); line-height: 1.4; }
-/* The key reads down, column by column, 4 to 0 in order ("4, 2, 1 | 3, ≤2, 0" read as a zigzag, cold read 2.2.0). */
-.key-levels { columns: 2; column-gap: 14px; margin: 0; padding: 0; list-style: none; font-size: var(--vc-font-size-sm); line-height: 1.35; }
-.key-levels li { display: flex; align-items: center; gap: 8px; margin: 0 0 2px; break-inside: avoid; }
-.key-levels li:has(> .lvl[data-provisional="true"]) { column-span: all; margin-top: 2px; }
+/* The key reads down, column by column, 4 to 0 in order ("4, 2, 1 | 3, ≤2, 0" read as a zigzag, cold read 2.2.0); the
+   two unknowns, "?" and the provisional 2, span both columns under them. At the story's size (V9), each level on one
+   line where it can: the first column takes the room its longest line needs. */
+.key-levels { display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, auto); grid-template-columns: max-content minmax(0, 1fr); column-gap: 18px; row-gap: 2px; margin: 0; padding: 0; list-style: none; line-height: 1.35; }
+.key-levels li { display: flex; align-items: center; gap: 8px; margin: 0; }
+.key-levels li:nth-child(6) { grid-column: 1 / -1; grid-row: 4; }
+.key-levels li:nth-child(7) { grid-column: 1 / -1; grid-row: 5; }
 .key-crit, .key-points { margin: 0; text-wrap: pretty; }
 .story-extra { display: grid; gap: 10px; }
 .sum-line { margin: 0; line-height: 1.5; text-wrap: pretty; }
@@ -362,19 +373,21 @@ button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
 .alt-none { color: var(--vc-text-muted); }
 .comp.panel { padding: 8px 12px; }
 .comp-note { margin: 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
-.comp-list { display: grid; grid-template-columns: minmax(0, 16rem) auto minmax(0, 1fr) auto; column-gap: 14px; }
+.comp-list { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 11rem) minmax(0, 1fr) auto; column-gap: 14px; }
 .comp-head { min-height: 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); }
 .comp-item { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; min-height: 34px; border-bottom: 1px solid var(--vc-border-subtle); }
 .comp-score { font-size: var(--vc-font-size-sm); }
 .comp-score strong { font-size: var(--vc-font-size-md); }
 .comp-weak { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); line-height: 1.25; }
+.comp-weak > span:last-child { min-width: 0; overflow-wrap: break-word; }
 .comp-item:last-child { border-bottom: 0; }
 .comp-item--current { font-weight: var(--vc-weight-semibold); }
 .comp-who { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding-block: 3px; }
 .comp-what, .ov-what { display: block; color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-regular); line-height: 1.3; text-align: start; }
 .comp-open { min-height: 32px; padding: 0; background: none; border: 0; color: var(--vc-text-link); font: inherit; text-align: start; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .comp-this { color: var(--vc-text-muted); font-weight: var(--vc-weight-regular); }
-.comp-score { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.comp-score { font-variant-numeric: tabular-nums; padding-block: 3px; }
+.comp-score-main { white-space: nowrap; }
 .comp-cmp.vc-button { justify-self: end; }
 .svc-note { display: flex; align-items: flex-start; gap: 8px; margin: 0; color: var(--vc-info-text); font-size: var(--vc-font-size-sm); line-height: 1.4; }
 .svc-note .vc-icon { flex: none; margin-top: 2px; }
@@ -422,8 +435,8 @@ button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
 .ov-table .c-asOf { width: 10%; }
 :is(.ov-table, .cmp-table) thead th { white-space: normal; vertical-align: bottom; color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); letter-spacing: 0; text-transform: none; }
 .ov-table :is(th, td) { padding-inline: 8px; }
-.ov-score .ov-of { white-space: nowrap; }
 .ov-name { overflow-wrap: anywhere; }
+/* "on 4 of 6 layers; 1 does not apply" wraps in its column instead of running into the next (cold read, 2.2.0). */
 .ov-score .ov-of { display: block; }
 .ov-check.vc-checkbox { display: grid; place-items: center; min-width: 40px; min-height: 40px; margin: -6px 0; }
 .ov-name { font-weight: var(--vc-weight-semibold); }
@@ -434,6 +447,8 @@ button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
 .ov-of, .ov-more, .ov-also, .ov-group, .ov-date, .ov-none, .ov-reason { color: var(--vc-text-muted); }
 .ov-of, .ov-also { font-size: var(--vc-font-size-xs); }
 .ov-also { display: block; }
+/* What the layers left out could do, under a score that rests on fewer than six (2.2.0, V4). */
+.ov-range { display: block; color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); }
 .ov-link { display: inline-flex; align-items: center; gap: 8px; }
 .ov-num { font-variant-numeric: tabular-nums; }
 .ov-date { white-space: nowrap; }
@@ -555,6 +570,7 @@ button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
   .layers--levels .lvl:not(.lvl--sm) { --s: 1.85rem; }
   .stage-body[data-kind="levels"] { gap: 6px; }
   .key { gap: 2px; padding: 4px 10px 5px; line-height: 1.3; }
+  .key-levels { line-height: 1.25; }
   .key .lvl--sm { --s: 1.4rem; }
   .app-header { padding-top: 4px; row-gap: 4px; }
   .svc { padding: 10px 14px; gap: 6px; }

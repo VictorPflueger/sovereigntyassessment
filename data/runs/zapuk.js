@@ -18,7 +18,7 @@
  "steps": [
   {
    "say": {
-    "en": "I look ZaPuK up in the prototype's catalogue of services, read the IT-Planungsrat's overview of the target architecture and the FITKO's handout, and check what the Federal Government says about the mailbox.",
+    "en": "I look up ZaPuK in the prototype's catalogue of services, read the IT-Planungsrat's overview of the target architecture and the FITKO's handout, and check what the Federal Government says about the mailbox.",
     "de": "Ich schlage ZaPuK im Dienstekatalog des Prototyps nach, lese den Überblick des IT-Planungsrats zur Zielarchitektur und das Handout der FITKO und prüfe, was die Bundesregierung zum Postfach sagt."
    }
   },

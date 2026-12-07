@@ -84,10 +84,10 @@
         <p class="vc-stat__value kpi-value"><s class="vc-stat__was" hidden></s><span class="vc-visually-hidden kpi-to" hidden></span><span class="kpi-main">77</span><span class="kpi-of"> on 5 of 6 layers</span></p>
         <p class="vc-stat__note kpi-note">indicative, out of 100</p>
       </div>
-      <div class="kpi vc-stat" id="kpi-weakest" data-vc-kpi="Weakest essential block" data-vc-kpi-de="Schwächster unverzichtbarer Baustein" data-vc-part="essential blocks">
-        <p class="vc-stat__label" data-i18n="p.kpi.weakest.label">Weakest essential block</p>
-        <p class="vc-stat__value kpi-value"><s class="vc-stat__was" hidden></s><span class="vc-visually-hidden kpi-to" hidden></span><span class="kpi-main">Level 3</span><span class="kpi-of"> of 4</span></p>
-        <p class="vc-stat__note kpi-note">Kubernetes platform at the ITZBund</p>
+      <div class="kpi vc-stat" id="kpi-weakest" data-vc-kpi="Weakest block" data-vc-kpi-de="Schwächster Baustein" data-vc-part="blocks">
+        <p class="vc-stat__label" data-i18n="p.kpi.lowest.label">Weakest block</p>
+        <p class="vc-stat__value kpi-value"><s class="vc-stat__was" hidden></s><span class="vc-visually-hidden kpi-to" hidden></span><span class="kpi-main">Level 0</span><span class="kpi-of" hidden></span></p>
+        <p class="vc-stat__note kpi-note">AusweisApp in the App Store, important</p>
         <!-- What the figure leaves out, in words: the blocks lower outside the essential set with their
              criticality and level, the essential blocks without a level, or that none is weak (Vici: vc-stat__also). -->
         <p class="vc-stat__also kpi-also" id="kpi-also" data-empty="true"></p>
@@ -95,7 +95,7 @@
       <div class="kpi vc-stat" id="kpi-exclusive" data-vc-kpi="Exclusive non-EU control" data-vc-kpi-de="Exklusive Nicht-EU-Kontrolle">
         <p class="vc-stat__label" data-i18n="p.kpi.exclusive.label">Exclusive non-EU control</p>
         <p class="vc-stat__value kpi-value"><s class="vc-stat__was" hidden></s><span class="vc-visually-hidden kpi-to" hidden></span><span class="kpi-main">0&nbsp;%</span></p>
-        <p class="vc-stat__note kpi-note">checked: 4 of 4, none</p>
+        <p class="vc-stat__note kpi-note">of the essential blocks · all 4 checked</p>
         <!-- The essential blocks it could not check, and those outside the essential set run from outside the EU (2.2.0). -->
         <p class="vc-stat__also kpi-also" data-empty="true"></p>
       </div>
@@ -240,8 +240,8 @@
           <thead><tr><th scope="col">Figure</th><th scope="col">What it measures</th><th scope="col">BundID</th></tr></thead>
           <tbody>
             <tr><th scope="row">Overall score</th><td>Mean of the layers with evidence, out of 100, with its evidence base</td><td><span data-fig="score">77</span> <span data-fig="layers">on 5 of 6 layers</span></td></tr>
-            <tr><th scope="row">Weakest essential block</th><td>Lowest level of the essential blocks, provisional where a missing maker or operator sets it; under it, what lies lower</td><td><span data-fig="weakest">Level 3 of 4</span>, <span data-fig="weakest-name">Kubernetes platform</span>. <span data-fig="lowest">Below level 3, not essential: AusweisApp in the App Store, important, level 0</span></td></tr>
-            <tr><th scope="row">Exclusive non-EU control</th><td>Essential blocks run from outside the EU, and the checked base</td><td><span data-fig="exclusive">0&nbsp;%</span>, <span data-fig="checked">checked: 4 of 4 essential blocks, none</span></td></tr>
+            <tr><th scope="row">Weakest block</th><td>Lowest level of all blocks, provisional where a missing maker or operator sets it, and whether that block is essential; then the essential blocks' lowest level</td><td><span data-fig="weakest">Level 0</span>, <span data-fig="weakest-name">AusweisApp in the App Store, important</span>. <span data-fig="essential">Lowest essential block: Kubernetes platform, level 3</span></td></tr>
+            <tr><th scope="row">Exclusive non-EU control</th><td>Essential blocks run from outside the EU, and the checked base</td><td><span data-fig="exclusive">0&nbsp;%</span>, <span data-fig="checked">of the essential blocks · all 4 checked</span></td></tr>
             <tr><th scope="row">Session cost</th><td>What a live run would cost</td><td>≈&nbsp;<span data-fig="cost">€0.60</span>; <span data-fig="replay">this replay: €0</span></td></tr>
           </tbody>
         </table></div>
@@ -254,7 +254,7 @@
           <tbody>
             <tr><th scope="row">Evidenced</th><td>A checked quote from a page the agent read supports it</td></tr>
             <tr><th scope="row">Not determined</th><td>No source read names it; the research notes list the searches</td></tr>
-            <tr><th scope="row">Provisional</th><td>A level that a missing maker or operator sets: at most 2, drawn dashed</td></tr>
+            <tr><th scope="row">Provisional</th><td>A level that a missing maker or operator sets: capped at 2, drawn dashed</td></tr>
             <tr><th scope="row">Essential</th><td>The service stops without it, and it counts three times; important twice, supporting once</td></tr>
             <tr><th scope="row">Evidence base</th><td>Layers with evidence, and blocks whose maker and operator are both evidenced</td></tr>
           </tbody>
@@ -269,10 +269,10 @@
             <tr><th scope="row">4</th><td>Made and run in Germany or another EU state</td></tr>
             <tr><th scope="row">3</th><td>Made outside the EU as open source, run in the EU</td></tr>
             <tr><th scope="row">2</th><td>Made outside the EU, not open source</td></tr>
-            <tr><th scope="row">2, provisional</th><td>Maker or operator not determined: at most 2</td></tr>
-            <tr><th scope="row">1</th><td>Run from outside the EU, hosted in the EU</td></tr>
-            <tr><th scope="row">0</th><td>Run from outside the EU, with no sign it is hosted in the EU</td></tr>
-            <tr><th scope="row">No level</th><td>Neither maker nor operator determined: the block is shown and not counted</td></tr>
+            <tr><th scope="row">2, provisional</th><td>Maker or operator not determined: capped at 2 until known</td></tr>
+            <tr><th scope="row">1</th><td>Run by a company from outside the EU, on servers in the EU</td></tr>
+            <tr><th scope="row">0</th><td>Run by a company from outside the EU, with no sign its servers are in the EU</td></tr>
+            <tr><th scope="row">No level</th><td>Maker and operator both not determined: the block is shown and not counted</td></tr>
           </tbody>
         </table></div>
       </section>
@@ -290,7 +290,7 @@
         </table></div>
       </section>
       <section class="vc-guide__chapter" data-vc-chapter="glossary" data-vc-nav="Short forms">
-        <h3><span data-fig="terms">99</span> short forms and names, written out</h3>
+        <h3><span data-fig="terms">104</span> short forms and names, written out</h3>
         <p class="vc-guide__lead">Each is written out where it first appears on a step, its long form checked against a primary source. Scroll the table to see all of them.</p>
         <div class="vc-table-wrap vc-table-wrap--scroll glossary-wrap" tabindex="0" role="region" aria-label="Glossary"><table class="vc-table vc-table--compact glossary">
           <caption class="vc-visually-hidden">Glossary</caption>
@@ -298,10 +298,10 @@
           <tbody>
             <tr data-term="501(c)(3)"><th scope="row">501(c)(3)</th><td>a class of US non-profit organisation</td></tr>
             <tr data-term="AKDB"><th scope="row">AKDB</th><td>Anstalt für Kommunale Datenverarbeitung in Bayern – a Bavarian public body</td></tr>
-            <tr data-term="AltStore PAL"><th scope="row">AltStore PAL</th><td>an alternative app store for iPhones in the EU, approved by Apple</td></tr>
+            <tr data-term="AltStore PAL"><th scope="row">AltStore PAL</th><td>an iPhone app store in the EU, named after Europe's old television standard</td></tr>
             <tr data-term="AöR"><th scope="row">AöR</th><td>Anstalt des öffentlichen Rechts – an institution under public law</td></tr>
             <tr data-term="API"><th scope="row">API</th><td>application programming interface – the way one program uses another</td></tr>
-            <tr data-term="Aptoide"><th scope="row">Aptoide</th><td>an app store for Android phones, based in Lisbon</td></tr>
+            <tr data-term="Aptoide"><th scope="row">Aptoide</th><td>an Android app store from Lisbon</td></tr>
             <tr data-term="AusweisApp"><th scope="row">AusweisApp</th><td>the federal app for the online ID</td></tr>
             <tr data-term="authentication server"><th scope="row">authentication server</th><td>the server that checks who signs in</td></tr>
             <tr data-term="authorisation control"><th scope="row">authorisation control</th><td>the part that decides who may do what in the account</td></tr>
@@ -318,9 +318,10 @@
             <tr data-term="Common Code"><th scope="row">Common Code</th><td>a unit of the federal innovation agency that runs the d-you app</td></tr>
             <tr data-term="container platform"><th scope="row">container platform</th><td>a platform that runs applications, each sealed in its own package</td></tr>
             <tr data-term="content management system"><th scope="row">content management system</th><td>software that holds and publishes a website's pages</td></tr>
-            <tr data-term="d-NRW"><th scope="row">d-NRW</th><td>a public body that builds digital solutions for the state's administration</td></tr>
+            <tr data-term="d-NRW"><th scope="row">d-NRW</th><td>a public institution of North Rhine-Westphalia and its municipalities that builds digital solutions for their administrations; its statute gives the name d-NRW without a long form</td></tr>
             <tr data-term="d-you"><th scope="row">d-you</th><td>the brand name of Germany's wallet app for the EU digital identity</td></tr>
             <tr data-term="Dataport"><th scope="row">Dataport</th><td>a public IT provider</td></tr>
+            <tr data-term="delivery service"><th scope="row">delivery service</th><td>FIT-Connect's part that carries submitted applications to the responsible authority</td></tr>
             <tr data-term="Deutschland-Stack"><th scope="row">Deutschland-Stack</th><td>the federal administration's IT architecture</td></tr>
             <tr data-term="DeutschlandPortal"><th scope="row">DeutschlandPortal</th><td>the future name of the Federal Portal</td></tr>
             <tr data-term="DVC"><th scope="row">DVC</th><td>Deutsche Verwaltungscloud – the administration's shared cloud</td></tr>
@@ -333,9 +334,9 @@
             <tr data-term="ePayment"><th scope="row">ePayment</th><td>paying online</td></tr>
             <tr data-term="Erkrath"><th scope="row">Erkrath</th><td>the town of Lucom GmbH's address</td></tr>
             <tr data-term="EUDI"><th scope="row">EUDI</th><td>EU Digital Identity – the EU's wallet for proving identity and storing documents</td></tr>
-            <tr data-term="F-Droid"><th scope="row">F-Droid</th><td>an app store for Android that takes only open-source apps</td></tr>
+            <tr data-term="F-Droid"><th scope="row">F-Droid</th><td>a store of open-source Android apps</td></tr>
             <tr data-term="FAQ"><th scope="row">FAQ</th><td>frequently asked questions – a page of common questions and answers</td></tr>
-            <tr data-term="FIT-Connect"><th scope="row">FIT-Connect</th><td>the FITKO's infrastructure for submitting applications to the responsible authority</td></tr>
+            <tr data-term="FIT-Connect"><th scope="row">FIT-Connect</th><td>made by the FITKO, short for Föderale IT-Kooperation; applications from online services reach the responsible authority through it</td></tr>
             <tr data-term="FITKO"><th scope="row">FITKO</th><td>Föderale IT-Kooperation – the joint IT body of the Federation and the federal states</td></tr>
             <tr data-term="FormsForWeb"><th scope="row">FormsForWeb</th><td>a product of Lucom GmbH</td></tr>
             <tr data-term="Freistaat Bayern"><th scope="row">Freistaat Bayern</th><td>the Free State of Bavaria</td></tr>
@@ -343,12 +344,12 @@
             <tr data-term="GitLab"><th scope="row">GitLab</th><td>software for code platforms</td></tr>
             <tr data-term="Global Access"><th scope="row">Global Access</th><td>a data centre company in Munich</td></tr>
             <tr data-term="Governikus"><th scope="row">Governikus</th><td>a software company in Bremen</td></tr>
-            <tr data-term="GSB"><th scope="row">GSB</th><td>Government Site Builder – the federal content management system</td></tr>
+            <tr data-term="GSB"><th scope="row">GSB</th><td>Government Site Builder – the federal content management system, here in version 11</td></tr>
             <tr data-term="GV. NRW."><th scope="row">GV. NRW.</th><td>Gesetz- und Verordnungsblatt für das Land Nordrhein-Westfalen – the state's official gazette for laws and ordinances</td></tr>
             <tr data-term="IONOS"><th scope="row">IONOS</th><td>a cloud provider</td></tr>
             <tr data-term="IT-Planungsrat"><th scope="row">IT-Planungsrat</th><td>the IT planning council of the Federation and the federal states</td></tr>
             <tr data-term="IT.Niedersachsen"><th scope="row">IT.Niedersachsen</th><td>Lower Saxony's state IT office</td></tr>
-            <tr data-term="IT.NRW"><th scope="row">IT.NRW</th><td>Information und Technik Nordrhein-Westfalen – North Rhine-Westphalia's state IT office</td></tr>
+            <tr data-term="IT.NRW"><th scope="row">IT.NRW</th><td>Information und Technik Nordrhein-Westfalen – the state IT office of North Rhine-Westphalia (NRW)</td></tr>
             <tr data-term="ITZBund"><th scope="row">ITZBund</th><td>Informationstechnikzentrum Bund – the federal IT service centre</td></tr>
             <tr data-term="Java"><th scope="row">Java</th><td>a programming language</td></tr>
             <tr data-term="KDN"><th scope="row">KDN</th><td>Dachverband kommunaler IT-Dienstleister – the umbrella body of municipal IT providers</td></tr>
@@ -356,8 +357,10 @@
             <tr data-term="KIPITZ"><th scope="row">KIPITZ</th><td>KI-Plattform des ITZBund – the federal administration's AI platform</td></tr>
             <tr data-term="Kubernetes"><th scope="row">Kubernetes</th><td>open-source software that runs apps</td></tr>
             <tr data-term="Land Nordrhein-Westfalen"><th scope="row">Land Nordrhein-Westfalen</th><td>the State of North Rhine-Westphalia</td></tr>
+            <tr data-term="Linux Foundation"><th scope="row">Linux Foundation</th><td>a US non-profit</td></tr>
             <tr data-term="Lucom Interaction Platform"><th scope="row">Lucom Interaction Platform</th><td>Lucom GmbH's software for online forms</td></tr>
             <tr data-term="Maven Central"><th scope="row">Maven Central</th><td>the central package registry for Java</td></tr>
+            <tr data-term="meineverwaltung.nrw"><th scope="row">meineverwaltung.nrw</th><td>the web address where the Serviceportal.NRW is reached</td></tr>
             <tr data-term="Ministerium für Heimat, Kommunales, Bau und Digitalisierung"><th scope="row">Ministerium für Heimat, Kommunales, Bau und Digitalisierung</th><td>the state ministry in charge of digitalisation</td></tr>
             <tr data-term="Nexus Repository"><th scope="row">Nexus Repository</th><td>Sonatype's software for running package registries</td></tr>
             <tr data-term="NOOTS"><th scope="row">NOOTS</th><td>National Once-Only Technical System – the system through which authorities exchange evidence so citizens hand it in only once</td></tr>
@@ -366,9 +369,11 @@
             <tr data-term="Once-Only System"><th scope="row">Once-Only System</th><td>the national system for exchanging evidence between authorities</td></tr>
             <tr data-term="Online Access Act"><th scope="row">Online Access Act</th><td>the German law that has administrations offer their services online</td></tr>
             <tr data-term="Online ID"><th scope="row">Online ID</th><td>the identity card's online identification</td></tr>
-            <tr data-term="Onside"><th scope="row">Onside</th><td>an iPhone app store in the EU</td></tr>
+            <tr data-term="Onside"><th scope="row">Onside</th><td>an app store in the EU</td></tr>
             <tr data-term="openCode"><th scope="row">openCode</th><td>the public sector's code platform</td></tr>
             <tr data-term="OZG"><th scope="row">OZG</th><td>Onlinezugangsgesetz – the act that obliges administrations to offer their services online</td></tr>
+            <tr data-term="package registry"><th scope="row">package registry</th><td>a store of software packages that developers publish and download for their own projects</td></tr>
+            <tr data-term="PAL"><th scope="row">PAL</th><td>Phase Alternating Line – a colour encoding system for analogue television, introduced in Europe in 1967</td></tr>
             <tr data-term="PayPage"><th scope="row">PayPage</th><td>ePayBL's payment page</td></tr>
             <tr data-term="PKI"><th scope="row">PKI</th><td>public key infrastructure – the system that issues and checks digital certificates</td></tr>
             <tr data-term="Postfach 2.0"><th scope="row">Postfach 2.0</th><td>the account's mailbox in its version 2.0</td></tr>
@@ -380,7 +385,7 @@
             <tr data-term="Self-Service-Portal"><th scope="row">Self-Service-Portal</th><td>a portal where users set up their own access</td></tr>
             <tr data-term="Serviceportal.NRW"><th scope="row">Serviceportal.NRW</th><td>North Rhine-Westphalia's administration portal</td></tr>
             <tr data-term="SID"><th scope="row">SID</th><td>Staatsbetrieb Sächsische Informatik Dienste – Saxony's state IT provider</td></tr>
-            <tr data-term="Skich"><th scope="row">Skich</th><td>an iPhone app store in the EU</td></tr>
+            <tr data-term="Skich"><th scope="row">Skich</th><td>an app store in the EU</td></tr>
             <tr data-term="Sonatype"><th scope="row">Sonatype</th><td>a US company that runs Maven Central</td></tr>
             <tr data-term="SPRIND"><th scope="row">SPRIND</th><td>Bundesagentur für Sprunginnovationen – the Federal Agency for Breakthrough Innovation</td></tr>
             <tr data-term="STACKIT"><th scope="row">STACKIT</th><td>a cloud provider</td></tr>
@@ -389,7 +394,7 @@
             <tr data-term="technology stack"><th scope="row">technology stack</th><td>the software a system is built on</td></tr>
             <tr data-term="Trust Center"><th scope="row">Trust Center</th><td>Telekom Security's certificate service</td></tr>
             <tr data-term="Twin Data Center"><th scope="row">Twin Data Center</th><td>Dataport's data centre on two sites</td></tr>
-            <tr data-term="Verwaltungs-PKI"><th scope="row">Verwaltungs-PKI</th><td>the German administration's public key infrastructure</td></tr>
+            <tr data-term="Verwaltungs-PKI"><th scope="row">Verwaltungs-PKI</th><td>the German administration's public key infrastructure, which issues digital certificates</td></tr>
             <tr data-term="Web tools"><th scope="row">Web tools</th><td>web search and fetch on Anthropic's servers</td></tr>
             <tr data-term="ZaPuK"><th scope="row">ZaPuK</th><td>Zielarchitektur für Postfach- und Kommunikationslösungen – the planned target architecture for administrations' mailboxes</td></tr>
             <tr data-term="ZBDS"><th scope="row">ZBDS</th><td>Zentrale Bezahlkomponente des Deutschland-Stacks – a planned central payment component</td></tr>
@@ -403,8 +408,8 @@
         <p class="vc-guide__lead">It plays by itself and stops where you act; Space pauses.</p>
         <ol class="vc-guide__path">
           <li><strong>BundID, Understand: the two panels and the four figures.</strong> <span class="vc-guide__say">“<span data-fig="score">77</span> <span data-fig="layers">on 5 of 6 layers</span>, and this replay costs nothing.”</span> <span class="vc-guide__time">1 min</span></li>
-          <li><strong>FIT-Connect, Research, then Score.</strong> <span class="vc-guide__say">“DVDV and PKI show their sources; the PKI's maker is not determined. All 5 essential blocks are at level 4; the blocks at 0 and 2 aren't essential.”</span> <span class="vc-guide__time">2 min</span></li>
-          <li><strong>Mein Unternehmenskonto, Score, then Recommend.</strong> <span class="vc-guide__say">“The platform under ELSTER is at 2, provisional: no source names its maker. The open question: 92, at most 100; it can't fall.”</span> <span class="vc-guide__time">1 min</span></li>
+          <li><strong>FIT-Connect, Research, then Score.</strong> <span class="vc-guide__say">“DVDV and PKI show their sources; the PKI's maker is not determined. Weakest block: the SDK at 0, important; all 5 essential blocks are at 4.”</span> <span class="vc-guide__time">2 min</span></li>
+          <li><strong>Mein Unternehmenskonto, Score, then Recommend.</strong> <span class="vc-guide__say">“The platform under ELSTER is at 2, provisional: no source names its maker. The open question: 92, at best 100; it can't fall.”</span> <span class="vc-guide__time">1 min</span></li>
           <li><strong>ID wallet d-you, Recommend: open the action's arithmetic.</strong> <span class="vc-guide__say">“The block goes from 0 to 2, access from 0 to 25, the overall from 66.7 to 75.0 on three layers; three are left out.”</span> <span class="vc-guide__time">1 min</span></li>
         </ol>
       </section>
@@ -445,8 +450,8 @@
           <thead><tr><th scope="col">Kennzahl</th><th scope="col">Was sie misst</th><th scope="col">BundID</th></tr></thead>
           <tbody>
             <tr><th scope="row">Gesamtwert</th><td>Mittel der Ebenen mit Belegen, von 100, mit seiner Belegbasis</td><td><span data-fig="score">77</span> <span data-fig="layers">auf 5 von 6 Ebenen</span></td></tr>
-            <tr><th scope="row">Schwächster unverzichtbarer Baustein</th><td>Niedrigste Stufe der unverzichtbaren Bausteine, vorläufig, wo Hersteller oder Betreiber fehlt; darunter, was niedriger liegt</td><td><span data-fig="weakest">Stufe 3 von 4</span>, <span data-fig="weakest-name">Kubernetes-Plattform</span>. <span data-fig="lowest">Unter Stufe 3, nicht unverzichtbar: AusweisApp im App Store, wichtig, Stufe 0</span></td></tr>
-            <tr><th scope="row">Exklusive Nicht-EU-Kontrolle</th><td>Unverzichtbare Bausteine, von außerhalb der EU betrieben; dazu die geprüfte Basis</td><td><span data-fig="exclusive">0&nbsp;%</span>, <span data-fig="checked">geprüft: 4 von 4 unverzichtbaren Bausteinen, keiner</span></td></tr>
+            <tr><th scope="row">Schwächster Baustein</th><td>Niedrigste Stufe aller Bausteine, vorläufig, wo Hersteller oder Betreiber fehlt, und ob dieser unverzichtbar ist; dann die niedrigste der unverzichtbaren</td><td><span data-fig="weakest">Stufe 0</span>, <span data-fig="weakest-name">AusweisApp im App Store, wichtig</span>. <span data-fig="essential">Niedrigster unverzichtbarer Baustein: Kubernetes-Plattform, Stufe 3</span></td></tr>
+            <tr><th scope="row">Exklusive Nicht-EU-Kontrolle</th><td>Unverzichtbare Bausteine, von außerhalb der EU betrieben; dazu die geprüfte Basis</td><td><span data-fig="exclusive">0&nbsp;%</span>, <span data-fig="checked">der unverzichtbaren Bausteine · alle 4 geprüft</span></td></tr>
             <tr><th scope="row">Sitzungskosten</th><td>Was ein Live-Lauf kosten würde</td><td>≈&nbsp;<span data-fig="cost">0,60&nbsp;€</span>; <span data-fig="replay">diese Wiedergabe: 0&nbsp;€</span></td></tr>
           </tbody>
         </table></div>
@@ -459,7 +464,7 @@
           <tbody>
             <tr><th scope="row">Belegt</th><td>Ein geprüftes Zitat einer gelesenen Seite stützt es</td></tr>
             <tr><th scope="row">Nicht ermittelt</th><td>Keine gelesene Quelle nennt es; die Recherchenotizen listen die Suchen</td></tr>
-            <tr><th scope="row">Vorläufig</th><td>Eine Stufe, die ein fehlender Hersteller oder Betreiber setzt: höchstens 2, gestrichelt</td></tr>
+            <tr><th scope="row">Vorläufig</th><td>Eine Stufe, die ein fehlender Hersteller oder Betreiber setzt: auf 2 begrenzt, gestrichelt</td></tr>
             <tr><th scope="row">Unverzichtbar</th><td>Ohne ihn steht der Dienst still, er zählt dreifach; wichtig zweifach, unterstützend einfach</td></tr>
             <tr><th scope="row">Belegbasis</th><td>Ebenen mit Belegen und Bausteine, bei denen Hersteller und Betreiber belegt sind</td></tr>
           </tbody>
@@ -474,10 +479,10 @@
             <tr><th scope="row">4</th><td>In Deutschland oder einem anderen EU-Staat hergestellt und betrieben</td></tr>
             <tr><th scope="row">3</th><td>Außerhalb der EU hergestellt, quelloffen, in der EU betrieben</td></tr>
             <tr><th scope="row">2</th><td>Außerhalb der EU hergestellt, nicht quelloffen</td></tr>
-            <tr><th scope="row">2, vorläufig</th><td>Hersteller oder Betreiber nicht ermittelt: höchstens 2</td></tr>
-            <tr><th scope="row">1</th><td>Von außerhalb der EU betrieben, in der EU gehostet</td></tr>
-            <tr><th scope="row">0</th><td>Von außerhalb der EU betrieben, ohne Beleg für ein Hosting in der EU</td></tr>
-            <tr><th scope="row">Keine Stufe</th><td>Weder Hersteller noch Betreiber ermittelt: Der Baustein steht da und zählt nicht</td></tr>
+            <tr><th scope="row">2, vorläufig</th><td>Hersteller oder Betreiber nicht ermittelt: bis dahin auf 2 begrenzt</td></tr>
+            <tr><th scope="row">1</th><td>Von einem Unternehmen außerhalb der EU betrieben, auf Servern in der EU</td></tr>
+            <tr><th scope="row">0</th><td>Von einem Unternehmen außerhalb der EU betrieben, ohne Beleg für Server in der EU</td></tr>
+            <tr><th scope="row">Keine Stufe</th><td>Hersteller und Betreiber beide nicht ermittelt: Der Baustein steht da und zählt nicht</td></tr>
           </tbody>
         </table></div>
       </section>
@@ -495,7 +500,7 @@
         </table></div>
       </section>
       <section class="vc-guide__chapter" data-vc-chapter="glossary" data-vc-nav="Kurzformen">
-        <h3><span data-fig="terms">92</span> Kurzformen und Namen, ausgeschrieben</h3>
+        <h3><span data-fig="terms">97</span> Kurzformen und Namen, ausgeschrieben</h3>
         <p class="vc-guide__lead">Jede steht ausgeschrieben, wo sie in einem Schritt zuerst vorkommt, geprüft an einer Primärquelle. Die Tabelle lässt sich scrollen.</p>
         <div class="vc-table-wrap vc-table-wrap--scroll glossary-wrap" tabindex="0" role="region" aria-label="Glossar"><table class="vc-table vc-table--compact glossary">
           <caption class="vc-visually-hidden">Glossar</caption>
@@ -503,10 +508,10 @@
           <tbody>
             <tr data-term="501(c)(3)"><th scope="row">501(c)(3)</th><td>eine Form gemeinnütziger Organisation in den USA</td></tr>
             <tr data-term="AKDB"><th scope="row">AKDB</th><td>Anstalt für Kommunale Datenverarbeitung in Bayern – eine bayerische Anstalt des öffentlichen Rechts</td></tr>
-            <tr data-term="AltStore PAL"><th scope="row">AltStore PAL</th><td>ein alternativer App-Store für iPhones in der EU, von Apple zugelassen</td></tr>
+            <tr data-term="AltStore PAL"><th scope="row">AltStore PAL</th><td>ein iPhone-App-Store in der EU, benannt nach der alten europäischen Fernsehnorm</td></tr>
             <tr data-term="AöR"><th scope="row">AöR</th><td>Anstalt des öffentlichen Rechts – eine Einrichtung des öffentlichen Rechts</td></tr>
             <tr data-term="API"><th scope="row">API</th><td>Application Programming Interface – die Schnittstelle, über die ein Programm ein anderes nutzt</td></tr>
-            <tr data-term="Aptoide"><th scope="row">Aptoide</th><td>ein App-Store für Android-Telefone mit Sitz in Lissabon</td></tr>
+            <tr data-term="Aptoide"><th scope="row">Aptoide</th><td>ein Android-App-Store aus Lissabon</td></tr>
             <tr data-term="AusweisApp"><th scope="row">AusweisApp</th><td>die App des Bundes für den Online-Ausweis</td></tr>
             <tr data-term="authentication server"><th scope="row">authentication server</th><td>der Server, der prüft, wer sich anmeldet</td></tr>
             <tr data-term="authorisation control"><th scope="row">authorisation control</th><td>der Teil, der regelt, wer im Konto was darf</td></tr>
@@ -522,7 +527,7 @@
             <tr data-term="Common Code"><th scope="row">Common Code</th><td>eine Einheit der Bundesagentur für Sprunginnovationen, die d-you betreibt</td></tr>
             <tr data-term="container platform"><th scope="row">container platform</th><td>eine Plattform, die Anwendungen jeweils abgeschottet in eigenen Paketen betreibt</td></tr>
             <tr data-term="content management system"><th scope="row">content management system</th><td>Software, die die Seiten einer Website verwaltet und veröffentlicht</td></tr>
-            <tr data-term="d-NRW"><th scope="row">d-NRW</th><td>eine öffentliche Einrichtung, die digitale Lösungen für die Verwaltung des Landes schafft</td></tr>
+            <tr data-term="d-NRW"><th scope="row">d-NRW</th><td>eine Anstalt des Landes Nordrhein-Westfalen und seiner Kommunen, die digitale Lösungen für ihre Verwaltungen schafft; ihre Satzung nennt den Namen d-NRW ohne Langform</td></tr>
             <tr data-term="d-you"><th scope="row">d-you</th><td>der Markenname der deutschen Wallet-App für die digitale Identität der EU</td></tr>
             <tr data-term="Dataport"><th scope="row">Dataport</th><td>ein öffentlicher IT-Dienstleister</td></tr>
             <tr data-term="Deutschland-Stack"><th scope="row">Deutschland-Stack</th><td>die IT-Architektur der Verwaltung des Bundes</td></tr>
@@ -537,38 +542,42 @@
             <tr data-term="ePayment"><th scope="row">ePayment</th><td>elektronisches Bezahlen</td></tr>
             <tr data-term="Erkrath"><th scope="row">Erkrath</th><td>der Ort, an dem die Lucom GmbH ihre Anschrift hat</td></tr>
             <tr data-term="EUDI"><th scope="row">EUDI</th><td>EU Digital Identity – die EU-Brieftasche für den Identitätsnachweis und Dokumente</td></tr>
-            <tr data-term="F-Droid"><th scope="row">F-Droid</th><td>ein App-Store für Android, der nur quelloffene Apps aufnimmt</td></tr>
+            <tr data-term="F-Droid"><th scope="row">F-Droid</th><td>ein Store für quelloffene Android-Apps</td></tr>
             <tr data-term="FAQ"><th scope="row">FAQ</th><td>Frequently Asked Questions – eine Seite mit häufig gestellten Fragen</td></tr>
-            <tr data-term="FIT-Connect"><th scope="row">FIT-Connect</th><td>die Infrastruktur der FITKO, über die Anträge die zuständige Behörde erreichen</td></tr>
+            <tr data-term="FIT-Connect"><th scope="row">FIT-Connect</th><td>von der FITKO, kurz für Föderale IT-Kooperation; darüber erreichen Anträge aus Onlinediensten die zuständige Behörde</td></tr>
             <tr data-term="FITKO"><th scope="row">FITKO</th><td>Föderale IT-Kooperation – die gemeinsame IT-Einrichtung von Bund und Ländern</td></tr>
             <tr data-term="FormsForWeb"><th scope="row">FormsForWeb</th><td>ein Produkt der Lucom GmbH</td></tr>
             <tr data-term="GitHub Pages"><th scope="row">GitHub Pages</th><td>der Dienst von GitHub, der Websites bereitstellt</td></tr>
             <tr data-term="GitLab"><th scope="row">GitLab</th><td>Software für Code-Plattformen</td></tr>
             <tr data-term="Global Access"><th scope="row">Global Access</th><td>ein Rechenzentrumsbetreiber in München</td></tr>
             <tr data-term="Governikus"><th scope="row">Governikus</th><td>ein Softwareunternehmen in Bremen</td></tr>
-            <tr data-term="GSB"><th scope="row">GSB</th><td>Government Site Builder – das Content-Management-System des Bundes</td></tr>
+            <tr data-term="GSB"><th scope="row">GSB</th><td>Government Site Builder – das Content-Management-System des Bundes, hier in Version 11</td></tr>
             <tr data-term="GV. NRW."><th scope="row">GV. NRW.</th><td>Gesetz- und Verordnungsblatt für das Land Nordrhein-Westfalen – das amtliche Verkündungsblatt des Landes</td></tr>
             <tr data-term="IONOS"><th scope="row">IONOS</th><td>ein Cloud-Anbieter</td></tr>
             <tr data-term="IT-Planungsrat"><th scope="row">IT-Planungsrat</th><td>das IT-Gremium von Bund und Ländern</td></tr>
             <tr data-term="IT.Niedersachsen"><th scope="row">IT.Niedersachsen</th><td>der IT-Landesbetrieb Niedersachsens</td></tr>
-            <tr data-term="IT.NRW"><th scope="row">IT.NRW</th><td>Information und Technik Nordrhein-Westfalen – der IT-Landesbetrieb von Nordrhein-Westfalen</td></tr>
+            <tr data-term="IT.NRW"><th scope="row">IT.NRW</th><td>Information und Technik Nordrhein-Westfalen – der IT-Landesbetrieb von Nordrhein-Westfalen (NRW)</td></tr>
             <tr data-term="ITZBund"><th scope="row">ITZBund</th><td>Informationstechnikzentrum Bund – der IT-Dienstleister der Bundesverwaltung</td></tr>
             <tr data-term="Java"><th scope="row">Java</th><td>eine Programmiersprache</td></tr>
             <tr data-term="KDN"><th scope="row">KDN</th><td>Dachverband kommunaler IT-Dienstleister – der Verband kommunaler IT-Dienstleister</td></tr>
             <tr data-term="key store"><th scope="row">key store</th><td>der Ort, an dem die Wallet ihre kryptografischen Schlüssel aufbewahrt</td></tr>
             <tr data-term="KIPITZ"><th scope="row">KIPITZ</th><td>KI-Plattform des ITZBund – die KI-Plattform der Bundesverwaltung</td></tr>
             <tr data-term="Kubernetes"><th scope="row">Kubernetes</th><td>Open-Source-Software, die Anwendungen betreibt</td></tr>
+            <tr data-term="Linux Foundation"><th scope="row">Linux Foundation</th><td>eine gemeinnützige US-Organisation</td></tr>
             <tr data-term="Lucom Interaction Platform"><th scope="row">Lucom Interaction Platform</th><td>die Software der Lucom GmbH für Onlineformulare</td></tr>
             <tr data-term="Maven Central"><th scope="row">Maven Central</th><td>das zentrale Paketverzeichnis für Java</td></tr>
+            <tr data-term="meineverwaltung.nrw"><th scope="row">meineverwaltung.nrw</th><td>die Webadresse, unter der das Serviceportal.NRW erreichbar ist</td></tr>
             <tr data-term="Nexus Repository"><th scope="row">Nexus Repository</th><td>die Software von Sonatype, mit der man Paketverzeichnisse betreibt</td></tr>
             <tr data-term="NOOTS"><th scope="row">NOOTS</th><td>Nationales Once-Only-Technical-System – das System, über das Behörden Nachweise austauschen, damit man sie nur einmal einreicht</td></tr>
             <tr data-term="NRW"><th scope="row">NRW</th><td>Nordrhein-Westfalen – ein Bundesland</td></tr>
             <tr data-term="OAuth"><th scope="row">OAuth</th><td>OAuth: ein Internetstandard, nach dem eine Anwendung begrenzten Zugriff auf einen Webdienst erhält</td></tr>
             <tr data-term="Once-Only System"><th scope="row">Once-Only System</th><td>das nationale System, über das Behörden Nachweise austauschen</td></tr>
             <tr data-term="Onlinezugangsgesetz"><th scope="row">Onlinezugangsgesetz</th><td>das Gesetz, das Verwaltungsleistungen online verlangt</td></tr>
-            <tr data-term="Onside"><th scope="row">Onside</th><td>ein iPhone-App-Store in der EU</td></tr>
+            <tr data-term="Onside"><th scope="row">Onside</th><td>ein App-Store in der EU</td></tr>
             <tr data-term="openCode"><th scope="row">openCode</th><td>die Code-Plattform der öffentlichen Verwaltung</td></tr>
             <tr data-term="OZG"><th scope="row">OZG</th><td>Onlinezugangsgesetz – das Gesetz, das Verwaltungsleistungen online verlangt</td></tr>
+            <tr data-term="package registry"><th scope="row">package registry</th><td>ein Speicher für Softwarepakete, die Entwickler veröffentlichen und für eigene Projekte laden</td></tr>
+            <tr data-term="PAL"><th scope="row">PAL</th><td>Phase Alternating Line – ein Farbcodierverfahren für das analoge Fernsehen, in Europa 1967 eingeführt</td></tr>
             <tr data-term="PayPage"><th scope="row">PayPage</th><td>die Bezahlseite der ePayBL</td></tr>
             <tr data-term="PKI"><th scope="row">PKI</th><td>Public-Key-Infrastruktur – das System, das digitale Zertifikate ausstellt und prüft</td></tr>
             <tr data-term="Postfach 2.0"><th scope="row">Postfach 2.0</th><td>das Postfach des Kontos in der Version 2.0</td></tr>
@@ -580,7 +589,7 @@
             <tr data-term="Self-Service-Portal"><th scope="row">Self-Service-Portal</th><td>ein Portal, in dem man den Zugang selbst einrichtet</td></tr>
             <tr data-term="Serviceportal.NRW"><th scope="row">Serviceportal.NRW</th><td>das Verwaltungsportal von Nordrhein-Westfalen</td></tr>
             <tr data-term="SID"><th scope="row">SID</th><td>Staatsbetrieb Sächsische Informatik Dienste – der IT-Dienstleister des Freistaats Sachsen</td></tr>
-            <tr data-term="Skich"><th scope="row">Skich</th><td>ein iPhone-App-Store in der EU</td></tr>
+            <tr data-term="Skich"><th scope="row">Skich</th><td>ein App-Store in der EU</td></tr>
             <tr data-term="Sonatype"><th scope="row">Sonatype</th><td>ein US-Unternehmen, das Maven Central betreibt</td></tr>
             <tr data-term="SPRIND"><th scope="row">SPRIND</th><td>Bundesagentur für Sprunginnovationen – die Agentur des Bundes für Sprunginnovationen</td></tr>
             <tr data-term="STACKIT"><th scope="row">STACKIT</th><td>ein Cloud-Anbieter</td></tr>
@@ -593,6 +602,7 @@
             <tr data-term="ZaPuK"><th scope="row">ZaPuK</th><td>Zielarchitektur für Postfach- und Kommunikationslösungen – die geplante Zielarchitektur für Postfächer der Verwaltung</td></tr>
             <tr data-term="ZBDS"><th scope="row">ZBDS</th><td>Zentrale Bezahlkomponente des Deutschland-Stacks – eine geplante zentrale Bezahlkomponente</td></tr>
             <tr data-term="ZenDiS"><th scope="row">ZenDiS</th><td>Zentrum für Digitale Souveränität der Öffentlichen Verwaltung – die Gesellschaft des Bundes, die openCode betreibt</td></tr>
+            <tr data-term="Zustelldienst"><th scope="row">Zustelldienst</th><td>der Teil von FIT-Connect, der Anträge an die zuständige Behörde zustellt</td></tr>
           </tbody>
         </table></div>
       </section>
@@ -601,8 +611,8 @@
         <p class="vc-guide__lead">Er spielt von selbst und hält, wo Sie handeln; die Leertaste hält an.</p>
         <ol class="vc-guide__path">
           <li><strong>BundID, Verstehen: die zwei Bereiche und die vier Kennzahlen.</strong> <span class="vc-guide__say">„<span data-fig="score">77</span> <span data-fig="layers">auf 5 von 6 Ebenen</span>, und diese Wiedergabe kostet nichts.“</span> <span class="vc-guide__time">1 min</span></li>
-          <li><strong>FIT-Connect, Recherchieren, dann Bewerten.</strong> <span class="vc-guide__say">„DVDV und PKI zeigen ihre Quellen; der Hersteller der PKI ist nicht ermittelt. Alle 5 unverzichtbaren Bausteine stehen auf 4, die mit 0 und 2 sind es nicht.“</span> <span class="vc-guide__time">2 min</span></li>
-          <li><strong>Mein Unternehmenskonto, Bewerten, dann Empfehlen.</strong> <span class="vc-guide__say">„Die Plattform unter ELSTER steht auf 2, vorläufig: Keine Quelle nennt ihren Hersteller. Die offene Frage: 92, höchstens 100; sinken kann der Wert nicht.“</span> <span class="vc-guide__time">1 min</span></li>
+          <li><strong>FIT-Connect, Recherchieren, dann Bewerten.</strong> <span class="vc-guide__say">„DVDV und PKI zeigen Quellen; der PKI-Hersteller ist nicht ermittelt. Schwächster Baustein: das SDK auf 0, wichtig; alle 5 unverzichtbaren auf 4.“</span> <span class="vc-guide__time">2 min</span></li>
+          <li><strong>Mein Unternehmenskonto, Bewerten, dann Empfehlen.</strong> <span class="vc-guide__say">„Die Plattform unter ELSTER steht auf 2, vorläufig: Keine Quelle nennt ihren Hersteller. Die offene Frage: 92, bestenfalls 100; sinken kann der Wert nicht.“</span> <span class="vc-guide__time">1 min</span></li>
           <li><strong>Wallet d-you, Empfehlen: die Rechnung der Maßnahme öffnen.</strong> <span class="vc-guide__say">„Der Baustein geht von 0 auf 2, der Zugang von 0 auf 25, der Gesamtwert von 66,7 auf 75,0 auf drei Ebenen; drei bleiben außen vor.“</span> <span class="vc-guide__time">1 min</span></li>
         </ol>
       </section>

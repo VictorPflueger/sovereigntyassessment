@@ -13,11 +13,11 @@ Top right, each in the guide.
 | Figure | What it measures | BundID |
 |---|---|---|
 | Overall score | The mean of the layers with evidence, out of 100 | 77 on 5 of 6 layers |
-| Weakest essential block | The lowest level of the blocks the service stops without; under it, what lies lower | Level 3 of 4, Kubernetes; the App Store, 0 |
-| Exclusive non-EU control | The share of essential blocks run from outside the EU, and how many it could check | 0 %, checked: 4 of 4 |
+| Weakest block | The lowest level of all blocks; under it, that of the blocks the service stops without | 0, the App Store, important; essential: 3 |
+| Exclusive non-EU control | The share of essential blocks run from outside the EU, and how many it could check | 0 % of the essential blocks, all 4 checked |
 | Session cost | A live run's model fees, estimated in a free replay | ≈ €0.60 on Sonnet 5.5, replay €0 |
 
-A level that a missing maker or operator sets is provisional: at most 2, drawn dashed. Live, the score counts the layers done so far.
+A level a missing maker or operator sets is provisional, capped at 2 and drawn dashed. Live, the score counts the layers done so far.
 
 ## The talk track
 

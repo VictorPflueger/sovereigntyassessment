@@ -520,7 +520,7 @@ function fillGuides(lang = getLang()) {
   const early = review < 0 ? events : events.slice(0, review);
   // The tiles' words as text: a note or a line is a list of words and openers (2.2.0).
   const words = (list) => (Array.isArray(list) ? list : [list]).map((x) => (x && typeof x === "object" ? x.text ?? "" : x ?? "")).join("").replace(/\s+/g, " ").trim();
-  const lowerLine = k.weakest.also?.find((a) => a.kind === "lower");
+  const essentialLine = k.weakest.also?.find((a) => a.kind === "essential");
   const figs = {
     score: k.score.value, layers: k.score.of.trim(), weakest: `${k.weakest.value} ${k.weakest.of}`.trim(), "weakest-name": words(k.weakest.note),
     exclusive: k.exclusive.value, checked: words(k.exclusive.note),
@@ -530,8 +530,8 @@ function fillGuides(lang = getLang()) {
     pages: String(new Set(early.filter((e) => e.type === "research_step" && e.payload?.kind === "fetch" && e.payload?.ok).map((e) => e.payload.url)).size || ""),
     quotes: String(new Set(early.filter((e) => e.type === "evidence_check" && e.payload?.verified && e.payload?.quote).map((e) => `${e.payload.url}|${e.payload.quote}`)).size || ""),
     "as-of": fmtDate(RUNS()[FIRST].as_of, lang),
-    // What lies lower and is not essential, as the tile's second line says it, and the free replay.
-    lowest: lowerLine ? words(lowerLine.segs) : "",
+    // The essential set, as the tile's second line says it (V1's alternative, 2.2.0), and the free replay.
+    essential: essentialLine ? words(essentialLine.segs) : "",
     replay: t("p.kpi.cost.replay", null, lang),
     // The glossary's size, as its chapter's heading says it.
     terms: String(window.SA_GLOSSARY?.entries?.filter((e) => !e.only || e.only === lang).length || "")

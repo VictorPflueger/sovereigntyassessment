@@ -7,8 +7,8 @@
 import { t, tn } from "./i18n/index.js";
 import { fmtScore, fmtInt, fmtDateShort } from "./format.js";
 import { LAYERS } from "./engine.js";
-import { links, layerSum, byLevel, essentialTile, exclusiveBase } from "./chain.js";
-import { pct, inLang, andList } from "./story.js";
+import { links, layerSum, byLevel, essentialTile, exclusiveBase, makeup, rangeOf } from "./chain.js";
+import { pct, inLang, andList, rangeWords } from "./story.js";
 
 const caseName = (id, lang) => t(`p.case.${id}.short`, null, lang);
 /** A case's short block names, as the tiles name its blocks (2.2.0, V10). */
@@ -58,10 +58,12 @@ export function scoresOf(list) {
     if (c.run.notService) { out[c.entry.id] = { notService: true }; continue; }
     const r = c.run.score?.result;
     if (!r) continue;
-    out[c.entry.id] = { overall: r.overall, layers: LAYERS.filter((l) => r.layers[l].score !== null).length, weakest: weakestOf(r, c.live ? {} : blockNames(c.def, { short: true })) };
+    out[c.entry.id] = { overall: r.overall, layers: LAYERS.filter((l) => r.layers[l].score !== null).length, na: LAYERS.filter((l) => r.layers[l]?.status === "not_applicable").length, weakest: weakestOf(r, c.live ? {} : blockNames(c.def, { short: true })), range: rangeOf(r) };
   }
   return out;
 }
+
+
 
 /** The weakest essential block of a result as the tile reads it, with names from `names` (id → { en, de }). */
 export function weakestOf(r, names = {}) {
@@ -79,6 +81,22 @@ export function weakestOf(r, names = {}) {
  * scored, weakest, lower, unknownCritical, exclusive, layers }, where each layer has its score or status
  * and its lowest block (the one that holds the weighted mean down), with how many share that level.
  */
+/**
+ * A level that an unknown licence or hosting sets, as method 1.0 counts it ("licence", "hosting" or null): GitLab's
+ * 2 read as a finding about a known open-source product (cold read, 2.2.0, SA-11).
+ */
+const ruleOf = (r) => (id) => {
+  const b = r.blocks.find((x) => x.id === id);
+  if (!b || b.unscored || b.partly_unknown) return null;
+  const m = makeup(b);
+  // Only where the rule sets the level: an unknown licence counts for a maker from outside the EU (level 2), an
+  // unknown hosting for an operator from outside the EU (level 0). Under "all 5 essential blocks at level 4", a
+  // licence note read as a contradiction (cold read, 2.2.0; SA-19).
+  if (m.tech.licence === "unknown" && m.tech.level === 2 && b.level === 2) return "licence";
+  if (m.op.hosting === "UNKNOWN" && m.op.level === 0 && b.level === 0) return "hosting";
+  return null;
+};
+
 export function caseFigures(run) {
   if (!run || run.notService) return { notService: true };
   const r = run.score?.result;
@@ -102,7 +120,8 @@ export function caseFigures(run) {
     critical: r.blocks.filter((b) => !b.unscored && b.criticality === "critical").length, layers,
     // As the tiles read them (2.2.0): the weakest essential block's covered set, what lies lower outside the
     // essential set, and the base exclusive non-EU control was checked on.
-    tile: essentialTile(r), base: exclusiveBase(r), side
+    tile: essentialTile(r), base: exclusiveBase(r), side, rule: ruleOf(r), range: rangeOf(r),
+    na: LAYERS.filter((l) => r.layers[l]?.status === "not_applicable").length
   };
 }
 
@@ -112,32 +131,43 @@ export function caseFigures(run) {
  * a level; the lowest block outside the essential set below it; exclusive non-EU control with its checked base.
  */
 function cells(c, f, lang) {
-  const blockName = namer(c, lang);
+  // The key figures name blocks as the tiles do, by their short names (V10): "Portal platform" here and "Software
+  // platform of the portal" in the comparable services read as two blocks (cold read, 2.2.0).
+  const short = shortNamer(c, lang), long = namer(c, lang);
+  const blockName = (id) => { const s = short(id); return s && s !== id ? s : long(id); };
   const T = f.tile, X = f.base;
   const unknown = T.unscored.length ? tn("p.ov.unknown", T.unscored.length, { n: fmtInt(T.unscored.length, lang) }, lang) : "";
   const sides = (ids) => [...new Set(ids.map(f.side).filter(Boolean))].map((x) => t(`p.side.${x}`, null, lang));
   const prov = (ids, on) => (on && sides(ids).length ? t("p.ov.prov", { sides: sides(ids).join("; ") }, lang) : "");
+  // The unknown licence or hosting a level rests on, in the words Score uses (SA-11).
+  const counts = (ids) => [...new Set(ids.map(f.rule).filter(Boolean))].map((x) => t(x === "licence" ? "p.mk.licence.unknown.counts" : "p.mk.hosting.UNKNOWN.counts", null, lang)).join("; ");
   const n = T.covered.length;
   const lower = T.lower[0] || null;
   const nc = X.notCheckable.length;
   return {
     score: f.overall === null ? t("p.noScore", null, lang) : fmtScore(f.overall, lang),
-    of: t("p.kpi.layers", { n: fmtInt(f.scored, lang) }, lang),
+    // A layer that does not apply says so: "88 on 4 of 6 layers" beside "with the layer left out" did not add up (cold
+    // read, 2.2.0).
+    of: t("p.kpi.layers", { n: fmtInt(f.scored, lang) }, lang) + (f.na ? "; " + tn("p.ov.na", f.na, { n: fmtInt(f.na, lang) }, lang) : ""),
+    range: rangeWords(f.range, lang),
     weakest: T.level !== null
       ? { level: T.level, provisional: T.provisional,
         name: n === 1 ? blockName(T.covered[0]) : n === T.essential ? t(n === 2 ? "p.list.weakest.both" : "p.list.weakest.all", { n: fmtInt(n, lang), level: fmtInt(T.level, lang) }, lang)
           : n <= 3 ? andList(T.covered.map(shortNamer(c, lang)), lang) : tn("p.ov.some", n, { n: fmtInt(n, lang) }, lang),
-        more: [prov(T.covered, T.provisional), unknown].filter(Boolean).join("; ") }
+        more: [prov(T.covered, T.provisional), counts(T.covered), unknown].filter(Boolean).join("; ") }
       : { none: [t("p.kpi.noCritical", null, lang), unknown].filter(Boolean).join("; ") },
     lower: lower
       ? { level: lower.level, provisional: lower.provisional, name: blockName(lower.id),
-        more: [prov([lower.id], lower.provisional), T.lower.length > 1 ? tn("p.ov.below", T.lower.length - 1, { n: fmtInt(T.lower.length - 1, lang), level: fmtInt(T.level, lang) }, lang) : ""].filter(Boolean).join("; ") }
+        more: [prov([lower.id], lower.provisional), counts([lower.id]), T.lower.length > 1 ? tn("p.ov.below", T.lower.length - 1, { n: fmtInt(T.lower.length - 1, lang), level: fmtInt(T.level, lang) }, lang) : ""].filter(Boolean).join("; ") }
       : { none: t("p.ov.noneLower", null, lang) },
     exclusive: f.exclusive === null ? t("p.kpi.none", null, lang)
       // "60 %: 3 of 5 essential blocks; 2 not checkable" says what the share counts ("60 % of 5 …; 3 checked" read
       // as a share of the 3, cold read 2.2.0); "0 %: none of 5 …; all checked" says it was checked (SA-13).
+      // "0 %: none of 5 essential blocks; 3 of them not checkable" read as five passed (cold read, 2.2.0): where no
+      // checked block is run from outside the EU, the base is the checked ones (SA-13's "0 von 2 geprüften").
+      : !X.hits.length && nc ? t(X.checked.length ? "p.ov.exclusive.part" : "p.ov.exclusive.noneCheckable", { pct: pct(f.exclusive, lang), checked: fmtInt(X.checked.length, lang), nc: fmtInt(nc, lang) }, lang)
       : [t(X.hits.length ? "p.ov.exclusive" : "p.ov.exclusive.none", { pct: pct(f.exclusive, lang), hits: fmtInt(X.hits.length, lang), n: fmtInt(X.essential, lang) }, lang),
-        nc ? t("p.ov.exclusive.nc", { nc: fmtInt(nc, lang) }, lang) : X.checked.length === X.essential ? t("p.ov.exclusive.all", null, lang) : ""].filter(Boolean).join("; ")
+        nc ? t("p.ov.exclusive.nc", { nc: fmtInt(nc, lang), n: fmtInt(X.essential, lang) }, lang) : X.checked.length === X.essential ? t("p.ov.exclusive.all", null, lang) : ""].filter(Boolean).join("; ")
   };
 }
 
@@ -176,6 +206,7 @@ export function compareModel({ cases, keys, lang }) {
     const name = caseName(c.entry.id, lang);
     return {
       key: keyOf(c), id: c.entry.id, live: !!c.live, name: c.live ? t("p.cmp.liveName", { name }, lang) : name,
+      overall: f.overall, scored: f.scored,
       ...cells(c, f, lang),
       layers: Object.fromEntries(LAYERS.map((l) => {
         const x = f.layers[l];
@@ -188,8 +219,18 @@ export function compareModel({ cases, keys, lang }) {
       }))
     };
   }).filter(Boolean);
+  // Which scores higher, in words above the table: two columns side by side named no winner (cold read, 2.2.0).
+  const ranked = cols.filter((c) => c.overall !== null && c.overall !== undefined).sort((a, b) => b.overall - a.overall);
+  const top = ranked[0];
+  const tie = !!top && ranked.filter((c) => Math.round(c.overall) === Math.round(top.overall)).length > 1;
+  const fewer = new Set(ranked.map((c) => c.scored)).size > 1 ? ` ${t("p.cmp.fewer", null, lang)}` : "";
+  const verdict = !top || ranked.length < 2 ? ""
+    : tie ? t("p.cmp.tie", { score: fmtScore(top.overall, lang) }, lang) + fewer
+      : ranked.length === 2 ? t("p.cmp.higher", { name: top.name, score: fmtScore(top.overall, lang), n: fmtInt(top.scored, lang), score2: fmtScore(ranked[1].overall, lang), name2: ranked[1].name, n2: fmtInt(ranked[1].scored, lang) }, lang) + fewer
+        : t("p.cmp.highest", { name: top.name, score: fmtScore(top.overall, lang), n: fmtInt(top.scored, lang) }, lang) + fewer;
   return {
     title: t("p.cmp.title", { names: cols.map((c) => c.name).join(" · ") }, lang),
+    verdict,
     cols,
     four: [
       { key: "score", label: t("p.kpi.score.label", null, lang) },

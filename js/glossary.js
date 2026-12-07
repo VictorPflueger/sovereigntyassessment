@@ -53,7 +53,8 @@ export function expansion(e, lang, { inside = false, named = false, brief = true
     if (bare) return `${head}${more}`;
     return `${head}${long}${more ? (inside || named ? ` – ${more}` : `: ${more}`) : ""}`;
   }
-  return `${head}${pick(e.explain)}`;
+  // A name on Score's small line may keep a shorter gloss, `scoreLine`, so the line stays one line (2.2.0).
+  return `${head}${!brief && e.scoreLine ? pick(e.scoreLine) : pick(e.explain)}`;
 }
 
 /** An entry that only one language needs ("Zustelldienst" is plain German): the other passes it as it is. */
@@ -101,6 +102,8 @@ export function expandShortForms(roots, lang, { known = [] } = {}) {
         for (let m = re.exec(node.data); m; m = re.exec(node.data)) {
           const e = byForm.get(m[0]);
           if (!e || done.has(e.term) || e.quotes === "only") continue;
+          // A name whose line beside it already says what it is (All services) keeps no words of its own.
+          if (e.kind === "name" && host.closest("[data-sf-names='off']")) continue;
           done.add(e.term);
           wrote.push(e.term);
           after.set(host, [...(after.get(host) || []), { e, form: m[0] }]);
@@ -108,10 +111,13 @@ export function expandShortForms(roots, lang, { known = [] } = {}) {
         continue;
       }
       let rest = node;
+      // A name in a row that its own line already explains (the comparable services) keeps no words of its own;
+      // its short forms are still written out.
+      const namesOff = !!node.parentElement.closest("[data-sf-names='off']");
       for (;;) {
         re.lastIndex = 0;
         let m, hit = null;
-        while ((m = re.exec(rest.data))) { const e = byForm.get(m[0]); if (e && !done.has(e.term) && e.quotes !== "only") { hit = { m, e }; break; } }
+        while ((m = re.exec(rest.data))) { const e = byForm.get(m[0]); if (e && !done.has(e.term) && e.quotes !== "only" && !(namesOff && e.kind === "name")) { hit = { m, e }; break; } }
         if (!hit) break;
         done.add(hit.e.term);
         wrote.push(hit.e.term);

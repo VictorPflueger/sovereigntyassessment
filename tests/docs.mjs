@@ -293,8 +293,9 @@ if (runs("talk-track")) {
   const SHOWS = (lang) => {
     const en = lang === "en";
     return [
-      ["FIT-Connect's tile and its five essential blocks", new RegExp(`FIT-Connect[^]*?${en ? `All ${fit.tile.covered.length} essential blocks are at level ${fit.tile.level}` : `Alle ${fit.tile.covered.length} unverzichtbaren Bausteine stehen auf ${fit.tile.level}`}[^]*?${lower.join(en ? " and " : " und ")}`)],
-      ["Mein Unternehmenskonto's provisional level and its open question", new RegExp(`Mein Unternehmenskonto[^]*?${en ? `at ${muk.tile.level}, provisional` : `auf ${muk.tile.level}, vorläufig`}[^]*?${en ? "open question" : "offene Frage"}: ${round(mukQ.overall[0])}, ${en ? "at most" : "höchstens"} ${round(mukQ.overall[2])}`)],
+      // The tile leads with the weakest block of all, the SDK, then the essential set (V1's alternative, 2.2.0).
+      ["FIT-Connect's tile and its five essential blocks", new RegExp(`FIT-Connect[^]*?${en ? `Weakest block: the SDK at ${lower[0]}, important; all ${fit.tile.covered.length} essential blocks are at ${fit.tile.level}` : `Schwächster Baustein: das SDK auf ${lower[0]}, wichtig; alle ${fit.tile.covered.length} unverzichtbaren auf ${fit.tile.level}`}`)],
+      ["Mein Unternehmenskonto's provisional level and its open question", new RegExp(`Mein Unternehmenskonto[^]*?${en ? `at ${muk.tile.level}, provisional` : `auf ${muk.tile.level}, vorläufig`}[^]*?${en ? "open question" : "offene Frage"}: ${round(mukQ.overall[0])}, ${en ? "at best" : "bestenfalls"} ${round(mukQ.overall[2])}`)],
       ["the d-you action's arithmetic, with the layers left out", new RegExp(`d-you[^]*?${en ? "from" : "von"} ${M.blocks[0].before} ${en ? "to" : "auf"} ${M.blocks[0].after}[^]*?${en ? "from" : "von"} ${round(access.before.score)} ${en ? "to" : "auf"} ${round(access.after.score)}[^]*?${en ? "from" : "von"} ${fixed1(M.overall.before.score, lang)} ${en ? "to" : "auf"} ${fixed1(M.overall.after.score, lang)} ${en ? "on" : "auf"} ${n[lang][M.overall.after.layers.length]} ${en ? "layers" : "Ebenen"}; ${n[lang][M.left.length]} ${en ? "are left out" : "bleiben außen vor"}`, "i")],
       ["FIT-Connect's base services, recognised but not determined", new RegExp(`DVDV[^]*?PKI[^]*?${en ? "not determined" : "nicht ermittelt"}`)]
     ];
@@ -438,7 +439,8 @@ if (runs("cold-read")) {
     if (r.q === "q5") return k.measures[0] ? [round(k.measures[0].overall.after.score)] : [round(Math.max(...k.questions.map((q) => q.overall[2])))];
     if (r.q === "q6") { const h = k.higher[0]; return h ? [DICT[lang === "de" ? "de" : "en"][`p.case.${h.id}.short`], round(h.overall)] : []; }
     if (r.q === "q10") { const q = k.questions.find((x) => x.ids?.includes(k.tile.covered[0])); return q ? [round(q.overall[0]), round(q.overall[2])] : []; }
-    if (r.q === "q11") return [`${k.base.checked.length} ${lang === "de" ? "von" : "of"} ${k.base.essential}`];
+    // "5 of 5", or as the tile says it when every essential block was checked: "all 5" (2.2.0).
+    if (r.q === "q11") return [`${k.base.checked.length} ${lang === "de" ? "von" : "of"} ${k.base.essential}${k.base.checked.length === k.base.essential ? `/${lang === "de" ? "alle" : "all"} ${k.base.essential}` : ""}`];
     if (r.q === "q12") { const q = k.questions.find((x) => x.kind === "layers"); return q ? [round(q.overall[1]), round(q.overall[2])] : []; }
     if (r.q === "q13") { const M = k.measures[0]; return M ? [String(M.blocks[0].before), String(M.blocks[0].after), round(M.overall.after.score)] : []; }
     return [];
@@ -448,9 +450,11 @@ if (runs("cold-read")) {
     if (!r.expected || !r.given) out.push("an empty answer");
     const keys = [...(r.must || "").split(";").map((k) => k.trim()).filter(Boolean), ...engineKeys(r)];
     if (!keys.length) out.push("nothing it must name");
+    // A must-name with a slash takes either word ("source/quote"): readers name the same thing in their own words.
+    const has = (text, k) => k.split("/").map((x) => x.trim()).filter(Boolean).some((x) => norm(text).includes(norm(x)));
     for (const k of keys) {
-      if (!norm(r.expected).includes(norm(k))) out.push(`the expected answer lacks "${k}"`);
-      if (!norm(r.given).includes(norm(k))) out.push(`the given answer lacks "${k}"`);
+      if (!has(r.expected, k)) out.push(`the expected answer lacks "${k}"`);
+      if (!has(r.given, k)) out.push(`the given answer lacks "${k}"`);
     }
     if (!/^(high|hoch)$/i.test((r.confidence || "").trim())) out.push(`confidence is "${r.confidence}"`);
     if (norm(r.match) !== "yes") out.push(`match is "${r.match}"`);
@@ -505,7 +509,7 @@ const SURFACES = (lang) => [
 if (runs("wordlist")) {
   const C = "wordlist";
   // English, German: what a source shows, and how the method counts what it doesn't.
-  const WORDS = [["evidenced", "belegt"], ["not determined", "nicht ermittelt"], ["at most level 2", "höchstens Stufe 2"], ["counted as not open source", "gewertet wie nicht quelloffen"], ["counted as hosted outside the EU", "gewertet wie außerhalb der EU gehostet"], ["not counted", "nicht mitgezählt"]];
+  const WORDS = [["evidenced", "belegt"], ["not determined", "nicht ermittelt"], ["capped at level 2", "auf Stufe 2 begrenzt"], ["counted as not open source", "gewertet wie nicht quelloffen"], ["counted as hosted outside the EU", "gewertet wie außerhalb der EU gehostet"], ["not counted", "nicht mitgezählt"]];
   const listed = (md) => tableRows(section(md, "The word list", 3)).map((r) => [r[0] || "", r[1] || ""]);
   const missing = (md) => WORDS.filter(([en, de]) => !listed(md).some(([a, b]) => a.includes(en) && b.includes(de)));
   if (!missing((text["DESIGN.md"] || "").replace(/\| not counted \|/, "| uncounted |")).length) fail(C, "self-test: a planted missing word passed");

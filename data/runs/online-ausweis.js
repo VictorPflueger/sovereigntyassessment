@@ -18,7 +18,7 @@
  "steps": [
   {
    "say": {
-    "en": "I look the online ID up in the prototype's catalogue of services and read the pages of the responsible federal authorities.",
+    "en": "I look up the online ID in the prototype's catalogue of services and read the pages of the responsible federal authorities.",
     "de": "Ich schlage den Online-Ausweis im Dienstekatalog des Prototyps nach und lese die Seiten der zuständigen Bundesbehörden."
    }
   },
@@ -772,8 +772,8 @@
    "tool": "ui_request_review",
    "input": {
     "summary": {
-     "en": "Seven building blocks; the infrastructure has no evidence, and who makes and runs the eID servers is not determined. The overall score is {{fact:score.overall}}, indicative. Evidence covers four of the six layers; maker and operator are both evidenced for three of the seven blocks. The lowest scored level is the app's distribution on iPhones, {{fact:seal.B-07}}. Please check, correct or confirm.",
-     "de": "Sieben Bausteine; für die Infrastruktur fehlen Belege, und wer die eID-Server herstellt und betreibt, ist nicht ermittelt. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für vier der sechs Ebenen; bei drei der sieben Bausteine sind Hersteller und Betreiber belegt. Die niedrigste bewertete Stufe hat die Verteilung der App auf iPhones, {{fact:seal.B-07}}. Bitte prüfen, korrigieren oder bestätigen Sie."
+     "en": "Seven building blocks; the infrastructure has no evidence, and who makes and runs the eID servers is not determined. The overall score is {{fact:score.overall}}, indicative. Evidence covers four of the six layers; maker and operator are both evidenced for three of the seven blocks. The lowest scored level is the app's distribution on iPhones, {{fact:seal.B-07}}. Please check them and confirm.",
+     "de": "Sieben Bausteine; für die Infrastruktur fehlen Belege, und wer die eID-Server herstellt und betreibt, ist nicht ermittelt. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für vier der sechs Ebenen; bei drei der sieben Bausteine sind Hersteller und Betreiber belegt. Die niedrigste bewertete Stufe hat die Verteilung der App auf iPhones, {{fact:seal.B-07}}. Bitte prüfen und bestätigen Sie."
     },
     "focus": [
      "B-02",
@@ -783,8 +783,8 @@
   },
   {
    "say": {
-    "en": "For the AusweisApp's distribution on iPhones I look for what public sources name as alternatives: starting points for research, not a recommendation.",
-    "de": "Für die Verteilung der AusweisApp auf iPhones suche ich, was öffentliche Quellen als Alternativen nennen: Ansatzpunkte für die Recherche, keine Empfehlung."
+    "en": "For the AusweisApp's distribution on iPhones I look for what public sources name as alternatives.",
+    "de": "Für die Verteilung der AusweisApp auf iPhones suche ich, was öffentliche Quellen als Alternativen nennen."
    }
   },
   {

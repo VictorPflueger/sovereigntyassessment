@@ -78,7 +78,7 @@ check(!g.length, `the two guides follow Vici's standard, a row in How it works f
 check(/<dialog class="vc-dialog vc-guide" id="guide-en" lang="en-GB"[\s\S]*?<h2[^>]*>How the prototype works<\/h2>/.test(html), "the English guide is titled How the prototype works, in English");
 check(/<dialog class="vc-dialog vc-guide" id="guide-de" lang="de"[\s\S]*?<h2[^>]*>So funktioniert der Prototyp<\/h2>/.test(html), "the German guide is titled So funktioniert der Prototyp, in German");
 const kpis = [...html.matchAll(/\bdata-vc-kpi="([^"]+)" data-vc-kpi-de="([^"]+)"/g)].map((m) => `${m[1]} / ${m[2]}`);
-check(kpis.join("|") === "Overall score / Gesamtwert|Weakest essential block / Schwächster unverzichtbarer Baustein|Exclusive non-EU control / Exklusive Nicht-EU-Kontrolle|Session cost / Sitzungskosten", `the header marks four key figures, each in both languages (${kpis.join(", ")})`);
+check(kpis.join("|") === "Overall score / Gesamtwert|Weakest block / Schwächster Baustein|Exclusive non-EU control / Exklusive Nicht-EU-Kontrolle|Session cost / Sitzungskosten", `the header marks four key figures, each in both languages (${kpis.join(", ")})`);
 const b = bylineProblems(html);
 check(!b.length, `the byline follows Vici's standard${b.length ? `: ${b.join("; ")}` : ""}`);
 const w = writingProblems(html);

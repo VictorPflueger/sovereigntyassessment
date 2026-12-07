@@ -18,7 +18,7 @@
  "steps": [
   {
    "say": {
-    "en": "I look the Serviceportal.NRW up in the prototype's catalogue of services, read its ordinance, its legal notice and the state's announcements, and look for who built it and who runs it.",
+    "en": "I look up the Serviceportal.NRW in the prototype's catalogue of services, read its ordinance, its legal notice and the state's announcements, and look for who built it and who runs it.",
     "de": "Ich schlage das Serviceportal.NRW im Dienstekatalog des Prototyps nach, lese seine Verordnung, sein Impressum und die Mitteilungen des Landes und suche, wer es gebaut hat und wer es betreibt."
    }
   },
@@ -396,8 +396,8 @@
     "layer": "devsecops",
     "status": "no_evidence",
     "reason": {
-     "en": "No source read describes how the portal is developed, tested and deployed; the case study on drupal.org says only that d-NRW and T-Systems MMS developed it; both are recorded as the makers of the portal's software, under applications.",
-     "de": "Keine gelesene Quelle beschreibt, wie das Portal entwickelt, getestet und ausgerollt wird; die Fallstudie auf drupal.org sagt nur, dass d-NRW und T-Systems MMS es entwickelt haben; beide sind als Hersteller der Software des Portals unter den Anwendungen erfasst."
+     "en": "No source read names a tool or service with which the portal is developed, tested or deployed. Who developed it, d-NRW and T-Systems MMS according to the case study on drupal.org, counts under applications, where both are recorded as the makers of the portal's software.",
+     "de": "Keine gelesene Quelle nennt ein Werkzeug oder einen Dienst, mit dem das Portal entwickelt, getestet oder ausgerollt wird. Wer es entwickelt hat, laut der Fallstudie auf drupal.org d-NRW und T-Systems MMS, zählt unter den Anwendungen: Dort sind beide als Hersteller der Software des Portals erfasst."
     }
    }
   },
@@ -564,8 +564,8 @@
   },
   {
    "say": {
-    "en": "Applications: the portal itself, which d-NRW and T-Systems MMS developed, and the online forms a contractor connected to it.",
-    "de": "Anwendungen: das Portal selbst, das d-NRW und T-Systems MMS entwickelt haben, und die Onlineformulare, die ein Auftragnehmer daran angebunden hat."
+    "en": "Applications: the portal itself, whose software d-NRW and T-Systems MMS made, and the online forms a contractor connected to it.",
+    "de": "Anwendungen: das Portal selbst, dessen Software d-NRW und T-Systems MMS hergestellt haben, und die Onlineformulare, die ein Auftragnehmer daran angebunden hat."
    }
   },
   {
@@ -603,8 +603,8 @@
      "de": "Nimmt Anträge online entgegen und führt zu den Onlinediensten des Landes."
     },
     "note": {
-     "en": "The case study on drupal.org names d-NRW and T-Systems MMS as its developers.",
-     "de": "Die Fallstudie auf drupal.org nennt d-NRW und T-Systems MMS als Entwickler."
+     "en": "The case study on drupal.org names d-NRW and T-Systems MMS as its makers.",
+     "de": "Die Fallstudie auf drupal.org nennt d-NRW und T-Systems MMS als Hersteller."
     },
     "criticality": "critical",
     "tech": {
@@ -689,8 +689,8 @@
      "de": "Onlineformulare auf der Lucom Interaction Platform"
     },
     "short": {
-     "en": "Online forms (Lucom)",
-     "de": "Onlineformulare (Lucom)"
+     "en": "Lucom online forms",
+     "de": "Lucom-Onlineformulare"
     },
     "role": {
      "en": "Hold the online forms that a contractor connected to the portal in its first phase.",
@@ -847,8 +847,8 @@
    "tool": "ui_request_review",
    "input": {
     "summary": {
-     "en": "Six building blocks in five layers; development and operations have no evidence. The overall score is {{fact:score.overall}}, indicative. Evidence covers five of the six layers; maker and operator are both evidenced for five of the six blocks. The content management system is at {{fact:seal.B-02}}: open source whose supporting association is based in the US. The forms platform stands at {{fact:seal.B-05}}, provisional: no source names who runs it. Please check, correct or confirm.",
-     "de": "Sechs Bausteine in fünf Ebenen; für Entwicklung und Betrieb fehlen Belege. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für fünf der sechs Ebenen; bei fünf der sechs Bausteine sind Hersteller und Betreiber belegt. Das Content-Management-System steht auf {{fact:seal.B-02}}: quelloffen, sein unterstützender Verein sitzt in den USA. Die Formularplattform steht vorläufig auf {{fact:seal.B-05}}: Keine Quelle nennt, wer sie betreibt. Bitte prüfen, korrigieren oder bestätigen Sie."
+     "en": "Six building blocks in five layers; development and operations have no evidence. The overall score is {{fact:score.overall}}, indicative. Evidence covers five of the six layers; maker and operator are both evidenced for five of the six blocks. The content management system is at {{fact:seal.B-02}}: open source whose supporting association is based in the US. The forms platform stands at {{fact:seal.B-05}}, provisional: no source names who runs it. Please check them and confirm.",
+     "de": "Sechs Bausteine in fünf Ebenen; für Entwicklung und Betrieb fehlen Belege. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für fünf der sechs Ebenen; bei fünf der sechs Bausteine sind Hersteller und Betreiber belegt. Das Content-Management-System steht auf {{fact:seal.B-02}}: quelloffen, sein unterstützender Verein sitzt in den USA. Die Formularplattform steht vorläufig auf {{fact:seal.B-05}}: Keine Quelle nennt, wer sie betreibt. Bitte prüfen und bestätigen Sie."
     },
     "focus": [
      "B-02",
@@ -858,8 +858,8 @@
   },
   {
    "say": {
-    "en": "For the content management system I look for what public sources name as alternatives: starting points for research, not a recommendation.",
-    "de": "Für das Content-Management-System suche ich, was öffentliche Quellen als Alternativen nennen: Ansatzpunkte für die Recherche, keine Empfehlung."
+    "en": "For the content management system I look for what public sources name as alternatives.",
+    "de": "Für das Content-Management-System suche ich, was öffentliche Quellen als Alternativen nennen."
    }
   },
   {
@@ -891,8 +891,8 @@
        "de": "Content-Management-System Drupal: die Seiten des Portals auf einem in Deutschland hergestellten aufbauen"
       },
       "assumption": {
-       "en": "A system made in Germany, such as the GSB, would carry the pages; IT.NRW would run it, as it runs the portal today.",
-       "de": "Ein in Deutschland hergestelltes System wie der GSB trüge die Seiten; IT.NRW betriebe es, wie heute das Portal."
+       "en": "A content management system made in Germany would carry the pages; IT.NRW would run it, as it runs the portal today.",
+       "de": "Ein in Deutschland hergestelltes Content-Management-System trüge die Seiten; IT.NRW betriebe es, wie heute das Portal."
       },
       "rationale": {
        "en": "The site runs on an open-source content management system whose supporting association is based in the US. The federal administration provides a content management system of its own for public websites. With one made in Germany the overall score would be {{fact:whatif.L1.overall}}.",
@@ -951,8 +951,8 @@
    "report": {
     "outcome": "assessed",
     "findings": {
-     "en": "# Serviceportal.NRW: findings\n\nThe Serviceportal.NRW is the administrative portal of North Rhine-Westphalia at meineverwaltung.nrw; the state plans to replace it with a landing page of the new Nordrhein-Westfalen-Portal. Its overall score is {{fact:score.overall}}, indicative. Evidence covers five of the six layers; maker and operator are both evidenced for five of the six blocks. The six layers are the Deutschland-Stack's; the method applies to a state's platform as it does to a federal one.\n\n- **Infrastructure** ({{fact:score.layer.infrastructure}}): the legal notice names IT.NRW for the technical support, and IT.NRW provides and runs the state administration's data centre and server services; no source read says in which data centre the portal runs.\n- **Development and operations**: no source read describes how the portal is developed, tested and deployed.\n- **Platform** ({{fact:score.layer.platform}}): the site is built on the open-source content management system Drupal, whose supporting association is based in the US.\n- **Base services** ({{fact:score.layer.base_service}}): people sign in with the BundID, implemented by the AKDB and run by the ITZBund; fees can be paid through ePayBL, whose maker and operator for this portal no source read names.\n- **Applications** ({{fact:score.layer.applications}}): d-NRW and T-Systems MMS developed the portal; online forms run on the Lucom Interaction Platform, whose operator no source read names.\n- **Access** ({{fact:score.layer.access}}): the website meineverwaltung.nrw.\n\nThe weakest essential block is {{fact:weakest.block}} at {{fact:weakest.level}}. Lower levels sit outside the essential set: B-05 at {{fact:seal.B-05}}, provisional.",
-     "de": "# Serviceportal.NRW: Befunde\n\nDas Serviceportal.NRW ist das Verwaltungsportal des Landes Nordrhein-Westfalen unter meineverwaltung.nrw; das Land will es durch eine Landing-Page des neuen Nordrhein-Westfalen-Portals ersetzen. Sein Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für fünf der sechs Ebenen; bei fünf der sechs Bausteine sind Hersteller und Betreiber belegt. Die sechs Ebenen sind die des Deutschland-Stacks; die Methode gilt für die Plattform eines Landes wie für eine des Bundes.\n\n- **Infrastruktur** ({{fact:score.layer.infrastructure}}): Das Impressum nennt IT.NRW für die technische Betreuung, und IT.NRW stellt die Rechenzentrums- und Serverleistungen der Landesverwaltung bereit und betreibt sie; keine gelesene Quelle sagt, in welchem Rechenzentrum das Portal läuft.\n- **Entwicklung und Betrieb**: Keine gelesene Quelle beschreibt, wie das Portal entwickelt, getestet und ausgerollt wird.\n- **Plattform** ({{fact:score.layer.platform}}): Die Website ist mit dem quelloffenen Content-Management-System Drupal gebaut, dessen unterstützender Verein in den USA sitzt.\n- **Basisdienste** ({{fact:score.layer.base_service}}): Menschen melden sich mit der BundID an, umgesetzt von der AKDB und betrieben vom ITZBund; Gebühren lassen sich über ePayBL bezahlen, dessen Hersteller und Betreiber für dieses Portal keine gelesene Quelle nennt.\n- **Anwendungen** ({{fact:score.layer.applications}}): d-NRW und T-Systems MMS haben das Portal entwickelt; Onlineformulare laufen auf der Lucom Interaction Platform, deren Betreiber keine gelesene Quelle nennt.\n- **Zugang** ({{fact:score.layer.access}}): die Website meineverwaltung.nrw.\n\nDer schwächste unverzichtbare Baustein ist {{fact:weakest.block}} auf {{fact:weakest.level}}. Niedrigere Stufen liegen außerhalb der unverzichtbaren Bausteine: B-05 auf {{fact:seal.B-05}}, vorläufig."
+     "en": "# Serviceportal.NRW: findings\n\nThe Serviceportal.NRW is the administrative portal of North Rhine-Westphalia at meineverwaltung.nrw; the state plans to replace it with a landing page of the new Nordrhein-Westfalen-Portal. Its overall score is {{fact:score.overall}}, indicative. Evidence covers five of the six layers; maker and operator are both evidenced for five of the six blocks. The six layers are the Deutschland-Stack's; the method applies to a state's platform as it does to a federal one.\n\n- **Infrastructure** ({{fact:score.layer.infrastructure}}): the legal notice names IT.NRW for the technical support, and IT.NRW provides and runs the state administration's data centre and server services; no source read says in which data centre the portal runs.\n- **Development and operations**: no source read describes how the portal is developed, tested and deployed.\n- **Platform** ({{fact:score.layer.platform}}): the site is built on the open-source content management system Drupal, whose supporting association is based in the US.\n- **Base services** ({{fact:score.layer.base_service}}): people sign in with the BundID, implemented by the AKDB and run by the ITZBund; fees can be paid through ePayBL, whose maker and operator for this portal no source read names.\n- **Applications** ({{fact:score.layer.applications}}): d-NRW and T-Systems MMS developed the portal; online forms run on the Lucom Interaction Platform, whose operator no source read names.\n- **Access** ({{fact:score.layer.access}}): the website meineverwaltung.nrw.\n\nThe lowest essential block is {{fact:weakest.block}} at {{fact:weakest.level}}. Lower levels sit outside the essential set: B-05 at {{fact:seal.B-05}}, provisional.",
+     "de": "# Serviceportal.NRW: Befunde\n\nDas Serviceportal.NRW ist das Verwaltungsportal des Landes Nordrhein-Westfalen unter meineverwaltung.nrw; das Land will es durch eine Landing-Page des neuen Nordrhein-Westfalen-Portals ersetzen. Sein Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für fünf der sechs Ebenen; bei fünf der sechs Bausteine sind Hersteller und Betreiber belegt. Die sechs Ebenen sind die des Deutschland-Stacks; die Methode gilt für die Plattform eines Landes wie für eine des Bundes.\n\n- **Infrastruktur** ({{fact:score.layer.infrastructure}}): Das Impressum nennt IT.NRW für die technische Betreuung, und IT.NRW stellt die Rechenzentrums- und Serverleistungen der Landesverwaltung bereit und betreibt sie; keine gelesene Quelle sagt, in welchem Rechenzentrum das Portal läuft.\n- **Entwicklung und Betrieb**: Keine gelesene Quelle beschreibt, wie das Portal entwickelt, getestet und ausgerollt wird.\n- **Plattform** ({{fact:score.layer.platform}}): Die Website ist mit dem quelloffenen Content-Management-System Drupal gebaut, dessen unterstützender Verein in den USA sitzt.\n- **Basisdienste** ({{fact:score.layer.base_service}}): Menschen melden sich mit der BundID an, umgesetzt von der AKDB und betrieben vom ITZBund; Gebühren lassen sich über ePayBL bezahlen, dessen Hersteller und Betreiber für dieses Portal keine gelesene Quelle nennt.\n- **Anwendungen** ({{fact:score.layer.applications}}): d-NRW und T-Systems MMS haben das Portal entwickelt; Onlineformulare laufen auf der Lucom Interaction Platform, deren Betreiber keine gelesene Quelle nennt.\n- **Zugang** ({{fact:score.layer.access}}): die Website meineverwaltung.nrw.\n\nDer niedrigste unverzichtbare Baustein ist {{fact:weakest.block}} auf {{fact:weakest.level}}. Niedrigere Stufen liegen außerhalb der unverzichtbaren Bausteine: B-05 auf {{fact:seal.B-05}}, vorläufig."
     }
    }
   }

@@ -39,7 +39,7 @@
    "parties": []
   },
   "eudi-wallet|devsecops": {
-   "reason": "No source read describes how the wallet is built, tested and released, beyond that SPRIND, recorded as the app's maker under applications, leads its development with partners.",
+   "reason": "No source read names a tool or service with which the wallet is built, tested or released. That SPRIND leads its development with partners counts under applications, where SPRIND is recorded as the app's maker.",
    "components": [],
    "parties": [
     "SPRIND"
@@ -97,7 +97,7 @@
    "parties": []
   },
   "serviceportal-nrw|devsecops": {
-   "reason": "No source read describes how the portal is developed, tested and deployed; the case study on drupal.org says only that d-NRW and T-Systems MMS developed it; both are recorded as the makers of the portal's software, under applications.",
+   "reason": "No source read names a tool or service with which the portal is developed, tested or deployed. Who developed it, d-NRW and T-Systems MMS according to the case study on drupal.org, counts under applications, where both are recorded as the makers of the portal's software.",
    "components": [],
    "parties": [
     "d-NRW",

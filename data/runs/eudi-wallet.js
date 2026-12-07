@@ -18,7 +18,7 @@
  "steps": [
   {
    "say": {
-    "en": "I look the EUDI wallet up in the prototype's catalogue of services, read a news report on when it starts, the project's own pages and news reports on the wallet's prototype, and look for who builds, runs and distributes it.",
+    "en": "I look up the EUDI wallet in the prototype's catalogue of services, read a news report on when it starts, the project's own pages and news reports on the wallet's prototype, and look for who builds, runs and distributes it.",
     "de": "Ich schlage die EUDI-Wallet im Dienstekatalog des Prototyps nach, lese einen Bericht darüber, wann sie startet, die Seiten des Projekts und Berichte über den Prototyp der Wallet und suche, wer sie baut, betreibt und verteilt."
    }
   },
@@ -242,8 +242,8 @@
     "layer": "devsecops",
     "status": "no_evidence",
     "reason": {
-     "en": "No source read describes how the wallet is built, tested and released, beyond that SPRIND, recorded as the app's maker under applications, leads its development with partners.",
-     "de": "Keine gelesene Quelle beschreibt, wie die Wallet gebaut, getestet und veröffentlicht wird, außer dass SPRIND, unter den Anwendungen als Herstellerin der App erfasst, ihre Entwicklung mit Partnern leitet."
+     "en": "No source read names a tool or service with which the wallet is built, tested or released. That SPRIND leads its development with partners counts under applications, where SPRIND is recorded as the app's maker.",
+     "de": "Keine gelesene Quelle nennt ein Werkzeug oder einen Dienst, mit dem die Wallet gebaut, getestet oder veröffentlicht wird. Dass SPRIND ihre Entwicklung mit Partnern leitet, zählt unter den Anwendungen: Dort ist SPRIND als Herstellerin der App erfasst."
     }
    }
   },
@@ -601,8 +601,8 @@
    "tool": "ui_request_review",
    "input": {
     "summary": {
-     "en": "Five building blocks. Development and platform have no evidence, and for the planned key store under infrastructure no source names who will make or run it. The overall score is {{fact:score.overall}}, indicative. Evidence covers three of the six layers; maker and operator are both evidenced for four of the five blocks. The two app stores are at {{fact:seal.B-04}} and {{fact:seal.B-05}}. Please check, correct or confirm.",
-     "de": "Fünf Bausteine. Für Entwicklung und Plattform fehlen Belege, und für den geplanten Schlüsselspeicher unter Infrastruktur nennt keine Quelle, wer ihn herstellen oder betreiben wird. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für drei der sechs Ebenen; bei vier der fünf Bausteine sind Hersteller und Betreiber belegt. Die beiden App-Stores stehen auf {{fact:seal.B-04}} und {{fact:seal.B-05}}. Bitte prüfen, korrigieren oder bestätigen Sie."
+     "en": "Five building blocks. Development and platform have no evidence, and for the planned key store under infrastructure no source names who will make or run it. The overall score is {{fact:score.overall}}, indicative. Evidence covers three of the six layers; maker and operator are both evidenced for four of the five blocks. Apple's store is at {{fact:seal.B-04}}, Google's at {{fact:seal.B-05}}. Please check them and confirm.",
+     "de": "Fünf Bausteine. Für Entwicklung und Plattform fehlen Belege, und für den geplanten Schlüsselspeicher unter Infrastruktur nennt keine Quelle, wer ihn herstellen oder betreiben wird. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für drei der sechs Ebenen; bei vier der fünf Bausteine sind Hersteller und Betreiber belegt. Der Store von Apple steht auf {{fact:seal.B-04}}, der von Google auf {{fact:seal.B-05}}. Bitte prüfen und bestätigen Sie."
     },
     "focus": [
      "B-04",
@@ -612,8 +612,8 @@
   },
   {
    "say": {
-    "en": "For the two app stores I look for what public sources name as alternatives: starting points for research, not a recommendation.",
-    "de": "Für die beiden App-Stores suche ich, was öffentliche Quellen als Alternativen nennen: Ansatzpunkte für die Recherche, keine Empfehlung."
+    "en": "For the two app stores I look for what public sources name as alternatives.",
+    "de": "Für die beiden App-Stores suche ich, was öffentliche Quellen als Alternativen nennen."
    }
   },
   {

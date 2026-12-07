@@ -18,7 +18,7 @@
  "steps": [
   {
    "say": {
-    "en": "I look FIT-Connect up in the prototype's catalogue of services and read its own documentation first.",
+    "en": "I look up FIT-Connect in the prototype's catalogue of services and read its own documentation first.",
     "de": "Ich schlage FIT-Connect im Dienstekatalog des Prototyps nach und lese zuerst die eigene Dokumentation."
    }
   },
@@ -1036,8 +1036,8 @@
    "tool": "ui_request_review",
    "input": {
     "summary": {
-     "en": "Nine building blocks. The overall score is {{fact:score.overall}}, indicative. Evidence covers all six layers; maker and operator are both evidenced for seven of the nine blocks. All five essential blocks stand at {{fact:weakest.level}}. The lowest level, {{fact:seal.B-09}}, sits in the SDK's distribution through Maven Central, which is not essential; no source read names who makes the software of the authentication server or of the Verwaltungs-PKI, so their levels are provisional. Please check, correct or confirm.",
-     "de": "Neun Bausteine. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für alle sechs Ebenen; bei sieben der neun Bausteine sind Hersteller und Betreiber belegt. Alle fünf unverzichtbaren Bausteine stehen auf {{fact:weakest.level}}. Die niedrigste Stufe, {{fact:seal.B-09}}, liegt bei der Verteilung des SDK über Maven Central, die nicht unverzichtbar ist; wer die Software des Authentifizierungsservers und der Verwaltungs-PKI herstellt, nennt keine gelesene Quelle, daher sind ihre Stufen vorläufig. Bitte prüfen, korrigieren oder bestätigen Sie."
+     "en": "Nine building blocks. The overall score is {{fact:score.overall}}, indicative. Evidence covers all six layers; maker and operator are both evidenced for seven of the nine blocks. All five essential blocks stand at {{fact:weakest.level}}. The lowest level, {{fact:seal.B-09}}, sits in the SDK's distribution through Maven Central, which is not essential; no source read names who makes the software of the authentication server or of the Verwaltungs-PKI, so their levels are provisional. Please check them and confirm.",
+     "de": "Neun Bausteine. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für alle sechs Ebenen; bei sieben der neun Bausteine sind Hersteller und Betreiber belegt. Alle fünf unverzichtbaren Bausteine stehen auf {{fact:weakest.level}}. Die niedrigste Stufe, {{fact:seal.B-09}}, liegt bei der Verteilung des SDK über Maven Central, die nicht unverzichtbar ist; wer die Software des Authentifizierungsservers und der Verwaltungs-PKI herstellt, nennt keine gelesene Quelle, daher sind ihre Stufen vorläufig. Bitte prüfen und bestätigen Sie."
     },
     "focus": [
      "B-09",
@@ -1048,8 +1048,8 @@
   },
   {
    "say": {
-    "en": "For the SDK's distribution I look for what public sources name as alternatives: starting points for research, not a recommendation.",
-    "de": "Für die Verteilung des SDK suche ich, was öffentliche Quellen als Alternativen nennen: Ansatzpunkte für die Recherche, keine Empfehlung."
+    "en": "For the SDK's distribution I look for what public sources name as alternatives.",
+    "de": "Für die Verteilung des SDK suche ich, was öffentliche Quellen als Alternativen nennen."
    }
   },
   {
@@ -1086,8 +1086,8 @@
        "de": "Das Paketverzeichnis liefe mit derselben Software von Sonatype, nur in Deutschland betrieben und in der EU gehostet."
       },
       "rationale": {
-       "en": "The SDK's source code already lives on a code platform its operator runs itself, so a package registry run in Germany is a known path. With it the overall score would be {{fact:whatif.L1.overall}}.",
-       "de": "Der Quellcode des SDK liegt bereits auf einer Code-Plattform, die sein Betreiber selbst betreibt; ein Paketverzeichnis mit Betrieb in Deutschland ist daher ein bekannter Weg. Damit läge der Gesamtwert bei {{fact:whatif.L1.overall}}."
+       "en": "The FITKO already publishes the SDK's source code on its own code platform; the packages could take the same path, from a registry run in Germany. With it the overall score would be {{fact:whatif.L1.overall}}.",
+       "de": "Den Quellcode des SDK veröffentlicht die FITKO bereits auf ihrer eigenen Code-Plattform; die Pakete könnten denselben Weg nehmen, aus einem in Deutschland betriebenen Paketverzeichnis. Damit läge der Gesamtwert bei {{fact:whatif.L1.overall}}."
       },
       "changes": [
        {
