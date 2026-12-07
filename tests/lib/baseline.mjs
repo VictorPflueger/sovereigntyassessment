@@ -1,13 +1,14 @@
-// The case's two baselines, as SHA-256 of each file. tests/fingerprint.mjs checks the files against
-// SHA256 and the engine against both; tests/docs.mjs (case "pinned") checks that TECH_NOTES.md §25 gives a
-// reason for every file whose hash differs between them.
+// The case's three baselines, as SHA-256 of each file. tests/fingerprint.mjs checks the files against
+// SHA256 and the engine against all three; tests/docs.mjs (case "pinned") checks that TECH_NOTES.md §25 gives a
+// reason for every file whose hash differs between 1.0.0 and 2.1.0, and §26 for every file whose hash differs
+// between 2.1.0 and 2.2.0.
 //
 // SHA256_1: version 1.0.0's files, taken from the release commit 1dc145e with `git show` on 22 November
 // 2026, written here so the check needs no git history (CI checks out one commit).
-// SHA256: version 2.1.0's baseline, taken on 27 November 2026 from the files this revision changed on
-// purpose (TECH_NOTES.md §25), with the Serviceportal.NRW's pre-run and note and js/chain.js, the derived
-// figures, added. Re-baselining is a deliberate act: change a pinned file, give its reason in §25, then
-// regenerate this table.
+// SHA256_2_1: version 2.1.0's baseline, taken on 27 November 2026 (TECH_NOTES.md §25).
+// SHA256: version 2.2.0's baseline, taken on 7 December 2026 from the files this revision changed on purpose
+// (TECH_NOTES.md §26), with data/glossary.js added. Re-baselining is a deliberate act: change a pinned file,
+// give its reason in the version's section of TECH_NOTES.md, then regenerate this table.
 export const RELEASE_1 = "1dc145e";
 export const SHA256_1 = {
   "js/engine.js": "1b852a128a885f49ede5b95010db925f0abc0959349fc2c39c4643f31d7797a0",
@@ -71,7 +72,7 @@ export const SHA256_1 = {
   "research/zapuk.md": "7143be20022db297f70f58e3d7b07f6cbf9992c07e21c706234cd3a1be633b7e",
   "research/zbds.md": "7da48d16ace4b3d3aea2ec028b64dfc62dd5709b9b776335167fe25c6c761598"
 };
-export const SHA256 = {
+export const SHA256_2_1 = {
   "js/engine.js": "1b852a128a885f49ede5b95010db925f0abc0959349fc2c39c4643f31d7797a0",
   "js/classes.js": "c517c360a11a06b10dcefcffb15b38d8bb57152d37b7f7a0a906686890986559",
   "js/weights.js": "d81f7a94cb5ba9e119b15680a74b7b35261f6b42377e747709b9bdf48da22bf5",
@@ -135,4 +136,70 @@ export const SHA256 = {
   "data/runs/serviceportal-nrw.js": "a8956f6aecb84944a3287f6366e4ff84d7b1f3c88de9d47722a32f620da40185",
   "research/serviceportal-nrw.md": "bb7e4fde446e72b7c359a4de2431e86fca2b7b31aeac269c8d3e878cf29a4595",
   "js/chain.js": "de2aa3b132103a5fa1da17d2a9bef6c483ce47d7f79d7b0d538e3ef232bed694"
+};
+export const SHA256 = {
+  "js/engine.js": "1b852a128a885f49ede5b95010db925f0abc0959349fc2c39c4643f31d7797a0",
+  "js/classes.js": "c517c360a11a06b10dcefcffb15b38d8bb57152d37b7f7a0a906686890986559",
+  "js/weights.js": "d81f7a94cb5ba9e119b15680a74b7b35261f6b42377e747709b9bdf48da22bf5",
+  "js/facts.js": "f7ee4cbf1e6960130495d307de7e5a0d25d842d35fcb1cd28463638f92c16665",
+  "js/evidence.js": "6f9088dc252e8a84acee3b817defb92555a08ab77570f968f3cb1da41b1684fe",
+  "js/guards.js": "5d97e3b431484a27c4ab3bc477c7ace60d00ac0c35d4cfc18ffbe6b2e9d5e228",
+  "js/agent.js": "dc7e3a7ff18dec624d1a3f89a4ccd536a1d73041bb0deca390dade027615b2fa",
+  "js/prompt.js": "ebc79ca128eb6e18612a86323d513021f7dbb5ec1e2e47460b42ea7d58bc30b7",
+  "js/tools.js": "cb39e9bc49a354ba7cd4afe2c68c259e6090d8f8b435548bc654453445747e84",
+  "js/schema.js": "96ac8f36a218b9515a6d6b86bfc2670bfb4415c15e456649ecbb1395a20d72d7",
+  "js/anthropic.js": "3340c80cc9699b1b25bfa0e82a13f67f6bd2281590f7b307be27902cf393c1a9",
+  "js/sse.js": "56c0ab34b2f7041129700c0e99c8e37aa663529b8c3c57bb0247937519330fab",
+  "js/cost.js": "21afb140e7c7cbcab7b7597cf504643a6b63eb3168d0650df79875b200a18d69",
+  "js/api_messages.js": "0d2babf254bb80363592ec2c7dfa04b6291ef630f8f5ec8a679ae03055ed78b0",
+  "js/run_common.js": "86a2303d8a957ef6f89417bf9b7475ba606e52d3a7c9872bf2919305bb745e8c",
+  "js/events.js": "30c1cba496d956a0f8fa0203b8d804f8c23c33564ec438c30d1b68a9a8a87a48",
+  "js/audit.js": "c335533d04493c5704a41c1971945a4153461e77319887358ff61e100f7a9ccd",
+  "js/keystore.js": "022fb1e1efd5ee11f4ab2f7397b80e3afa949fce0a58d9a6b5782e5289e3b6ac",
+  "js/catalogue.js": "1a5497ded55223bc9798baad73752c41640f36553ff08c2b6d81ac6a5ebcb794",
+  "js/clock.js": "a3ba8ff80aea253d327320b94bb28646924f2c32cbd7e4e6a3508145152e4785",
+  "js/simulation.js": "f1d68475af924573a86b572a9ea1cba027b8fc44af57e2935d7e062b6e1cb807",
+  "js/runs_check.js": "a2ce1bd280f0e611b07c2a2628a3115dc47a4b545f0950f55e3e777fdda2be57",
+  "js/i18n/index.js": "8f356f1f4debf911d51f6d078a4c95e106a58f1ea90110039e17693905b83070",
+  "tools/check-runs.mjs": "4130a87c0fb5bdb81be3ce7e7f2260585b7add613b43bccceb04678a6be19f7a",
+  "data/catalogue.js": "93744e11a2d9fe1af8b7415453c8d8c9ec3f3cd98d0500cb133c72a9672f856c",
+  "data/ref_facts.js": "c867305afa3d327e42f87f68814089d008abfc45a3b092048159afd203eb1f0f",
+  "data/runs/bundesportal.js": "6012618bf9e5c8ad3b4ae4b7ce5cb0bf9997f78baea35b257609f5edc362eae9",
+  "data/runs/bundid.js": "08573e574a84a948d4e745eeef2d36905e92d7e934d104fe35c9c2ea7da3b922",
+  "data/runs/deutschland-app.js": "7bd292b5f88839c645d4095861af62fab21ec7fd686f3e3093423d4b8b07d9bb",
+  "data/runs/dvc.js": "03bdbc0b210fdd619d5b9cad06510a1a6623a2f6b78d0cf8c5bb5fd0f041c787",
+  "data/runs/epaybl.js": "f9031120b3a96c2be1877b0fbe90be96e0b5f542a7cfb81983a2af51ec8cd21f",
+  "data/runs/eudi-wallet.js": "31488ddab76dc2b8538fc2a2d21964881416605d580aac9c0d61dd6a3e399c14",
+  "data/runs/fit-connect.js": "1b36a055e53757dce52ce27e31f6266de5a1d7f3bcd6bb554ff0ac995c4fd3e4",
+  "data/runs/kipitz.js": "ec732ea6ccf44138b4e619b930f9abb420ff7eb5f6daea4b8aaf0bce3339a25f",
+  "data/runs/low-code.js": "e33147c410c7928564c802be63b0daad50d084ad5a00402b730773e9a4f8c3fd",
+  "data/runs/marktplatz-deutschland-digital.js": "4c928bedc4161c7bbf3b222986a87a927fd861ce471590e5704eae8067f7ccd5",
+  "data/runs/muk.js": "d18579dc7e450adda62be870876e2d079f2ab49c2ba9406136a3d99093513bb9",
+  "data/runs/noots.js": "306175bfac9acb87cc99467b0ff05101b635946f1ba6b53835abd467ce92e723",
+  "data/runs/online-ausweis.js": "b1dcee7b0aa2d1a3f68120d088a942585be54b451ac553af8b1042a4acb12475",
+  "data/runs/opencode.js": "329aa8c762d320265d2a2a0f0b1945b2687a90d9f5cee32128423b17edbbbc73",
+  "data/runs/sovereignty-assessment.js": "8de6b5dd2ff78204b2dc84825f5d3d5dedf18c73279c94027c1e38c6d5c0c5af",
+  "data/runs/zapuk.js": "12abea853de64f85e16eaae1e4828e6f476ba9b42e64e0a9f014856c970247bb",
+  "data/runs/zbds.js": "e37ab1366fa8aff062b5a3575fa6b06fe61a154bc8fadf2366d09d9630ac0a89",
+  "research/bundesportal.md": "4169366f02c4c94b396a80b1de815cb09f5896792a1f7eaa0267d6560aba82ea",
+  "research/bundid.md": "b68fc7fd835fa5854571294a58fbfbeda135b699c8295c292a0da0e0cd06073c",
+  "research/deutschland-app.md": "1ce4d2ad69cf849b34c46b453b59a43ae70638fa41919f92c9afe64f82166f9d",
+  "research/dvc.md": "f2195eeaf21ffc8ac2d8a7a74b90691f17842f4618d473878dc661884b080960",
+  "research/epaybl.md": "da594936c8d959da1d075ef62fe466d448068320cb1561f98dae1324187355c5",
+  "research/eudi-wallet.md": "a8b5503e94657f87befbc673c8239d6dbe29e987709118f3e1dfcf66a805ae0a",
+  "research/fit-connect.md": "8f498b177523964275b5230d249e14dc81593bf7cc21d2ecf862498a343a7f82",
+  "research/kipitz.md": "a136650d951295763d2fcb235f8ca83cbf30a8f3cf8bfe36b3f8f62b70c8d5e3",
+  "research/low-code.md": "e02b1e9069456b0588340ebe8a31a5b6b3d8100ed2262b4750e0b47c739f0938",
+  "research/marktplatz-deutschland-digital.md": "54e2c0203a83fa9ed0382423ffeab74e4748d4d53b1e78ef25a950825b5c8007",
+  "research/muk.md": "57a53c9a632c9895f3e882b11a3f8232d3d4f3dec762715e02361fcd2251430a",
+  "research/noots.md": "3af90b0939e1ffb01272bde5dc1610b8e5f69454f564c380a53924adf3b666b1",
+  "research/online-ausweis.md": "2afa630afd553a7c23f2497d2203869822c2970bb0cfe0c6f8c6cd674f12cab7",
+  "research/opencode.md": "8c1ceed805b68fb70a5f95e3c7e39c6372c7724dc2f0406669e92a7eef9ae040",
+  "research/sovereignty-assessment.md": "447e4a4fda891b453a7e9b3476639fae56462cdfab7795743d4e0ac6ffef8f9e",
+  "research/zapuk.md": "7143be20022db297f70f58e3d7b07f6cbf9992c07e21c706234cd3a1be633b7e",
+  "research/zbds.md": "7da48d16ace4b3d3aea2ec028b64dfc62dd5709b9b776335167fe25c6c761598",
+  "data/runs/serviceportal-nrw.js": "8ae6dd037d3b55d11d8bfc2d50c42868869032de331cb69b5669c76d35d4930d",
+  "research/serviceportal-nrw.md": "f644c83e599ecf83d893a14bb99e9cb88630dc967eb7efa031d775a5f5243e58",
+  "js/chain.js": "a7bf49bbe45061ec1dbefd7f91dbeb6844c4c51acc21cd1c0133b0bccb9c3ab4",
+  "data/glossary.js": "e1cfbbbbf957d9819c4f94ba111c8a270a1c74045ce0611f3c10bddc5ed04e6c"
 };

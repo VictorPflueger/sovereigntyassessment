@@ -26,7 +26,7 @@ const CONFIG_1 = {"AGENT":{"budgetEur":3,"idleTimeoutMs":90000,"maxNudges":2,"ma
 // memo after keeping says "open questions" ("offene Fragen"), not "open unknowns".
 const CASE_KEYS = ["api.forbidden", "api.network", "api.other", "api.overloaded", "api.rateLimited", "api.server", "api.spendLimit", "api.timeout", "api.unauthorized", "api.workspace", "controls.aborted", "fact.level", "memo.sim.body.keep", "memo.sim.body.lever", "memo.sim.subject.keep", "memo.sim.subject.lever", "notice.contextWindow", "notice.correctionIgnored", "notice.correctionLogged", "notice.costCap", "notice.discarded", "notice.ended", "notice.fetchBudget", "notice.maxTokensRetry", "notice.modelMissing", "notice.nudge", "notice.refusal", "notice.retrying", "notice.searchBudget", "notice.simFailed", "notice.stepLimit", "notice.unchecked", "notice.unexpected", "notice.webFetchOff", "notice.webSearchOff"];
 const CASE_WORDS_1 = "6d69e1b9f50aafba128788bc3d02b8195a2151e790e7b99e3fcd986a4c5c98fd";
-const CASE_WORDS_2 = "";
+const CASE_WORDS_2 = "18a4a4cfc86f3f89b4aa04dac7d1c6038e297a2c3550072c1e99eec68973b9ed";
 const CASE_CHANGED = ["memo.sim.body.keep", "memo.sim.body.lever"];
 
 const sha = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
