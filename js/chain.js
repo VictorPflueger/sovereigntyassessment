@@ -73,7 +73,8 @@ export function layerSum(result, layer) {
 /** The overall score as the mean of the layer scores: { score, layers: [{ layer, score }], left: [{ layer, status }] }. */
 export function overallSum(result) {
   const layers = LAYERS.filter((l) => result?.layers?.[l]?.score !== null && result?.layers?.[l]?.score !== undefined).map((l) => ({ layer: l, score: result.layers[l].score }));
-  const left = LAYERS.filter((l) => !layers.some((x) => x.layer === l)).map((l) => ({ layer: l, status: result?.layers?.[l]?.status || "open" }));
+  // A layer left out that holds blocks no source gives a maker or operator says so, as Research does (SA-16).
+  const left = LAYERS.filter((l) => !layers.some((x) => x.layer === l)).map((l) => ({ layer: l, status: (result?.blocks || []).some((b) => b.layer === l) && result?.layers?.[l]?.status !== "not_applicable" ? "recognised" : result?.layers?.[l]?.status || "open" }));
   return { score: result?.overall ?? null, layers, left };
 }
 

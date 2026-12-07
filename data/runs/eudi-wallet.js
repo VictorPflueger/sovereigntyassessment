@@ -18,8 +18,8 @@
  "steps": [
   {
    "say": {
-    "en": "I look the EUDI wallet up in the prototype's catalogue of services, read a news report on when it starts, the project's own pages and news reports on the prototype, and look for who builds, runs and distributes it.",
-    "de": "Ich schlage die EUDI-Wallet im Dienstekatalog des Prototyps nach, lese einen Bericht darüber, wann sie startet, die Seiten des Projekts und Berichte über den Prototyp und suche, wer sie baut, betreibt und verteilt."
+    "en": "I look the EUDI wallet up in the prototype's catalogue of services, read a news report on when it starts, the project's own pages and news reports on the wallet's prototype, and look for who builds, runs and distributes it.",
+    "de": "Ich schlage die EUDI-Wallet im Dienstekatalog des Prototyps nach, lese einen Bericht darüber, wann sie startet, die Seiten des Projekts und Berichte über den Prototyp der Wallet und suche, wer sie baut, betreibt und verteilt."
    }
   },
   {
@@ -319,8 +319,8 @@
   },
   {
    "say": {
-    "en": "Applications: the wallet app itself. SPRIND develops it, and a unit of SPRIND is to run it.",
-    "de": "Anwendungen: die Wallet-App selbst. SPRIND entwickelt sie, und eine Einheit von SPRIND soll sie betreiben."
+    "en": "Applications: the wallet app itself. SPRIND develops it, and Common Code, a unit of SPRIND, runs it.",
+    "de": "Anwendungen: die Wallet-App selbst. SPRIND entwickelt sie, und Common Code, eine Einheit von SPRIND, betreibt sie."
    }
   },
   {
@@ -403,8 +403,8 @@
   },
   {
    "say": {
-    "en": "Access: the Federal Government wants to offer the app in the stores of Apple and Google. I read the prototype's reference facts on app distribution and who the two companies are, each with its public source.",
-    "de": "Zugang: Die Bundesregierung will die App in den Stores von Apple und Google anbieten. Ich lese die Referenzfakten des Prototyps zum App-Vertrieb und wer die beiden Unternehmen sind, jeden mit seiner öffentlichen Quelle."
+    "en": "Access: the Federal Government wants to offer the app in the stores of Apple and Google. I read the facts on app distribution and on the two companies that the prototype keeps on file, each with its public source.",
+    "de": "Zugang: Die Bundesregierung will die App in den Stores von Apple und Google anbieten. Ich lese die Fakten zum App-Vertrieb und zu den beiden Unternehmen, die der Prototyp bereithält, jeden mit seiner öffentlichen Quelle."
    }
   },
   {
@@ -661,8 +661,8 @@
        "de": "Die App liefe weiter auf Apples Plattform; nur der Marktplatz würde in der EU betrieben."
       },
       "rationale": {
-       "en": "In the EU, iPhone users can install alternative app marketplaces, which Apple neither makes nor manages. If d-you reached iPhones through a marketplace run in the EU rather than Apple's store, the overall score would be {{fact:whatif.L1.overall}}.",
-       "de": "In der EU können iPhone-Nutzende alternative App-Marktplätze installieren, die Apple weder herstellt noch betreibt. Erreichte d-you iPhones über einen in der EU betriebenen Marktplatz statt über den Store von Apple, läge der Gesamtwert bei {{fact:whatif.L1.overall}}."
+       "en": "In the EU, iPhone users can install alternative app marketplaces, which Apple does not run. If d-you reached iPhones through a marketplace run in the EU rather than Apple's store, the overall score would be {{fact:whatif.L1.overall}}; the count keeps Apple as the maker, as the app still runs on Apple's platform.",
+       "de": "In der EU können iPhone-Nutzende alternative App-Marktplätze installieren, die Apple nicht betreibt. Erreichte d-you iPhones über einen in der EU betriebenen Marktplatz statt über den Store von Apple, läge der Gesamtwert bei {{fact:whatif.L1.overall}}; die Rechnung behält Apple als Hersteller, weil die App weiter auf Apples Plattform läuft."
       },
       "changes": [
        {

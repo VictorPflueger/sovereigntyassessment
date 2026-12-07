@@ -35,7 +35,7 @@ check(!uneven.length, "the same placeholders in both languages", uneven.map((k) 
 // A text that reads the same in both languages is fine for names and codes; anything longer than a
 // word is probably untranslated. These keys are the same in German on purpose.
 const SAME_ALLOWED = new Set([
-  "p.class.CN",                                  // China is China
+  "p.class.CN", "p.in.CN",                       // China is China
   "p.case.bundid", "p.case.bundid.short",        // service names stay as they are
   "p.case.online-ausweis.short", "p.case.eudi-wallet.short", "p.case.fit-connect", "p.case.fit-connect.short",
   "p.case.epaybl.short", "p.case.kipitz.short", "p.case.opencode.short", "p.case.opencode", "p.case.dvc.short",
@@ -127,6 +127,10 @@ const FAMILIES = {
   "p.step.": STEP_IDS,
   "p.layer.": [...LAYERS, ...LAYERS.map((l) => `${l}.in`), "open", "no_evidence", "not_applicable"],
   "p.class.": [...CLASSES, "UNKNOWN"],
+  // 2.2.0, cold read: the place a new party is in, the new party itself, and why an answer could lower a figure.
+  "p.in.": CLASSES,
+  "p.ar.to.": ["maker", "operator"],
+  "p.q.risk.why.": ["layers", "operator", "maker", "other"],
   "p.crit.": ["critical", "important", "supporting"],
   "p.mk.licence.": ["open_source", "proprietary", "unknown"],
   "p.mk.hosting.": ["EU", "NON_EU", "UNKNOWN"],

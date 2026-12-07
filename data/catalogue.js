@@ -102,8 +102,8 @@
         names: { en: "FIT-Connect", de: "FIT-Connect" },
         aliases: ["FIT Connect", "Zustelldienst", "FITKO FIT-Connect"],
         description: {
-          en: "A base infrastructure for the exchange of data between systems of the Federation, the Länder and the municipalities.",
-          de: "Eine Basisinfrastruktur für den Datenaustausch zwischen Systemen von Bund, Ländern und Kommunen."
+          en: "A base infrastructure for the exchange of data between systems of the Federation, the federal states and the municipalities, made by the Föderale IT-Kooperation (FITKO), whose first three letters its name carries.",
+          de: "Eine Basisinfrastruktur für den Datenaustausch zwischen Systemen von Bund, Ländern und Kommunen, von der Föderalen IT-Kooperation (FITKO), deren erste drei Buchstaben ihr Name trägt."
         },
         status: {
           en: "In operation; developed and run by the FITKO on behalf of the IT-Planungsrat.",
@@ -167,11 +167,11 @@
         names: { en: "ePayBL", de: "ePayBL" },
         aliases: ["ePayment Bund-Länder", "ePay BL", "ePayBL 4", "Basiskomponente Zahlungsverkehr"],
         description: {
-          en: "Software of the Federation and the Länder for paying administrative fees online.",
+          en: "Software of the Federation and the federal states for paying administrative fees online.",
           de: "Software von Bund und Ländern, um Verwaltungsgebühren online zu bezahlen."
         },
         status: {
-          en: "In use; developed by a community of the Federation and twelve Länder, whose office sits at the Staatsbetrieb Sächsische Informatik Dienste.",
+          en: "In use; developed by a community of the Federation and twelve federal states, whose office sits at the Staatsbetrieb Sächsische Informatik Dienste.",
           de: "Im Einsatz; entwickelt von einer Gemeinschaft aus Bund und zwölf Ländern, deren Geschäftsstelle beim Staatsbetrieb Sächsische Informatik Dienste sitzt."
         },
         urls: [url("https://www.epaybl.de/", "Online bezahlen in der öffentlichen Verwaltung - ePayBL", "de"), BMDS]
@@ -210,7 +210,7 @@
         names: { en: "Marktplatz Deutschland Digital (MDD)", de: "Marktplatz Deutschland Digital (MDD)" },
         aliases: ["MDD", "Marktplatz Deutschland Digital", "Marktplatz der Zukunft"],
         description: {
-          en: "The procurement platform that brings together the federal marketplaces of the Federation, the Länder and the municipalities.",
+          en: "The procurement platform that brings together the federal marketplaces of the Federation, the federal states and the municipalities.",
           de: "Die Beschaffungsplattform, die die föderalen Marktplätze von Bund, Ländern und Kommunen zusammenführt."
         },
         status: {

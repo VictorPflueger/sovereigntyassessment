@@ -52,7 +52,7 @@
      "de": "Eine Basisinfrastruktur, über die Anträge auf Verwaltungsleistungen digital eingereicht und an die zuständige Behörde weitergeleitet werden."
     },
     "how": {
-     "en": "Online services hand over application data to the Zustelldienst through an interface; the receiving authority's system collects them there. An authentication server with a self-service portal manages access.",
+     "en": "Online services hand over application data to the delivery service through an interface; the receiving authority's system collects them there. An authentication server with a self-service portal manages access.",
      "de": "Onlinedienste übergeben Antragsdaten über eine Schnittstelle an den Zustelldienst; das System der empfangenden Behörde holt sie dort ab. Ein Authentifizierungsserver mit Self-Service-Portal regelt den Zugang."
     },
     "owner": {
@@ -70,7 +70,7 @@
      "de": "In Produktion; im Auftrag des IT-Planungsrats von der FITKO entwickelt und betrieben."
     },
     "governance": {
-     "en": "The IT-Planungsrat of the Federation and the Länder commissions FIT-Connect.",
+     "en": "The IT-Planungsrat of the Federation and the federal states commissions FIT-Connect.",
      "de": "Der IT-Planungsrat von Bund und Ländern beauftragt FIT-Connect."
     },
     "evidence": [
@@ -116,7 +116,7 @@
   {
    "say": {
     "en": "Infrastructure: the FAQ names the data centres of the two production servers. I check who runs them and where.",
-    "de": "Infrastruktur: Die FAQ nennt die Rechenzentren der beiden Produktivserver. Ich prüfe, wer sie betreibt und wo."
+    "de": "Infrastruktur: Die FAQ nennt die Rechenzentren der beiden Server im laufenden Betrieb. Ich prüfe, wer sie betreibt und wo."
    }
   },
   {
@@ -203,19 +203,19 @@
    "input": {
     "layer": "infrastructure",
     "name": {
-     "en": "Data centre of the Zustelldienst",
+     "en": "Data centre of the delivery service",
      "de": "Rechenzentrum des Zustelldienstes"
     },
     "short": {
-     "en": "Zustelldienst data centre",
+     "en": "Delivery service data centre",
      "de": "Rechenzentrum Zustelldienst"
     },
     "role": {
-     "en": "Hosts the Zustelldienst, through which every application passes.",
+     "en": "Hosts the delivery service, through which every application passes.",
      "de": "Beherbergt den Zustelldienst, über den jeder Antrag läuft."
     },
     "note": {
-     "en": "Dataport is a public-law IT provider of several Länder. Its data centre, the Twin Data Center, has a site in Hamburg, according to a newer page of the City of Hamburg; a trade report from long before FIT-Connect names Hamburg and Norderstedt as its sites.",
+     "en": "Dataport is a public-law IT provider of several federal states. Its data centre, the Twin Data Center, has a site in Hamburg, according to a newer page of the City of Hamburg; a trade report from long before FIT-Connect names Hamburg and Norderstedt as its sites.",
      "de": "Dataport ist ein IT-Dienstleister mehrerer Länder in öffentlich-rechtlicher Form. Sein Rechenzentrum, das Twin Data Center, hat einen Standort in Hamburg, laut einer neueren Seite der Stadt Hamburg; ein Fachbericht, der lange vor FIT-Connect erschien, nennt Hamburg und Norderstedt als Standorte."
     },
     "criticality": "critical",
@@ -423,7 +423,7 @@
   },
   {
    "say": {
-    "en": "Platform: the Zustelldienst carries the submissions; the authentication server controls access.",
+    "en": "Platform: the delivery service carries the submissions; the authentication server controls access.",
     "de": "Plattform: Der Zustelldienst trägt die Einreichungen; der Authentifizierungsserver regelt den Zugang."
    }
   },
@@ -432,7 +432,7 @@
    "input": {
     "layer": "platform",
     "name": {
-     "en": "Zustelldienst",
+     "en": "Delivery service",
      "de": "Zustelldienst"
     },
     "role": {
@@ -716,8 +716,8 @@
      "de": "Zertifikate der Verwaltungs-PKI"
     },
     "short": {
-     "en": "Administration certificates",
-     "de": "Zertifikate der Verwaltung"
+     "en": "Verwaltungs-PKI certificates",
+     "de": "Zertifikate der Verwaltungs-PKI"
     },
     "role": {
      "en": "Its certificates secure the encrypted transmission in FIT-Connect; authorities should apply for one.",
@@ -827,7 +827,7 @@
      "de": "FIT-Connect-Software"
     },
     "role": {
-     "en": "The service's own software: the Zustelldienst's interface and the SDKs for connected systems.",
+     "en": "The service's own software: the delivery service's interface and the SDKs for connected systems.",
      "de": "Die eigene Software des Dienstes: die Schnittstelle des Zustelldienstes und die SDKs für angebundene Systeme."
     },
     "note": {
@@ -1142,7 +1142,7 @@
   {
    "report": {
     "findings": {
-     "en": "# FIT-Connect: findings\n\nFIT-Connect, the base infrastructure for submitting applications for administrative services, is developed and operated by the FITKO on behalf of the IT-Planungsrat. Its overall score is {{fact:score.overall}}, indicative. Evidence covers all six layers; maker and operator are both evidenced for seven of the nine blocks.\n\n- **Infrastructure** ({{fact:score.layer.infrastructure}}): according to the FIT-Connect FAQ, the Zustelldienst runs in Dataport's data centre and the authentication server in the data centre of Global Access, both German providers.\n- **Development and operations** ({{fact:score.layer.devsecops}}): the FITKO develops FIT-Connect and runs its technical infrastructure.\n- **Platform** ({{fact:score.layer.platform}}): the Zustelldienst is operated by IT.Niedersachsen; the software of the authentication server is not named in the sources read, so that block's level is provisional.\n- **Base services** ({{fact:score.layer.base_service}}): the FITKO's status report on FIT-Connect names the administration directory (DVDV), whose data the routing service reads, and the Verwaltungs-PKI, whose certificates secure the transmission. Governikus and Dataport maintain and develop the directory's software and the ITZBund runs it; authorities get the certificates from Telekom Security's trust center, and who makes the software behind them is not stated in the sources read, so that level is provisional.\n- **Applications** ({{fact:score.layer.applications}}): the Java SDK lists the EUPL among its licences.\n- **Access** ({{fact:score.layer.access}}): the Java SDK reaches developers through Maven Central, the package registry Sonatype maintains; Sonatype describes it as servers in North America and Europe, so it counts as hosted outside the EU.\n\nAll five essential blocks stand at {{fact:weakest.level}}. Lower levels sit outside the essential set: B-09 at {{fact:seal.B-09}}; B-05 and B-07 at {{fact:seal.B-05}}, provisional. Exclusive non-EU control of the essential blocks is {{fact:share.exclusive_non_eu}}: all five were checked, and none is run by a company outside the EU; outside the essential set, B-09 is run from outside the EU.",
+     "en": "# FIT-Connect: findings\n\nFIT-Connect, the base infrastructure for submitting applications for administrative services, is developed and operated by the FITKO on behalf of the IT-Planungsrat. Its overall score is {{fact:score.overall}}, indicative. Evidence covers all six layers; maker and operator are both evidenced for seven of the nine blocks.\n\n- **Infrastructure** ({{fact:score.layer.infrastructure}}): according to the FIT-Connect FAQ, the delivery service runs in Dataport's data centre and the authentication server in the data centre of Global Access, both German providers.\n- **Development and operations** ({{fact:score.layer.devsecops}}): the FITKO develops FIT-Connect and runs its technical infrastructure.\n- **Platform** ({{fact:score.layer.platform}}): the delivery service is operated by IT.Niedersachsen; the software of the authentication server is not named in the sources read, so that block's level is provisional.\n- **Base services** ({{fact:score.layer.base_service}}): the FITKO's status report on FIT-Connect names the administration directory (DVDV), whose data the routing service reads, and the Verwaltungs-PKI, whose certificates secure the transmission. Governikus and Dataport maintain and develop the directory's software and the ITZBund runs it; authorities get the certificates from Telekom Security's trust center, and who makes the software behind them is not stated in the sources read, so that level is provisional.\n- **Applications** ({{fact:score.layer.applications}}): the Java SDK lists the EUPL among its licences.\n- **Access** ({{fact:score.layer.access}}): the Java SDK reaches developers through Maven Central, the package registry Sonatype maintains; Sonatype describes it as servers in North America and Europe, so it counts as hosted outside the EU.\n\nAll five essential blocks stand at {{fact:weakest.level}}. Lower levels sit outside the essential set: B-09 at {{fact:seal.B-09}}; B-05 and B-07 at {{fact:seal.B-05}}, provisional. Exclusive non-EU control of the essential blocks is {{fact:share.exclusive_non_eu}}: all five were checked, and none is run by a company outside the EU; outside the essential set, B-09 is run from outside the EU.",
      "de": "# FIT-Connect: Befunde\n\nFIT-Connect, die Basisinfrastruktur für das Einreichen von Anträgen auf Verwaltungsleistungen, wird im Auftrag des IT-Planungsrats von der FITKO entwickelt und betrieben. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für alle sechs Ebenen; bei sieben der neun Bausteine sind Hersteller und Betreiber belegt.\n\n- **Infrastruktur** ({{fact:score.layer.infrastructure}}): Laut der FAQ von FIT-Connect läuft der Zustelldienst im Rechenzentrum von Dataport und der Authentifizierungsserver im Rechenzentrum von Global Access, beides Anbieter aus Deutschland.\n- **Entwicklung und Betrieb** ({{fact:score.layer.devsecops}}): Die FITKO entwickelt FIT-Connect und betreibt die technische Infrastruktur.\n- **Plattform** ({{fact:score.layer.platform}}): Den Zustelldienst betreibt IT.Niedersachsen; die Software des Authentifizierungsservers nennen die gelesenen Quellen nicht, daher ist die Stufe dieses Bausteins vorläufig.\n- **Basisdienste** ({{fact:score.layer.base_service}}): Der Sachstandsbericht der FITKO zu FIT-Connect nennt das Verzeichnis der Verwaltung (DVDV), auf dessen Daten der Routingdienst zugreift, und die Verwaltungs-PKI, deren Zertifikate die Übertragung absichern. Governikus und Dataport pflegen und entwickeln die Software des Verzeichnisses, das ITZBund betreibt es; Behörden erhalten die Zertifikate vom Trust Center der Telekom Security, und wer die Software dahinter herstellt, steht nicht in den gelesenen Quellen, daher ist diese Stufe vorläufig.\n- **Anwendungen** ({{fact:score.layer.applications}}): Das Java-SDK nennt die EUPL unter seinen Lizenzen.\n- **Zugang** ({{fact:score.layer.access}}): Das Java-SDK erreicht Entwickler über Maven Central, das Paketverzeichnis (Registry), das Sonatype betreut; Sonatype beschreibt es als Server in Nordamerika und Europa, daher gilt es als außerhalb der EU gehostet.\n\nAlle fünf unverzichtbaren Bausteine stehen auf {{fact:weakest.level}}. Niedrigere Stufen liegen außerhalb der unverzichtbaren Bausteine: B-09 auf {{fact:seal.B-09}}; B-05 und B-07 auf {{fact:seal.B-05}}, vorläufig. Die exklusive Nicht-EU-Kontrolle der unverzichtbaren Bausteine beträgt {{fact:share.exclusive_non_eu}}: Alle fünf wurden geprüft, und keiner wird von einem Unternehmen außerhalb der EU betrieben; außerhalb der unverzichtbaren Bausteine wird B-09 von außerhalb der EU betrieben."
     }
    }

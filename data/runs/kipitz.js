@@ -18,8 +18,8 @@
  "steps": [
   {
    "say": {
-    "en": "I look KIPITZ up in the prototype's catalogue of services, read the Bundestag's news item on it and the prototype's reference facts on the Federation's IT, each with its public source, then look for who built it, who runs it and which language models it uses.",
-    "de": "Ich schlage KIPITZ im Dienstekatalog des Prototyps nach, lese die Meldung des Bundestages dazu und die Referenzfakten des Prototyps zur IT des Bundes, jeden mit seiner öffentlichen Quelle und suche dann, wer es gebaut hat, wer es betreibt und welche Sprachmodelle es nutzt."
+    "en": "I look KIPITZ up in the prototype's catalogue of services, read the Bundestag's news item on it and the facts on the Federation's IT that the prototype keeps on file, each with its public source, then look for who built it, who runs it and which language models it uses.",
+    "de": "Ich schlage KIPITZ im Dienstekatalog des Prototyps nach, lese die Meldung des Bundestages dazu und die Fakten zur IT des Bundes, die der Prototyp bereithält, jeden mit seiner öffentlichen Quelle und suche dann, wer es gebaut hat, wer es betreibt und welche Sprachmodelle es nutzt."
    }
   },
   {

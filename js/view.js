@@ -162,6 +162,8 @@ function sourceList(list, show = 2) {
  */
 export function level(n, { size = "", provisional = false } = {}) {
   const v = n === null || n === undefined ? "gap" : String(n);
+  // A provisional level keeps its number in a dashed outline, and the word "provisional" stands beside it (V2):
+  // "≤2" read as "could be lower", where the level can only rise for most such blocks (cold read, 2.2.0).
   return h("span", { class: `lvl${size ? ` lvl--${size}` : ""}`, dataset: { level: v, provisional: provisional ? "true" : null } }, h("span", { class: "lvl-n" }, v === "gap" ? "?" : v));
 }
 
@@ -174,7 +176,7 @@ export function opener(key, cls, text, label = null) {
  * points for research, each name opening its source. */
 function storyExtra(step) {
   const out = [];
-  if (step.relation) out.push(h("p", { class: "relation" }, step.relation));
+  if (step.relation) out.push(h("p", { class: "relation" }, step.relation, step.replayed ? [" ", step.replayed] : null));
   if (step.sum) out.push(h("p", { class: "sum-line" }, step.sum.text, " ", opener("overall", "sum-open", step.sum.open)));
   if (step.key) out.push(h("section", { class: "key-words", "aria-label": t("p.key.title") },
     h("p", { class: "key-crit" }, step.key.crit.map((c, i) => [h("strong", {}, c.term), `: ${c.text}`, i < step.key.crit.length - 1 ? "; " : ". "]),
@@ -189,9 +191,9 @@ function storyExtra(step) {
       h("h3", { class: "alts-title", id: "alts-title" }, t("p.alt.label")),
       h("ul", { class: "alt-blocks" }, none.length > 1 ? h("li", { class: "alt-block alt-block--none", dataset: { blocks: none.map((a) => a.block.id).join(" ") } },
         h("p", { class: "alt-text" }, h("span", { class: "alt-none" }, t("p.alt.noneFor", { blocks: new Intl.ListFormat(getLang() === "en" ? "en-GB" : "de", { type: "conjunction" }).format(none.map((a) => a.block.name)) })))) : null,
+      // The block's level in words after its name: a hexagon before the starting points read as their level (cold read).
       alts.map((a) => h("li", { class: "alt-block", dataset: { block: a.block.id } },
-        level(a.block.level, { size: "sm", provisional: a.block.provisional }),
-        h("p", { class: "alt-text" }, h("span", { class: "alt-head" }, t("p.alt.block", { block: a.block.name })), " ",
+        h("p", { class: "alt-text" }, h("span", { class: "alt-head" }, t(a.block.level === null ? "p.alt.block" : "p.alt.blockAt", { block: a.block.name, level: a.block.level })), " ",
           a.none ? h("span", { class: "alt-none" }, t("p.alt.none"))
             : a.starting.map((p, i) => [i ? h("span", { class: "alt-sep", "aria-hidden": "true" }, " · ") : null, opener(p.key, "alt-open", p.name, t("p.alt.open", { name: p.name }))])))))));
   }
@@ -202,6 +204,7 @@ function storyExtra(step) {
 function comparableList(c) {
   return h("section", { class: "comp panel", "aria-labelledby": "comp-title" },
     h("h3", { class: "comp-title", id: "comp-title" }, t("p.comp.title", { group: c.group })),
+    c.verdict ? h("p", { class: "comp-verdict" }, c.verdict) : null,
     c.pending ? h("p", { class: "comp-note" }, t("p.comp.pending"))
       : c.none ? h("p", { class: "comp-note" }, t("p.comp.none"))
         : h("ol", { class: "comp-list" },

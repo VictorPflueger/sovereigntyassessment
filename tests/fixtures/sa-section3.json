@@ -15,7 +15,7 @@
     },
     {
       "id": "fit-connect", "overall": 76, "layers": 6,
-      "weakest": { "level": 4, "block": "Data centre of the Zustelldienst", "ties": 4 },
+      "weakest": { "level": 4, "block": "Data centre of the delivery service", "ties": 4 },
       "lowest": 0,
       "lower": [
         { "block": "Java SDK distribution through Maven Central", "criticality": "important", "level": 0 },

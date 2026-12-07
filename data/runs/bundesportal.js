@@ -157,8 +157,8 @@
   },
   {
    "say": {
-    "en": "Infrastructure: a parliamentary answer says the ITZBund runs the portal. I read the prototype's reference facts on the Federation's IT, each with its public source.",
-    "de": "Infrastruktur: Laut einer Antwort der Bundesregierung betreibt das ITZBund das Portal. Ich lese die Referenzfakten des Prototyps zur IT des Bundes, jeden mit seiner öffentlichen Quelle."
+    "en": "Infrastructure: a parliamentary answer says the ITZBund runs the portal. I read the facts on the Federation's IT that the prototype keeps on file, each with its public source.",
+    "de": "Infrastruktur: Laut einer Antwort der Bundesregierung betreibt das ITZBund das Portal. Ich lese die Fakten zur IT des Bundes, die der Prototyp bereithält, jeden mit seiner öffentlichen Quelle."
    }
   },
   {
@@ -297,7 +297,7 @@
   },
   {
    "say": {
-    "en": "Base services: people sign in with the BundID. I read its imprint and the Federation's plans for signing in.",
+    "en": "Base services: people sign in with the BundID. I read its legal notice and the Federation's plans for signing in.",
     "de": "Basisdienste: Menschen melden sich mit der BundID an. Ich lese ihr Impressum und die Pläne des Bundes zur Anmeldung."
    }
   },
@@ -327,7 +327,7 @@
      "de": "Weist die Identität einer Person nach, bevor sie einen Onlinedienst startet."
     },
     "note": {
-     "en": "The BundID's imprint names the AKDB as implementer and the ITZBund as operator; the Federation plans the EUDI wallet as a further way to sign in.",
+     "en": "The BundID's legal notice names the AKDB as implementer and the ITZBund as operator; the Federation plans the EUDI wallet as a further way to sign in.",
      "de": "Das Impressum der BundID nennt die AKDB als Umsetzerin und das ITZBund als Betreiber; der Bund plant die EUDI-Wallet als weiteren Weg der Anmeldung."
     },
     "criticality": "critical",
@@ -401,7 +401,7 @@
      "de": "Portal-Software"
     },
     "role": {
-     "en": "Lists the administrative services of the Federation, the Länder and the municipalities and leads to the online services.",
+     "en": "Lists the administrative services of the Federation, the federal states and the municipalities and leads to the online services.",
      "de": "Listet die Verwaltungsleistungen von Bund, Ländern und Kommunen und führt zu den Onlinediensten."
     },
     "note": {

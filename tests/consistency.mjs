@@ -55,8 +55,8 @@ const READ_TILES = () => {
     },
     exclusive: {
       pct: pct ? +pct[1] : null,
-      // "of 5 essential blocks, all checked", "of 2 …, both checked", "of 1 …, checked" or "checked: 2 of 5 essential
-      // blocks", then "; run from outside the EU: " and those blocks by name; the ones it could not check apart.
+      // "checked: 2 of 5 essential blocks", then "; run from outside the EU: " and those blocks by name; the ones it
+      // could not check apart.
       ...(() => {
         const [base, hitsPart = ""] = xNote.split(";");
         const n = (base.match(/\d+/g) || []).map(Number);
@@ -140,6 +140,14 @@ async function readMakeup(page, key) {
 
 const READ_OVERVIEW = () => {
   const ws = (el) => (el?.textContent || "").replace(/\s+/g, " ").trim();
+  const exOf = (x) => {
+    // "60 %: 3 of 5 essential blocks; 2 not checkable" or "0 %: none of 4 essential blocks; all checked" (2.2.0):
+    // the checked base is the essential blocks less those not checkable.
+    const num = (re) => { const m = x.match(re); return m ? +m[1] : null; };
+    const essential = num(/(?:of|von) (\d+)/), nc = num(/(\d+) (?:not checkable|nicht prüfbar)/);
+    const all = /all checked|alle geprüft/.test(x);
+    return { pct: num(/(\d+)\s*%/), essential, checked: essential === null ? null : all ? essential : nc !== null ? essential - nc : null };
+  };
   const ints = (s) => (String(s).match(/\d+/g) || []).map(Number);
   const out = {};
   for (const tr of document.querySelectorAll("#overview-body tr[data-case]")) {
@@ -152,14 +160,22 @@ const READ_OVERVIEW = () => {
     out[tr.dataset.case] = {
       overall: score[0] ?? null, layers: score[1] ?? null,
       weakest: lvl ? { level: lvl.dataset.level === "gap" ? null : +lvl.dataset.level, provisional: lvl.dataset.provisional === "true" } : null,
-      // "0 %, checked 4 of 5; 1 not checkable": 4 checked of the 5 essential blocks.
-      exclusive: { pct: ints(ex)[0] ?? null, checked: ints(ex)[1] ?? null, essential: ints(ex)[2] ?? null }
+      // "0 %: none of 5 essential blocks; 1 not checkable": 4 checked of the 5 essential blocks.
+      exclusive: exOf(ex)
     };
   }
   return out;
 };
 
 const READ_COMPARE = () => {
+  const exOf = (x) => {
+    // "60 %: 3 of 5 essential blocks; 2 not checkable" or "0 %: none of 4 essential blocks; all checked" (2.2.0):
+    // the checked base is the essential blocks less those not checkable.
+    const num = (re) => { const m = x.match(re); return m ? +m[1] : null; };
+    const essential = num(/(?:of|von) (\d+)/), nc = num(/(\d+) (?:not checkable|nicht prüfbar)/);
+    const all = /all checked|alle geprüft/.test(x);
+    return { pct: num(/(\d+)\s*%/), essential, checked: essential === null ? null : all ? essential : nc !== null ? essential - nc : null };
+  };
   const ws = (el) => (el?.textContent || "").replace(/\s+/g, " ").trim();
   const ints = (s) => (String(s).match(/\d+/g) || []).map(Number);
   const table = document.querySelector("#cmp-body table");
@@ -175,7 +191,7 @@ const READ_COMPARE = () => {
       const key = tr.dataset.figure;
       if (key === "score") { out[id].overall = n[0]; out[id].scored = n[1]; }
       else if (key === "weakest") out[id].weakest = lvl ? { level: lvl.dataset.level === "gap" ? null : +lvl.dataset.level, provisional: lvl.dataset.provisional === "true" } : null;
-      else if (key === "exclusive") out[id].exclusive = { pct: n[0], checked: n[1], essential: n[2] ?? null };
+      else if (key === "exclusive") out[id].exclusive = exOf(ws(td));
       else if (tr.dataset.layer) out[id].layers[tr.dataset.layer] = td.querySelector(".cmp-score") ? +ws(td.querySelector(".cmp-score")) : null;
     });
   }

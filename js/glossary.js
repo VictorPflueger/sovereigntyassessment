@@ -46,7 +46,10 @@ export function expansion(e, lang, { inside = false, named = false, brief = true
   if (e.kind === "short") {
     const long = pick(e.long);
     // A block on Score has one small line: there a short form is written out without its explanation.
-    const more = !brief ? "" : e.brief && pick(e.brief) ? pick(e.brief) : untranslated(e, lang) ? pick(e.explain) : "";
+    // There a German long form on an English screen keeps a few English words, its `line`, so the line stays one
+    // line: "(Elektronische Steuererklärung)" alone explained nothing (cold read, 2.2.0).
+    const more = !brief ? (untranslated(e, lang) && e.line ? pick(e.line) : "")
+      : e.brief && pick(e.brief) ? pick(e.brief) : untranslated(e, lang) ? pick(e.explain) : "";
     if (bare) return `${head}${more}`;
     return `${head}${long}${more ? (inside || named ? ` – ${more}` : `: ${more}`) : ""}`;
   }

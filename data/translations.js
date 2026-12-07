@@ -256,7 +256,7 @@
         "en": "FIT-Connect is a base infrastructure component of the digitalisation of administration in Germany."
       },
       "Der Zustelldienst wird vom Landesbetrieb IT.Niedersachsen im Rechenzentrum von Dataport betrieben.": {
-        "en": "The Zustelldienst is run by the state enterprise IT.Niedersachsen in Dataport's data centre."
+        "en": "The delivery service is run by the state enterprise IT.Niedersachsen in Dataport's data centre."
       },
       "Die 2004 gegründete Anstalt des öffentlichen Rechts ist IT-Dienstleister der öffentlichen Verwaltung": {
         "en": "The institution under public law, founded in 2004, is an IT service provider of public administration"
@@ -758,11 +758,17 @@
       "FAQ zur EUDI-Wallet: Die wichtigsten Fragen und Antworten zur digitalen Brieftasche": {
         "en": "FAQ on the EUDI wallet: the most important questions and answers on the digital wallet"
       },
+      "Einführung in FIT-Connect | FIT-Connect": {
+        "en": "Introduction to FIT-Connect | FIT-Connect"
+      },
       "Ziel: PUE-Wert von 1,4: Dataport konsolidiert 5 Rechenzentren | CIO DE": {
         "en": "Target: a PUE of 1.4: Dataport consolidates 5 data centres | CIO DE"
       },
       "Dataport – Hamburgs zentraler IT-Dienstleister": {
         "en": "Dataport – Hamburg's central IT service provider"
+      },
+      "Global Access Internet Services GmbH (connect professional, Anbieterkompass)": {
+        "en": "Global Access Internet Services GmbH (connect professional, provider directory)"
       },
       "Sachstandsbericht FIT-Connect, Langfassung V1.1 (FITKO, Stand 20.10.2021)": {
         "en": "FIT-Connect status report, long version 1.1 (FITKO, as of 20 October 2021)"
@@ -877,6 +883,23 @@
       },
       "Deutschland-Stack – Wohin geht die Reise?": {
         "en": "Deutschland-Stack – where is the journey going?"
+      }
+    },
+    "names": {
+      "Kubernetes (a CNCF project)": {
+        "de": "Kubernetes (ein Projekt der CNCF)"
+      },
+      "Keycloak (a CNCF project)": {
+        "de": "Keycloak (ein Projekt der CNCF)"
+      },
+      "Governikus GmbH & Co. KG and Dataport AöR": {
+        "de": "Governikus GmbH & Co. KG und Dataport AöR"
+      },
+      "Drupal community, supported by the Drupal Association": {
+        "de": "Drupal-Community, unterstützt von der Drupal Association"
+      },
+      "d-NRW AöR and T-Systems MMS": {
+        "de": "d-NRW AöR und T-Systems MMS"
       }
     }
   };

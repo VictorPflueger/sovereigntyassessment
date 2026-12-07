@@ -14,6 +14,17 @@ import { LAYERS, techLevel, opLevel } from "./engine.js";
 import { STEP_IDS, scoredLayers } from "./run.js";
 import { links, makeup, layerSum, overallSum, weakBlocks, comparable, essentialTile, exclusiveBase, evidenceBase, measureOf } from "./chain.js";
 
+/**
+ * A score at the end of its arithmetic: whole when it is whole, else to one decimal with the rounded figure the
+ * screens show ("66.7, rounded to 67"), so "(100 + 100 + 0) ÷ 3 = 67" never reads as a slip (cold read, 2.2.0).
+ */
+function exactScore(x, lang) {
+  const r = Math.round(x);
+  if (Math.abs(x - r) < 1e-9) return fmtInt(r, lang);
+  const one = new Intl.NumberFormat(locale(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(x);
+  return `${one}, ${t("p.rounded", { v: fmtInt(r, lang) }, lang)}`;
+}
+
 const words = (s) => (String(s).match(/\S+/g) || []).length;
 const NBSP = " ";
 
@@ -63,7 +74,9 @@ const place = (cls, lang) => t(`p.class.${cls || "UNKNOWN"}`, null, lang);
 function partyName(p, lang) {
   const unknown = !p || !p.name || /^(unknown|unbekannt)$/i.test(String(p.name).trim());
   if (unknown && !p?.parent) return t("p.party.unknown", null, lang);
-  let own = unknown ? t("p.party.unknown", null, lang) : p.name;
+  // A name the research wrote in English with words around it ("… and Dataport AöR") reads in German in German
+  // (data/translations.js); the names themselves stay as their sources write them.
+  let own = unknown ? t("p.party.unknown", null, lang) : globalThis.window?.SA_TRANSLATIONS?.names?.[p.name]?.[lang] || p.name;
   if (!unknown && p.parent?.country && /^[A-Z]{2}$/.test(p.country || "") && p.country !== p.parent.country) own = `${own} (${country(p.country, lang)})`;
   return p.parent?.name ? t("p.party.parent", { party: own, parent: p.parent.name }, lang) : own;
 }
@@ -132,14 +145,18 @@ export function questionWords(q, lang) {
     : q.kind === "operator" && named(b.maker) ? t("p.q.known.operator", { maker: b.maker }, lang)
     : q.kind === "layers" ? t(`p.q.known.layers.${many ? "many" : "one"}`, null, lang)
     : t(`p.q.known.${q.kind === "maker" || q.kind === "operator" ? "block" : q.kind}`, null, lang);
-  const [now, lo] = q.overall || [];
+  const [now, lo, hi] = q.overall || [];
   const risks = [];
-  if (lo !== undefined && lo < now - 1e-9) risks.push(t("p.q.risk.overall", null, lang));
+  // A range that runs both ways says so: "could fall" beside "76 to 93" read as one-sided (cold read, 2.2.0).
+  if (lo !== undefined && lo < now - 1e-9) risks.push(t(hi !== undefined && hi > now + 1e-9 ? "p.q.risk.overall.both" : "p.q.risk.overall", null, lang));
   if (q.weakest?.[1] !== null && q.weakest?.[0] !== null && q.weakest?.[1] < q.weakest?.[0]) risks.push(t("p.q.risk.weakest", null, lang));
   if (q.exclusive?.[2] !== null && q.exclusive?.[2] > (q.exclusive?.[0] ?? 0) + 1e-9) risks.push(t("p.q.risk.exclusive", null, lang));
   const risk = risks.length ? t("p.q.risk.down", { what: andList(risks, lang) }, lang) : t("p.q.risk.up", null, lang);
   // On the card, what could get worse is named outright; "can bring a risk to light" read as vague (cold read, 2.2.0).
-  const riskShort = risks.length ? andList(risks, lang) : t("p.q.risk.short.up", null, lang);
+  // Why it could fall, in a few words: an unknown operator may sit outside the EU; an unknown layer may hold weak
+  // blocks ("could fall" without a reason read as arbitrary beside "cannot fall", cold read 2.2.0).
+  const why = risks.length ? t(`p.q.risk.why.${q.kind === "layers" ? "layers" : q.kind === "operator" ? "operator" : q.kind === "maker" ? "maker" : "other"}`, null, lang) : "";
+  const riskShort = risks.length ? `${andList(risks, lang)}${why ? `: ${why}` : ""}` : t("p.q.risk.short.up", null, lang);
   return { ask, known, risk, riskShort, priority: t(`p.q.priority.${q.priority}`, null, lang) };
 }
 
@@ -212,6 +229,8 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
     lead: t("p.s1.lead", null, lang),
     // What each panel shows, said once on screen (2.2.0, SA-18).
     relation: t("p.panel.relation", null, lang),
+    // A replay says once what it is: what is real, what is replayed, and who works out the figures (cold read, 2.2.0).
+    replayed: mode === "live" ? null : t("p.replay.what", null, lang),
     stage: pr ? {
       kind: "service", name: service.name, what: plain(pr.what), how: plain(pr.how), status: plain(pr.status),
       rows: [
@@ -266,7 +285,7 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
   const sumOf = (l) => {
     const s = result ? layerSum(result, l) : null;
     if (!s || s.value === null) return null;
-    const expr = `${fmtScore(s.value, lang)} = (${s.terms.map((x) => `${fmtInt(x.level, lang)} × ${fmtInt(x.weight, lang)}`).join(" + ")}) ÷ ${fmtInt(s.weights, lang)} × 25`;
+    const expr = `(${s.terms.map((x) => `${fmtInt(x.level, lang)} × ${fmtInt(x.weight, lang)}`).join(" + ")}) ÷ ${fmtInt(s.weights, lang)} × 25 = ${exactScore(s.value, lang)}`;
     const named = s.terms.map((x) => blockWords(blockName(x.id), x.criticality, x.level, lang));
     return { expr, named, text: t("p.sum.layer", { expr, blocks: andList(named, lang) }, lang), terms: s.terms.length };
   };
@@ -330,7 +349,7 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
     if (!result || result.overall === null) return null;
     const o = overallSum(result);
     const all = o.layers.map((x) => fmtScore(x.score, lang));
-    const detail = `${fmtScore(o.score, lang)} = (${all.join(" + ")}) ÷ ${fmtInt(o.layers.length, lang)}`;
+    const detail = `(${all.join(" + ")}) ÷ ${fmtInt(o.layers.length, lang)} = ${exactScore(o.score, lang)}`;
     const left = o.left.map((x) => t("p.sum.left", { layer: t(`p.layer.${x.layer}`, null, lang), why: t(`p.layer.${x.status === "scored" ? "open" : x.status}`, null, lang) }, lang));
     const low = [...o.layers].sort((a, b) => a.score - b.score || LAYERS.indexOf(a.layer) - LAYERS.indexOf(b.layer))[0];
     const vars = { score: fmtScore(o.score, lang), n: fmtInt(o.layers.length, lang) };
@@ -360,7 +379,8 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
   // in the story column (2.2.0, V9); the marks on Score are words, the tile's own. A provisional 2 has its own
   // line in the key (SA-11).
   const key = {
-    levels: [[4], [3], [2], [2, true], [1], [0], [null]].map(([n, prov]) => ({ level: n, provisional: !!prov, text: t(prov ? "p.legend.prov" : `p.legend.${n ?? "gap"}`, null, lang) })),
+    // The provisional line comes last and spans the key's width: 4 to 0 and "?" read down two columns above it.
+    levels: [[4], [3], [2], [1], [0], [null], [2, true]].map(([n, prov]) => ({ level: n, provisional: !!prov, text: t(prov ? "p.legend.prov" : `p.legend.${n ?? "gap"}`, null, lang) })),
     crit: ["critical", "important", "supporting"].map((c) => ({ term: t(`p.key.${c}.term`, null, lang), text: t(`p.key.${c}`, null, lang) })),
     points: t("p.key.points", null, lang),
     exclusive: { term: t("p.key.exclusive.term", null, lang), text: t("p.key.exclusive", null, lang) }
@@ -474,7 +494,18 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
     const items = [...list, mine].filter((x) => x.overall !== null).sort((a, b) => b.overall - a.overall || (a.current ? -1 : b.current ? 1 : a.id.localeCompare(b.id)))
       .map((x) => ({ id: x.id, name: t(`p.case.${x.id}.short`, null, lang), what: t(`p.case.${x.id}.tip`, null, lang), score: fmtScore(x.overall, lang), of: t("p.kpi.layers", { n: fmtInt(x.layers, lang) }, lang), current: !!x.current,
         weakest: weakestWords(x.weakest, lang) }));
-    return { group: t(`p.group.${group}`, null, lang), pending: false, items, none: !list.length };
+    // Which scores higher, on each of the two figures the list shows: "better" read as either, and the list alone
+    // ranks by one (cold read, 2.2.0). Rounded as shown, so a 90 never "scores higher" than another 90.
+    const rivals = [...list].filter((x) => x.overall !== null);
+    const name = (x) => t(`p.case.${x.id}.short`, null, lang);
+    const up = rivals.filter((x) => Math.round(x.overall) > Math.round(result.overall)).sort((a, b) => b.overall - a.overall);
+    const mineW = mine.weakest?.level ?? null;
+    const upW = mineW === null ? [] : rivals.filter((x) => x.weakest && x.weakest.level !== null && x.weakest.level > mineW).sort((a, b) => b.weakest.level - a.weakest.level);
+    const verdict = list.length ? [
+      up.length ? t("p.comp.higher", { list: andList(up.map((x) => t("p.comp.withScore", { name: name(x), score: fmtScore(x.overall, lang) }, lang)), lang) }, lang) : t("p.comp.higher.none", null, lang),
+      mineW === null ? "" : upW.length ? t("p.comp.higherWeakest", { list: andList(upW.map((x) => t("p.comp.withLevel", { name: name(x), level: fmtInt(x.weakest.level, lang) }, lang)), lang) }, lang) : t("p.comp.higherWeakest.none", null, lang)
+    ].filter(Boolean).join(" ") : "";
+    return { group: t(`p.group.${group}`, null, lang), pending: false, items, none: !list.length, verdict };
   })() : null;
   let s5title;
   if (notService) s5title = t("p.s5.title.none", null, lang);
@@ -553,12 +584,13 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
     const all = [...M.overall.before.layers, ...M.overall.after.layers].map((x) => x.score);
     const dec = all.some((x) => Math.abs(x - Math.round(x)) > 1e-9) ? 1 : 0;
     const num = (x) => new Intl.NumberFormat(locale(lang), { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(x);
-    const mean = (o) => `(${o.layers.map((x) => fmtScore(x.score, lang)).join(" + ")}) ÷ ${fmtInt(o.layers.length, lang)} = ${num(o.score)}`;
-    const layerExpr = (x) => (x.value === null ? t("p.noScore", null, lang) : `${fmtScore(x.value, lang)} = (${x.terms.map((y) => `${fmtInt(y.level, lang)} × ${fmtInt(y.weight, lang)}`).join(" + ")}) ÷ ${fmtInt(x.weights, lang)} × 25`);
+    const mean = (o) => `(${o.layers.map((x) => num(x.score)).join(" + ")}) ÷ ${fmtInt(o.layers.length, lang)} = ${exactScore(o.score, lang)}`;
+    const layerExpr = (x) => (x.value === null ? t("p.noScore", null, lang) : `(${x.terms.map((y) => `${fmtInt(y.level, lang)} × ${fmtInt(y.weight, lang)}`).join(" + ")}) ÷ ${fmtInt(x.weights, lang)} × 25 = ${exactScore(x.value, lang)}`);
     const sideOf = (party, cls, level) => t("p.ar.side", { who: partyName(party, lang) === t("p.party.unknown", null, lang) ? place(cls, lang) : partyName(party, lang), level: level === null ? "–" : fmtInt(level, lang) }, lang);
     const lines = M.blocks.map((B) => {
       const b = blocks.get(B.id);
-      const to = (c) => t("p.ar.side", { who: place(c.to.cls, lang), level: c.to.level === null ? "–" : fmtInt(c.to.level, lang) }, lang);
+      // The new party is one in a place, not the place: "an operator in another EU state (level 4)" (cold read, 2.2.0).
+      const to = (c) => t(`p.ar.to.${c.side}`, { place: t(`p.in.${c.to.cls}`, null, lang), level: c.to.level === null ? "–" : fmtInt(c.to.level, lang) }, lang);
       // A side no source names is set, not changed: "the operator, not determined today, would be …" (SA-11).
       const changed = B.changed.map((c) => (c.side === "maker" || c.side === "operator"
         ? (c.from.cls === "UNKNOWN" ? t(`p.ar.set.${c.side}`, { to: to(c) }, lang) : t(`p.ar.change.${c.side}`, { from: sideOf(c.from.party, c.from.cls, c.from.level), to: to(c) }, lang))
@@ -655,9 +687,11 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
         const sideOne = one ? missingSide(blocks.get(one)) : null;
         // Several blocks at a provisional level: the side no source names, once (SA-11).
         const sidesMany = one ? [] : [...new Set(tile.covered.map((id) => (blocks.get(id)?.partly_unknown ? missingSide(blocks.get(id)) : null)).filter(Boolean))];
+        // Every essential block at one level reads as that, not as "the weakest is at level 4" (cold read, 2.2.0).
+        const even = !one && tile.essential > 1 && tile.covered.length === tile.essential;
         k.weakest = {
-          value: t("p.kpi.level", { n: fmtInt(tile.level, lang) }, lang),
-          of: tile.provisional ? `${t("p.kpi.of4", null, lang)}, ${t("p.kpi.prov", null, lang)}` : t("p.kpi.of4", null, lang),
+          value: t(even ? "p.kpi.level.all" : "p.kpi.level", { n: fmtInt(tile.level, lang) }, lang),
+          of: even ? (tile.provisional ? t("p.kpi.prov", null, lang) : "") : tile.provisional ? `${t("p.kpi.of4", null, lang)}, ${t("p.kpi.prov", null, lang)}` : t("p.kpi.of4", null, lang),
           provisional: tile.provisional,
           note: one ? [{ open: `block:${one}`, text: shortName(one) }, ...(sideOne ? [` · ${t(`p.side.${sideOne}`, null, lang)}`] : [])]
             : [...(tile.covered.length === tile.essential ? [t(tile.essential === 2 ? "p.kpi.weakest.both" : "p.kpi.weakest.all", { n: fmtInt(tile.essential, lang), level: fmtInt(tile.level, lang) }, lang)]
@@ -677,12 +711,12 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
         ? { value: t("p.kpi.none", null, lang), note: t("p.kpi.noCritical", null, lang), also: [] }
         : {
           value: pct(result.exclusive_non_eu, lang),
-          // What the share counts, in words, on one line beside it: "0 % of 4 essential blocks, all checked", or how
-          // many it could check ("checked: 2 of 5 essential blocks"), and by
-          // name those run from outside the EU ("0 %" alone read as "no dependence outside the EU", cold read 2.2.0).
-          note: [nc ? t("p.kpi.excl.partial", { n: fmtInt(X.essential, lang), checked: fmtInt(X.checked.length, lang) }, lang)
-            : t(X.essential === 1 ? "p.kpi.excl.checked.one" : X.essential === 2 ? "p.kpi.excl.checked.both" : "p.kpi.excl.checked.all", { n: fmtInt(X.essential, lang) }, lang),
-          ...(X.hits.length ? [t("p.kpi.excl.hits", null, lang), ...names(X.hits)] : []),
+          // What the share counts, in words, on one line beside it: how many essential blocks it checked ("checked: 5 of
+          // 5 essential blocks"), and by name those run from outside the EU ("0 %" alone read as "no dependence outside
+          // the EU", cold read 2.2.0).
+          note: [t("p.kpi.excl.partial", { n: fmtInt(X.essential, lang), checked: fmtInt(X.checked.length, lang) }, lang),
+          // "geprüft: 5 von 5, keiner" (SA-13): none of the checked blocks is run from outside the EU.
+          ...(X.hits.length ? [t("p.kpi.excl.hits", null, lang), ...names(X.hits)] : X.checked.length ? [t("p.kpi.excl.none", null, lang)] : []),
           ...(exAfter !== null ? [`; ${t("p.kpi.exclusive.lever", { pct: pct(exAfter, lang) }, lang)}`] : [])],
           tone: X.hits.length ? "risk" : exAfter !== null ? "done" : "",
           also: [
@@ -728,7 +762,7 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
   function tileLines() {
     if (!tile) return [];
     const out = [];
-    if (tile.lower.length) out.push({ kind: "lower", segs: [t("p.kpi.lower", null, lang), ...grouped(tile.lower)] });
+    if (tile.lower.length) out.push({ kind: "lower", segs: [t("p.kpi.lower", { level: fmtInt(tile.level, lang) }, lang), ...grouped(tile.lower)] });
     if (tile.unscored.length) out.push({ kind: "unknown", segs: [t("p.kpi.unscored", null, lang), { lvl: null }, ...names(tile.unscored), t("p.kpi.unscored.why", null, lang)] });
     if (!out.length && tile.level !== null) {
       out.push({ kind: "none", segs: [tile.level === 4 ? (scored === 6 ? t("p.kpi.also.noneAll", null, lang) : t("p.kpi.also.noneOn", { n: fmtInt(scored, lang) }, lang)) : t("p.kpi.also.noneLower", null, lang)] });

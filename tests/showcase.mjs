@@ -57,6 +57,10 @@ import { pathToFileURL } from "node:url";
 import { APP_ROOT, wanted, launchBrowser, serveStatic, outDir, NETWORK_NOISE } from "./lib/harness.mjs";
 import { loadData, playCase } from "./lib/play.mjs";
 
+/** A score at the end of its arithmetic as the page writes it: whole, or one decimal and the rounded figure. */
+const exactStr = (x, lang) => (Math.abs(x - Math.round(x)) < 1e-9 ? String(Math.round(x))
+  : `${new Intl.NumberFormat(lang === "de" ? "de-DE" : "en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(x)}, ${lang === "de" ? "gerundet" : "rounded to"} ${Math.round(x)}`);
+
 const mod = (p) => import(pathToFileURL(path.join(APP_ROOT, p)).href);
 const OUT = await outDir("showcase");
 
@@ -91,10 +95,7 @@ for (const lang of ["en", "de"]) {
     weakest: lang === "en" ? `Level ${tile.level}` : `Stufe ${tile.level}`,
     weakestName: weakest.short || weakest.name,
     exclusive: `${Math.round(r.exclusive_non_eu * 100)} %`,
-    checked: base.notCheckable.length ? (lang === "en" ? `checked: ${base.checked.length} of ${base.essential} essential blocks` : `geprüft: ${base.checked.length} von ${base.essential} unverzichtbaren Bausteinen`)
-      : base.essential === 1 ? (lang === "en" ? "of 1 essential block, checked" : "von 1 unverzichtbaren Baustein, geprüft")
-        : base.essential === 2 ? (lang === "en" ? "of 2 essential blocks, both checked" : "von 2 unverzichtbaren Bausteinen, beide geprüft")
-          : (lang === "en" ? `of ${base.essential} essential blocks, all checked` : `von ${base.essential} unverzichtbaren Bausteinen, alle geprüft`),
+    checked: lang === "en" ? `checked: ${base.checked.length} of ${base.essential} essential blocks` : `geprüft: ${base.checked.length} von ${base.essential} unverzichtbaren Bausteinen`,
     cost: COST, blocks: kept.blocks.length
   };
 }
@@ -680,20 +681,20 @@ const SELF = ENTRIES.filter((e) => e.category === "self_assessment").map((e) => 
 const scoredOf = (r) => LAYERS.filter((l) => r.layers[l].score !== null).length;
 const W = {
   en: {
-    level: (n) => `Level ${n} of 4`, prov: ", provisional", of: (n) => `on ${n} of 6 layers`, lower: "Lower, not essential:", notEssential: "not essential",
+    level: (n) => `Level ${n} of 4`, all: (n) => `All at level ${n}`, prov: ", provisional", of: (n) => `on ${n} of 6 layers`, lower: "Lower, not essential:", notEssential: "not essential",
     unscored: "Essential, no level:", noWeak: /^(No weak block|No block is lower)/,
     mark: { weakest: "weakest essential block", lower: "lower, not essential", unknown: "no level: maker and operator not determined", prov: { maker: "provisional: maker not determined", operator: "provisional: operator not determined" } },
     crit: { critical: "essential", important: "important", supporting: "supporting" }, label: "Starting points for research, not a product recommendation", points: "Level 4 is 100 points",
     noneLower: "none lower", live: "for a live run", would: "A live run would cost", replay: "this replay: €0", simFree: "the simulation costs nothing", state: "the six layers are the Deutschland-Stack's", viewed: "viewed in this session",
-    checked: (c, n) => `${c} of ${n} essential blocks checked`, notCheckable: (n) => `${n} not checkable: operator not determined`
+    checked: (c, n) => `of ${n} essential blocks; ${c} checked`, notCheckable: (n) => `${n} not checkable: operator not determined`
   },
   de: {
-    level: (n) => `Stufe ${n} von 4`, prov: ", vorläufig", of: (n) => `auf ${n} von 6 Ebenen`, lower: "Niedriger, nicht unverzichtbar:", notEssential: "nicht unverzichtbar",
+    level: (n) => `Stufe ${n} von 4`, all: (n) => `Alle auf Stufe ${n}`, prov: ", vorläufig", of: (n) => `auf ${n} von 6 Ebenen`, lower: "Niedriger, nicht unverzichtbar:", notEssential: "nicht unverzichtbar",
     unscored: "Unverzichtbar, ohne Stufe:", noWeak: /^(Kein schwacher Baustein|Kein Baustein liegt niedriger)/,
     mark: { weakest: "schwächster unverzichtbarer Baustein", lower: "niedriger, nicht unverzichtbar", unknown: "keine Stufe: Hersteller und Betreiber nicht ermittelt", prov: { maker: "vorläufig: Hersteller nicht ermittelt", operator: "vorläufig: Betreiber nicht ermittelt" } },
     crit: { critical: "unverzichtbar", important: "wichtig", supporting: "unterstützend" }, label: "Ansatzpunkte für die Recherche, keine Produktempfehlung", points: "Stufe 4 sind 100 Punkte",
     noneLower: "keiner niedriger", live: "im Live-Lauf", would: "Ein Live-Lauf kostet", replay: "diese Wiedergabe: 0 €", simFree: "die Simulation kostet nichts", state: "die sechs Ebenen sind die des Deutschland-Stacks", viewed: "in dieser Sitzung angesehen",
-    checked: (c, n) => `${c} von ${n} unverzichtbaren Bausteinen geprüft`, notCheckable: (n) => `${n} nicht prüfbar: Betreiber nicht ermittelt`
+    checked: (c, n) => `von ${n} unverzichtbaren Bausteinen; ${c} geprüft`, notCheckable: (n) => `${n} nicht prüfbar: Betreiber nicht ermittelt`
   }
 };
 /** Opens a case at a step, paused; from Your review on, the findings confirmed as a person would. */
@@ -751,7 +752,7 @@ if (wanted("weak-links")) {
       const also = JSON.stringify(c.also.map((a) => [a.kind, a.text]));
       const cell = (bid) => c.cells.find((x) => x.id === bid);
       if (T.level !== null) {
-        expect(name, `${where}: the tile's level is the lowest essential level, provisional where every block at it is`, c.value === w.level(T.level) + (T.provisional ? w.prov : ""), c.value);
+        expect(name, `${where}: the tile's level is the lowest essential level, provisional where every block at it is`, c.value === ((T.covered.length === T.essential && T.essential > 1) ? w.all(T.level) + (T.provisional ? w.prov : "") : w.level(T.level) + (T.provisional ? w.prov : "")), c.value);
         if (T.covered.length === 1) {
           const b = blocks.find((x) => x.id === T.covered[0]);
           const side = b.partly_unknown ? tp(`p.side.${missingOf(b)}`, null, lang) : null;
@@ -815,7 +816,7 @@ if (wanted("fit-connect-agree")) {
       const c = await readChain(page);
       const lower = c.also.find((a) => a.kind === "lower");
       const item = (x) => tp(x.provisional ? "p.kpi.item.prov" : "p.kpi.item", { crit: w.crit[x.criticality], level: x.level, side: x.provisional ? tp(`p.side.${x.missing}`, null, lang) : "" }, lang);
-      expect(name, `${lang}, step ${step + 1}: the tile says all five essential blocks are at 4`, c.value === w.level(4) && c.note === tp("p.kpi.weakest.all", { n: 5, level: 4 }, lang), `${c.value} / ${c.note}`);
+      expect(name, `${lang}, step ${step + 1}: the tile says all five essential blocks are at 4`, c.value === w.all(4) && c.note === tp("p.kpi.weakest.all", { n: 5, level: 4 }, lang), `${c.value} / ${c.note}`);
       expect(name, `${lang}, step ${step + 1}: and names the lower blocks, not essential, with level and criticality: Maven Central at 0, the authentication server at 2 provisional`, !!lower && lower.visible && lower.text.startsWith(w.lower) && lower.text.includes(`${E.shorts[maven.id]}, ${item(maven)}`) && lower.text.includes(E.shorts[auth.id]) && lower.text.includes(item(auth)), lower?.text);
       expect(name, `${lang}, step ${step + 1}: the tile fits, no ellipsis`, !c.cut, JSON.stringify(c));
       if (step === 2) {
@@ -868,7 +869,7 @@ if (wanted("makeup")) {
         if (s.value === null) continue;
         await page.click(`[data-makeup="layer:${l}"]`);
         const m = await makeupText(page);
-        const expr = `${Math.round(s.value)} = (${s.terms.map((x) => `${x.level} × ${x.weight}`).join(" + ")}) ÷ ${s.weights} × 25`;
+        const expr = `(${s.terms.map((x) => `${x.level} × ${x.weight}`).join(" + ")}) ÷ ${s.weights} × 25 = ${exactStr(s.value, lang)}`;
         expect(name, `${lang} ${id} ${l}: the layer's make-up reads ${expr} and names each block`, !!m && m.includes(expr) && s.terms.every((x) => m.includes(E.names[x.id])) && Math.abs(s.value - E.result.layers[l].score) < 1e-9, m);
         await page.keyboard.press("Escape");
       }
@@ -934,7 +935,7 @@ if (wanted("overall-makeup")) {
       expect(name, `${lang} ${id}: the overall score explains itself in one line`, sum.startsWith(`${Math.round(r.overall)} `) && sum.includes(String(scored.length)) && (await page.$$eval("#story .sum-line", (e) => e.length)) === 1, sum);
       await page.click("#story [data-makeup='overall']");
       const m = await makeupText(page);
-      const expr = `${Math.round(r.overall)} = (${scored.map((l) => Math.round(r.layers[l].score)).join(" + ")}) ÷ ${scored.length}`;
+      const expr = `(${scored.map((l) => Math.round(r.layers[l].score)).join(" + ")}) ÷ ${scored.length} = ${exactStr(r.overall, lang)}`;
       expect(name, `${lang} ${id}: one click opens its arithmetic, ${expr}`, !!m && m.includes(expr), m);
       await page.keyboard.press("Escape");
       const points = await text(page, "#story-extra .key-points");
@@ -1024,7 +1025,7 @@ if (wanted("overview")) {
       // The figures in full are tests/consistency.mjs's; here the levels the tile shows, and words where none.
       expect(name, `${lang} ${r.id}: the weakest essential block at the tile's level, provisional as the tile is, the blocks without a level counted`, (T.level !== null ? r.weakLevel === String(T.level) && r.weakProv === T.provisional && (T.covered.length !== 1 || r.weakest.startsWith(E.names[T.covered[0]])) : true) && (T.unscored.length ? r.weakText.includes(String(T.unscored.length)) : true), `${r.weakLevel}${r.weakProv ? "p" : ""} ${r.weakText}`);
       expect(name, `${lang} ${r.id}: the lowest block below it that is not essential, else words`, T.lower.length ? r.lowLevel === String(T.lower[0].level) && r.lower.startsWith(E.names[T.lower[0].id]) : r.lowLevel === null && r.lower === W[lang].noneLower, `${r.lowLevel} ${r.lower}`);
-      expect(name, `${lang} ${r.id}: exclusive non-EU control with its checked base, group and as-of date`, (ex === null || (r.exclusive.startsWith(`${Math.round(ex * 100)} %; ${W[lang].checked(X.checked.length, X.essential)}`) && (X.notCheckable.length ? r.exclusive.endsWith(W[lang].notCheckable(X.notCheckable.length)) : true))) && (entry.group === "self" ? r.group === "" : r.group === t2(`p.group.${entry.group}`, lang)) && r.asOf === nb(fmtDateShort(win.SA_RUNS[r.id].as_of, lang)), `${r.exclusive} / ${r.group} / ${r.asOf}`);
+      expect(name, `${lang} ${r.id}: exclusive non-EU control with its checked base, group and as-of date`, (ex === null || (r.exclusive.startsWith(`${Math.round(ex * 100)} % ${W[lang].checked(X.checked.length, X.essential)}`) && (X.notCheckable.length ? r.exclusive.endsWith(W[lang].notCheckable(X.notCheckable.length)) : true))) && (entry.group === "self" ? r.group === "" : r.group === t2(`p.group.${entry.group}`, lang)) && r.asOf === nb(fmtDateShort(win.SA_RUNS[r.id].as_of, lang)), `${r.exclusive} / ${r.group} / ${r.asOf}`);
     }
     expect(name, `${lang}: this prototype stands apart`, rows.filter((r) => r.apart && !r.ended).map((r) => r.id).join() === SELF.join(), JSON.stringify(rows.filter((r) => r.apart).map((r) => r.id)));
     const ended = rows.filter((r) => r.ended);
@@ -1056,7 +1057,7 @@ if (wanted("compare")) {
       const E = ENG[id][lang];
       const f = v.figures;
       const T = E.tile, X = E.base;
-      expect(name, `${lang} ${id}: the four figures are the engine's, as the tiles read them`, f.score[i].score === String(Math.round(E.result.overall)) && f.weakest[i].level === String(T.level) && (T.covered.length !== 1 || f.weakest[i].text.includes(E.names[T.covered[0]])) && (T.lower.length ? f.lower[i].level === String(T.lower[0].level) : f.lower[i].level === null) && f.exclusive[i].text.startsWith(`${Math.round(E.result.exclusive_non_eu * 100)} %; ${W[lang].checked(X.checked.length, X.essential)}`), JSON.stringify(Object.fromEntries(Object.entries(f).map(([k, x]) => [k, x[i]]))));
+      expect(name, `${lang} ${id}: the four figures are the engine's, as the tiles read them`, f.score[i].score === String(Math.round(E.result.overall)) && f.weakest[i].level === String(T.level) && (T.covered.length !== 1 || f.weakest[i].text.includes(E.names[T.covered[0]])) && (T.lower.length ? f.lower[i].level === String(T.lower[0].level) : f.lower[i].level === null) && f.exclusive[i].text.startsWith(`${Math.round(E.result.exclusive_non_eu * 100)} % ${W[lang].checked(X.checked.length, X.essential)}`), JSON.stringify(Object.fromEntries(Object.entries(f).map(([k, x]) => [k, x[i]]))));
       for (const l of LAYERS) {
         const s = layerSum(E.result, l);
         const cell = v.layers[l][i];
@@ -1254,8 +1255,7 @@ if (wanted("criteria")) {
 if (wanted("guide-figures")) {
   const name = "guide-figures";
   // The checked base as the tile says it: how many essential blocks there are and how many were checked.
-  const checkedWords = (X, lang) => (X.notCheckable.length ? tp("p.kpi.excl.partial", { checked: X.checked.length, n: X.essential }, lang)
-    : tp(X.essential === 1 ? "p.kpi.excl.checked.one" : X.essential === 2 ? "p.kpi.excl.checked.both" : "p.kpi.excl.checked.all", { n: X.essential }, lang));
+  const checkedWords = (X, lang) => tp("p.kpi.excl.partial", { checked: X.checked.length, n: X.essential }, lang);
   const BUNDID_READ = (() => {
     const box = { window: {} };
     vm.runInNewContext(fs.readFileSync(path.join(APP_ROOT, "data/runs/bundid.js"), "utf8"), box);
@@ -1452,8 +1452,9 @@ if (wanted("legend")) {
   const name = "legend";
   const SIDE = { en: /\b(a|one|either|the other) side\b/i, de: /\beine[rn]? Seite\b/i };
   const KEY = {
-    en: { two: "made outside the EU, not open source", prov: "provisional – maker or operator not determined, at most level 2", none: "neither maker nor operator determined" },
-    de: { two: "außerhalb der EU hergestellt, nicht quelloffen", prov: "vorläufig – Hersteller oder Betreiber nicht ermittelt, höchstens Stufe 2", none: "weder Hersteller noch Betreiber ermittelt" }
+    // The brief's words, with how the method counts each (cold read 2.2.0: "at most level 2" read as a ceiling).
+    en: { two: "made outside the EU, not open source", prov: "provisional – maker or operator not determined; counts as at most level 2 until known", none: "maker and operator not determined; not counted" },
+    de: { two: "außerhalb der EU hergestellt, nicht quelloffen", prov: "vorläufig – Hersteller oder Betreiber nicht ermittelt; zählt bis dahin höchstens als Stufe 2", none: "Hersteller und Betreiber nicht ermittelt; nicht mitgezählt" }
   };
   for (const lang of ["en", "de"]) {
     const { context, page, errors } = await open(`lang=${lang}`, { size: [1280, 720] });

@@ -39,7 +39,7 @@ The guide's last chapter, *Show it in five minutes*. Closing the guide starts Pl
 
 **How is +8 worked out, with half the layers missing?** Open the action's arithmetic on d-you's Recommend step. The store block goes from 0 to 2, access from 0 to 25, and the overall is the mean of the three layers with evidence: (100 + 100 + 25) ÷ 3 = 75, up from 66.7. The three layers without evidence are left out; known, they could put the overall anywhere from 33 to 83.
 
-**Was exclusive non-EU control checked?** Yes, on every essential block whose operator a source names, and the tile says how many: FIT-Connect shows 0 % of 5 essential blocks, all checked. Maven Central is run from outside the EU, but isn't essential. A block whose operator no source names can't be checked and never counts as passed; the Online ID has three.
+**Was exclusive non-EU control checked?** Yes, on every essential block whose operator a source names, and the tile says how many: FIT-Connect shows 0 %, checked: 5 of 5 essential blocks, none. Maven Central is run from outside the EU, but isn't essential. A block whose operator no source names can't be checked and never counts as passed; the Online ID has three.
 
 **What is an SDK?** A software development kit: ready-made building blocks with which developers connect their software to a service. FIT-Connect's Java SDK comes through Maven Central, the central package registry for Java, which the US company Sonatype runs.
 
@@ -87,7 +87,7 @@ Das letzte Kapitel des Guides, *In fünf Minuten vorführen*. Schließt der Guid
 
 **Wie kommt das +8 zustande, wenn die Hälfte der Ebenen fehlt?** Öffnen Sie die Rechnung der Maßnahme im Schritt Empfehlen der d-you. Der Store-Baustein geht von 0 auf 2, der Zugang von 0 auf 25, und der Gesamtwert ist das Mittel der drei Ebenen mit Belegen: (100 + 100 + 25) ÷ 3 = 75, nach 66,7. Die drei Ebenen ohne Belege bleiben außen vor; ermittelt, könnten sie den Gesamtwert irgendwo zwischen 33 und 83 setzen.
 
-**Wurde die exklusive Nicht-EU-Kontrolle geprüft?** Ja, an jedem unverzichtbaren Baustein, dessen Betreiber eine Quelle nennt, und die Kachel sagt, an wie vielen: FIT-Connect zeigt 0 % von 5 unverzichtbaren Bausteinen, alle geprüft. Maven Central wird von außerhalb der EU betrieben, ist aber nicht unverzichtbar. Ein Baustein, dessen Betreiber keine Quelle nennt, ist nicht prüfbar und zählt nie als bestanden; der Online-Ausweis hat drei.
+**Wurde die exklusive Nicht-EU-Kontrolle geprüft?** Ja, an jedem unverzichtbaren Baustein, dessen Betreiber eine Quelle nennt, und die Kachel sagt, an wie vielen: FIT-Connect zeigt 0 %, geprüft: 5 von 5 unverzichtbaren Bausteinen, keiner. Maven Central wird von außerhalb der EU betrieben, ist aber nicht unverzichtbar. Ein Baustein, dessen Betreiber keine Quelle nennt, ist nicht prüfbar und zählt nie als bestanden; der Online-Ausweis hat drei.
 
 **Was ist ein SDK?** Ein Software Development Kit: fertige Programmbausteine, mit denen Entwickler ihre Software an einen Dienst anbinden. Das Java-SDK von FIT-Connect kommt über Maven Central, das zentrale Paketverzeichnis (Registry) für Java, das das US-Unternehmen Sonatype betreibt.
 

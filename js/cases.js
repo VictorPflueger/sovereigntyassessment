@@ -134,7 +134,10 @@ function cells(c, f, lang) {
         more: [prov([lower.id], lower.provisional), T.lower.length > 1 ? tn("p.ov.below", T.lower.length - 1, { n: fmtInt(T.lower.length - 1, lang), level: fmtInt(T.level, lang) }, lang) : ""].filter(Boolean).join("; ") }
       : { none: t("p.ov.noneLower", null, lang) },
     exclusive: f.exclusive === null ? t("p.kpi.none", null, lang)
-      : [t("p.ov.exclusive", { pct: pct(f.exclusive, lang), checked: fmtInt(X.checked.length, lang), n: fmtInt(X.essential, lang) }, lang), nc ? t("p.ov.exclusive.nc", { nc: fmtInt(nc, lang) }, lang) : ""].filter(Boolean).join("; ")
+      // "60 %: 3 of 5 essential blocks; 2 not checkable" says what the share counts ("60 % of 5 …; 3 checked" read
+      // as a share of the 3, cold read 2.2.0); "0 %: none of 5 …; all checked" says it was checked (SA-13).
+      : [t(X.hits.length ? "p.ov.exclusive" : "p.ov.exclusive.none", { pct: pct(f.exclusive, lang), hits: fmtInt(X.hits.length, lang), n: fmtInt(X.essential, lang) }, lang),
+        nc ? t("p.ov.exclusive.nc", { nc: fmtInt(nc, lang) }, lang) : X.checked.length === X.essential ? t("p.ov.exclusive.all", null, lang) : ""].filter(Boolean).join("; ")
   };
 }
 
@@ -177,7 +180,11 @@ export function compareModel({ cases, keys, lang }) {
       layers: Object.fromEntries(LAYERS.map((l) => {
         const x = f.layers[l];
         if (x.score === null) return [l, { none: t(`p.layer.${x.status === "scored" ? "open" : x.status}`, null, lang) }];
-        return [l, { score: fmtScore(x.score, lang), level: x.low.level, provisional: x.low.provisional, name: blockName(x.low.id), more: [x.low.provisional ? t("p.ov.prov", { sides: t(`p.side.${f.side(x.low.id)}`, null, lang) }, lang) : "", x.low.same ? tn("p.ov.ties", x.low.same, { n: fmtInt(x.low.same, lang) }, lang) : ""].filter(Boolean).join("; "), blocks: tn("p.cmp.blocks", x.low.blocks, { n: fmtInt(x.low.blocks, lang) }, lang) }];
+        return [l, { score: fmtScore(x.score, lang), level: x.low.level, provisional: x.low.provisional, name: blockName(x.low.id), more: [x.low.provisional ? t("p.ov.prov", { sides: t(`p.side.${f.side(x.low.id)}`, null, lang) }, lang) : "", ""].filter(Boolean).join("; "),
+          // "the lowest of 2 blocks, and 1 more at the same level" read as three blocks (cold read, 2.2.0).
+          blocks: !x.low.same ? tn("p.cmp.blocks", x.low.blocks, { n: fmtInt(x.low.blocks, lang) }, lang)
+            : x.low.same + 1 === x.low.blocks ? t(x.low.blocks === 2 ? "p.cmp.blocks.tiedBoth" : "p.cmp.blocks.tiedAll", { n: fmtInt(x.low.blocks, lang) }, lang)
+              : t("p.cmp.blocks.tied", { k: fmtInt(x.low.same + 1, lang), n: fmtInt(x.low.blocks, lang) }, lang) }];
       }))
     };
   }).filter(Boolean);
