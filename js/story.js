@@ -167,8 +167,10 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
   /** A figure before and after the lever; one that does not move reads "level 3, unchanged". */
   function change(from, to) { return from === to ? t("p.unchanged", { value: from }, lang) : `${from} → ${to}`; }
 
-  /** A model-written text as the screen shows it: figures filled in, ids replaced by names. */
-  const plain = (text, values = facts) => renderFacts(inLang(text, lang), { ...facts, ...(values || {}) }, run.lang || lang)
+  /** A model-written text as the screen shows it: figures filled in, ids replaced by names. The coverage share
+   * never stands bare (2.2.0, V7): its scope follows it, in the run's language. */
+  const scope = () => t("p.coverage.scope", { layers: fmtInt(evidenceBase(result || {}).layers || 0, run.lang || lang) }, run.lang || lang);
+  const plain = (text, values = facts) => renderFacts(inLang(text, lang).replace(/\{\{fact:coverage\}\}/g, (m) => `${m} ${scope()}`), { ...facts, ...(values || {}) }, run.lang || lang)
     .replace(/(?<![\p{L}\p{N}])B-\d{2}(?![\p{L}\p{N}])/gu, (id) => (blocks.has(id) ? `“${blockName(id)}”` : id))
     .replace(/(?<![\p{L}\p{N}])L[1-3](?![\p{L}\p{N}])/gu, (id) => (levers.some((l) => l.lever_id === id) ? `“${leverTitle(id)}”` : id));
 

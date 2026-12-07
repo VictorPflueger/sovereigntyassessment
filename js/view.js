@@ -286,7 +286,7 @@ const STAGES = {
         return [
           h("tr", { dataset: { layer: r.layer, critical: String(b.critical), status: i === 0 ? r.status : null } },
             i === 0 ? h("th", { scope: "row" }, r.name, r.status === "recognised" ? h("span", { class: "layer-state" }, t("p.layer.recognised")) : null) : h("td", { class: "same-layer" }),
-            h("td", { class: "block-name" }, b.name, b.critical ? h("span", { class: "crit" }, t("p.crit.critical")) : null, more),
+            h("td", { class: "block-name" }, b.name, b.critical ? [" ", h("span", { class: "crit" }, t("p.crit.critical"))] : null, more),
             party(b.made), party(b.run)),
           b.sources.length ? h("tr", { class: "src-row", id, hidden: true }, h("td", {}), h("td", { colspan: "3" }, h("ol", { class: "src-list src-list--short" }, b.sources.map(source)))) : null
         ];

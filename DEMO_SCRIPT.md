@@ -1,51 +1,59 @@
 # Sovereignty Assessment: the five-minute demo
 
-Version 2.1.0. **For** a CIO, a head of digitalisation or an IT strategist in government. **Goal:** after five minutes they can repeat one sentence: *"An AI agent found who makes and who runs every part of BundID, from real sources; code scored it 77 out of 100, indicative. No critical block is controlled from outside the EU, and the one block at 0, the App Store, is one BundID runs without."* The German script follows [below](#auf-deutsch).
+Version 2.2.0. **For** a CIO, a head of digitalisation or an IT strategist in government. **Goal:** after five minutes they can repeat one sentence: *"An AI agent found who makes and who runs every part of BundID, from real sources; code scored it 77 out of 100, indicative. No essential block is run from outside the EU, and the one block at 0, the App Store, is one BundID runs without."* The German script follows [below](#auf-deutsch).
 
 ## The four figures at the top
 
 | Figure | What it shows | In the demo |
 |---|---|---|
-| Overall score | The layers' mean out of 100, and on how many of six it rests | 77 on 5 of 6 layers, 81 with the lever |
-| Weakest critical link | The lowest level the service can't run without; under it, a lower block that isn't critical | Level 3 of 4; the App Store lower, at 0 |
-| Exclusive non-EU control | The share of critical blocks run from outside the EU | 0 % of 4 |
-| Session cost | What a live run would cost; the replay is free | "A live run would cost ≈ €0.62", "this replay: €0" |
+| Overall score | The mean of the layers with evidence, out of 100, and its evidence base | 77 on 5 of 6 layers, 81 with BundID's action |
+| Weakest essential block | The lowest level among the blocks the service stops without, provisional where a missing maker or operator sets it; under it, what lies lower and isn't essential | Level 3 of 4; the App Store lower, at 0 |
+| Exclusive non-EU control | Essential blocks a company outside the EU runs (level 0 or 1), with the base it could check | 0 %, checked: 4 of 4 |
+| Session cost | What a live run would cost; the replay is free | "A live run would cost ≈ €0.60", "this replay: €0" |
 
 ## Before the call
 
 1. Chrome or Edge, full screen (F11), standard zoom; other tabs closed, notifications off.
 2. Walk the talk track once. The simulation needs no key and no network.
-3. Let the guide open, or start at `?guide=0`. `?step=score` opens a step paused, `?lang=de` in German; EN | DE keeps the step.
+3. Let the guide open, or start at `?guide=0`. `?case=fit-connect&step=score` opens a step paused, `?lang=de` in German; EN | DE keeps the step.
 4. For a live run, bring your own Anthropic API key from a workspace with a spend limit.
 
 ## The five minutes
 
-The guide's last chapter, *Show it in five minutes*. Closing the guide starts Play, which stops wherever you act, at **Your turn**. Space gives a step its minute; → or a clicker moves on, ← goes back.
+The guide's last chapter, *Show it in five minutes*. Closing the guide starts Play, which stops wherever you act, at **Your turn**. The case menu opens each service; → or a clicker moves on, ← goes back, Space pauses.
 
-1. **Understand: point at the four figures.** (1 min)
-   “BundID: 77 on 5 of 6 layers, 6 blocks; this replay costs nothing.”
-2. **Score: open the App Store block.** It shows who makes and who runs it. (1 min)
-   “Weakest critical link: Level 3 of 4; the App Store (0) isn't critical.”
-3. **Confirm the findings, then open a starting point.** (1 min)
-   “An app marketplace run in the EU would lift the score to 81.”
-4. **All services: compare BundID with the ID wallet d-you.** Tick both, then Compare 2. (1 min)
-   “BundID 77, the ID wallet 67: Compare puts each layer side by side.”
-5. **Open the Serviceportal.NRW.** (1 min)
-   “A state's platform, on the same six layers and by the same method: 91.”
+1. **BundID, Understand: the two panels and the four figures.** (1 min)
+   “77 on 5 of 6 layers, and this replay costs nothing.”
+2. **FIT-Connect, Research, then Score.** Point at the base services, then at the tile. (2 min)
+   “DVDV and PKI show their sources; the PKI's maker is not determined. All 5 essential blocks are at level 4; the blocks at 0 and 2 aren't essential.”
+3. **Mein Unternehmenskonto, Score, then Recommend.** (1 min)
+   “The platform under ELSTER is at 2, provisional: no source names its maker. The open question: 92, at most 100; it can't fall.”
+4. **ID wallet d-you, Recommend: open the action's arithmetic.** (1 min)
+   “The block goes from 0 to 2, access from 0 to 25, the overall from 66.7 to 75.0 on three layers; three are left out.”
 
 ## Questions you will get
 
-**Is this an official assessment?** No. It is indicative: public criteria (the Deutschland-Stack's layers, the EU's Cloud Sovereignty Framework) applied to public sources, not an official service of the German Federal Government.
+**Why does the tile say 4 of 4 when a block shows 0?** The tile counts only essential blocks, the ones FIT-Connect stops without, and all five reach 4. Maven Central, at 0, is important, not essential; the line under the tile names it, and it takes the access layer to 0.
 
-**Why does the tile say 4 of 4 when a block shows 0?** The tile counts only critical blocks, which in FIT-Connect all reach 4. Maven Central, at 0, is important, not critical; the line under the tile names it, and it takes the access layer to 0.
+**Is a 2 a finding or a gap?** A solid 2 is a finding: made outside the EU and not open source. A dashed 2 marked provisional is a gap: no source names the maker or the operator, so the block counts at most 2. Mein Unternehmenskonto's platform is one; clarifying it could lift 92 to at most 100.
 
-**Are blocks without sources left out?** No. A side without a checked quote counts as unknown and caps its block at 2; a block with neither side known shows as not known, stays out of its layer's sum, and is counted under the tile if critical.
+**How is +8 worked out, with half the layers missing?** Open the action's arithmetic on d-you's Recommend step. The store block goes from 0 to 2, access from 0 to 25, and the overall is the mean of the three layers with evidence: (100 + 100 + 25) ÷ 3 = 75, up from 66.7. The three layers without evidence are left out; known, they could put the overall anywhere from 33 to 83.
+
+**Was exclusive non-EU control checked?** Yes, on every essential block whose operator a source names, and the tile says how many: FIT-Connect 5 of 5, none run from outside the EU. Maven Central is, but isn't essential. A block whose operator no source names can't be checked and never counts as passed; the Online ID has three.
+
+**What is an SDK?** A software development kit: ready-made building blocks with which developers connect their software to a service. FIT-Connect's Java SDK comes through Maven Central, the central package registry for Java, which the US company Sonatype runs.
+
+**What does the right-hand side show?** What the agent did for the result on the left, and what you do next: its steps, its words and, where it waits for you, Your turn. Each panel says so in its label.
+
+**Are blocks without sources left out?** No. A maker or operator that no source names reads not determined and caps its block at 2, provisional; a block with neither stays on screen without a level, outside its layer's sum, and the tile names it if essential.
 
 **Why aren't the alternatives ranked?** The comparable services are, by their own scores. A starting point is what a public source names for one block; nobody has assessed it, so the list is alphabetical: for research, not a recommendation.
 
 **Did the replay cost money?** No. It plays the recorded run in the browser and calls no model: "this replay: €0". The euro figure is what a live run on your own key would cost; it stops at your budget, €3 at most.
 
 **Does it work for a state's platform?** Yes. The six layers are the Deutschland-Stack's, and the method applies to a state's platform as to a federal one: the Serviceportal.NRW scores 91 on 5 of 6 layers.
+
+**Is this an official assessment?** No. It is indicative: public criteria (the Deutschland-Stack's layers, the European Commission's Cloud Sovereignty Framework) applied to public sources, not an official service of the German Federal Government.
 
 ## If something goes wrong
 
@@ -56,33 +64,41 @@ The guide's last chapter, *Show it in five minutes*. Closing the guide starts Pl
 
 ## Auf Deutsch
 
-**Für** CIOs, Digitalisierungsverantwortliche und IT-Strategen der Verwaltung. **Ziel:** Nach fünf Minuten können sie einen Satz wiederholen: *„Ein KI-Agent hat aus echten Quellen ermittelt, wer jeden Teil der BundID herstellt und betreibt; Code hat sie mit 77 von 100 bewertet, indikativ. Kein kritischer Baustein wird von außerhalb der EU kontrolliert, und den einzigen auf 0, den App Store, braucht die BundID nicht.“*
+**Für** CIOs, Digitalisierungsverantwortliche und IT-Strategen der Verwaltung. **Ziel:** Nach fünf Minuten können sie einen Satz wiederholen: *„Ein KI-Agent hat aus echten Quellen ermittelt, wer jeden Teil der BundID herstellt und betreibt; Code hat sie mit 77 von 100 bewertet, indikativ. Kein unverzichtbarer Baustein wird von außerhalb der EU betrieben, und den einzigen auf 0, den App Store, braucht die BundID nicht.“*
 
 ### Die fünf Minuten
 
-Das letzte Kapitel des Guides, *In fünf Minuten vorführen*. Schließt der Guide, spielt die Seite ab und hält, wo Sie handeln, bei **Sie sind dran**. Die Leertaste gibt einem Schritt seine Minute; → oder ein Presenter geht weiter, ← zurück.
+Das letzte Kapitel des Guides, *In fünf Minuten vorführen*. Schließt der Guide, spielt die Seite ab und hält, wo Sie handeln, bei **Sie sind dran**. Das Fallmenü öffnet jeden Dienst; → oder ein Presenter geht weiter, ← zurück, die Leertaste hält an.
 
-1. **Verstehen: auf die vier Kennzahlen zeigen.** (1 min)
-   „BundID: 77 auf 5 von 6 Ebenen, 6 Bausteine; die Wiedergabe kostet nichts.“
-2. **Bewerten: den App-Store-Baustein öffnen.** Er zeigt, wer ihn herstellt und betreibt. (1 min)
-   „Schwächstes kritisches Glied: Stufe 3 von 4; der App Store (0) ist nicht kritisch.“
-3. **Bestätigen, dann einen Ansatzpunkt öffnen.** (1 min)
-   „Ein App-Marktplatz, betrieben in der EU, würde den Wert auf 81 heben.“
-4. **Alle Dienste: BundID mit der Wallet d-you vergleichen.** Beide ankreuzen, dann „2 vergleichen“. (1 min)
-   „BundID 77, die Wallet 67: Der Vergleich stellt jede Ebene nebeneinander.“
-5. **Das Serviceportal.NRW öffnen.** (1 min)
-   „Eine Landesplattform, nach derselben Methode auf sechs Ebenen: 91.“
+1. **BundID, Verstehen: die zwei Bereiche und die vier Kennzahlen.** (1 min)
+   „77 auf 5 von 6 Ebenen, und diese Wiedergabe kostet nichts.“
+2. **FIT-Connect, Recherchieren, dann Bewerten.** Erst auf die Basisdienste zeigen, dann auf die Kachel. (2 min)
+   „DVDV und PKI zeigen ihre Quellen; der Hersteller der PKI ist nicht ermittelt. Alle 5 unverzichtbaren Bausteine stehen auf 4, die mit 0 und 2 sind es nicht.“
+3. **Mein Unternehmenskonto, Bewerten, dann Empfehlen.** (1 min)
+   „Die Plattform unter ELSTER steht auf 2, vorläufig: Keine Quelle nennt ihren Hersteller. Die offene Frage: 92, höchstens 100; sinken kann der Wert nicht.“
+4. **Wallet d-you, Empfehlen: die Rechnung der Maßnahme öffnen.** (1 min)
+   „Der Baustein geht von 0 auf 2, der Zugang von 0 auf 25, der Gesamtwert von 66,7 auf 75,0 auf drei Ebenen; drei bleiben außen vor.“
 
 ### Fragen, die kommen
 
-**Ist das eine amtliche Bewertung?** Nein. Sie ist indikativ: öffentliche Kriterien (die Ebenen des Deutschland-Stacks, das Cloud Sovereignty Framework der EU), angewandt auf öffentliche Quellen, kein offizielles Angebot der Bundesregierung.
+**Warum zeigt die Kachel 4 von 4, wenn ein Baustein 0 hat?** Die Kachel zählt nur unverzichtbare Bausteine, ohne die FIT-Connect stillsteht, und alle fünf erreichen 4. Maven Central, bei 0, ist wichtig, nicht unverzichtbar; die Zeile unter der Kachel nennt es, und es zieht die Zugangsebene auf 0.
 
-**Warum zeigt die Kachel 4 von 4, wenn ein Baustein 0 hat?** Die Kachel zählt nur kritische Bausteine, und bei FIT-Connect erreichen alle 4. Maven Central, bei 0, ist wichtig, nicht kritisch; die Zeile unter der Kachel nennt es, und es zieht die Zugangsebene auf 0.
+**Ist eine 2 ein Befund oder eine Lücke?** Eine durchgezogene 2 ist ein Befund: außerhalb der EU hergestellt und nicht quelloffen. Eine gestrichelte 2 mit „vorläufig“ ist eine Lücke: Keine Quelle nennt Hersteller oder Betreiber, also zählt der Baustein höchstens 2. Die Plattform des Unternehmenskontos ist so eine; die Klärung könnte 92 auf höchstens 100 heben.
 
-**Fallen Bausteine ohne Quellen weg?** Nein. Eine Seite ohne geprüftes Zitat gilt als unbekannt und begrenzt ihren Baustein auf 2; ein Baustein ohne bekannte Seite erscheint als nicht bekannt, fehlt in der Summe seiner Ebene und wird, wenn kritisch, unter der Kachel gezählt.
+**Wie kommt das +8 zustande, wenn die Hälfte der Ebenen fehlt?** Öffnen Sie die Rechnung der Maßnahme im Schritt Empfehlen der d-you. Der Store-Baustein geht von 0 auf 2, der Zugang von 0 auf 25, und der Gesamtwert ist das Mittel der drei Ebenen mit Belegen: (100 + 100 + 25) ÷ 3 = 75, nach 66,7. Die drei Ebenen ohne Belege bleiben außen vor; ermittelt, könnten sie den Gesamtwert irgendwo zwischen 33 und 83 setzen.
+
+**Wurde die exklusive Nicht-EU-Kontrolle geprüft?** Ja, an jedem unverzichtbaren Baustein, dessen Betreiber eine Quelle nennt, und die Kachel sagt, an wie vielen: FIT-Connect 5 von 5, keiner von außerhalb der EU betrieben. Maven Central wird es, ist aber nicht unverzichtbar. Ein Baustein, dessen Betreiber keine Quelle nennt, ist nicht prüfbar und zählt nie als bestanden; der Online-Ausweis hat drei.
+
+**Was ist ein SDK?** Ein Software Development Kit: fertige Programmbausteine, mit denen Entwickler ihre Software an einen Dienst anbinden. Das Java-SDK von FIT-Connect kommt über Maven Central, das zentrale Paketverzeichnis (Registry) für Java, das das US-Unternehmen Sonatype betreibt.
+
+**Was zeigt die rechte Seite?** Was der Agent für das Ergebnis links getan hat und was Sie als Nächstes tun: seine Schritte, seine Worte und, wo er auf Sie wartet, „Sie sind dran“. Jeder Bereich sagt es in seiner Überschrift.
+
+**Fallen Bausteine ohne Quellen weg?** Nein. Ein Hersteller oder Betreiber, den keine Quelle nennt, heißt nicht ermittelt und begrenzt seinen Baustein auf 2, vorläufig; ein Baustein ohne beide bleibt ohne Stufe sichtbar, fehlt in der Summe seiner Ebene, und die Kachel nennt ihn, wenn er unverzichtbar ist.
 
 **Warum sind die Alternativen nicht gereiht?** Die vergleichbaren Dienste sind es, nach ihrem eigenen Wert. Ein Ansatzpunkt ist, was eine öffentliche Quelle für einen Baustein nennt; bewertet hat ihn niemand, also steht die Liste alphabetisch: für die Recherche, nicht als Empfehlung.
 
 **Hat die Wiedergabe Geld gekostet?** Nein. Sie spielt den aufgezeichneten Lauf im Browser ab und ruft kein Modell auf: „diese Wiedergabe: 0 €“. Der Eurobetrag ist, was ein Live-Lauf mit eigenem Schlüssel kosten würde; er hält an Ihrem Budget, höchstens 3 €.
 
 **Funktioniert das auch für die Plattform eines Landes?** Ja. Die sechs Ebenen sind die des Deutschland-Stacks, und die Methode gilt für die Plattform eines Landes wie für eine des Bundes: Das Serviceportal.NRW erreicht 91 auf 5 von 6 Ebenen.
+
+**Ist das eine amtliche Bewertung?** Nein. Sie ist indikativ: öffentliche Kriterien (die Ebenen des Deutschland-Stacks, das Cloud Sovereignty Framework der Europäischen Kommission), angewandt auf öffentliche Quellen, kein offizielles Angebot der Bundesregierung.

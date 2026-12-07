@@ -1,0 +1,250 @@
+{
+ "bundid|recommend|de": {
+  "px": 281,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+ },
+ "online-ausweis|research|de": {
+  "px": 82,
+  "why": "SA-16: the certificate and revocation systems stand as blocks; SA-17: short forms written out"
+ },
+ "online-ausweis|score|de": {
+  "px": 78,
+  "why": "V9: the level key with its provisional line sits under the layers; SA-17: short forms written out"
+ },
+ "online-ausweis|review|de": {
+  "px": 224,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+ },
+ "online-ausweis|recommend|de": {
+  "px": 606,
+  "why": "SA-15: six open questions by priority, four of them high; not every option fits above the Your turn bar at 1280 × 720"
+ },
+ "eudi-wallet|review|de": {
+  "px": 151,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+ },
+ "eudi-wallet|recommend|de": {
+  "px": 240,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+ },
+ "muk|research|de": {
+  "px": 39,
+  "why": "SA-16, SA-17: every recognised block stays on screen and short forms are written out at their first use"
+ },
+ "muk|score|de": {
+  "px": 23,
+  "why": "V9: the level key with its provisional line sits under the layers; SA-17: short forms written out"
+ },
+ "fit-connect|research|de": {
+  "px": 194,
+  "why": "SA-16: the DVDV and the PKI stand as blocks, nine in all; SA-17: short forms written out"
+ },
+ "fit-connect|score|de": {
+  "px": 134,
+  "why": "V9: the level key with its provisional line sits under the layers; SA-17: short forms written out"
+ },
+ "fit-connect|review|de": {
+  "px": 509,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+ },
+ "fit-connect|recommend|de": {
+  "px": 79,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+ },
+ "epaybl|score|de": {
+  "px": 11,
+  "why": "V9: the level key with its provisional line sits under the layers; SA-17: short forms written out"
+ },
+ "epaybl|review|de": {
+  "px": 554,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+ },
+ "epaybl|recommend|de": {
+  "px": 209,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+ },
+ "kipitz|recommend|de": {
+  "px": 140,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+ },
+ "opencode|research|de": {
+  "px": 45,
+  "why": "SA-16, SA-17: every recognised block stays on screen and short forms are written out at their first use"
+ },
+ "opencode|review|de": {
+  "px": 179,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+ },
+ "opencode|recommend|de": {
+  "px": 193,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+ },
+ "dvc|score|de": {
+  "px": 2,
+  "why": "V9: the level key with its provisional line sits under the layers; SA-17: short forms written out"
+ },
+ "dvc|recommend|de": {
+  "px": 157,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+ },
+ "bundesportal|review|de": {
+  "px": 110,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+ },
+ "bundesportal|recommend|de": {
+  "px": 33,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+ },
+ "deutschland-app|review|de": {
+  "px": 369,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+ },
+ "deutschland-app|recommend|de": {
+  "px": 211,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+ },
+ "serviceportal-nrw|research|de": {
+  "px": 49,
+  "why": "SA-16, SA-17: every recognised block stays on screen and short forms are written out at their first use"
+ },
+ "serviceportal-nrw|review|de": {
+  "px": 195,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+ },
+ "serviceportal-nrw|recommend|de": {
+  "px": 124,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+ },
+ "sovereignty-assessment|score|de": {
+  "px": 6,
+  "why": "V9: the level key with its provisional line sits under the layers; SA-17: short forms written out"
+ },
+ "sovereignty-assessment|review|de": {
+  "px": 472,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+ },
+ "sovereignty-assessment|recommend|de": {
+  "px": 29,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+ },
+ "bundid|recommend|en": {
+  "px": 278,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+ },
+ "online-ausweis|research|en": {
+  "px": 100,
+  "why": "SA-16: the certificate and revocation systems stand as blocks; SA-17: short forms written out"
+ },
+ "online-ausweis|score|en": {
+  "px": 46,
+  "why": "V9: the level key with its provisional line sits under the layers; SA-17: short forms written out"
+ },
+ "online-ausweis|review|en": {
+  "px": 205,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+ },
+ "online-ausweis|recommend|en": {
+  "px": 587,
+  "why": "SA-15: six open questions by priority, four of them high; not every option fits above the Your turn bar at 1280 × 720"
+ },
+ "eudi-wallet|review|en": {
+  "px": 151,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+ },
+ "eudi-wallet|recommend|en": {
+  "px": 240,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+ },
+ "muk|research|en": {
+  "px": 39,
+  "why": "SA-16, SA-17: every recognised block stays on screen and short forms are written out at their first use"
+ },
+ "muk|recommend|en": {
+  "px": 21,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+ },
+ "fit-connect|research|en": {
+  "px": 209,
+  "why": "SA-16: the DVDV and the PKI stand as blocks, nine in all; SA-17: short forms written out"
+ },
+ "fit-connect|score|en": {
+  "px": 94,
+  "why": "V9: the level key with its provisional line sits under the layers; SA-17: short forms written out"
+ },
+ "fit-connect|review|en": {
+  "px": 466,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+ },
+ "fit-connect|recommend|en": {
+  "px": 36,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+ },
+ "epaybl|review|en": {
+  "px": 495,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+ },
+ "epaybl|recommend|en": {
+  "px": 181,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+ },
+ "kipitz|recommend|en": {
+  "px": 97,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+ },
+ "marktplatz-deutschland-digital|recommend|en": {
+  "px": 35,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+ },
+ "opencode|research|en": {
+  "px": 42,
+  "why": "SA-16, SA-17: every recognised block stays on screen and short forms are written out at their first use"
+ },
+ "opencode|review|en": {
+  "px": 176,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+ },
+ "opencode|recommend|en": {
+  "px": 171,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+ },
+ "dvc|recommend|en": {
+  "px": 97,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+ },
+ "bundesportal|review|en": {
+  "px": 70,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+ },
+ "bundesportal|recommend|en": {
+  "px": 14,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+ },
+ "deutschland-app|review|en": {
+  "px": 311,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+ },
+ "deutschland-app|recommend|en": {
+  "px": 211,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+ },
+ "serviceportal-nrw|research|en": {
+  "px": 32,
+  "why": "SA-16, SA-17: every recognised block stays on screen and short forms are written out at their first use"
+ },
+ "serviceportal-nrw|review|en": {
+  "px": 156,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+ },
+ "serviceportal-nrw|recommend|en": {
+  "px": 124,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+ },
+ "sovereignty-assessment|review|en": {
+  "px": 472,
+  "why": "SA-11, SA-16: each block says which maker or operator is not determined and how it counts"
+ },
+ "sovereignty-assessment|recommend|en": {
+  "px": 29,
+  "why": "SA-14, SA-15: each action states its assumption and the open questions follow by priority; the options come first, the comparable services below them"
+ }
+}

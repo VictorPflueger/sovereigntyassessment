@@ -163,9 +163,9 @@ html { font-size: clamp(100%, 0.48vw + 50%, 112.5%); }
 .research col.c-layer { width: 8rem; }
 .research col.c-block { width: 29%; }
 .research th[scope="row"] { font-weight: var(--vc-weight-semibold); vertical-align: top; }
-.research td { vertical-align: top; line-height: 1.3; hyphens: auto; }
+.research td { vertical-align: top; line-height: 1.3; hyphens: auto; hyphenate-limit-chars: 7 3 3; }
 .research .block-name { font-weight: var(--vc-weight-medium); }
-.research .crit { margin-inline-start: 0.4em; color: var(--vc-accent-text); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); white-space: nowrap; }
+.research .crit { color: var(--vc-accent-text); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); white-space: nowrap; }
 .research .party .where { color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); white-space: nowrap; }
 .research .party .where::before { content: " · "; }
 .research .layer-none { color: var(--vc-text-muted); font-style: italic; }
@@ -513,9 +513,9 @@ button.layer-score { justify-self: end; min-height: 32px; padding-block: 0; }
   .talk .vc-button { --_h: 40px; }
   .steps.vc-stepper { --_m: 1.6rem; }
   .steps .vc-step__button { min-height: 40px; }
-  .stage { gap: 8px; padding: 6px 16px 8px; }
+  .stage { gap: 6px; padding: 3px 16px 8px; }
   /* The panel's label takes a line of its own, as little of it as it can (2.2.0, SA-18). */
-  .stage > .panel-label { margin-bottom: -3px; }
+  .stage > .panel-label { margin-bottom: -3px; line-height: 1.05; }
   .story > .panel-label { margin-bottom: -2px; }
   .stage-title { font-size: var(--vc-font-size-lg); }
   .story { gap: 5px; padding: 8px 18px 0; }

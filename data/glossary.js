@@ -93,7 +93,7 @@
 
       N("AltStore PAL", T("an app marketplace for iPhones approved in the EU", "ein in der EU zugelassener App-Marktplatz für iPhones"),
         src("https://techcrunch.com/2026/02/22/move-over-apple-meet-the-alternative-app-stores-available-in-the-eu-and-elsewhere/", "Move over, Apple: Meet the alternative app stores available in the EU and elsewhere", "2026-11-27")),
-      N("AusweisApp", T("the federal app for using the online ID", "die App des Bundes zur Nutzung der Online-Ausweisfunktion"),
+      N("AusweisApp", T("the federal app for using the online ID", "die App des Bundes für den Online-Ausweis"),
         src("https://www.ausweisapp.bund.de/fileadmin/user_upload/AusweisApp-Pressemappe.pdf", "AusweisApp Pressemappe", "2026-12-07")),
       N("BayernPortal", T("Bavaria's administration portal", "das Verwaltungsportal Bayerns"),
         src("https://www.bayernportal.de/dokumente/leistung/8777623333", "Steuererklärung; Elektronische Übermittlung - BayernPortal", "2026-11-20"), { forms: ["BayernPortal", "BayernPortals"] }),
@@ -111,7 +111,7 @@
         src("https://pretalx.com/public-it/talk/L93YNQ/", "DVC – Die neuen Cloud-Betriebsplattformen für die öffentliche Verwaltung", "2026-11-20")),
       N("IT.Niedersachsen", T("Lower Saxony's state IT office", "der IT-Landesbetrieb Niedersachsens"),
         src("https://docs.fitko.de/fit-connect/docs/faq/", "FAQ | FIT-Connect", "2026-11-19")),
-      N("Maven Central", T("the central package registry for Java", "das zentrale Paketverzeichnis für Java, eine Registry"),
+      N("Maven Central", T("the central package registry for Java", "das zentrale Paketverzeichnis für Java"),
         src("https://central.sonatype.org/pages/about/", "About - Documentation", "2026-12-07")),
       N("openCode", T("the public sector's code platform", "die Code-Plattform der öffentlichen Verwaltung"),
         src("https://opencode.de/en/about-opencode", "About openCode | openCode.de", "2026-11-20"), { forms: ["openCode", "openCode.de"] }),
