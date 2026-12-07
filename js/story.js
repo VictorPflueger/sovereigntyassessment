@@ -764,8 +764,8 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
             // Once an action is approved, the note says what it would do to the figure, as the score's does (2.2.0).
             // A level that an unknown hosting or licence sets says so too, as a missing side does: "Level 0" alone read as
             // a finding (cold read, 2.2.0; SA-11).
-            note: leadLever() || [...(ids.length <= 3 ? critNames(ids) : [t("p.kpi.weakest.some.low", { n: fmtInt(ids.length, lang) }, lang)]), ...(side ? [` · ${t(`p.side.${side}`, null, lang)}`] : rulesOf(ids).map((x) => ` · ${t(`p.side.${x}`, null, lang)}`))],
-            tone: approved().length ? "done" : "",
+            note: leadLever(ids) || [...(ids.length <= 3 ? critNames(ids) : [t("p.kpi.weakest.some.low", { n: fmtInt(ids.length, lang) }, lang)]), ...(side ? [` · ${t(`p.side.${side}`, null, lang)}`] : rulesOf(ids).map((x) => ` · ${t(`p.side.${x}`, null, lang)}`))],
+            tone: saysAction(ids) ? "done" : "",
             also: tileLines()
           };
         } else {
@@ -774,12 +774,12 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
             of: of(tile.provisional),
             provisional: tile.provisional,
             // Once an action is approved, the note says what it would do to the figure, as the score's does (2.2.0).
-            note: leadLever() || (one ? [{ open: `block:${one}`, text: shortName(one) }, t("p.kpi.essential", null, lang), ...(sideOne ? [` · ${t(`p.side.${sideOne}`, null, lang)}`] : [])]
+            note: leadLever(tile.covered) || (one ? [{ open: `block:${one}`, text: shortName(one) }, t("p.kpi.essential", null, lang), ...(sideOne ? [` · ${t(`p.side.${sideOne}`, null, lang)}`] : [])]
               : [...(tile.covered.length === tile.essential ? [t(tile.essential === 2 ? "p.kpi.weakest.both" : "p.kpi.weakest.all", { n: fmtInt(tile.essential, lang), level: fmtInt(tile.level, lang) }, lang)]
                 // Two or three blocks by name, each opening its make-up; more by their count.
                 : tile.covered.length <= 3 ? [...names(tile.covered), t("p.kpi.essential", null, lang)] : [t("p.kpi.weakest.some", { n: fmtInt(tile.covered.length, lang) }, lang)]),
               ...(sidesMany.length ? [` · ${sidesMany.map((x) => t(`p.side.${x}`, null, lang)).join("; ")}`] : [])]),
-            tone: approved().length ? "done" : "",
+            tone: saysAction(tile.covered) ? "done" : "",
             also: tileLines()
           };
         }
@@ -856,12 +856,24 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
    * level 2 if carried out", or that the action leaves it. Short, so the header keeps its height; the memo and the
    * action's card name the block's own level.
    */
-  function leadLever() {
+  function leadLever(ids) {
     const M = chosen ? measures[chosen.id] : null;
     if (!M || !M.lowest || M.lowest[0] === null) return null;
     const [now, then] = M.lowest;
     // An action that leaves the weakest block where it is leaves the note as it is, too (the header keeps its height).
-    return then !== null && then !== now ? [t("p.kpi.weakest.lever", { n: fmtInt(then, lang) }, lang)] : null;
+    // The blocks keep their name: "Level 0 would be level 2" without it read as a different figure (2.2.0 reviews).
+    return then !== null && then !== now ? [...(ids.length <= 3 ? names(ids) : [t("p.kpi.weakest.some.low", { n: fmtInt(ids.length, lang) }, lang)]), ": ", t("p.kpi.weakest.lever", { n: fmtInt(then, lang) }, lang)] : null;
+  }
+
+  /**
+   * Whether the tile says what the approved action would do: its lead (ids) or a line names a changed block. Only
+   * then is it outlined as the person's decision; an outline over unchanged words read as a change (2.2.0 reviews).
+   */
+  function saysAction(ids) {
+    if (leadLever(ids)) return true;
+    const ch = approved().map((x) => x.id);
+    const rest = tile ? tile.lower.filter((x) => !leadSet.has(x.id)).map((x) => x.id) : [];
+    return ch.some((id) => (leadLow.length && tile.covered.includes(id)) || rest.includes(id));
   }
 
   /** The blocks the approved action changes, with the level each would reach: [{ id, to, provisional }]. */

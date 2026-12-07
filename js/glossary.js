@@ -89,7 +89,9 @@ export function expandShortForms(roots, lang, { known = [] } = {}) {
     if (met) plain.add(e.term);
     const long = e.long?.[lang] || e.long?.en || "";
     const first = firstIndex(all, e);
-    if (first >= 0 && long && near(all, long, first)) { if (untranslated(e, lang) && e.explain && !plain.has(e.term)) bare.add(e.term); else done.add(e.term); }
+    // A product's long form says its name, not what it is ("Government Site Builder (GSB) 11"): `always` entries keep
+    // their few words beside it (cold read, 2.2.0).
+    if (first >= 0 && long && near(all, long, first)) { if ((untranslated(e, lang) || e.always) && e.explain && !plain.has(e.term)) bare.add(e.term); else done.add(e.term); }
   }
   // Expansions that land after the same element share one pair of brackets.
   const after = new Map();
@@ -173,7 +175,7 @@ export function expandShortForms(roots, lang, { known = [] } = {}) {
     // holds a short form ("Verwaltungs-PKI", marked `score`) keeps them, so the short form is written out there too.
     const shown = meta ? entries.filter(({ e }) => e.kind === "short" || e.score) : entries;
     if (!shown.length) continue;
-    span.textContent = ` (${shown.map(({ e, form }) => expansion(e, lang, { named: shown.length > 1, brief: !meta && !plain.has(e.term), form })).join("; ")})`;
+    span.textContent = ` (${shown.map(({ e, form }) => expansion(e, lang, { named: shown.length > 1, brief: !meta && !plain.has(e.term), form, bare: bare.has(e.term) })).join("; ")})`;
     if (meta) { span.textContent = `${span.textContent.trim()} `; meta.prepend(span); continue; }
     // A host that is itself an item of a grid or flex row keeps its place: host and gloss share one item.
     const display = host.parentElement ? getComputedStyle(host.parentElement).display : "";

@@ -58,7 +58,7 @@
       S("FAQ", T("frequently asked questions", "Frequently Asked Questions"), T("a page of common questions and answers", "eine Seite mit häufig gestellten Fragen"),
         src("https://opencode.de/en/frequently-asked-questions", "Frequently asked questions | openCode.de", "2026-11-20"), { brief: T("", "häufig gestellte Fragen") }),
       S("GSB", T("Government Site Builder", "Government Site Builder"), T("the federal content management system, here in version 11", "das Content-Management-System des Bundes, hier in Version 11"),
-        src("https://produkt.gsb.bund.de/fileadmin/PDF/20250820_GSB_11_Produktblatt_final.pdf", "GSB 11 Produktblatt", "2026-11-27"), { brief: T("", "das Content-Management-System des Bundes, hier in Version 11") }),
+        src("https://produkt.gsb.bund.de/fileadmin/PDF/20250820_GSB_11_Produktblatt_final.pdf", "GSB 11 Produktblatt", "2026-11-27"), { brief: T("the federal content management system, here in version 11", "das Content-Management-System des Bundes, hier in Version 11"), always: true }),
       S("ITZBund", T("Informationstechnikzentrum Bund", "Informationstechnikzentrum Bund"), T("the federal IT service centre", "der IT-Dienstleister der Bundesverwaltung"),
         src("https://www.bundestag.de/presse/hib/814130-814130", "Umsetzung des Onlinezugangsgesetzes (hib 1402/2020)", "2026-11-19"), { line: T("federal IT centre", "") }),
       S("KDN", T("Dachverband kommunaler IT-Dienstleister", "Dachverband kommunaler IT-Dienstleister"), T("the umbrella body of municipal IT providers", "der Verband kommunaler IT-Dienstleister"),

@@ -769,7 +769,8 @@
      "de": "Sechs Bausteine in fünf Ebenen; keine Belege zur Plattform. Der Gesamtwert ist {{fact:score.overall}}, indikativ. Belege gibt es für fünf der sechs Ebenen; bei fünf der sechs Bausteine sind Hersteller und Betreiber belegt. Die niedrigste Stufe hat die Verteilung der AusweisApp auf iPhones, {{fact:seal.B-06}}. Der Online-Ausweis steht vorläufig auf {{fact:seal.B-03}}: Keine Quelle nennt, wer ihn betreibt. Bitte prüfen und bestätigen Sie."
     },
     "focus": [
-     "B-06"
+     "B-06",
+     "B-03"
     ]
    }
   },
