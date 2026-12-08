@@ -33,6 +33,12 @@
   } catch (e) {
     /* storage blocked: vici.js opens the guide, as it does without storage */
   }
+  // The language module (js/i18n/index.js) reads and keeps the choice through these two calls, so this
+  // file is the only one of the page's own that touches browser storage.
+  window.saLang = {
+    stored: function (key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } },
+    store: function (key, value) { try { window.localStorage.setItem(key, value); } catch (e) { /* blocked: this page only */ } }
+  };
   // The loading screen carries its words in both languages; the page's language shows.
   var boot = document.querySelectorAll("[data-boot-lang]");
   for (var i = 0; i < boot.length; i++) boot[i].hidden = boot[i].getAttribute("data-boot-lang") !== lang;

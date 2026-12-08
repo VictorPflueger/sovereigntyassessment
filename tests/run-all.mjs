@@ -15,15 +15,15 @@ const SUITES = [
   { id: "audit", what: "fact audit: F01 to F29, the non-breaking-space variants, decisions D9 and D10", file: "tests/audit.mjs", browser: false },
   { id: "figures", what: "the figures 2.1.0 and 2.2.0 add: section 3's cases, lower and unknown blocks, make-up and arithmetic, comparable services, starting points, key fields, the checked base, actions and open questions", file: "tests/figures.mjs", browser: false },
   { id: "runs", what: "the eighteen pre-runs, index.html loading each, each rule's planted defect and the planted starting points", file: "tests/runs.mjs", browser: false },
-  { id: "fingerprint", what: "the case is the 2.2.0 baseline byte for byte, its engine 1.0.0's: fact audit, evidence, guardrails, agent, player, pre-runs, notes", file: "tests/fingerprint.mjs", browser: false },
+  { id: "fingerprint", what: "the case is the 2.2.0 baseline byte for byte but two files 3.0.0 changed with their reasons, its engine 1.0.0's: fact audit, evidence, guardrails, agent, player, pre-runs, notes", file: "tests/fingerprint.mjs", browser: false },
   { id: "lean", what: "the presenter's size, one request module and one host, the cut of 1.0.0's console, the docs' length", file: "tests/lean.mjs", browser: false },
   { id: "hygiene", what: "no client, prospect, contact or meeting named in any published file", file: "tests/hygiene.mjs", browser: false },
   { id: "docs", what: "the documents' length and sections, every path and section named, every pre-run's sources, the talk track in both languages, the pinned files' reasons, the cold read", file: "tests/docs.mjs", browser: false },
   { id: "vici", what: "Vici's own checks on the page served and rendered in both languages, every text on every path, the docs; vici/ byte for byte", file: "tests/vici.mjs", browser: true },
-  { id: "hexagon", what: "nothing round: the app's files, and the rendered page in both themes", file: "tests/hexagon.mjs", browser: true },
+  { id: "hexagon", what: "Vici 2.0 form rule: square corners, nothing round, in the files and the rendered page in both themes", file: "tests/hexagon.mjs", browser: true },
   { id: "shortforms", what: "every short form written out at its first use on each step, or a name the glossary explains, in every case and both languages; no Hebel, no lever", file: "tests/shortforms.mjs", browser: true },
   { id: "consistency", what: "the tiles, the story, every step, the agent's words, All services, Compare, comparable services, the memo, the report and the guide agree on every figure", file: "tests/consistency.mjs", browser: true },
-  { id: "showcase", what: "the presenter in Chromium: guide, tiles, partial figures, header, Your turn, Play, languages, network, offline, steps, names, Start agent, the keep list, all cases, layout", file: "tests/showcase.mjs", browser: true },
+  { id: "showcase", what: "the presenter in Chromium: guide, tiles, partial figures, header, Your turn, nothing moves by itself, languages, network, offline, steps, names, Run it live, the keep list, all cases, layout", file: "tests/showcase.mjs", browser: true },
   { id: "live", what: "the live agent against the API stand-in, started and answered on the page: protocol, nudges, switched-off tools, evidence, caps, cost, guardrails, the key", file: "tests/live.mjs", browser: true }
 ];
 

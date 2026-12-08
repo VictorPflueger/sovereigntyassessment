@@ -1,10 +1,10 @@
 // The presenter: five steps over one case. The simulation replays the case's pre-run at once through the
-// agent's own tools (js/simulation.js at full speed) and rests where a person acts; Start agent offers
-// it again or a live run with Claude on the visitor's key (js/agent.js, loaded on demand). Both emit the
-// same events, which js/run.js digests, js/story.js words and js/view.js draws. Play walks the steps by
-// itself, each for its reading time, and stops where the person acts. Keys: Space plays or pauses;
-// ← → (a clicker's PageUp and PageDown) and 1 to 5 step by hand. Links: ?case=bundid&step=score opens a
-// step, paused. EN | DE switches every word in place: the simulation plays the same run again in the
+// agent's own tools (js/simulation.js at full speed) and rests where a person acts; Run it live starts a
+// live run with Claude on the visitor's key (js/agent.js, loaded on demand). Both emit the same events,
+// which js/run.js digests, js/story.js words and js/view.js draws. Nothing moves on by itself (Vici 2.0):
+// every step opens with the bar's button, a step in the band, ← → (a clicker's PageUp and PageDown) or 1 to
+// 5, and a live run that reaches a step offers it at the bar. Links: ?case=bundid&step=score opens a
+// step. EN | DE switches every word in place: the simulation plays the same run again in the
 // other language with the person's decisions, in a fraction of a second; a live run keeps the agent's
 // own words in the language it started in. From 2.1.0 every pre-run plays once at the start, with nothing
 // stored: All services compares them, Compare sets two or three side by side, and a block, a layer's score
@@ -45,9 +45,7 @@ const seen = { viewed: new Set(), live: new Map(), picks: [] };
 /** The make-up open: its opener and key, and whether a press on that opener is closing it. */
 const MK = { opener: null, key: null, sig: "", closing: false };
 /** The page: the case, the step, the mode, the run's events and the person's decisions with their times. */
-const S = { entry: null, step: 0, mode: "simulation", model: DEFAULT_MODEL, runId: null, events: [], view: null, run: null, live: null, follow: false, frame: 0, decisions: {}, replaying: false, liveLang: null };
-/** Play: on, the frame it asked for, the time spent reading the step, the step it timed. */
-const P = { on: false, raf: 0, at: 0, last: 0, step: -1 };
+const S = { entry: null, step: 0, mode: "simulation", model: DEFAULT_MODEL, runId: null, events: [], view: null, run: null, live: null, frame: 0, decisions: {}, replaying: false, liveLang: null };
 
 export async function start() {
   const q = new URLSearchParams(location.search);
@@ -65,38 +63,35 @@ export async function start() {
   bindMakeup();
   bindCases();
   bindStart();
-  $("play").addEventListener("click", () => (P.on ? pause() : play()));
-  $("turn-primary").addEventListener("click", () => act(S.view?.steps[S.step]?.turn?.act || "next"));
+  $("turn-primary").addEventListener("click", () => act($("turn-primary").dataset.act || "next"));
   $("turn-second").addEventListener("click", () => act(S.view?.steps[S.step]?.turn?.secondaryAct));
   $("stop").addEventListener("click", () => S.live?.abort());
   $("agent-text").addEventListener("scroll", (e) => more(e.target), { passive: true });
   addEventListener("resize", () => more($("agent-text")), { passive: true });
   document.querySelectorAll("#steps .vc-step__button").forEach((b, i) => b.addEventListener("click", () => go(i)));
   for (const type of ["pointerdown", "keydown", "wheel", "touchstart"]) document.addEventListener(type, nudge, { capture: true, passive: true });
-  // The guide opens by itself in a new tab; Play holds while it is open and goes on when it closes,
-  // unless a link asked for a step. Start on a guide opened later plays the case.
-  let firstClose = true;
+  // The guide opens by itself in a new tab. When it closes the page stays on its step and the claim takes
+  // the focus, after Vici has given it back to what held it at load (pilot lesson, SWOT Challenger 2.0.0).
+  // The guide that opens on start hands focus to the claim when it closes; a guide opened from its button
+  // gives focus back to that button, as Vici does.
+  let auto = true;
   document.addEventListener("vc:guideclose", (e) => {
-    if (!e.target?.matches?.("dialog.vc-guide")) return;
-    const done = e.detail?.returnValue === "done";
-    if (firstClose) { firstClose = false; if (at < 0) play(); }
-    else if (done) play();
-    if (done && P.on) $("play").focus({ preventScroll: true });
+    if (!e.target?.matches?.("dialog.vc-guide") || !auto) return;
+    auto = false;
+    setTimeout(() => { if (!document.activeElement || document.activeElement === document.body) $("claim").focus({ preventScroll: true }); }, 0);
   });
   await playAll();
   await openCase(entry, 0, { boot: true });
   fillGuides();
   // A link to a step opens it, paused, at the furthest step the run has reached.
   if (at >= 0) go(Math.min(at, S.view.steps.findLastIndex((st) => st.ready)), { focus: false });
-  if (!document.querySelector("dialog.vc-guide[open]") && at < 0) play();
-  window.sovereignty = { S, P, go, play, pause, act, setLanguage, openCase, openOverview, openCompare, seen };
+  window.sovereignty = { S, go, act, setLanguage, openCase, openOverview, openCompare, seen };
 }
 
 // ---- the case: played at once from its pre-run, and again in the other language -------------------------
 
 /** Opens a case at a step: the simulation plays its pre-run until a person has to act. */
 async function openCase(entry, step = 0, { boot = false } = {}) {
-  pause();
   stopRun();
   S.entry = entry;
   S.mode = "simulation";
@@ -104,7 +99,6 @@ async function openCase(entry, step = 0, { boot = false } = {}) {
   S.decisions = {};
   S.liveLang = null;
   seen.viewed.add(entry.id);
-  Object.assign(P, { step, at: 0 });
   $("case-name").textContent = t(`p.case.${entry.id}.short`);
   document.querySelectorAll("#case-menu .vc-menu__item").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.case === entry.id)));
   if (!boot) {
@@ -180,7 +174,8 @@ function act(what) {
   const at = new Date().toISOString();
   switch (what) {
     case "next": return go(S.step + 1, { keep: true });
-    case "replay": return openCase(S.entry, 0).then(play);
+    case "replay": return openCase(S.entry, 0);
+    case "follow": return go(S.run?.reached ?? S.step);
     case "choose": return choose(0);
     case "confirm":
       if (!r.review || r.reviewed) return;
@@ -198,8 +193,6 @@ function act(what) {
       break;
     default: return;
   }
-  // The step's new words get their reading time before Play moves on.
-  P.at = 0;
   focusStory();
 }
 
@@ -209,7 +202,6 @@ function approve(leverId) {
   if (!leverId || !r?.levers || r.decision) return;
   S.decisions.lever = { lever_id: leverId, at: new Date().toISOString() };
   bus.emit("lever_decision", { options_seq: r.levers.options_seq, lever_id: leverId, by: "user" });
-  P.at = 0;
   focusStory();
 }
 
@@ -218,25 +210,21 @@ function choose(index) {
   if (!r?.choice || r.chosen) return;
   S.decisions.choice = { chosen: index, at: new Date().toISOString() };
   bus.emit("choice_decision", { request_id: r.choice.request_id, chosen: index, by: "user" });
-  P.at = 0;
 }
 
-/** After a decision the focus goes to the step's title, which now says what happened. */
+/** After a decision the focus goes to the claim, which now says what happened. */
 function focusStory() {
-  requestAnimationFrame(() => $("story-title").focus({ preventScroll: true }));
+  requestAnimationFrame(() => $("claim").focus({ preventScroll: true }));
 }
 
 // ---- steps ---------------------------------------------------------------------------------------------
 
-/** Shows step i. A step the presenter chooses pauses Play (keep: Next and Play itself go on playing). */
-function go(i, { focus = true, keep = false } = {}) {
-  if (!keep) pause();
+/** Shows step i: only ever on a click, a key or a link, never by itself. */
+function go(i, { focus = true } = {}) {
   if (!S.view) return;
   const target = Math.max(0, Math.min(STEP_IDS.length - 1, i));
   if (!S.view.steps[target].ready) return;
   S.step = target;
-  if (P.step !== S.step) Object.assign(P, { step: S.step, at: 0 });
-  if (S.mode === "live") S.follow = S.step >= (S.run?.reached ?? 0);
   const url = new URL(location.href);
   url.searchParams.set("case", S.entry.id);
   url.searchParams.set("step", STEP_IDS[S.step]);
@@ -244,10 +232,9 @@ function go(i, { focus = true, keep = false } = {}) {
   render();
   const shown = S.view.steps[S.step];
   $("announce").textContent = `${t("p.announce.step", { n: S.step + 1, label: shown.label })}${shown.turn ? ` ${t("p.turn.lead")} ${shown.turn.text}` : ""}`;
-  fill(0);
   nudge();
-  // The step's title takes the focus, so a screen reader reads where the presenter is.
-  if (focus) $("story-title").focus({ preventScroll: true });
+  // The claim takes the focus, so a screen reader reads where the presenter is.
+  if (focus) $("claim").focus({ preventScroll: true });
 }
 
 function schedule() {
@@ -267,9 +254,10 @@ function render() {
   const view = story({ run, lang, mode: S.mode, entry: S.entry, others });
   view.mode = S.mode;
   view.runLang = run.lang;
+  view.asOf = fmtDate(RUNS()[S.entry.id].as_of, lang);
+  view.model = modelName(S.model);
   S.run = run;
   S.view = view;
-  if (S.mode === "live" && S.follow && S.step < run.reached) S.step = run.reached;
   view.steps.forEach((st, i) => {
     const li = document.querySelector(`#steps .vc-step[data-step="${st.id}"]`);
     li.classList.toggle("vc-step--current", i === S.step);
@@ -293,15 +281,15 @@ function render() {
   $("story-working").hidden = !working;
   $("story-working-text").textContent = working;
   kpis(view, run);
+  // A name in a key figure gets its few words there, the first place a stranger meets it (Vici 2.0: short forms).
   refreshMakeup();
   document.body.dataset.step = step.id;
-  drawPlay();
   drawBar();
   // At the end the decision log opens once by itself: it is the record a customer asks about.
   if (finished() && S.logShown !== S.runId) { S.logShown = S.runId; $("log").open = true; }
 }
 
-// ---- Play: the steps go by themselves and stop where the person acts ------------------------------------
+// ---- the bar: the next click, where the eye is ----------------------------------------------------------
 
 /** The story is over: the last step reached and nothing left for the person to do. */
 function finished() {
@@ -310,88 +298,16 @@ function finished() {
   const step = S.view.steps[S.step];
   return S.step === last && !step.waits && !!S.run?.end;
 }
-/** A dialog, the case menu or a make-up covers the page: Play holds its time until it closes. */
+/** A dialog, the case menu or a make-up covers the page: the bar's button does not draw the eye under it. */
 function covered() {
   if (document.querySelector("dialog[open]")) return true;
   try { return $("case-menu").matches(":popover-open") || $("makeup").matches(":popover-open"); } catch { return false; }
 }
 
-function play() {
-  if (S.mode === "live") return;
-  // Replay: the case again from the start, with its decisions open again.
-  if (finished()) { openCase(S.entry, 0).then(play); return; }
-  P.on = true;
-  P.last = 0;
-  $("turn-primary").classList.remove("vc-attention");
-  drawPlay();
-  drawBar();
-  if (!P.raf) P.raf = requestAnimationFrame(frame);
-}
-
-function pause() {
-  if (!P.on) return;
-  P.on = false;
-  cancelAnimationFrame(P.raf);
-  P.raf = 0;
-  fill(0);
-  drawPlay();
-  drawBar();
-  nudge();
-}
-
-function frame(now) {
-  P.raf = 0;
-  if (!P.on) return;
-  // Time away from the tab (or a slow frame) does not count.
-  const dt = P.last ? Math.min(now - P.last, 100) : 0;
-  P.last = now;
-  if (S.view) {
-    if (P.step !== S.step) Object.assign(P, { step: S.step, at: 0 });
-    const step = S.view.steps[S.step];
-    const next = S.view.steps[S.step + 1];
-    if (step.waits) {
-      // The person's turn: Play waits; once they have acted, the step's new words get their reading time.
-      P.at = 0;
-    } else if (!next || !next.ready) {
-      // The story is over, or its next step will not come: Play ends. While the run still goes on (the
-      // memo after the lever, a step still being written), Play holds and waits for it.
-      if (finished() || (next && !next.needed)) { pause(); return; }
-      P.at = 0;
-    } else if (!covered()) {
-      P.at += dt;
-      if (P.at >= step.read) {
-        go(S.step + 1, { focus: false, keep: true });
-        P.raf = requestAnimationFrame(frame);
-        return;
-      }
-    }
-    fill(step.waits ? 0 : P.at / step.read);
-    drawBar();
-  }
-  P.raf = requestAnimationFrame(frame);
-}
-
-/** How far the current step is read: the line to the next step and the bar in the button fill with it. */
-function fill(p) {
-  const v = Math.max(0, Math.min(1, p)).toFixed(4);
-  document.querySelectorAll("#steps .vc-step").forEach((li, i) => li.style.setProperty("--vc-step-fill", i === S.step ? v : "0"));
-  $("turn-primary").style.setProperty("--fill", v);
-}
-
-/** Play, Pause or Replay; in a live run the page follows the agent, so Stop takes Play's place. */
-function drawPlay() {
-  const b = $("play");
-  b.hidden = S.mode === "live";
-  const state = P.on ? "pause" : finished() ? "replay" : "play";
-  b.dataset.state = state;
-  b.querySelector(".vc-icon").className = `vc-icon vc-icon--${state === "pause" ? "pause" : state === "replay" ? "refresh" : "play"}`;
-  $("play-text").textContent = t(`p.play.${state}`);
-}
-
 /**
- * The bar under the story asks for the next click where the eye is. Where the person acts, it says so
- * ("Your turn") and holds their decision; while Play reads a step, it says when the page moves on; paused,
- * it is the person's turn to go on. Its one dark button draws the eye until it is pressed.
+ * The decision bar asks for the next click where the eye is. Where the person acts, it says what to decide
+ * and holds their decision; elsewhere it names the next step. In a live run it says what the agent does,
+ * and once the agent has reached a step further on it offers that step: the page never follows by itself.
  */
 function drawBar() {
   if (!S.view) return;
@@ -405,14 +321,17 @@ function drawBar() {
   let what;
   let label;
   let secondLabel = null;
+  let act = "next";
   if (step.waits && step.turn) {
-    state = "turn"; lead = t("p.turn.lead"); what = step.turn.text; label = step.turn.primary; secondLabel = step.turn.secondary || null;
+    state = "turn"; lead = t("p.turn.lead"); what = step.turn.text; label = step.turn.primary; secondLabel = step.turn.secondary || null; act = step.turn.act;
   } else if (S.mode === "live" && S.live?.isActive() && !(next && next.ready && S.step < (S.run?.reached ?? 0))) {
     state = "working"; lead = t("p.bar.working"); what = workingText(S.run) || ""; label = null;
   } else if (finished() || !next || !next.ready) {
-    state = "done"; lead = t("p.bar.done"); what = S.run?.notService ? t("p.bar.done.none") : S.run?.end ? t("p.bar.done.text") : ""; label = S.mode === "live" ? null : t("p.act.replay");
-  } else if (P.on) {
-    state = "playing"; lead = t("p.bar.playing", { s: Math.max(1, Math.ceil((step.read - P.at) / 1000)) }); what = ""; label = t("p.act.next", { label: next.label });
+    state = "done"; lead = t("p.bar.done"); what = S.run?.notService ? t("p.bar.done.none") : S.run?.end ? t("p.bar.done.text") : ""; label = S.mode === "live" ? null : t("p.act.replay"); act = "replay";
+  } else if (S.mode === "live" && S.live?.isActive() && (S.run?.reached ?? 0) > S.step + 1) {
+    // The agent is further on: the bar offers its step, and the page waits for the click.
+    const ahead = S.view.steps[S.run.reached];
+    state = "turn"; lead = t("p.turn.lead"); what = t("p.turn.follow", { n: S.run.reached + 1, label: ahead.label }); label = t("p.act.follow", { n: S.run.reached + 1, label: ahead.label }); act = "follow";
   } else {
     state = "turn"; lead = t("p.turn.lead"); what = t("p.turn.next", { label: next.label }); label = t("p.act.next", { label: next.label });
   }
@@ -421,7 +340,7 @@ function drawBar() {
   if ($("turn-what").textContent !== what) $("turn-what").textContent = what;
   primary.hidden = !label;
   if (label && $("turn-primary-text").textContent !== label) $("turn-primary-text").textContent = label;
-  primary.dataset.act = step.waits && step.turn ? step.turn.act : state === "done" ? "replay" : "next";
+  primary.dataset.act = act;
   primary.classList.toggle("next", primary.dataset.act === "next");
   primary.classList.toggle("vc-button--secondary", state === "done");
   second.hidden = !secondLabel;
@@ -439,7 +358,7 @@ function nudge() {
   if (!(step?.waits && step.turn)) $("turn-primary").classList.remove("vc-attention");
   idle = setTimeout(() => {
     const b = $("turn-primary");
-    if (!P.on && !b.hidden && $("turn").dataset.state === "turn" && !covered()) b.classList.add("vc-attention");
+    if (!b.hidden && $("turn").dataset.state === "turn" && !covered()) b.classList.add("vc-attention");
   }, IDLE_MS);
 }
 
@@ -559,7 +478,7 @@ function buildCaseMenu() {
     if (!list.length) continue;
     items.push(h("p", { class: "vc-menu__label", dataset: { i18n: key } }, t(key)));
     for (const e of list) {
-      items.push(h("button", { type: "button", class: "vc-menu__item", role: "menuitemradio", "aria-checked": "false", dataset: { case: e.id }, onclick: () => { $("case-menu").hidePopover?.(); openCase(e, 0).then(play); } },
+      items.push(h("button", { type: "button", class: "vc-menu__item", role: "menuitemradio", "aria-checked": "false", dataset: { case: e.id }, onclick: () => { $("case-menu").hidePopover?.(); openCase(e, 0); } },
         h("span", { class: "case-item" }, h("span", { class: "case-item-title", dataset: { i18n: `p.case.${e.id}` } }, t(`p.case.${e.id}`)), h("span", { class: "case-item-tip", dataset: { i18n: `p.case.${e.id}.tip` } }, t(`p.case.${e.id}.tip`)))));
     }
   }
@@ -574,13 +493,6 @@ function buildCaseMenu() {
 function bindKeys() {
   document.addEventListener("keydown", (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey || document.querySelector("dialog[open]") || e.target.closest?.("input, select, textarea, [popover]")) return;
-    // Space plays or pauses, unless it presses the button that has the focus.
-    if (e.key === " ") {
-      if (e.target.closest?.("button, a, summary, [role=button]")) return;
-      e.preventDefault();
-      if (!e.repeat) (P.on ? pause() : play());
-      return;
-    }
     const n = Number(e.key);
     // A clicker sends the arrow keys or PageDown and PageUp.
     if (e.key === "ArrowRight" || e.key === "PageDown") go(S.step + 1);
@@ -606,10 +518,8 @@ async function setLanguage(lang) {
   history.replaceState(null, "", url);
   if (S.mode === "simulation" && S.entry) {
     const keepStep = S.step;
-    const keepAt = P.at;
     await replay();
     S.step = keepStep;
-    P.at = keepAt;
   }
   redraw();
   render();
@@ -747,7 +657,7 @@ function bindCases() {
       const entry = cases().find((c) => c.id === open.dataset.openCase);
       if (!entry) return;
       for (const d of [$("overview"), $("cmp")]) if (d.open) d.close();
-      openCase(entry, 0).then(play);
+      openCase(entry, 0);
     } else if (other) openCompare([S.entry.id, other.dataset.cmpWith]);
   });
 }
@@ -789,11 +699,10 @@ function drawCompare() {
   renderCompare($("cmp-body"), m);
 }
 
-// ---- Start agent: the simulation again, or a live run in Vici's live-run dialog ------------------------------
+// ---- Run it live: Vici's live-run dialog ---------------------------------------------------------------------
 
 function bindStart() {
   $("start").addEventListener("click", openStart);
-  $("start-sim").addEventListener("click", () => { $("start-dialog").close(); openCase(S.entry, 0).then(play); });
   $("live-start").addEventListener("click", startLive);
   $("live-show").addEventListener("click", () => showKey($("live-show").getAttribute("aria-pressed") !== "true"));
   $("live-forget").addEventListener("click", async () => {
@@ -809,7 +718,6 @@ function bindStart() {
 }
 
 async function openStart() {
-  pause();
   const { getKey, maskKey } = await import("./keystore.js");
   S.keyHeld = getKey() ? maskKey() : "";
   $("live-msg").textContent = "";
@@ -818,14 +726,13 @@ async function openStart() {
   showKey(false);
   fillStart();
   $("start-dialog").showModal();
-  $("start-sim").focus();
+  $("live-key").focus();
 }
 
 /** The dialog's words for the case, the models with what a run would cost, and the key in memory. */
 function fillStart() {
   const lang = getLang();
   const name = t(`p.case.${S.entry.id}.short`);
-  $("start-sim-text").textContent = t("p.start.sim.text", { service: name, date: fmtDate(RUNS()[S.entry.id].as_of) });
   $("live-text").textContent = t("p.start.live.text", { service: name });
   const model = $("live-model").value || S.model;
   $("live-model").replaceChildren(...MODELS.map((m) => h("option", { value: m.id, selected: m.id === model }, t("p.start.model", { model: m.label, cost: eur(costOf(S.entry.id, m.id).eur, lang) }))));
@@ -880,12 +787,10 @@ async function startLive() {
   S.model = $("live-model").value;
   $("start-dialog").close();
   $("live-key").value = "";
-  pause();
   stopRun();
   const { createLiveAgent } = await import("./agent.js");
   S.mode = "live";
   S.step = 0;
-  S.follow = true;
   S.events = [];
   S.decisions = {};
   S.liveLang = getLang();

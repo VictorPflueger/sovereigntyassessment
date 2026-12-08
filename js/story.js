@@ -25,7 +25,6 @@ function exactScore(x, lang) {
   return `${one}, ${t("p.rounded", { v: fmtInt(r, lang) }, lang)}`;
 }
 
-const words = (s) => (String(s).match(/\S+/g) || []).length;
 const NBSP = " ";
 
 /** A text in a language: a plain string as it is, { en, de } in that language. */
@@ -243,6 +242,8 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
   const operatorKnown = pr && pr.operator && !/^(unknown)$/i.test(String(pr.operator.name || "").trim()) && pr.operator.country !== "UNKNOWN";
   steps.push({
     title: !pr ? t("p.s1.title.wait", { service: S }, lang) : operatorKnown ? t("p.s1.title", { service: S, operator: partyName(pr.operator, lang) }, lang) : t("p.s1.title.noOperator", { service: S }, lang),
+    // The claim's figure: who runs it, under the highlighter (Vici 2.0's claim); the other steps mark their number.
+    mark: pr && operatorKnown ? partyName(pr.operator, lang) : null,
     // Only a title that states a result carries the "Main finding" tag: one that says what is under way, what is
     // missing or what the person did is a status (cold read, 2.2.0, SA-18).
     status: !pr || !operatorKnown,
@@ -709,8 +710,6 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
     waits: waits[i], turn: waits[i] ? turns[i] : null,
     person: i === 3 || i === 4
   }));
-  // How long Play stays on a step: the time to read its title and lead, between 7 and 14 seconds.
-  for (const s of steps) s.read = Math.min(14000, Math.max(7000, 3000 + 230 * words(`${s.title} ${s.lead}`)));
 
   return { service, steps, kpis: kpis(), log: log(), ended, finished, decided: !!decided, complete, makeups, unknownCritical: chain?.unknownCritical.length ?? null };
 

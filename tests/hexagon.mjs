@@ -1,6 +1,8 @@
-// The hexagon rule of Vici (its hexagon guideline): nothing in the app is round. What would be a
-// circle is a flat-top hexagon, what would be a pill a hex capsule with pointed ends. Modelled on
-// Vici's scripts/check-hex.mjs, in three parts:
+// The form rule of Vici. Vici 1.x drew hexagons where others draw circles; Vici 2.0 (3.0.0 of this
+// prototype) has square corners and no hexagons at all, with three round parts of its own: the radio dot,
+// the switch thumb and the spinner (its decision D4). Part 0 runs Vici 2.0's own shape check
+// (scripts/lib/shape.mjs, as check-shape.mjs uses it) on the app's CSS, HTML and SVG: no rounded corner,
+// no polygon or hexagon, no soft gradient. Then the 1.x test, kept whole, in three parts:
 //   1. round CSS in the app's own files: a border-radius of 25 % or more, 40 px or more or 2.5 rem or
 //      more, viewport units in a radius, circle() or ellipse() in a clip path, a radial gradient in a
 //      background or a mask;
@@ -19,14 +21,17 @@
 //        node tests/hexagon.mjs files       (parts 1 and 2 only, no browser)
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { APP_ROOT, ONLY, launchBrowser, serveStatic, NETWORK_NOISE } from "./lib/harness.mjs";
+import { pathToFileURL } from "node:url";
+import { APP_ROOT, ONLY, REQUIRE_VICI, viciDir, launchBrowser, serveStatic, NETWORK_NOISE } from "./lib/harness.mjs";
 import { NAME, hexagonTour } from "./lib/prototype.mjs";
 
 /**
  * Allowed round things, each with its reason: { file or state, match (a substring of the finding),
  * reason }. Empty: nothing in the app is round.
  */
-const EXCEPTIONS = [];
+const EXCEPTIONS = [
+  { match: "span.vc-spinner", reason: "Vici's own spinner, round by Vici 2.0's decision D4" }
+];
 
 const SKIP_DIRS = new Set(["vici", "vendor", "tests", "tools", "node_modules", ".git", ".github"]);
 const KINDS = { ".css": "css", ".html": "html", ".svg": "svg", ".js": "js", ".mjs": "js" };
@@ -150,6 +155,35 @@ const excepted = (where, finding) => EXCEPTIONS.find((x) => (where === x.file ||
 
 const failures = [];
 const report = [];
+
+// Part 0: Vici 2.0's shape check -------------------------------------------------------------------
+{
+  const dir = viciDir();
+  if (!dir) {
+    (REQUIRE_VICI ? failures : report).push(`${REQUIRE_VICI ? "" : "SKIP  "}no ViciDesign checkout for Vici's shape check`);
+  } else {
+    const { shapeProblems, htmlShapeProblems, svgShapeProblems } = await import(pathToFileURL(path.join(dir, "scripts", "lib", "shape.mjs")).href);
+    const planted = [
+      shapeProblems(".a { border-radius: 4px; }", { file: "planted.css" }),
+      shapeProblems(".a { clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }", { file: "planted.css" }),
+      htmlShapeProblems('<svg><circle cx="5" cy="5" r="4"/></svg>', { file: "planted.html" })
+    ];
+    const missed = planted.filter((p) => !p.length).length;
+    if (missed) failures.push(`self-test: Vici's shape check missed ${missed} planted example(s)`);
+    let found = 0;
+    let n = 0;
+    for (const f of appFiles()) {
+      const rel = path.relative(APP_ROOT, f).split(path.sep).join("/");
+      const kind = KINDS[path.extname(f)];
+      const text = readFileSync(f, "utf8");
+      const hits = kind === "css" ? shapeProblems(text, { file: rel }) : kind === "html" ? htmlShapeProblems(text, { file: rel }) : kind === "svg" ? svgShapeProblems(text, { file: rel }) : null;
+      if (!hits) continue;
+      n += 1;
+      for (const h of hits) { failures.push(`Vici 2.0 form rule: ${h}`); found += 1; }
+    }
+    report.push(`${missed || found ? "FAIL" : "PASS"}  Vici 2.0's shape check: caught ${planted.length - missed}/${planted.length} planted examples; ${n} files: ${found ? `${found} problem(s)` : "square corners, no polygon, flat grounds"}`);
+  }
+}
 
 // Parts 1 and 2 ----------------------------------------------------------------------------------
 {
@@ -298,7 +332,7 @@ if (!filesOnly) {
 
 console.log(report.join("\n"));
 if (failures.length) {
-  console.error(`\n${failures.map((f) => `✗ ${f}`).join("\n")}\n\n${failures.length} round thing(s) or failed self-test(s). Make them hexagons (Vici's --vc-hex, vc-hex, vc-capsule, vc-cell), or add an exception with its reason.`);
+  console.error(`\n${failures.map((f) => `✗ ${f}`).join("\n")}\n\n${failures.length} problem(s) or failed self-test(s). Vici 2.0 has square corners: make them square, or add an exception with its reason.`);
   process.exit(1);
 }
-console.log(`\nNothing round in ${NAME}.`);
+console.log(`\nNothing round in ${NAME}, and square corners throughout.\nFORM RULE OK`);

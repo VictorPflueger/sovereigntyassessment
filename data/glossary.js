@@ -74,7 +74,7 @@
       S("PKI", T("public key infrastructure", "Public-Key-Infrastruktur"), T("the system that issues and checks digital certificates", "das System, das digitale Zertifikate ausstellt und prüft"),
         src("https://www.d-trust.net/files/dokumente/pdf/produktblatt_berechtigungszertifikate.pdf", "D-Trust-BerCA für Diensteanbieter und eID-Service-Provider (Produktblatt)", "2026-11-19"), { brief: T("the system that issues and checks digital certificates", "das System, das digitale Zertifikate ausstellt und prüft") }),
       S("SDK", T("software development kit", "Software Development Kit"), T("ready-made building blocks with which developers connect their software to a service", "fertige Programmbausteine, mit denen Entwickler ihre Software an einen Dienst anbinden"),
-        src("https://developer.mozilla.org/en-US/docs/Glossary/SDK", "MDN Web Docs Glossary: SDK", "2026-12-04"), { forms: ["SDK", "SDKs"], brief: T("ready-made building blocks for developers, here for the programming language Java", "fertige Programmbausteine für Entwickler, hier für die Programmiersprache Java") }),
+        src("https://developer.mozilla.org/en-US/docs/Glossary/SDK", "MDN Web Docs Glossary: SDK", "2026-12-04"), { forms: ["SDK", "SDKs"], brief: T("ready-made building blocks for Java developers", "fertige Programmbausteine für Java-Entwickler") }),
       // The guide names the framework's two lowest levels, after which exclusive non-EU control is named. The tool
       // served its stored copy of the PDF, of 19 October 2026; version 1.2.1 is dated October 2025.
       S("SEAL", T("Sovereignty Effectiveness Assurance Level", "Sovereignty Effectiveness Assurance Level"), T("a level of the European Commission's sovereignty scale, from SEAL-0 to SEAL-4", "eine Stufe der Souveränitätsskala der Europäischen Kommission, von SEAL-0 bis SEAL-4"),
@@ -160,7 +160,7 @@
         src("https://github.com/kubernetes/kubernetes", "GitHub - kubernetes/kubernetes: Production-Grade Container Scheduling and Management", "2026-11-20"), { forms: ["container platform", "Container-Plattform", "Containerplattform"] }),
       N("Twin Data Center", T("Dataport's data centre on two sites", "das Rechenzentrum von Dataport an zwei Standorten"),
         src("https://www.cio.de/article/3666246/dataport-konsolidiert-5-rechenzentren.html", "Ziel: PUE-Wert von 1,4: Dataport konsolidiert 5 Rechenzentren | CIO DE", "2026-11-19"), { quotes: true }),
-      N("package registry", T("a store of software packages that developers publish and download for their own projects", "ein Speicher für Softwarepakete, die Entwickler veröffentlichen und für eigene Projekte laden"),
+      N("package registry", T("a store where developers publish software packages and load them from", "ein Speicher, in dem Entwickler Softwarepakete veröffentlichen und laden"),
         src("https://docs.npmjs.com/about-the-public-npm-registry", "About the public npm registry", "2026-12-07"), { forms: ["package registry", "package registries", "Package registry", "Paketverzeichnis", "Paketverzeichnisse", "Paketverzeichnissen", "Paketverzeichnisses"] }),
       N("delivery service", T("FIT-Connect's part that carries submitted applications to the responsible authority", ""),
         src("https://docs.fitko.de/fit-connect/docs/intro/", "Einführung in FIT-Connect | FIT-Connect", "2026-11-19"), { only: "en", forms: ["delivery service", "Delivery service"] }),

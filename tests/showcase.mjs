@@ -9,13 +9,15 @@
 //   partial  the score's value says on how many of six layers it rests at every step, in both languages
 //            (a live run's partial figures are in tests/live.mjs)
 //   header   the icon and name, SIMULATION, How it works (So funktioniert's) with its words in view at
-//            1280 px, EN | DE and the theme toggle; one sentence and the byline under the header
-//   turn     wherever the page waits for a person, the Your turn bar right under the story holds the one
+//            1280 px, EN | DE and the theme toggle in the band; one sentence under the claim, the byline
+//            in the screen's foot
+//   turn     wherever the page waits for a person, the Your turn bar under the two exhibits holds the one
 //            primary action, with vc-attention, in view
-//   play     Play starts when the guide closes, holds a step 7 to 14 seconds, stops where the person
-//            acts; Space pauses and plays; a chosen step pauses; it ends on Replay
-//   lang     EN | DE switches every visible word in place, without a reload, also while Play runs, and
-//            keeps the step and the decisions
+//   still    (3.0.0, replaces play) nothing moves by itself: closing the guide leaves step 1, a step stays
+//            put without input, a decision leaves the page on its step; keys, clicks and the bar move;
+//            the end offers Start again, which opens step 1 with its decisions open and stays there
+//   lang     EN | DE switches every visible word in place, without a reload, and keeps the step and the
+//            decisions
 //   network  nothing is requested from another site, every outside request blocked; no link to the
 //            prototype's own repository on any step of any case
 //   offline  BundID is the first screen and plays to its end with the browser offline
@@ -23,8 +25,9 @@
 //            keys, clicks and ?step= move between them
 //   names    no block id, lever id or catalogue acronym on any screen of the BundID talk track, in both
 //            languages; the case menu shows names, one entry per catalogue entry
-//   start    Start agent offers the free simulation first; the AI notice stands beside every control
-//            that can start a live run, in both languages
+//   start    Run it live names the case and puts the focus in the key field; closing it leaves the
+//            replay where it was; the AI notice stands beside every control that can start a live run,
+//            in both languages
 //   keep     the notes "indicative, not an official assessment" and "not an official service of the
 //            German Federal Government" (no dash), quote, link and date read for every finding shown,
 //            drafts only with nothing sent, and the decision log
@@ -115,8 +118,8 @@ for (const lang of ["en", "de"]) {
 }
 const eurText = (x, lang) => (lang === "en" ? `€${x.toFixed(2)}` : `${x.toFixed(2).replace(".", ",")} €`);
 const LABELS = {
-  en: { steps: ["Understand", "Research", "Score", "Your review", "Recommend"], kpis: ["Overall score", "Weakest block", "Exclusive non-EU control", "Session cost"], tiles: ["Overall score", "Weakest block", "Exclusive non-EU control", "A live run would cost"], guide: "How it works", turn: "Your turn:", sentence: "real sources", note: "indicative, not an official assessment", foot: "not an official service of the German Federal Government", play: "Play", pause: "Pause", replay: "Replay" },
-  de: { steps: ["Verstehen", "Recherchieren", "Bewerten", "Ihre Prüfung", "Empfehlen"], kpis: ["Gesamtwert", "Schwächster Baustein", "Exklusive Nicht-EU-Kontrolle", "Sitzungskosten"], tiles: ["Gesamtwert", "Schwächster Baustein", "Exklusive Nicht-EU-Kontrolle", "Ein Live-Lauf kostet"], guide: "So funktioniert's", turn: "Sie sind dran:", sentence: "echten Quellen", note: "indikativ, keine amtliche Bewertung", foot: "kein offizielles Angebot der Bundesregierung", play: "Abspielen", pause: "Pause", replay: "Neu abspielen" }
+  en: { steps: ["Understand", "Research", "Score", "Your review", "Recommend"], kpis: ["Overall score", "Weakest block", "Exclusive non-EU control", "Session cost"], tiles: ["Overall score", "Weakest block", "Exclusive non-EU control", "A live run would cost"], guide: "How it works", turn: "Your turn:", sentence: "real sources", note: "indicative, not an official assessment", foot: "not an official service of the German Federal Government", replay: "Start again" },
+  de: { steps: ["Verstehen", "Recherchieren", "Bewerten", "Ihre Prüfung", "Empfehlen"], kpis: ["Gesamtwert", "Schwächster Baustein", "Exklusive Nicht-EU-Kontrolle", "Sitzungskosten"], tiles: ["Gesamtwert", "Schwächster Baustein", "Exklusive Nicht-EU-Kontrolle", "Ein Live-Lauf kostet"], guide: "So funktioniert's", turn: "Sie sind dran:", sentence: "echten Quellen", note: "indikativ, keine amtliche Bewertung", foot: "kein offizielles Angebot der Bundesregierung", replay: "Von vorn beginnen" }
 };
 
 const server = await serveStatic(APP_ROOT, 8400 + Math.floor(Math.random() * 300));
@@ -152,11 +155,10 @@ const settle = (page) => page.evaluate(() => new Promise((r) => requestAnimation
 const text = (page, sel) => page.locator(sel).first().innerText().then(nb);
 const state = (page) => page.evaluate(() => {
   const S = window.sovereignty.S;
-  const P = window.sovereignty.P;
   const primary = document.getElementById("turn-primary");
   const bar = document.getElementById("turn");
   return {
-    step: S.view.steps[S.step].id, waits: !!S.view.steps[S.step].waits, playing: P.on, play: document.getElementById("play-text").textContent,
+    step: S.view.steps[S.step].id, waits: !!S.view.steps[S.step].waits, address: new URL(location.href).searchParams.get("step"),
     bar: bar.dataset.state, lead: document.getElementById("turn-lead").textContent, what: document.getElementById("turn-what").textContent,
     primary: primary.hidden ? null : primary.textContent.trim(), attention: primary.classList.contains("vc-attention"), act: primary.dataset.act
   };
@@ -214,7 +216,9 @@ if (wanted("guide")) {
     expect(name, `${lang}: the talk track quotes BundID's figures from the engine`, nb(say.map((s) => s[1]).join(" ")).includes(`${E.score} ${E.of}`), JSON.stringify(say.map((s) => s[1])));
     await a.page.click(`${id} [data-vc-guide-next]`);
     await settle(a.page);
-    expect(name, `${lang}: Start on the last chapter closes the guide and Play starts`, !(await a.page.evaluate((g) => document.querySelector(g).open, id)) && (await state(a.page)).playing);
+    await a.page.waitForTimeout(300);
+    const after = await a.page.evaluate(() => document.activeElement?.id);
+    expect(name, `${lang}: Start on the last chapter closes the guide; the page stays on step 1, its claim in focus`, !(await a.page.evaluate((g) => document.querySelector(g).open, id)) && (await state(a.page)).step === "understand" && after === "claim", after);
     // A reload in the same tab, in either language: the guide stays closed.
     await a.page.reload();
     await a.page.waitForSelector('html[data-boot="ready"]');
@@ -248,15 +252,15 @@ if (wanted("kpis")) {
       const { context, page, errors } = await open(`lang=${lang}`, { size });
       const tiles = await page.$$eval("[data-vc-kpi]", (els) => els.map((e) => {
         const r = e.getBoundingClientRect();
-        const header = document.querySelector(".app-header").getBoundingClientRect();
-        return { en: e.dataset.vcKpi, de: e.dataset.vcKpiDe, label: e.querySelector(".vc-stat__label")?.textContent.trim(), value: e.querySelector(".vc-stat__value")?.innerText, note: e.querySelector(".vc-stat__note")?.innerText, right: r.right, left: r.left, top: r.top, bottom: r.bottom, header: [header.top, header.bottom, header.right] };
+        const header = document.querySelector(".vc-screen__head").getBoundingClientRect();
+        return { en: e.dataset.vcKpi, de: e.dataset.vcKpiDe, label: e.querySelector(".vc-stat__label")?.textContent.trim(), value: e.querySelector(".vc-stat__value")?.innerText, note: ((n) => { const sf = [...n.querySelectorAll(".sf")]; sf.forEach((x) => { x.hidden = true; }); const v = n.innerText; sf.forEach((x) => { x.hidden = false; }); return v; })(e.querySelector(".vc-stat__note")), right: r.right, left: r.left, top: r.top, bottom: r.bottom, header: [header.top, header.bottom, header.right] };
       }));
       const where = `${size[0]}×${size[1]} ${lang}`;
       expect(name, `${where}: two to four tiles, each with data-vc-kpi and data-vc-kpi-de`, tiles.length >= 2 && tiles.length <= 4 && tiles.every((t) => t.en && t.de), JSON.stringify(tiles.map((t) => [t.en, t.de])));
       // In a replay the cost tile's label says what its figure is, "A live run would cost" (D6); live, it reads Session cost.
       expect(name, `${where}: the tiles say their names in the page's language`, tiles.map((t) => t.label).join("|") === LABELS[lang].tiles.join("|"), tiles.map((t) => t.label).join("|"));
-      // Top right: one row of tiles in the header, under its name and controls (D8), ending at the window's right edge.
-      expect(name, `${where}: the tiles sit top right, in one row inside the header`, tiles.every((t) => t.top >= t.header[0] && t.bottom <= t.header[1] + 0.5 && t.right <= size[0] && Math.abs(t.top - tiles[0].top) < 1) && tiles.every((t, i) => i === 0 || t.left >= tiles[i - 1].right) && tiles.at(-1).right > size[0] - 40, JSON.stringify(tiles.map((t) => [Math.round(t.left), Math.round(t.right), Math.round(t.top), Math.round(t.bottom)])));
+      // Top right: one row of tiles in the screen's head, under the claim and its controls, ending at the gutter on the right.
+      expect(name, `${where}: the tiles sit top right, in one row inside the screen's head`, tiles.every((t) => t.top >= t.header[0] && t.bottom <= t.header[1] + 0.5 && t.right <= size[0] && Math.abs(t.top - tiles[0].top) < 1) && tiles.every((t, i) => i === 0 || t.left >= tiles[i - 1].right) && tiles.at(-1).right > size[0] - 64, JSON.stringify(tiles.map((t) => [Math.round(t.left), Math.round(t.right), Math.round(t.top), Math.round(t.bottom)])));
       const E = EXPECT[lang];
       const v = tiles.map((t) => nb(t.value));
       expect(name, `${where}: Overall score is the engine's, on its layers`, v[0] === `${E.score} ${E.of}`, v[0]);
@@ -296,21 +300,21 @@ if (wanted("header")) {
       const h = await page.evaluate(() => {
         const box = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height }; };
         const guide = [...document.querySelectorAll("[data-vc-guide-open]")].find((b) => !b.hidden);
-        const parts = { brand: box(document.querySelector(".brand")), mode: box(document.getElementById("mode-tag")), guide: box(guide), theme: box(document.querySelector("[data-vc-theme-toggle], .theme-toggle")), lang: box(document.querySelector(".lang-switch")), kpis: box(document.querySelector(".kpis")) };
+        const parts = { brand: box(document.querySelector(".vc-header__brand")), mode: box(document.getElementById("mode-tag")), steps: box(document.getElementById("steps")), guide: box(guide), theme: box(document.querySelector("[data-vc-theme-toggle], .theme-toggle")), lang: box(document.querySelector(".lang-switch")), kpis: box(document.querySelector(".kpis")) };
         return {
-          parts, icon: !!document.querySelector(".brand .vc-cell .vc-icon--honeycomb"), name: document.querySelector(".brand-name")?.innerText.replace(/\s+/g, " ").trim(),
-          mode: document.getElementById("mode-text").textContent, guideText: guide?.innerText.trim(), guideClipped: guide ? guide.scrollWidth > guide.clientWidth + 1 : true,
-          langs: [...document.querySelectorAll(".lang-option")].map((b) => b.textContent.trim()), header: box(document.querySelector(".app-header")),
-          sentence: document.querySelector(".intro-text")?.textContent.trim(), byline: !!document.querySelector(".stage-foot .vc-byline"), intro: box(document.querySelector(".intro-text")), inHeader: !!document.querySelector(".app-header .intro-text")
+          parts, icon: !!document.querySelector(".vc-header__brand .vc-icon--grid"), name: document.querySelector(".brand-name")?.innerText.replace(/\s+/g, " ").trim(),
+          mode: document.getElementById("mode-text").textContent, guideText: [...guide?.childNodes || []].filter((n) => !n.classList?.contains("vc-visually-hidden")).map((n) => n.textContent).join("").trim(), guideClipped: guide ? guide.scrollWidth > guide.clientWidth + 1 : true,
+          langs: [...document.querySelectorAll(".lang-option")].map((b) => [...b.childNodes].filter((n) => !n.classList?.contains("vc-visually-hidden")).map((n) => n.textContent).join("").trim()), header: box(document.querySelector(".vc-header")),
+          sentence: document.querySelector(".intro-text")?.textContent.trim(), byline: !!document.querySelector("footer.vc-screen__foot .vc-byline"), claim: box(document.getElementById("claim")), intro: box(document.querySelector(".intro-text")), inHead: !!document.querySelector(".vc-screen__head .intro-text")
         };
       });
       expect(name, `${where}: the icon and the name`, h.icon && /Sovereignty Assessment|Souveränitäts­?bewertung/.test(h.name.replace(/\u00ad/g, "")), h.name);
       expect(name, `${where}: SIMULATION`, h.mode === "SIMULATION", h.mode);
       expect(name, `${where}: ${LABELS[lang].guide} with its words in view`, h.guideText === LABELS[lang].guide && !h.guideClipped && h.parts.guide.r <= size[0], h.guideText);
       expect(name, `${where}: EN | DE and the theme toggle`, h.langs.join("|") === "EN|DE" && !!h.parts.theme, h.langs.join("|"));
-      const order = ["brand", "mode", "guide", "theme", "lang"].map((k) => h.parts[k]).filter(Boolean);
-      expect(name, `${where}: the header's parts sit apart, left to right, inside the window, the figures under them`, order.every((p, i) => i === 0 || p.l >= order[i - 1].r - 0.5) && order.every((p) => p.r <= size[0] + 0.5) && h.parts.kpis.t >= Math.max(...order.map((p) => p.b)) - 0.5, JSON.stringify(order.map((p) => [Math.round(p.l), Math.round(p.r)])));
-      expect(name, `${where}: one sentence beside the name says what it does and that its sources are real; the byline at the foot of the stage`, h.sentence.includes(LABELS[lang].sentence) && h.sentence.includes(LABELS[lang].note) && /^[^.!?]+[.!?]$/.test(h.sentence) && h.inHeader && h.intro.l >= h.parts.brand.r - 0.5 && h.intro.r <= h.parts.mode.l + 0.5 && h.byline, h.sentence);
+      const order = ["brand", "mode", "steps", "guide", "theme", "lang"].map((k) => h.parts[k]).filter(Boolean);
+      expect(name, `${where}: the band's parts sit apart, left to right, inside the window, the figures under them`, order.every((p, i) => i === 0 || p.l >= order[i - 1].r - 0.5) && order.every((p) => p.r <= size[0] + 0.5) && h.parts.kpis.t >= Math.max(...order.map((p) => p.b)) - 0.5, JSON.stringify(order.map((p) => [Math.round(p.l), Math.round(p.r)])));
+      expect(name, `${where}: one sentence under the claim says what it does and that its sources are real; the byline in the screen's foot`, h.sentence.includes(LABELS[lang].sentence) && h.sentence.includes(LABELS[lang].note) && /^[^.!?]+[.!?]$/.test(h.sentence) && h.inHead && h.intro.t >= h.claim.b - 0.5 && h.byline, h.sentence);
       expect(name, `${where}: no error`, !errors.length, errors.join(" | "));
       await context.close();
     }
@@ -327,15 +331,14 @@ if (wanted("turn")) {
       const s = await state(page);
       const geometry = await page.evaluate(() => {
         const bar = document.getElementById("turn").getBoundingClientRect();
-        const story = document.querySelector(".story").getBoundingClientRect();
-        const last = [...document.querySelectorAll(".story > :not(.turn-bar):not([hidden])")].map((e) => e.getBoundingClientRect().bottom);
-        return { inStory: bar.left >= story.left - 1 && bar.right <= story.right + 1, under: bar.top >= Math.max(...last) - 1, primaries: document.querySelectorAll(".turn-bar .vc-button:not(.vc-button--outline):not([hidden])").length };
+        const body = document.querySelector(".vc-screen__body").getBoundingClientRect();
+        return { inStory: bar.left <= body.left + 1 && bar.right >= body.right - 1, under: bar.top >= body.bottom - 1, primaries: document.querySelectorAll(".turn-bar .vc-button:not(.vc-button--outline):not(.vc-button--ghost):not(.vc-button--secondary):not([hidden])").length };
       });
       if (s.waits) {
         expect(name, `${lang}, ${stage}: the page waits, and the bar says it is your turn`, s.bar === "turn" && s.lead === LABELS[lang].turn && s.what.length > 10, JSON.stringify(s));
         expect(name, `${lang}, ${stage}: one primary action, drawing attention`, !!s.primary && s.attention && geometry.primaries === 1, JSON.stringify({ ...s, ...geometry }));
       }
-      expect(name, `${lang}, ${stage}: the bar sits right under the story, in view`, geometry.inStory && geometry.under && (await visible(page, "#turn")), JSON.stringify(geometry));
+      expect(name, `${lang}, ${stage}: the bar spans the two exhibits, under them, in view`, geometry.inStory && geometry.under && (await visible(page, "#turn")), JSON.stringify(geometry));
     });
     expect(name, `${lang}: no error`, !errors.length, errors.join(" | "));
     await context.close();
@@ -343,70 +346,69 @@ if (wanted("turn")) {
   done("turn");
 }
 
-// ---- play -------------------------------------------------------------------------------------------
-if (wanted("play")) {
-  const name = "play";
+// ---- still (3.0.0, replaces play) --------------------------------------------------------------------
+// Vici 2.0: nothing moves the person on by itself. Play, its timer and its follow are gone; every move is a
+// click or a key. history/idle-gate.mjs waits 30 seconds on every step; this case proves the moves.
+if (wanted("still")) {
+  const name = "still";
   const { context, page, errors } = await open("", { guide: true, size: [1600, 900] });
-  expect(name, "Play waits while the guide is open", !(await state(page)).playing);
+  expect(name, "there is no Play control", !(await page.$("#play")), "");
   await page.keyboard.press("Escape");
   await settle(page);
-  const started = Date.now();
   let s = await state(page);
-  expect(name, "closing the guide starts Play on step 1", s.playing && s.step === "understand" && s.play === LABELS.en.pause, JSON.stringify(s));
-  await page.waitForFunction(() => window.sovereignty.S.view.steps[window.sovereignty.S.step].id === "research", null, { timeout: 16000 });
-  const held = (Date.now() - started) / 1000;
-  expect(name, "Play holds step 1 between 7 and 14 seconds", held >= 6.5 && held <= 14.8, `${held.toFixed(1)} s`);
-  expect(name, "the address follows Play", new URL(page.url()).searchParams.get("step") === "research", page.url());
+  expect(name, "closing the guide leaves step 1", s.step === "understand", JSON.stringify(s));
+  await page.waitForTimeout(8000);
+  s = await state(page);
+  expect(name, "eight seconds later the page is still on step 1, the address too", s.step === "understand" && (s.address === null || s.address === "understand"), JSON.stringify(s));
   await page.evaluate(() => document.activeElement?.blur());
   await key(page, " ");
+  expect(name, "Space moves nothing", (await state(page)).step === "understand");
+  await key(page, "ArrowRight");
   s = await state(page);
-  expect(name, "Space pauses", !s.playing && s.play === LABELS.en.play, JSON.stringify(s));
-  await page.waitForTimeout(1200);
-  expect(name, "paused, the page stays on its step", (await state(page)).step === "research");
-  await key(page, " ");
-  expect(name, "Space plays again", (await state(page)).playing);
+  expect(name, "→ moves on, the address follows the step", s.step === "research" && s.address === "research", JSON.stringify(s));
   await key(page, "3");
-  s = await state(page);
-  expect(name, "a chosen step pauses Play", !s.playing && s.step === "score", JSON.stringify(s));
-  await page.click("#play");
-  await settle(page);
-  await page.waitForFunction(() => window.sovereignty.S.view.steps[window.sovereignty.S.step].id === "review", null, { timeout: 16000 });
+  expect(name, "a chosen step shows", (await state(page)).step === "score");
+  await key(page, "4");
   await page.waitForTimeout(600);
   s = await state(page);
-  expect(name, "Play stops where the person acts: Your turn, the decision marked", s.waits && s.bar === "turn" && s.attention && s.act === "confirm", JSON.stringify(s));
+  expect(name, "where the person acts: Your turn, the decision marked", s.waits && s.bar === "turn" && s.attention && s.act === "confirm", JSON.stringify(s));
   await page.waitForTimeout(1500);
-  expect(name, "and waits there for the person", (await state(page)).step === "review" && (await page.evaluate(() => window.sovereignty.P.at)) === 0);
-  // After the person acts, Play goes on by itself and stops again at the next decision.
+  expect(name, "and waits there for the person", (await state(page)).step === "review");
   await page.click("#turn-primary");
   await settle(page);
-  expect(name, "after the review Play moves on to Recommend by itself", await page.waitForFunction(() => window.sovereignty.S.view.steps[window.sovereignty.S.step].id === "recommend", null, { timeout: 16000 }).then(() => true, () => false));
-  await page.waitForTimeout(400);
+  await page.waitForTimeout(1500);
   s = await state(page);
-  expect(name, "and stops at the lever", s.waits && s.act === "approve", JSON.stringify(s));
+  expect(name, "after the review the page stays on its step and the bar offers Recommend", s.step === "review" && s.act === "next" && /Recommend/.test(s.primary || ""), JSON.stringify(s));
+  await page.click("#turn-primary");
+  await settle(page);
+  s = await state(page);
+  expect(name, "the bar's click opens Recommend, at the lever", s.step === "recommend" && s.waits && s.act === "approve", JSON.stringify(s));
   await page.click("#turn-primary");
   await settle(page);
   await page.waitForFunction(() => window.sovereignty.S.view.steps[4].turn?.act === "memo-approve", null, { timeout: 10000 }).catch(() => {});
-  await page.waitForTimeout(400);
   s = await state(page);
-  expect(name, "after the lever Play holds on to the draft memo, still playing", s.waits && s.act === "memo-approve" && s.playing && s.play === LABELS.en.pause, JSON.stringify(s));
+  expect(name, "after the lever the page holds on to the draft memo", s.step === "recommend" && s.waits && s.act === "memo-approve", JSON.stringify(s));
   await page.click("#turn-primary");
   await settle(page);
   s = await state(page);
-  expect(name, "after the last decision the story ends on Replay", s.play === LABELS.en.replay && s.bar === "done", JSON.stringify(s));
-  await page.click("#play");
+  expect(name, `after the last decision the story ends on ${LABELS.en.replay}`, s.bar === "done" && s.act === "replay" && s.primary === LABELS.en.replay, JSON.stringify(s));
+  await page.click("#turn-primary");
   await page.waitForFunction(() => window.sovereignty.S.view?.steps[3].waits === true && window.sovereignty.S.step === 0, null, { timeout: 10000 }).catch(() => {});
   s = await state(page);
-  expect(name, "Replay plays the case again from step 1, its decisions open again", s.step === "understand" && s.playing, JSON.stringify(s));
+  expect(name, `${LABELS.en.replay} opens step 1, its decisions open again`, s.step === "understand", JSON.stringify(s));
+  await page.waitForTimeout(3000);
+  expect(name, "and stays there", (await state(page)).step === "understand");
   expect(name, "no error", !errors.length, errors.join(" | "));
   await context.close();
   const link = await open("step=research", { guide: false });
   await link.page.waitForTimeout(1000);
   s = await state(link.page);
-  expect(name, "a link to a step opens it paused", !s.playing && s.step === "research", JSON.stringify(s));
+  expect(name, "a link to a step opens it", s.step === "research", JSON.stringify(s));
   await link.page.waitForTimeout(4600);
-  expect(name, "paused, the next action draws the eye after a few seconds", (await state(link.page)).attention);
+  s = await state(link.page);
+  expect(name, "it stays; the next action draws the eye after a few seconds", s.step === "research" && s.attention, JSON.stringify(s));
   await link.context.close();
-  done("play");
+  done("still");
 }
 
 // ---- lang -------------------------------------------------------------------------------------------
@@ -421,28 +423,26 @@ if (wanted("lang")) {
   await page.click('.lang-option[data-lang="de"]');
   await page.waitForFunction(() => document.documentElement.lang === "de");
   await page.waitForTimeout(400);
-  const de = await page.evaluate(() => ({ same: window.__sameDocument === true, step: window.sovereignty.S.view.steps[window.sovereignty.S.step].id, reviewed: !!window.sovereignty.S.run.reviewed, text: [".app-header", ".intro", ".talk", ".workspace"].map((s) => document.querySelector(s).innerText).join("\n") }));
+  const de = await page.evaluate(() => ({ same: window.__sameDocument === true, step: window.sovereignty.S.view.steps[window.sovereignty.S.step].id, reviewed: !!window.sovereignty.S.run.reviewed, text: [".vc-header", ".vc-screen__head", ".vc-screen__body", ".vc-turn", ".vc-screen__foot"].map((s) => document.querySelector(s).innerText).join("\n") }));
   expect(name, "EN | DE switches in place, without a reload", de.same);
   expect(name, "the step and the decisions stay", de.step === "recommend" && de.reviewed, JSON.stringify({ step: de.step, reviewed: de.reviewed }));
-  const ENGLISH = [/\bYour turn\b/, /\bOverall score\b/, /\bWeakest critical link\b/, /\bUnderstand\b/, /\bResearch\b/, /\bRecommend\b/, /\bStart agent\b/, /\bHow it works\b/, /\bSession cost\b/, /\bBuilt by\b/, /\blayers\b/, /\bthe lever\b/, /\bApprove\b/, /\bSources\b/, /\bPlay\b/, /\bmade\b/];
+  const ENGLISH = [/\bYour turn\b/, /\bOverall score\b/, /\bWeakest critical link\b/, /\bUnderstand\b/, /\bResearch\b/, /\bRecommend\b/, /\bRun it live\b/, /\bHow it works\b/, /\bSession cost\b/, /\bBuilt by\b/, /\blayers\b/, /\bthe lever\b/, /\bApprove\b/, /\bSources\b/, /\bExhibit\b/, /\bmade\b/];
   const leftover = ENGLISH.filter((re) => re.test(de.text)).map((re) => re.source);
   expect(name, "every visible word is German after the switch", !leftover.length, leftover.join(", "));
   await page.click('.lang-option[data-lang="en"]');
   await page.waitForFunction(() => document.documentElement.lang === "en-GB");
   await page.waitForTimeout(400);
-  const en = await page.evaluate(() => [".app-header", ".intro", ".talk", ".workspace"].map((s) => document.querySelector(s).innerText).join("\n"));
-  const GERMAN = [/\bSie sind dran\b/, /\bGesamtwert\b/, /\bVerstehen\b/, /\bEmpfehlen\b/, /\bAgent starten\b/, /\bEbenen\b/, /\bQuellen\b/, /\bErstellt von\b/];
+  const en = await page.evaluate(() => [".vc-header", ".vc-screen__head", ".vc-screen__body", ".vc-turn", ".vc-screen__foot"].map((s) => document.querySelector(s).innerText).join("\n"));
+  const GERMAN = [/\bSie sind dran\b/, /\bGesamtwert\b/, /\bVerstehen\b/, /\bEmpfehlen\b/, /\bLive ausführen\b/, /\bEbenen\b/, /\bQuellen\b/, /\bErstellt von\b/, /\bAbbildung\b/];
   const back = GERMAN.filter((re) => re.test(en)).map((re) => re.source);
   expect(name, "and back to English, every word", !back.length, back.join(", "));
-  // While Play runs: the switch keeps Play going on the same step.
+  // On step 1: the switch keeps the step, and the bar still offers the next one.
   await key(page, "1");
-  await page.click("#play");
-  await settle(page);
   await page.click('.lang-option[data-lang="de"]');
   await page.waitForFunction(() => document.documentElement.lang === "de");
   await page.waitForTimeout(300);
   const s = await state(page);
-  expect(name, "a switch while Play runs keeps it running on its step", s.playing && s.step === "understand" && s.play === LABELS.de.pause, JSON.stringify(s));
+  expect(name, "a switch on step 1 keeps the step, the bar offering the next in German", s.step === "understand" && s.act === "next" && /^Weiter: Recherchieren/.test(s.primary || ""), JSON.stringify(s));
   expect(name, "no error", !errors.length, errors.join(" | "));
   await context.close();
   done("lang");
@@ -501,10 +501,10 @@ if (wanted("steps")) {
   for (const lang of ["en", "de"]) {
     const { context, page, errors } = await open(`lang=${lang}`, { size: [1280, 720] });
     const steps = await page.evaluate(() => {
-      const header = document.querySelector(".app-header").getBoundingClientRect().bottom;
-      return [...document.querySelectorAll("#steps .vc-step")].map((li) => ({ id: li.dataset.step, label: li.querySelector(".vc-step__label").textContent, person: li.dataset.person === "true", below: li.getBoundingClientRect().top >= header }));
+      const band = document.querySelector(".vc-header").getBoundingClientRect();
+      return [...document.querySelectorAll("#steps .vc-step")].map((li) => ({ id: li.dataset.step, label: li.querySelector(".vc-step__label").textContent, person: li.dataset.person === "true", below: li.getBoundingClientRect().top >= band.top - 0.5 && li.getBoundingClientRect().bottom <= band.bottom + 0.5 }));
     });
-    expect(name, `${lang}: five steps under the header`, steps.length === 5 && steps.every((s) => s.below) && steps.map((s) => s.label).join("|") === LABELS[lang].steps.join("|"), steps.map((s) => s.label).join("|"));
+    expect(name, `${lang}: five steps in the band`, steps.length === 5 && steps.every((s) => s.below) && steps.map((s) => s.label).join("|") === LABELS[lang].steps.join("|"), steps.map((s) => s.label).join("|"));
     expect(name, `${lang}: Your review and Recommend are the person's turns`, steps.map((s) => s.person).join() === "false,false,false,true,true");
     for (const [i, id] of ["understand", "research", "score", "review"].entries()) {
       await page.click(`#steps .vc-step[data-step="${id}"] .vc-step__button`);
@@ -542,7 +542,7 @@ if (wanted("names")) {
     const seen = [];
     await walk(page, async (stage) => {
       await page.$$eval(".src-toggle, .src-more", (bs) => bs.forEach((b) => b.click()));
-      seen.push([stage, await page.evaluate(() => [".app-header", ".talk", ".workspace"].map((s) => document.querySelector(s).innerText).join("\n"))]);
+      seen.push([stage, await page.evaluate(() => [".vc-header", ".vc-screen__head", ".vc-screen__body", ".vc-turn"].map((s) => document.querySelector(s).innerText).join("\n"))]);
     });
     const ids = seen.filter(([, t]) => /(?<![\p{L}\p{N}-])B-\d{2}(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])L[1-3](?![\p{L}\p{N}])/u.test(t)).map(([s]) => s);
     expect(name, `${lang}: no block or lever id on any screen of the BundID talk track`, !ids.length, ids.join(", "));
@@ -567,7 +567,7 @@ if (wanted("start")) {
     const beside = await page.evaluate((n) => {
       const out = [];
       for (const b of document.querySelectorAll("[data-vc-live]")) {
-        const scope = b.closest(".start-card") || b.closest(".talk") || b.closest("dialog") || document.body;
+        const scope = b.closest(".head-actions") || b.closest("dialog") || document.body;
         const tag = [...scope.querySelectorAll(".vc-tag--feature")].find((t) => t.textContent.includes(n));
         out.push({ id: b.id, ok: !!tag, near: tag ? Math.round(Math.hypot(tag.getBoundingClientRect().left - b.getBoundingClientRect().right, tag.getBoundingClientRect().top - b.getBoundingClientRect().top)) : null });
       }
@@ -577,12 +577,8 @@ if (wanted("start")) {
     await page.click("#start");
     await page.waitForSelector("#start-dialog[open]");
     await settle(page);
-    const d = await page.evaluate(() => {
-      const sim = document.querySelector("#start-dialog .start-sim");
-      const key = document.getElementById("live-key");
-      return { simFirst: !!sim?.querySelector("#start-sim") && !!(sim.compareDocumentPosition(key) & Node.DOCUMENT_POSITION_FOLLOWING), focus: document.activeElement?.id, simText: document.getElementById("start-sim-text").textContent };
-    });
-    expect(name, `${lang}: Start agent offers the free simulation first, focused`, d.simFirst && d.focus === "start-sim" && /BundID/.test(d.simText), JSON.stringify(d));
+    const d = await page.evaluate(() => ({ focus: document.activeElement?.id, text: document.getElementById("live-text").textContent, sim: !!document.querySelector("#start-dialog .start-sim, #start-sim") }));
+    expect(name, `${lang}: Run it live names the case and puts the focus in the key field; the replay is the page itself`, d.focus === "live-key" && /BundID/.test(d.text) && !d.sim, JSON.stringify(d));
     expect(name, `${lang}: the AI notice stands beside the live run's start button, in the dialog's footer`, await page.evaluate((n) => { const foot = document.querySelector("#start-dialog .vc-dialog__footer"); return !!foot?.querySelector("#live-start") && [...foot.querySelectorAll(".vc-tag--feature")].some((t) => t.textContent.includes(n)); }, notice));
     // Start waits for a key and the acknowledgement, which is unticked at every opening.
     const gate = async () => page.evaluate(() => document.getElementById("live-start").disabled);
@@ -594,9 +590,10 @@ if (wanted("start")) {
     await page.uncheck("#live-ack");
     expect(name, `${lang}: Start waits for the key and the acknowledgement`, closed && keyOnly && !both, JSON.stringify([closed, keyOnly, both]));
     await page.fill("#live-key", "");
-    await page.click("#start-sim");
-    const again = await page.waitForFunction(() => window.sovereignty.P.on && window.sovereignty.S.step === 0 && !window.sovereignty.S.replaying, null, { timeout: 10000 }).then(() => true, () => false);
-    expect(name, `${lang}: the simulation plays again from step 1`, again, JSON.stringify(await state(page)));
+    await page.keyboard.press("Escape");
+    await settle(page);
+    const after = await page.evaluate(() => ({ open: document.getElementById("start-dialog").open, mode: window.sovereignty.S.mode, step: window.sovereignty.S.step, focus: document.activeElement?.id }));
+    expect(name, `${lang}: closing it leaves the replay where it was, focus back on Run it live`, !after.open && after.mode === "simulation" && after.step === 0 && after.focus === "start", JSON.stringify(after));
     expect(name, `${lang}: no error`, !errors.length, errors.join(" | "));
     await context.close();
   }
@@ -610,8 +607,8 @@ if (wanted("keep")) {
     const { context, page, errors } = await open(`lang=${lang}`, { size: [1600, 900] });
     const L = LABELS[lang];
     expect(name, `${lang}: the strip says "${L.note}"`, (await text(page, ".intro-text")).includes(L.note));
-    const foot = await text(page, ".stage-foot");
-    expect(name, `${lang}: the stage says "${L.foot}", with no dash`, foot.includes(L.foot) && !/[–—]/.test(foot), foot);
+    const foot = await text(page, ".vc-screen__foot");
+    expect(name, `${lang}: the screen's foot says "${L.foot}", with no dash`, foot.includes(L.foot) && !/[–—]/.test(foot), foot);
     let quotes = 0;
     await walk(page, async (stage) => {
       await page.$$eval(".src-toggle, .src-more", (bs) => bs.forEach((b) => b.click()));
@@ -714,12 +711,11 @@ const W = {
     checked: (c, n) => `von ${n} unverzichtbaren Bausteinen; ${c} geprüft`, notCheckable: (n) => `${n} nicht prüfbar: Betreiber nicht ermittelt`
   }
 };
-/** Opens a case at a step, paused; from Your review on, the findings confirmed as a person would. */
+/** Opens a case at a step; from Your review on, the findings confirmed as a person would. */
 async function caseAt(page, id, step) {
   await page.evaluate(async ([id, step]) => {
     const s = window.sovereignty;
     await s.openCase(window.SA_CATALOGUE.entries.find((e) => e.id === id), 0);
-    s.pause();
     if (step >= 3 && s.S.run.review && !s.S.run.reviewed) { s.act("confirm"); await new Promise((r) => setTimeout(r, 80)); }
     s.go(Math.min(step, s.S.view.steps.findLastIndex((st) => st.ready)));
   }, [id, step]);
@@ -727,7 +723,15 @@ async function caseAt(page, id, step) {
 }
 /** The weakest essential block's tile, the exclusive tile and the score step's cells, as the page shows them (2.2.0). */
 const readChain = (page) => page.evaluate(() => {
-  const t = (el) => (el ? el.innerText.replace(/[\u00a0\u202f]/g, " ").replace(/\s+/g, " ").trim() : "");
+  // The text as code writes it: the short forms' long forms, written out after first use (js/glossary.js), set aside.
+  const t = (el) => {
+    if (!el) return "";
+    const sf = [...el.querySelectorAll(".sf")].filter((x) => !x.hidden);
+    sf.forEach((x) => { x.hidden = true; });
+    const text = el.innerText.replace(/[\u00a0\u202f]/g, " ").replace(/\s+/g, " ").trim();
+    sf.forEach((x) => { x.hidden = false; });
+    return text;
+  };
   const lvls = (el) => [...el.querySelectorAll(".lvl")].map((x) => ({ level: x.dataset.level, provisional: x.dataset.provisional === "true" }));
   const tile = (id) => {
     const k = document.getElementById(id);
@@ -1142,7 +1146,6 @@ if (wanted("compare")) {
     await b.page.click("#case-button");
     await b.page.click(`#case-menu [data-case="online-ausweis"]`);
     await b.page.waitForFunction(() => window.sovereignty.S.entry.id === "online-ausweis" && !window.sovereignty.S.replaying);
-    await b.page.evaluate(() => window.sovereignty.pause());
     await b.page.click("#overview-open");
     const viewed = await b.page.$$eval("#overview-body tr[data-case]", (rs) => rs.filter((r) => r.querySelector(".ov-viewed")).map((r) => r.dataset.case).sort());
     expect(name, `${lang}: opening the Online-Ausweis after BundID marks both viewed`, viewed.join() === "bundid,online-ausweis", viewed.join());
@@ -1208,7 +1211,7 @@ if (wanted("nrw")) {
     expect(name, `${lang}: the Serviceportal NRW sits in the case menu`, inMenu === 1);
     await page.click(`#case-menu [data-case="serviceportal-nrw"]`);
     await page.waitForFunction(() => window.sovereignty.S.entry.id === "serviceportal-nrw" && !window.sovereignty.S.replaying);
-    await page.evaluate(() => window.sovereignty.pause());
+
     const notes = [];
     let guard = 0;
     let figures = null;
@@ -1649,14 +1652,13 @@ if (wanted("zero-effect")) {
       window.SA_RUNS[id] = def;
       const s = window.sovereignty;
       await s.openCase(window.SA_CATALOGUE.entries.find((e) => e.id === id), 0);
-      s.pause();
       if (s.S.run.review && !s.S.run.reviewed) { s.act("confirm"); await new Promise((r) => setTimeout(r, 80)); }
       s.go(4, { focus: false });
       await new Promise((r) => setTimeout(r, 200));
       const card = [...document.querySelectorAll("#stage-body .lever")].find((l) => l.dataset.zero === "true");
       return {
         found: !!card, inMinor: !!card?.closest(".q-minor"), says: card?.querySelector(".lever-zero")?.textContent.trim() || "",
-        title: document.getElementById("story-title").innerText, first: s.S.view.steps[4].stage?.first || null, primary: document.getElementById("turn-primary").textContent.trim()
+        title: document.getElementById("claim").innerText, first: s.S.view.steps[4].stage?.first || null, primary: document.getElementById("turn-primary").textContent.trim()
       };
     });
     expect(name, `${lang}: the planted action stands with the minor items`, planted.found && planted.inMinor, JSON.stringify(planted));
@@ -1668,8 +1670,8 @@ if (wanted("zero-effect")) {
   done("zero-effect");
 }
 
-// recommend-order (SA15-3): actions first, then open questions by priority with the minor ones folded behind their
-// count; the title never presents a question's best case as a rise; starting points only under evidenced weak blocks.
+// recommend-order (SA15-3): actions first, then open questions by priority, folded behind their count as 3.0.0
+// folds them (below); the title never presents a question's best case as a rise; starting points only under evidenced weak blocks.
 if (wanted("recommend-order")) {
   const name = "recommend-order";
   const RANK = { high: 0, medium: 1, minor: 2 };
@@ -1682,7 +1684,7 @@ if (wanted("recommend-order")) {
         const body = document.getElementById("stage-body");
         const order = [...body.querySelectorAll(".levers > .lever:not(.lever--keep), .question, .lever--keep")].map((e) => ({ kind: e.matches(".question") ? "q" : e.matches(".lever--keep") ? "keep" : "action", zero: e.dataset.zero === "true", priority: e.dataset.priority || null, minor: !!e.closest(".q-minor") }));
         const fold = body.querySelector(".q-minor > summary")?.textContent.trim() || "";
-        return { order, fold, folded: !body.querySelector(".q-minor")?.open, title: document.getElementById("story-title").innerText.replace(/[\u00a0\u202f]/g, " "), alts: [...document.querySelectorAll("#story .alt-block")].map((b) => b.dataset.block) };
+        return { order, fold, folded: !body.querySelector(".q-minor")?.open, title: document.getElementById("claim").innerText.replace(/[\u00a0\u202f]/g, " "), alts: [...document.querySelectorAll("#story .alt-block")].map((b) => b.dataset.block) };
       });
       const main = v.order.filter((x) => !x.minor);
       const firstQ = main.findIndex((x) => x.kind === "q");
@@ -1691,7 +1693,16 @@ if (wanted("recommend-order")) {
       const ps = main.filter((x) => x.kind === "q").map((x) => RANK[x.priority]);
       expect(name, `${lang} ${id}: open questions by priority, high first, none minor outside the fold`, ps.every((p, i) => i === 0 || ps[i - 1] <= p) && ps.every((p) => p < 2), JSON.stringify(ps));
       const minors = v.order.filter((x) => x.minor);
-      if (minors.length) expect(name, `${lang} ${id}: the minor items fold behind their count`, minors.every((x) => x.priority === "minor" || x.zero) && v.fold.startsWith(String(minors.length)) && (v.folded || !main.some((x) => x.kind !== "keep")), JSON.stringify({ fold: v.fold, minors }));
+      // 3.0.0 (Vici 2.0: every option in full above the bar at 1280 × 720): beside an action every open question
+      // folds; without one the top question stays open and the rest fold. The fold keeps the order, minor ones
+      // last, behind its count. 2.2.0 folded only the minor ones.
+      if (minors.length) {
+        const effective = main.some((x) => x.kind === "action" && !x.zero);
+        const mainQ = main.filter((x) => x.kind === "q").length;
+        const fq = minors.filter((x) => x.kind === "q").map((x) => RANK[x.priority]);
+        const placed = effective ? mainQ === 0 : mainQ <= 1 && (mainQ === 1 || fq.every((p) => p === 2));
+        expect(name, `${lang} ${id}: beside an action the open questions fold, otherwise all but the top one, in order behind their count`, placed && fq.every((p, i) => i === 0 || fq[i - 1] <= p) && v.fold.startsWith(String(minors.length)) && (v.folded || !main.some((x) => x.kind !== "keep")), JSON.stringify({ fold: v.fold, mainQ, minors }));
+      }
       // The title: a question's best case is never presented as a rise.
       const effective = v.order.filter((x) => x.kind === "action" && !x.zero).length;
       if (!effective) expect(name, `${lang} ${id}: without an action the title raises nothing`, !/(would raise|würde[n]? den Wert von .* heben)/i.test(v.title), v.title);
@@ -1719,7 +1730,12 @@ if (wanted("approve-question")) {
       // The first option is the bar's primary action; any other question has its own button on the stage.
       const first = await page.evaluate(() => window.sovereignty.S.view.steps[4].stage?.first);
       if (first === q.id) await page.click("#turn-primary");
-      else await page.click(`#stage-body .question[data-question="${q.id}"] .q-ask-btn`);
+      else {
+        // Beside an action the open questions sit in the fold (3.0.0): the person opens it first.
+        const fold = `#stage-body details.q-minor:not([open]):has(.question[data-question="${q.id}"]) > summary`;
+        if (await page.$(fold)) await page.click(fold);
+        await page.click(`#stage-body .question[data-question="${q.id}"] .q-ask-btn`);
+      }
       await page.waitForFunction(() => document.querySelector("#stage-body .memo"), null, { timeout: 8000 }).catch(() => {});
       await settle(page);
       const m = await page.evaluate(() => ({
@@ -1811,7 +1827,7 @@ if (wanted("panel-labels")) {
             return auto !== manual;
           };
           const parts = [...s.querySelectorAll(".stage-body > *")].map((e) => `${e.classList[0] || e.localName} ${Math.round(e.getBoundingClientRect().height)}`).join(", ");
-          return { stage: lab(".stage > .panel-label"), story: lab(".story > .panel-label"), scroll: s.scrollHeight - s.clientHeight, step: window.sovereignty.S.view.steps[window.sovereignty.S.step].id, client: s.clientHeight, hy: { de: hyphenates("de"), en: hyphenates("en") }, parts };
+          return { stage: lab(".stage-col > .panel-label"), story: lab(".story > .panel-label"), scroll: s.scrollHeight - s.clientHeight, step: window.sovereignty.S.view.steps[window.sovereignty.S.step].id, client: s.clientHeight, hy: { de: hyphenates("de"), en: hyphenates("en") }, parts };
         });
         expect(name, `${lang} ${id} ${m.step}: both panels carry a visible label`, !!m.stage && !!m.story, JSON.stringify(m));
         words.stage.add(m.stage); words.story.add(m.story);
@@ -1845,7 +1861,7 @@ if (wanted("panel-relation")) {
     for (const id of ["bundid", "serviceportal-nrw", "fit-connect"]) {
       for (let step = 0; step < 5; step++) {
         await caseAt(page, id, step);
-        const n = await page.evaluate((w) => [...document.querySelectorAll(".workspace, .talk")].map((e) => e.innerText.replace(/[\u00a0\u202f]/g, " ").replace(/\s+/g, " ")).join(" ").split(w).length - 1, want);
+        const n = await page.evaluate((w) => [...document.querySelectorAll(".vc-screen__head, .vc-screen__body")].map((e) => e.innerText.replace(/[\u00a0\u202f]/g, " ").replace(/\s+/g, " ")).join(" ").split(w).length - 1, want);
         seen.push([id, step, n]);
       }
     }
@@ -1870,11 +1886,12 @@ if (wanted("layout")) {
         await walk(page, async (stage) => {
           const m = await page.evaluate(() => {
             const over = (el) => el.scrollHeight - el.clientHeight;
-            const header = document.querySelector(".app-header").getBoundingClientRect();
+            const header = document.querySelector(".vc-screen__head").getBoundingClientRect();
+            const band = document.querySelector(".vc-header").getBoundingClientRect();
             const tiles = [...document.querySelectorAll(".kpi")].map((t) => t.getBoundingClientRect());
             const apart = tiles.every((r, i) => i === 0 || r.left >= tiles[i - 1].right - 0.5) && tiles.every((r) => r.top >= header.top - 0.5 && r.bottom <= header.bottom + 0.5 && r.right <= innerWidth + 0.5);
             const cut = [...document.querySelectorAll(".kpi .vc-stat__label, .kpi .vc-stat__value, .kpi .kpi-note, .kpi .kpi-also-line, .brand-name, .lang-option, .guide-open:not([hidden]), #mode-tag, .vc-step__label, #turn-primary, #case-name, .overview-open")].filter((el) => el.offsetParent && el.scrollWidth > el.clientWidth + 1).map((el) => el.className || el.id);
-            const wide = [...document.querySelectorAll(".app-header *, .intro *, .talk *, .workspace *")].filter((el) => {
+            const wide = [...document.querySelectorAll(".vc-header *, .vc-screen__head *, .vc-screen__body *, .vc-turn *, .vc-screen__foot *")].filter((el) => {
               const r = el.getBoundingClientRect();
               if (!r.width || el.closest(".vc-tooltip, [popover], dialog")) return false;
               return r.right > innerWidth + 1;
@@ -1884,7 +1901,7 @@ if (wanted("layout")) {
               return r.width > 0 && r.height > 0 && !el.closest("dialog:not([open]), [popover]:not(:popover-open), .vc-skip-link, .src, .research") && (r.width < 24 || r.height < 24);
             }).map((el) => (el.getAttribute("aria-label") || el.textContent).trim().slice(0, 20));
             const bar = document.getElementById("turn").getBoundingClientRect();
-            return { page: document.scrollingElement.scrollHeight - innerHeight, stage: over(document.querySelector(".stage")), story: over(document.querySelector(".story")), header: Math.round(header.height), apart, cut, wide: [...new Set(wide)].slice(0, 4), small: small.slice(0, 4), bar: bar.bottom <= innerHeight + 0.5 && bar.top >= 0 };
+            return { page: document.scrollingElement.scrollHeight - innerHeight, stage: over(document.querySelector(".stage")), story: over(document.querySelector(".story")), header: Math.round(band.height), apart, cut, wide: [...new Set(wide)].slice(0, 4), small: small.slice(0, 4), bar: bar.bottom <= innerHeight + 0.5 && bar.top >= 0 };
           });
           heights.add(m.header);
           // 2.2.0: at Recommend the comparable services may scroll below the decision; every option above them,
@@ -1895,12 +1912,12 @@ if (wanted("layout")) {
             return { n: els.length, out: els.filter((e) => { const r = e.getBoundingClientRect(); return r.top < s.top - 0.5 || r.bottom > s.bottom + 0.5; }).map((e) => e.textContent.trim().slice(0, 30)) };
           }) : null;
           expect(name, `${where}, ${stage}: no page scroll; the story fits, and the stage${options ? "'s options" : ""} too`, m.page <= 0 && m.story <= 1 && (options ? options.n >= 2 && !options.out.length : m.stage <= 1), JSON.stringify({ page: m.page, stage: m.stage, story: m.story, options }));
-          expect(name, `${where}, ${stage}: the tiles apart and inside the header; no label, value or button cut`, m.apart && !m.cut.length, m.cut.join(", "));
+          expect(name, `${where}, ${stage}: the tiles apart and inside the screen's head; no label, value or button cut`, m.apart && !m.cut.length, m.cut.join(", "));
           expect(name, `${where}, ${stage}: nothing wider than the window; the bar in view`, !m.wide.length && m.bar, m.wide.join(", "));
           expect(name, `${where}, ${stage}: every target at least 24 px`, !m.small.length, m.small.join(", "));
           if (theme === "light" && lang === "en") await page.screenshot({ path: path.join(OUT, `layout-${size[0]}-${stage.replace(/\W+/g, "-")}.png`) });
         });
-        expect(name, `${where}: the header keeps its height through the case`, heights.size === 1, [...heights].join(", "));
+        expect(name, `${where}: the band keeps its height through the case`, heights.size === 1, [...heights].join(", "));
         expect(name, `${where}: no error`, !errors.length, errors.join(" | "));
         await context.close();
       }

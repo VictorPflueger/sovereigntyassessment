@@ -191,6 +191,10 @@ if (wanted("protocol")) {
     checks.stop = await page.isVisible("#stop");
     checks.partial = await page.evaluate(() => ["score", "weakest", "exclusive"].map((k) => document.querySelector(`#kpi-${k} .vc-stat__value`).innerText.replace(/\s+/g, " ").trim()));
     checks.partialNotes = await page.evaluate(() => ["weakest", "exclusive"].map((k) => document.querySelector(`#kpi-${k} .vc-stat__note`).innerText.trim()));
+    // The page stays where the person is: the bar offers the agent's step, and only the click moves on.
+    checks.offer = await page.evaluate(() => ({ step: window.sovereignty.S.step, act: document.getElementById("turn-primary").dataset.act }));
+    if (checks.offer.act === "follow" || checks.offer.act === "next") await page.click("#turn-primary");
+    await page.waitForTimeout(200);
     checks.working = await page.evaluate(() => document.getElementById("turn").dataset.state);
     // EN | DE while the agent works: the page switches in place, the agent's words stay in the run's language.
     await page.evaluate(() => { window.__same = true; });
@@ -227,6 +231,7 @@ if (wanted("protocol")) {
     [checks.requests === 12, `twelve model calls (${checks.requests})`],
     [checks.pill === "Done", `the run is done (${checks.pill})`],
     [checks.header === "LIVE" && /^live, Claude Sonnet 5\.5$/.test(checks.note || "") && checks.stop && checks.working === "working", `LIVE in the header, the agent's words marked live, Stop shown, the bar says it works (${checks.header}, ${checks.note}, ${checks.stop}, ${checks.working})`],
+    [checks.offer?.step === 0 && /^(follow|next)$/.test(checks.offer?.act || ""), `the page did not follow the agent: still on step 1, the bar offers the agent's step (${JSON.stringify(checks.offer)})`],
     [/^(…|\d+ on 2 of 6 layers)$/.test(checks.partial?.[0] || "") && checks.partial?.[1] === "…" && checks.partial?.[2] === "…" && checks.partialNotes?.every((n) => n.length > 5), `on two of six layers the score says so and the other two wait (${JSON.stringify(checks.partial)} ${JSON.stringify(checks.partialNotes)})`],
     [checks.de?.same && checks.de.mode === "live" && checks.de.active && checks.de.steps === "Verstehen|Recherchieren|Bewerten|Ihre Prüfung|Empfehlen" && checks.de.words.length > 0 && checks.de.words.every((l) => l === "en") && /^(…|\d+ auf 2 von 6 Ebenen)$/.test(checks.de.score), `EN | DE switches in place while the agent works; its words stay English (${JSON.stringify(checks.de)})`],
     [JSON.stringify(checks.b1) === JSON.stringify(["fetched_text"]), `a quote in the fetched page counts (${JSON.stringify(checks.b1)})`],
@@ -490,7 +495,7 @@ if (wanted("not-a-service")) {
     checks.end = r.end;
     checks.blocks = r.blocks;
     checks.overall = await page.evaluate(() => document.querySelector("#kpi-score .vc-stat__value").innerText.trim());
-    checks.title = await page.evaluate(() => { window.sovereignty.go(1, { focus: false }); return document.getElementById("story-title").textContent; });
+    checks.title = await page.evaluate(() => { window.sovereignty.go(1, { focus: false }); return document.getElementById("claim").textContent; });
     checks.requests = fake.requests.length;
   } catch (err) { checks.FAILED = String(err.message).split("\n")[0]; }
   await finish("not-a-service: a run that finds no service ends without blocks and says so", t, checks, [
@@ -728,12 +733,15 @@ if (wanted("measures-evidenced")) {
     await startLive(page);
     await reviewConfirm(page);
     // At Recommend: no action, and code's open questions; the person asks to clarify the portal platform's maker.
-    await page.waitForFunction(() => document.querySelectorAll("#stage-body .question").length > 0, null, { timeout: 30000 });
-    checks.recommend = await page.evaluate(() => ({ actions: document.querySelectorAll("#stage-body .levers > .lever:not(.lever--keep)").length, questions: [...document.querySelectorAll("#stage-body .question")].map((q) => ({ id: q.dataset.question, text: q.innerText.replace(/\s+/g, " ").trim() })) }));
+    await page.waitForFunction(() => { const s = window.sovereignty; s.go(s.S.view.steps.findLastIndex((st) => st.ready), { focus: false }); return document.querySelectorAll("#stage-body .question").length > 0; }, null, { timeout: 30000 });
+    checks.recommend = await page.evaluate(() => ({ actions: document.querySelectorAll("#stage-body .levers > .lever:not(.lever--keep)").length, questions: [...document.querySelectorAll("#stage-body .question")].map((q) => ({ id: q.dataset.question, text: q.textContent.replace(/\s+/g, " ").trim() })) }));
     const target = checks.recommend.questions.find((q) => /Portal platform/.test(q.text) && /\bmakes\b|\bmaker\b/i.test(q.text));
     checks.asked = target?.id || null;
     // The memo the stand-in drafts names the question the person picks.
     memo.input.lever_id = checks.asked;
+    // A question below the first sits in the fold (3.0.0): the person opens it first.
+    const fold = `#stage-body details.q-minor:not([open]):has(.question[data-question="${checks.asked}"]) > summary`;
+    if (await page.$(fold)) await page.click(fold);
     const button = await page.$(`#stage-body .question[data-question="${checks.asked}"] .q-ask-btn`);
     if (button) await button.click();
     else await page.click("#turn-primary");

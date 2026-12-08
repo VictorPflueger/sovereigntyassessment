@@ -43,7 +43,7 @@ const SAME_ALLOWED = new Set([
   "p.case.zapuk.short", "p.case.marktplatz-deutschland-digital.short", "p.case.muk.short",
   "p.case.marktplatz-deutschland-digital", "p.case.serviceportal-nrw.short",
   "p.agent", "p.agent.live",                     // "Agent" and "live, Claude …" read the same in German
-  "p.byline.tip", "p.play.pause", "p.start.sim"  // "Website", "Pause", "Simulation"
+  "p.byline.tip"                                 // "Website"
 ]);
 const same = en.filter((k) => EN[k] === DE[k] && /\p{L}{4,}/u.test(EN[k]) && !/^[\p{Lu}\s-]+$/u.test(EN[k]) && !/^\{/.test(EN[k]));
 const untranslated = same.filter((k) => !SAME_ALLOWED.has(k));
@@ -141,7 +141,10 @@ const FAMILIES = {
   "p.legend.": ["0", "1", "2", "3", "4", "gap"],
   "p.stage.": ["service", "choice", "layers", "levels", "review", "levers", "memo"],
   "p.memo.": ["pending", "approved", "rejected"],
-  "p.play.": ["play", "pause", "replay"],
+  // 3.0.0: Vici 2.0's exhibits: the caption of what the agent did on each step, and the source line of the
+  // result's exhibit by what it shows (Play and its three words are gone: nothing moves on by itself).
+  "p.cap.": STEP_IDS,
+  "p.src.": ["service", "layers", "levels", "review", "levers", "memo", "run"],
   "p.live.end.": ["stopped", "aborted", "error"],
   "p.case.": catalogue.flatMap((id) => [id, `${id}.short`, `${id}.tip`]),
   "p.ov.col.": ["service", "score", "weakest", "lower", "exclusive", "group", "asOf"],

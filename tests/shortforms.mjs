@@ -114,14 +114,14 @@ const read = (page) => page.evaluate(() => {
   const body = [$("stage-body"), $("story-lead"), $("story-extra"), $("agent-text")];
   return {
     body: grab(body), sources: grab(body, { sources: true }),
-    heads: grab([$("stage-title"), $("story-title")]), tiles: grab([document.querySelector(".kpis")])
+    heads: grab([$("claim"), $("stage-title"), $("story-title")]), tiles: grab([document.querySelector(".kpis")])
   };
 });
 
 async function visit(page, id, step) {
   await page.evaluate(async ([id, step]) => {
     const s = window.sovereignty;
-    if (s.S.entry?.id !== id) { await s.openCase(window.SA_CATALOGUE.entries.find((e) => e.id === id), 0); s.pause(); }
+    if (s.S.entry?.id !== id) { await s.openCase(window.SA_CATALOGUE.entries.find((e) => e.id === id), 0); }
     if (step >= 3 && s.S.run.review && !s.S.run.reviewed) { s.act("confirm"); await new Promise((r) => setTimeout(r, 80)); }
     s.go(Math.min(step, s.S.view.steps.findLastIndex((st) => st.ready)), { focus: false });
   }, [id, step]);

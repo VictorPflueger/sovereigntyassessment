@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-vc-theme-default="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,7 +14,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="vici/dist/vici.min.css">
   <link rel="stylesheet" href="css/app.css">
-  <script src="js/theme.js"></script>
+  <!-- Vici's theme, before the page is drawn: the visitor's choice, else light, for projectors in lit rooms. -->
+  <script src="vici/dist/vici-theme.js"></script>
   <script src="vici/dist/vici.js" defer></script>
   <!-- The catalogue, the reference facts and the eighteen pre-runs: plain scripts
        that set window globals, checked by tools/check-runs.mjs against their research notes. -->
@@ -42,646 +43,654 @@
   <script src="data/runs/serviceportal-nrw.js" defer></script>
   <script type="module" src="js/main.js"></script>
 </head>
-<body class="app-shell">
+<body class="vc-screen">
   <!-- The texts below are the English defaults: an element that names its key in data-i18n (or
        data-i18n-attr for attributes) gets its words from js/i18n/, in English or German. -->
-  <a class="vc-skip-link" href="#story" data-i18n="p.skip">Skip to the step</a>
+  <a class="vc-skip-link" href="#main" data-i18n="p.skip">Skip to the step</a>
 
-  <header class="app-header">
-    <div class="brand">
-      <span class="vc-cell vc-cell--lilac" aria-hidden="true"><span class="vc-icon vc-icon--honeycomb"></span></span>
-      <span data-i18n="app.name" class="brand-name">Sovereignty Assessment</span>
-    </div>
-
-    <div class="header-actions">
+  <!-- The band: the name with the card's icon, SIMULATION or LIVE, the run's five steps, How it works, the
+       theme and the language. Nothing in it moves the page on by itself. -->
+  <header class="vc-header">
+    <div class="vc-header__inner">
+      <span class="vc-header__brand"><span class="vc-icon vc-icon--grid" aria-hidden="true"></span><span data-i18n="app.name" class="brand-name">Sovereignty Assessment</span></span>
       <span class="vc-tooltip-anchor">
         <span class="vc-tag vc-tag--lg mode-tag" id="mode-tag" data-mode="simulation" tabindex="0" aria-describedby="tip-mode"><span id="mode-text">SIMULATION</span></span>
-        <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-mode">A replay of the agent's run of 27 November 2026 through its own tools: code computes every figure and no model is called. Start agent offers a live run.</span>
+        <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-mode">A replay of the agent's run of 27 November 2026 through its own tools: code computes every figure and no model is called. Run it live starts a live run.</span>
       </span>
-      <!-- One guide per language, each with its own button; js/lang.js shows the page's. -->
-      <button type="button" class="vc-button vc-button--secondary guide-open" data-vc-guide-open="guide-en" lang="en"><span class="vc-icon vc-icon--info" aria-hidden="true"></span>How it works</button>
-      <button type="button" class="vc-button vc-button--secondary guide-open" data-vc-guide-open="guide-de" lang="de" hidden><span class="vc-icon vc-icon--info" aria-hidden="true"></span>So funktioniert's</button>
-      <!-- Every case's figures side by side, and Compare (2.1.0): a dialog over the presenter. -->
-      <button type="button" class="vc-button vc-button--secondary overview-open" id="overview-open" aria-haspopup="dialog"><span class="vc-icon vc-icon--list" aria-hidden="true"></span><span data-i18n="p.ov.open">All services</span></button>
-      <span class="vc-tooltip-anchor">
-        <button type="button" class="vc-icon-button" data-vc-theme-toggle aria-labelledby="tip-theme"><span class="vc-icon vc-icon--moon vc-when-light" aria-hidden="true"></span><span class="vc-icon vc-icon--sun vc-when-dark" aria-hidden="true"></span></button>
-        <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-theme" data-i18n="p.theme">Dark or light theme</span>
-      </span>
-      <div class="vc-button-group lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:p.lang">
-        <button type="button" class="vc-button vc-button--secondary lang-option" data-lang="en" lang="en" title="English" aria-pressed="true">EN</button>
-        <button type="button" class="vc-button vc-button--secondary lang-option" data-lang="de" lang="de" title="Deutsch" aria-pressed="false">DE</button>
+      <ol class="vc-stepper steps" id="steps" aria-label="The run" data-i18n-attr="aria-label:p.steps">
+        <li class="vc-step" data-step="understand"><button type="button" class="vc-step__button"><span class="vc-step__marker" aria-hidden="true">1</span><span class="vc-step__label">Understand</span></button></li>
+        <li class="vc-step" data-step="research"><button type="button" class="vc-step__button"><span class="vc-step__marker" aria-hidden="true">2</span><span class="vc-step__label">Research</span></button></li>
+        <li class="vc-step" data-step="score"><button type="button" class="vc-step__button"><span class="vc-step__marker" aria-hidden="true">3</span><span class="vc-step__label">Score</span></button></li>
+        <li class="vc-step" data-step="review" data-person="true"><button type="button" class="vc-step__button"><span class="vc-step__marker" aria-hidden="true">4</span><span class="vc-step__label">Your review</span><span class="vc-visually-hidden" data-i18n="p.step.you">, your step</span></button></li>
+        <li class="vc-step" data-step="recommend" data-person="true"><button type="button" class="vc-step__button"><span class="vc-step__marker" aria-hidden="true">5</span><span class="vc-step__label">Recommend</span><span class="vc-visually-hidden" data-i18n="p.step.you">, your step</span></button></li>
+      </ol>
+      <div class="vc-header__actions header-actions">
+        <!-- One guide per language, each with its own button; js/lang.js shows the page's. -->
+        <button type="button" class="vc-button vc-button--secondary vc-button--sm guide-open" data-vc-guide-open="guide-en" lang="en"><span class="vc-icon vc-icon--info" aria-hidden="true"></span>How it works</button>
+        <button type="button" class="vc-button vc-button--secondary vc-button--sm guide-open" data-vc-guide-open="guide-de" lang="de" hidden><span class="vc-icon vc-icon--info" aria-hidden="true"></span>So funktioniert's</button>
+        <span class="vc-tooltip-anchor">
+          <button type="button" class="vc-icon-button" data-vc-theme-toggle aria-labelledby="tip-theme"><span class="vc-icon vc-icon--moon vc-when-light" aria-hidden="true"></span><span class="vc-icon vc-icon--sun vc-when-dark" aria-hidden="true"></span></button>
+          <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-theme" data-i18n="p.theme">Dark or light theme</span>
+        </span>
+        <div class="vc-button-group lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:p.lang">
+          <button type="button" class="vc-button vc-button--secondary vc-button--sm lang-option" data-lang="en" lang="en" aria-pressed="true"><span aria-hidden="true" data-vc-verbatim>EN</span><span class="vc-visually-hidden">English</span></button>
+          <button type="button" class="vc-button vc-button--secondary vc-button--sm lang-option" data-lang="de" lang="de" aria-pressed="false"><span aria-hidden="true" data-vc-verbatim>DE</span><span class="vc-visually-hidden">Deutsch</span></button>
+        </div>
       </div>
-    </div>
-
-    <!-- The four key figures. data-vc-kpi names each in English, data-vc-kpi-de in German; each guide
-         explains them in a row of its How it works chapter, and the talk track points at them. A figure
-         computed from part of the layers says so in its value; an approved action leaves the figures as
-         assessed and notes what it would give ("81 if carried out"). In a simulation, Session cost is labelled
-         "A live run would cost" and says the replay costs nothing. The values below are BundID's. -->
-    <div class="kpis" role="group" aria-label="Key figures" data-i18n-attr="aria-label:p.kpis">
-      <div class="kpi vc-stat" id="kpi-score" data-vc-kpi="Overall score" data-vc-kpi-de="Gesamtwert">
-        <p class="vc-stat__label" data-i18n="p.kpi.score.label">Overall score</p>
-        <p class="vc-stat__value kpi-value"><s class="vc-stat__was" hidden></s><span class="vc-visually-hidden kpi-to" hidden></span><span class="kpi-main">77</span><span class="kpi-of"> on 5 of 6 layers</span></p>
-        <p class="vc-stat__note kpi-note">indicative, out of 100</p>
-      </div>
-      <div class="kpi vc-stat" id="kpi-weakest" data-vc-kpi="Weakest block" data-vc-kpi-de="Schwächster Baustein" data-vc-part="blocks">
-        <p class="vc-stat__label" data-i18n="p.kpi.lowest.label">Weakest block</p>
-        <p class="vc-stat__value kpi-value"><s class="vc-stat__was" hidden></s><span class="vc-visually-hidden kpi-to" hidden></span><span class="kpi-main">Level 0</span><span class="kpi-of" hidden></span></p>
-        <p class="vc-stat__note kpi-note">AusweisApp in the App Store, important</p>
-        <!-- What the figure leaves out, in words: the blocks lower outside the essential set with their
-             criticality and level, the essential blocks without a level, or that none is weak (Vici: vc-stat__also). -->
-        <p class="vc-stat__also kpi-also" id="kpi-also" data-empty="true"></p>
-      </div>
-      <div class="kpi vc-stat" id="kpi-exclusive" data-vc-kpi="Exclusive non-EU control" data-vc-kpi-de="Exklusive Nicht-EU-Kontrolle">
-        <p class="vc-stat__label" data-i18n="p.kpi.exclusive.label">Exclusive non-EU control</p>
-        <p class="vc-stat__value kpi-value"><s class="vc-stat__was" hidden></s><span class="vc-visually-hidden kpi-to" hidden></span><span class="kpi-main">0&nbsp;%</span></p>
-        <p class="vc-stat__note kpi-note">of the essential blocks · all 4 checked</p>
-        <!-- The essential blocks it could not check, and those outside the essential set run from outside the EU (2.2.0). -->
-        <p class="vc-stat__also kpi-also" data-empty="true"></p>
-      </div>
-      <div class="kpi vc-stat" id="kpi-cost" data-vc-kpi="Session cost" data-vc-kpi-de="Sitzungskosten">
-        <p class="vc-stat__label">A live run would cost</p>
-        <p class="vc-stat__value kpi-value"><span class="kpi-main">≈&nbsp;€0.62</span><span class="kpi-of" hidden></span></p>
-        <p class="vc-stat__note kpi-note">this replay: €0</p>
-      </div>
-    </div>
-    <!-- What the prototype does and how real its data is, in one sentence: under the figures on a wide
-         screen, beside the name at 1366 px and below. -->
-    <div class="intro">
-      <p class="intro-text" data-i18n="p.strip">An AI agent finds who makes and who runs each part of a public service, from real sources: indicative, not an official assessment.</p>
     </div>
   </header>
 
-  <nav class="talk" aria-label="Talk track" data-i18n-attr="aria-label:p.talk">
-    <button type="button" class="vc-button vc-button--secondary play" id="play" data-state="play"><span class="vc-icon vc-icon--play" aria-hidden="true"></span><span id="play-text">Play</span></button>
-    <button type="button" class="vc-button vc-button--danger stop" id="stop" hidden><span class="vc-icon vc-icon--stop" aria-hidden="true"></span><span data-i18n="p.stop">Stop the live run</span></button>
-    <ol class="vc-stepper steps" id="steps">
-      <li class="vc-step" data-step="understand"><button type="button" class="vc-step__button"><span class="vc-step__marker" aria-hidden="true">1</span><span class="vc-step__label">Understand</span></button></li>
-      <li class="vc-step" data-step="research"><button type="button" class="vc-step__button"><span class="vc-step__marker" aria-hidden="true">2</span><span class="vc-step__label">Research</span></button></li>
-      <li class="vc-step" data-step="score"><button type="button" class="vc-step__button"><span class="vc-step__marker" aria-hidden="true">3</span><span class="vc-step__label">Score</span></button></li>
-      <li class="vc-step" data-step="review" data-person="true"><button type="button" class="vc-step__button"><span class="vc-step__marker" aria-hidden="true">4</span><span class="vc-step__label">Your review</span><span class="vc-visually-hidden" data-i18n="p.step.you">, your step</span></button></li>
-      <li class="vc-step" data-step="recommend" data-person="true"><button type="button" class="vc-step__button"><span class="vc-step__marker" aria-hidden="true">5</span><span class="vc-step__label">Recommend</span><span class="vc-visually-hidden" data-i18n="p.step.you">, your step</span></button></li>
-    </ol>
-    <button type="button" class="vc-button vc-button--ghost case-button" id="case-button" popovertarget="case-menu" aria-haspopup="menu" aria-expanded="false"><span class="vc-visually-hidden" data-i18n="p.case.label">Case: </span><span class="case-name" id="case-name">BundID</span><span class="vc-icon vc-icon--chevron-down" aria-hidden="true"></span></button>
-    <div class="vc-menu case-menu" id="case-menu" popover role="menu" aria-label="Cases" data-i18n-attr="aria-label:p.cases"></div>
-    <button type="button" class="vc-button vc-button--secondary start" id="start" data-vc-live data-i18n="p.start">Start agent</button>
-    <span class="vc-tag vc-tag--feature ai-notice"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span><span data-i18n="p.ai">You are interacting with an AI system</span></span>
-  </nav>
-
-  <p class="vc-visually-hidden" id="announce" aria-live="polite"></p>
-
-  <main class="workspace">
-    <section class="stage" aria-labelledby="stage-label stage-title">
-      <p class="panel-label" id="stage-label" data-i18n="p.panel.result">Result</p>
-      <h2 class="stage-title" id="stage-title">The service</h2>
-      <div class="stage-body" id="stage-body"></div>
-      <!-- What this page is not, and who built it (Vici's byline), at the foot of the stage on every step. -->
-      <div class="stage-foot">
-        <p class="stage-note" data-i18n="p.notOfficial">A prototype, not an official service of the German Federal Government.</p>
-        <p class="vc-byline">
-          <span class="vc-byline__label" data-i18n="p.byline.label">Built by</span>
-          <a class="vc-byline__person" href="https://www.linkedin.com/in/victorpflueger" rel="author noopener" target="_blank">
-            <span class="vc-avatar vc-avatar--xs"><img src="vici/assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
-            <span class="vc-byline__name">Victor Pflüger</span>
-            <img class="vc-platform-mark" src="vici/assets/marks/linkedin.png" alt="" width="840" height="779">
-            <span class="vc-visually-hidden" data-i18n="p.byline.linkedin"> on LinkedIn (opens in a new tab)</span>
-          </a>
-          <span class="vc-tooltip-anchor">
-            <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author noopener" target="_blank" aria-label="Victor Pflüger's website (opens in a new tab)" data-i18n-attr="aria-label:p.byline.website"><span class="vc-icon vc-icon--globe-hex" aria-hidden="true"></span></a>
-            <span class="vc-tooltip vc-tooltip--top" aria-hidden="true" data-i18n="p.byline.tip">Website</span>
-          </span>
-        </p>
+  <main class="vc-screen__main" id="main" tabindex="-1">
+    <!-- The claim of the step on screen, with its figure under the highlighter, one sentence on what the
+         prototype does and how real its data is, the case, Run it live, and the four key figures. -->
+    <section class="vc-screen__head" aria-label="This step" data-i18n-attr="aria-label:p.head">
+      <div class="head-text">
+        <h1 class="vc-claim" id="claim" tabindex="-1">BundID <span class="sf">(the federal user account for online administration)</span> is run by <mark>Informationstechnikzentrum Bund (ITZBund)</mark></h1>
+        <p class="intro-text" data-i18n="p.strip">An AI agent finds who makes and who runs each part of a public service, from real sources: indicative, not an official assessment.</p>
+        <p class="relation" id="relation" data-vc-relation>Left, the result with its sources; right, what the agent did for it and what you do next. SIMULATION means a recorded run, replayed: its sources and quotes are real, each with the date it was read, and code works out every figure in your browser.</p>
+        <div class="head-actions">
+          <button type="button" class="vc-button vc-button--secondary vc-button--sm case-button" id="case-button" popovertarget="case-menu" aria-haspopup="menu" aria-expanded="false"><span class="vc-visually-hidden" data-i18n="p.case.label">Case: </span><span class="case-name" id="case-name">BundID</span><span class="vc-icon vc-icon--chevron-down" aria-hidden="true"></span></button>
+          <div class="vc-menu case-menu" id="case-menu" popover role="menu" aria-label="Cases" data-i18n-attr="aria-label:p.cases"></div>
+          <!-- Every case's figures side by side, and Compare (2.1.0): a dialog over the page. -->
+          <button type="button" class="vc-button vc-button--secondary vc-button--sm overview-open" id="overview-open" aria-haspopup="dialog"><span class="vc-icon vc-icon--list" aria-hidden="true"></span><span data-i18n="p.ov.open">All services</span></button>
+          <button type="button" class="vc-button vc-button--danger vc-button--sm stop" id="stop" hidden><span class="vc-icon vc-icon--stop" aria-hidden="true"></span><span data-i18n="p.stop">Stop the live run</span></button>
+          <button type="button" class="vc-button vc-button--secondary vc-button--sm start" id="start" data-vc-live><span class="vc-icon vc-icon--zap" aria-hidden="true"></span><span data-i18n="p.start">Run it live</span></button>
+          <span class="vc-tag vc-tag--feature ai-notice"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span><span data-i18n="p.ai">You are interacting with an AI system</span></span>
+        </div>
       </div>
-    </section>
-    <section class="story" id="story" aria-labelledby="story-label story-title" tabindex="-1">
-      <p class="panel-label" id="story-label" data-i18n="p.panel.agent">What the agent does</p>
-      <h2 class="story-title" id="story-title" tabindex="-1">Understand</h2>
-      <p class="story-lead" id="story-lead"></p>
-      <div class="story-extra" id="story-extra" hidden></div>
-      <p class="vc-alert vc-alert--warning story-alert" id="story-alert" role="status" hidden></p>
-      <p class="story-working" id="story-working" hidden><span class="vc-spinner vc-spinner--sm" aria-hidden="true"></span><span id="story-working-text"></span></p>
-      <figure class="agent" id="agent" hidden>
-        <figcaption><span class="vc-tag vc-tag--feature vc-tag--sm"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span><span data-i18n="p.agent">Agent</span></span><span class="agent-note" id="agent-note">replayed, not live</span></figcaption>
-        <div class="agent-words" id="agent-text"></div>
-      </figure>
-      <details class="log" id="log" hidden><summary id="log-summary">Decision log</summary><ol id="log-list"></ol></details>
-      <!-- What the page waits for, asked where the eye is (Vici, Presenting step by step): one sentence and
-           the one primary action, right under the step and in view however long it grows. -->
-      <div class="turn-bar" id="turn" data-state="playing">
-        <p class="turn-text"><strong class="turn-lead" id="turn-lead">Your turn:</strong> <span id="turn-what"></span></p>
-        <div class="turn-actions">
-          <button type="button" class="vc-button vc-button--outline" id="turn-second" hidden></button>
-          <button type="button" class="vc-button next" id="turn-primary"><span id="turn-primary-text">Next</span><span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span></button>
+      <!-- The four key figures. data-vc-kpi names each in English, data-vc-kpi-de in German; each guide
+           explains them in a row of its How it works chapter, and the talk track points at them. A figure
+           computed from part of the layers says so in its value; an approved action leaves the figures as
+           assessed and notes what it would give ("81 if carried out"). In a simulation, Session cost is labelled
+           "A live run would cost" and says the replay costs nothing. The values below are BundID's. -->
+      <div class="vc-figures kpis" role="group" aria-label="Key figures" data-i18n-attr="aria-label:p.kpis">
+        <div class="kpi vc-stat" id="kpi-score" data-vc-kpi="Overall score" data-vc-kpi-de="Gesamtwert">
+          <p class="vc-stat__label" data-i18n="p.kpi.score.label">Overall score</p>
+          <p class="vc-stat__value kpi-value"><s class="vc-stat__was" hidden></s><span class="vc-visually-hidden kpi-to" hidden></span><span class="kpi-main">77</span><span class="kpi-of"> on 5 of 6 layers</span></p>
+          <p class="vc-stat__note kpi-note">indicative, out of 100</p>
+        </div>
+        <div class="kpi vc-stat" id="kpi-weakest" data-vc-kpi="Weakest block" data-vc-kpi-de="Schwächster Baustein" data-vc-part="blocks">
+          <p class="vc-stat__label" data-i18n="p.kpi.lowest.label">Weakest block</p>
+          <p class="vc-stat__value kpi-value"><s class="vc-stat__was" hidden></s><span class="vc-visually-hidden kpi-to" hidden></span><span class="kpi-main">Level 0</span><span class="kpi-of" hidden></span></p>
+          <p class="vc-stat__note kpi-note">AusweisApp <span class="sf">(the federal app for the online ID)</span> in the App Store, important</p>
+          <!-- What the figure leaves out, in words: the blocks lower outside the essential set with their
+               criticality and level, the essential blocks without a level, or that none is weak (Vici: vc-stat__also). -->
+          <p class="vc-stat__also kpi-also" id="kpi-also" data-empty="true"></p>
+        </div>
+        <div class="kpi vc-stat" id="kpi-exclusive" data-vc-kpi="Exclusive non-EU control" data-vc-kpi-de="Exklusive Nicht-EU-Kontrolle">
+          <p class="vc-stat__label" data-i18n="p.kpi.exclusive.label">Exclusive non-EU control</p>
+          <p class="vc-stat__value kpi-value"><s class="vc-stat__was" hidden></s><span class="vc-visually-hidden kpi-to" hidden></span><span class="kpi-main">0&nbsp;%</span></p>
+          <p class="vc-stat__note kpi-note">of the essential blocks · all 4 checked</p>
+          <!-- The essential blocks it could not check, and those outside the essential set run from outside the EU (2.2.0). -->
+          <p class="vc-stat__also kpi-also" data-empty="true"></p>
+        </div>
+        <div class="kpi vc-stat" id="kpi-cost" data-vc-kpi="Session cost" data-vc-kpi-de="Sitzungskosten">
+          <p class="vc-stat__label">A live run would cost</p>
+          <p class="vc-stat__value kpi-value"><span class="kpi-main">≈&nbsp;€0.62</span><span class="kpi-of" hidden></span></p>
+          <p class="vc-stat__note kpi-note">this replay: €0</p>
         </div>
       </div>
     </section>
+
+    <!-- Two exhibits per step: on the left the result (the service, its blocks, their levels, what to review,
+         the actions), on the right what the agent did and what comes next, with its own words. -->
+    <div class="vc-screen__body workspace" role="region" aria-label="Exhibits" data-i18n-attr="aria-label:p.exhibits">
+      <section class="panel-col stage-col" data-vc-panel aria-labelledby="stage-label stage-no">
+        <p class="vc-panel-label panel-label" id="stage-label" data-i18n="p.panel.result">Result</p>
+        <figure class="vc-exhibit stage" id="stage">
+          <figcaption><span class="vc-exhibit__no" id="stage-no">Exhibit 1.1</span> <span class="stage-title" id="stage-title">The service</span></figcaption>
+          <div class="stage-body" id="stage-body"></div>
+          <p class="vc-exhibit__source" id="stage-source">Source: the service's own pages, as the agent read them.</p>
+        </figure>
+      </section>
+      <section class="panel-col story" id="story" data-vc-panel aria-labelledby="story-label story-no" tabindex="-1">
+        <p class="vc-panel-label panel-label" id="story-label" data-i18n="p.panel.agent">What the agent does</p>
+        <figure class="vc-exhibit story-fig">
+          <figcaption><span class="vc-exhibit__no" id="story-no">Exhibit 1.2</span> <span class="story-title" id="story-title">What the agent read</span></figcaption>
+          <p class="story-lead" id="story-lead"></p>
+          <div class="story-extra" id="story-extra" hidden></div>
+          <p class="vc-alert vc-alert--warning story-alert" id="story-alert" role="status" hidden></p>
+          <p class="story-working" id="story-working" hidden><span class="vc-spinner vc-spinner--sm" aria-hidden="true"></span><span id="story-working-text"></span></p>
+          <div class="vc-callout vc-callout--ai agent" id="agent" hidden>
+            <span class="vc-callout__cell" aria-hidden="true"><span class="vc-icon vc-icon--sparkle"></span></span>
+            <div class="vc-callout__body">
+              <p class="vc-callout__title"><span data-i18n="p.agent">Agent</span> <span class="agent-note" id="agent-note">replayed, not live</span></p>
+              <div class="agent-words" id="agent-text" data-vc-verbatim></div>
+            </div>
+          </div>
+          <details class="log" id="log" hidden><summary id="log-summary">Decision log</summary><ol id="log-list"></ol></details>
+          <p class="vc-exhibit__source" id="story-source">Source: the agent's run of 27 November 2026, replayed; code computes every figure.</p>
+        </figure>
+      </section>
+    </div>
+
+    <!-- The decision bar: what to do next in words, and the one primary action. Nothing moves on by itself:
+         every step opens with a click, a key or a clicker. -->
+    <div class="vc-turn turn-bar" role="region" aria-label="Your turn" data-i18n-attr="aria-label:p.turn.region" id="turn" data-state="turn">
+      <p class="vc-turn__text turn-text"><strong class="vc-turn__title turn-lead" id="turn-lead">Your turn</strong> <span id="turn-what"></span></p>
+      <div class="turn-actions">
+        <button type="button" class="vc-button vc-button--secondary" id="turn-second" hidden></button>
+        <button type="button" class="vc-button next" id="turn-primary"><span id="turn-primary-text">Next</span><span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span></button>
+      </div>
+    </div>
+    <p class="vc-visually-hidden" id="announce" aria-live="polite"></p>
+    <!-- How a figure is made (2.1.0): one popover, filled for the block, layer or score that opens it, by
+         click or Enter; Esc closes it and the focus goes back to what opened it. -->
+    <div class="vc-popover makeup" id="makeup" popover role="dialog" aria-labelledby="makeup-title" tabindex="-1"></div>
+
+    <!-- All services (2.1.0): every case's four figures, computed in this tab from its pre-run, sorted by
+         score; the cases without an assessment and this prototype apart. Compare shows two or three side by
+         side. Nothing is stored. -->
+    <dialog class="vc-dialog vc-dialog--lg overview" id="overview" aria-labelledby="overview-title">
+      <header class="vc-dialog__header">
+        <h2 class="vc-dialog__title" id="overview-title" data-i18n="p.ov.title">All services, by overall score</h2>
+        <button type="button" class="vc-icon-button" data-vc-close aria-label="Close" data-i18n-attr="aria-label:p.close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
+      </header>
+      <div class="vc-dialog__body overview-body" id="overview-body"></div>
+      <footer class="vc-dialog__footer overview-foot">
+        <p class="overview-note" id="overview-note" data-i18n="p.ov.note">Every figure computed by code from the agent's run of each service, in your browser; indicative.</p>
+        <button type="button" class="vc-button" id="ov-cmp" disabled><span class="vc-icon vc-icon--scale" aria-hidden="true"></span><span id="ov-cmp-text">Compare</span></button>
+      </footer>
+    </dialog>
+    <dialog class="vc-dialog vc-dialog--lg cmp" id="cmp" aria-labelledby="cmp-title">
+      <header class="vc-dialog__header">
+        <h2 class="vc-dialog__title" id="cmp-title">Compare</h2>
+        <button type="button" class="vc-icon-button" data-vc-close aria-label="Close" data-i18n-attr="aria-label:p.close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
+      </header>
+      <div class="vc-dialog__body cmp-body" id="cmp-body"></div>
+      <footer class="vc-dialog__footer cmp-foot">
+        <p class="overview-note" data-i18n="p.cmp.note">Every figure computed by code from the agent's runs of these services, in your browser; indicative.</p>
+        <button type="button" class="vc-button vc-button--secondary" id="cmp-all"><span class="vc-icon vc-icon--list" aria-hidden="true"></span><span data-i18n="p.ov.open">All services</span></button>
+      </footer>
+    </dialog>
+
+    <!-- How it works, once in English and once in German: Vici's guide. vici.js builds each chapter rail and
+         opens the guide of the page's language once per browser tab (js/lang.js keeps the other one closed);
+         ?guide=0 keeps it closed, ?guide=present opens the talk track. Every figure in them is BundID's, as
+         the engine computes it; js/app.js writes them in from the same run the tiles show (data-fig). -->
+    <dialog class="vc-dialog vc-guide" id="guide-en" lang="en-GB" aria-labelledby="guide-en-title" data-vc-guide data-vc-guide-auto data-vc-guide-count="{n} of {total}" data-vc-guide-rail="Chapters">
+      <header class="vc-dialog__header">
+        <h2 class="vc-dialog__title" id="guide-en-title">How the prototype works</h2>
+        <button type="button" class="vc-icon-button" data-vc-close aria-label="Close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
+      </header>
+      <div class="vc-guide__chapters">
+        <section class="vc-guide__chapter" data-vc-chapter="what" data-vc-nav="What it does">
+          <h3>Who makes and who runs BundID, block by block</h3>
+          <p class="vc-guide__lead">Digital sovereignty asks who makes and who runs each part of a public service, and from where. An AI agent finds out for BundID, with a source for every finding.</p>
+          <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+            <caption class="vc-visually-hidden">The case it opens on</caption>
+            <tbody>
+              <tr><th scope="row">Service</th><td>BundID, the federal account for signing in to online public services</td></tr>
+              <tr><th scope="row">Read</th><td><span data-fig="pages">11</span> pages, <span data-fig="quotes">21</span> quotes kept; the run of <span data-fig="as-of">7 December 2026</span>, replayed offline</td></tr>
+              <tr><th scope="row">Found</th><td><span data-fig="blocks">6</span> building blocks <span data-fig="layers">on 5 of 6 layers</span></td></tr>
+              <tr><th scope="row">On screen</th><td>Left, the result with its sources; right, what the agent did for it and what you do next.</td></tr>
+              <tr><th scope="row">Yours to decide</th><td>One action and the open questions, each worked out on a copy; nothing is sent</td></tr>
+              <tr><th scope="row">Indicative</th><td>Every level and score: not an official assessment, and not an official service of the German Federal Government</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="vc-guide__chapter" data-vc-chapter="how" data-vc-nav="How it works">
+          <h3>Code scores every block, four figures sum it up</h3>
+          <p class="vc-guide__lead">Code, not the AI, turns the agent's sources into levels and figures.</p>
+          <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+            <caption class="vc-visually-hidden">Key figures</caption>
+            <thead><tr><th scope="col">Figure</th><th scope="col">What it measures</th><th scope="col">BundID</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Overall score</th><td>Mean of the layers with evidence, out of 100, with its evidence base</td><td><span data-fig="score">77</span> <span data-fig="layers">on 5 of 6 layers</span></td></tr>
+              <tr><th scope="row">Weakest block</th><td>Lowest level of all blocks (provisional where a missing maker or operator sets it), essential, important or supporting; then the essential blocks' lowest level</td><td><span data-fig="weakest">Level 0</span>, <span data-fig="weakest-name">AusweisApp in the App Store, important · hosting not determined</span>. <span data-fig="essential">Lowest essential block: Kubernetes platform, level 3</span></td></tr>
+              <tr><th scope="row">Exclusive non-EU control</th><td>Essential blocks run from outside the EU, and the checked base</td><td><span data-fig="exclusive">0&nbsp;%</span>, <span data-fig="checked">of the essential blocks · all 4 checked</span></td></tr>
+              <tr><th scope="row">Session cost</th><td>What a live run would cost</td><td>≈&nbsp;<span data-fig="cost">€0.60</span>; <span data-fig="replay">this replay: €0</span></td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="vc-guide__chapter" data-vc-chapter="words" data-vc-nav="The words">
+          <h3>Evidenced, not determined, provisional</h3>
+          <p class="vc-guide__lead">Each block says what its sources show and what they don't; a gap never reads as a finding.</p>
+          <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+            <caption class="vc-visually-hidden">The words the screens use</caption>
+            <tbody>
+              <tr><th scope="row">Evidenced</th><td>A checked quote from a page the agent read supports it</td></tr>
+              <tr><th scope="row">Not determined</th><td>No source read names it; the research notes list the searches</td></tr>
+              <tr><th scope="row">Provisional</th><td>A level that a missing maker or operator sets: capped at 2, drawn dashed</td></tr>
+              <tr><th scope="row">Essential</th><td>The service stops without it, and it counts three times; important twice, supporting once</td></tr>
+              <tr><th scope="row">Evidence base</th><td>Layers with evidence, and blocks whose maker and operator are both evidenced</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="vc-guide__chapter" data-vc-chapter="levels" data-vc-nav="The levels">
+          <h3>A block's level comes from its maker and its operator</h3>
+          <p class="vc-guide__lead">A block gets the lower of two levels, one for its maker and one for its operator. Open source made outside the EU still reaches 3.</p>
+          <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+            <caption class="vc-visually-hidden">The levels</caption>
+            <tbody>
+              <tr><th scope="row">4</th><td>Made and run in Germany or another EU state</td></tr>
+              <tr><th scope="row">3</th><td>Made outside the EU as open source, run in the EU</td></tr>
+              <tr><th scope="row">2</th><td>Made outside the EU, not open source</td></tr>
+              <tr><th scope="row">2, provisional</th><td>Maker or operator not determined: capped at 2 until known</td></tr>
+              <tr><th scope="row">1</th><td>Run by a company from outside the EU, on servers in the EU</td></tr>
+              <tr><th scope="row">0</th><td>Run by a company from outside the EU, with no sign its servers are in the EU</td></tr>
+              <tr><th scope="row">No level</th><td>Maker and operator both not determined: the block is shown and not counted</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="vc-guide__chapter" data-vc-chapter="exclusive" data-vc-nav="Exclusive control">
+          <h3>What 0&nbsp;% exclusive non-EU control shows</h3>
+          <p class="vc-guide__lead">The figure counts the essential blocks that a company outside the EU runs, at level 0 or 1.</p>
+          <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+            <caption class="vc-visually-hidden">Exclusive non-EU control</caption>
+            <tbody>
+              <tr><th scope="row">Source</th><td>SEAL-0 (the lowest Sovereignty Effectiveness Assurance Level) and SEAL-1 (the next one up) of the European Commission's Cloud Sovereignty Framework: exclusive control by parties outside the EU</td></tr>
+              <tr><th scope="row">Base</th><td>Essential blocks whose operator a source names; any other can't be checked and never counts as passed</td></tr>
+              <tr><th scope="row">0&nbsp;% shows</th><td>No checked essential block is run from outside the EU. That is the usual result for these public services: public IT providers run most of their essential blocks.</td></tr>
+              <tr><th scope="row">It doesn't show</th><td>Anything about the blocks that can't be checked, or about makers outside the EU</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="vc-guide__chapter" data-vc-chapter="glossary" data-vc-nav="Short forms">
+          <h3><span data-fig="terms">104</span> short forms and names, written out</h3>
+          <p class="vc-guide__lead">Each is written out where it first appears on a step, its long form checked against a primary source. Scroll the table to see all of them.</p>
+          <div class="vc-table-wrap vc-table-wrap--scroll glossary-wrap" tabindex="0" role="region" aria-label="Glossary"><table class="vc-table vc-table--compact glossary">
+            <caption class="vc-visually-hidden">Glossary</caption>
+            <thead><tr><th scope="col">Term</th><th scope="col">Long form or what it is</th></tr></thead>
+            <tbody>
+              <tr data-term="501(c)(3)"><th scope="row">501(c)(3)</th><td>a class of US non-profit organisation</td></tr>
+              <tr data-term="AKDB"><th scope="row">AKDB</th><td>Anstalt für Kommunale Datenverarbeitung in Bayern, a Bavarian public body</td></tr>
+              <tr data-term="AltStore PAL"><th scope="row">AltStore PAL</th><td>an iPhone app store in the EU, named after Europe's old television standard</td></tr>
+              <tr data-term="AöR"><th scope="row">AöR</th><td>Anstalt des öffentlichen Rechts, an institution under public law</td></tr>
+              <tr data-term="API"><th scope="row">API</th><td>application programming interface, the way one program uses another</td></tr>
+              <tr data-term="Aptoide"><th scope="row">Aptoide</th><td>an Android app store from Lisbon</td></tr>
+              <tr data-term="AusweisApp"><th scope="row">AusweisApp</th><td>the federal app for the online ID</td></tr>
+              <tr data-term="authentication server"><th scope="row">authentication server</th><td>the server that checks who signs in</td></tr>
+              <tr data-term="authorisation control"><th scope="row">authorisation control</th><td>the part that decides who may do what in the account</td></tr>
+              <tr data-term="base concept for a single business account"><th scope="row">base concept for a single business account</th><td>the plan by which the single business account is set up and run</td></tr>
+              <tr data-term="Bayerisches Landesamt für Steuern"><th scope="row">Bayerisches Landesamt für Steuern</th><td>the Bavarian State Office for Taxes</td></tr>
+              <tr data-term="BayernPortal"><th scope="row">BayernPortal</th><td>Bavaria's administration portal</td></tr>
+              <tr data-term="BMDS"><th scope="row">BMDS</th><td>Bundesministerium für Digitales und Staatsmodernisierung, the Federal Ministry for Digital Affairs and State Modernisation</td></tr>
+              <tr data-term="BSI"><th scope="row">BSI</th><td>Federal Office for Information Security, Germany's federal cyber security authority</td></tr>
+              <tr data-term="Bundesdruckerei"><th scope="row">Bundesdruckerei</th><td>the company in Berlin that makes German identity cards</td></tr>
+              <tr data-term="BundID"><th scope="row">BundID</th><td>the federal user account for online administration</td></tr>
+              <tr data-term="BVA"><th scope="row">BVA</th><td>Bundesverwaltungsamt, the Federal Office of Administration</td></tr>
+              <tr data-term="Claude API"><th scope="row">Claude API</th><td>Anthropic's interface to its Claude AI models</td></tr>
+              <tr data-term="CNCF"><th scope="row">CNCF</th><td>Cloud Native Computing Foundation, the foundation that hosts Kubernetes</td></tr>
+              <tr data-term="Common Code"><th scope="row">Common Code</th><td>a unit of the federal innovation agency that runs the d-you app</td></tr>
+              <tr data-term="container platform"><th scope="row">container platform</th><td>a platform that runs applications, each sealed in its own package</td></tr>
+              <tr data-term="content management system"><th scope="row">content management system</th><td>software that holds and publishes a website's pages</td></tr>
+              <tr data-term="d-NRW"><th scope="row">d-NRW</th><td>a public institution of North Rhine-Westphalia and its municipalities that builds digital solutions for their administrations; its statute gives the name d-NRW without a long form</td></tr>
+              <tr data-term="d-you"><th scope="row">d-you</th><td>the brand name of Germany's wallet app for the EU digital identity</td></tr>
+              <tr data-term="Dataport"><th scope="row">Dataport</th><td>a public IT provider</td></tr>
+              <tr data-term="delivery service"><th scope="row">delivery service</th><td>FIT-Connect's part that carries submitted applications to the responsible authority</td></tr>
+              <tr data-term="Deutschland-Stack"><th scope="row">Deutschland-Stack</th><td>the federal administration's IT architecture</td></tr>
+              <tr data-term="DeutschlandPortal"><th scope="row">DeutschlandPortal</th><td>the future name of the Federal Portal</td></tr>
+              <tr data-term="DVC"><th scope="row">DVC</th><td>Deutsche Verwaltungscloud, the administration's shared cloud</td></tr>
+              <tr data-term="DVDV"><th scope="row">DVDV</th><td>Deutsches Verwaltungsdiensteverzeichnis, the administrations' address directory</td></tr>
+              <tr data-term="EGovG"><th scope="row">EGovG</th><td>E-Government-Gesetz, the federal e-government act</td></tr>
+              <tr data-term="eID"><th scope="row">eID</th><td>electronic identity, the identity card's function for proving who you are online</td></tr>
+              <tr data-term="ELSTER"><th scope="row">ELSTER</th><td>Elektronische Steuererklärung, the online tax portal</td></tr>
+              <tr data-term="ELSTER organisation certificates"><th scope="row">ELSTER organisation certificates</th><td>the files with which an organisation proves its identity to ELSTER</td></tr>
+              <tr data-term="ePayBL"><th scope="row">ePayBL</th><td>ePayment Bund-Länder, the payment software the Federation and the federal states develop together</td></tr>
+              <tr data-term="ePayment"><th scope="row">ePayment</th><td>paying online</td></tr>
+              <tr data-term="Erkrath"><th scope="row">Erkrath</th><td>the town of Lucom GmbH's address</td></tr>
+              <tr data-term="EUDI"><th scope="row">EUDI</th><td>EU Digital Identity, the EU's wallet for proving identity and storing documents</td></tr>
+              <tr data-term="F-Droid"><th scope="row">F-Droid</th><td>a store of open-source Android apps</td></tr>
+              <tr data-term="FAQ"><th scope="row">FAQ</th><td>frequently asked questions, a page of common questions and answers</td></tr>
+              <tr data-term="FIT-Connect"><th scope="row">FIT-Connect</th><td>made by the FITKO, short for Föderale IT-Kooperation; applications from online services reach the responsible authority through it</td></tr>
+              <tr data-term="FITKO"><th scope="row">FITKO</th><td>Föderale IT-Kooperation, the joint IT body of the Federation and the federal states</td></tr>
+              <tr data-term="FormsForWeb"><th scope="row">FormsForWeb</th><td>a product of Lucom GmbH</td></tr>
+              <tr data-term="Freistaat Bayern"><th scope="row">Freistaat Bayern</th><td>the Free State of Bavaria</td></tr>
+              <tr data-term="GitHub Pages"><th scope="row">GitHub Pages</th><td>GitHub's service for hosting websites</td></tr>
+              <tr data-term="GitLab"><th scope="row">GitLab</th><td>software for code platforms</td></tr>
+              <tr data-term="Global Access"><th scope="row">Global Access</th><td>a data centre company in Munich</td></tr>
+              <tr data-term="Governikus"><th scope="row">Governikus</th><td>a software company in Bremen</td></tr>
+              <tr data-term="GSB"><th scope="row">GSB</th><td>Government Site Builder, the federal content management system, here in version 11</td></tr>
+              <tr data-term="GV. NRW."><th scope="row">GV. NRW.</th><td>Gesetz- und Verordnungsblatt für das Land Nordrhein-Westfalen, the state's official gazette for laws and ordinances</td></tr>
+              <tr data-term="IONOS"><th scope="row">IONOS</th><td>a cloud provider</td></tr>
+              <tr data-term="IT-Planungsrat"><th scope="row">IT-Planungsrat</th><td>the IT planning council of the Federation and the federal states</td></tr>
+              <tr data-term="IT.Niedersachsen"><th scope="row">IT.Niedersachsen</th><td>Lower Saxony's state IT office</td></tr>
+              <tr data-term="IT.NRW"><th scope="row">IT.NRW</th><td>Information und Technik Nordrhein-Westfalen, the state IT office of North Rhine-Westphalia (NRW)</td></tr>
+              <tr data-term="ITZBund"><th scope="row">ITZBund</th><td>Informationstechnikzentrum Bund, the federal IT service centre</td></tr>
+              <tr data-term="Java"><th scope="row">Java</th><td>a programming language</td></tr>
+              <tr data-term="KDN"><th scope="row">KDN</th><td>Dachverband kommunaler IT-Dienstleister, the umbrella body of municipal IT providers</td></tr>
+              <tr data-term="key store"><th scope="row">key store</th><td>where the wallet keeps its cryptographic keys</td></tr>
+              <tr data-term="KIPITZ"><th scope="row">KIPITZ</th><td>KI-Plattform des ITZBund, the federal administration's AI platform</td></tr>
+              <tr data-term="Kubernetes"><th scope="row">Kubernetes</th><td>open-source software that runs apps</td></tr>
+              <tr data-term="Land Nordrhein-Westfalen"><th scope="row">Land Nordrhein-Westfalen</th><td>the State of North Rhine-Westphalia</td></tr>
+              <tr data-term="Linux Foundation"><th scope="row">Linux Foundation</th><td>a US non-profit</td></tr>
+              <tr data-term="Lucom Interaction Platform"><th scope="row">Lucom Interaction Platform</th><td>Lucom GmbH's software for online forms</td></tr>
+              <tr data-term="Maven Central"><th scope="row">Maven Central</th><td>the central package registry for Java</td></tr>
+              <tr data-term="meineverwaltung.nrw"><th scope="row">meineverwaltung.nrw</th><td>the web address where the Serviceportal.NRW is reached</td></tr>
+              <tr data-term="Ministerium für Heimat, Kommunales, Bau und Digitalisierung"><th scope="row">Ministerium für Heimat, Kommunales, Bau und Digitalisierung</th><td>the state ministry in charge of digitalisation</td></tr>
+              <tr data-term="Nexus Repository"><th scope="row">Nexus Repository</th><td>Sonatype's software for running package registries</td></tr>
+              <tr data-term="NOOTS"><th scope="row">NOOTS</th><td>National Once-Only Technical System, the system through which authorities exchange evidence so citizens hand it in only once</td></tr>
+              <tr data-term="NRW"><th scope="row">NRW</th><td>North Rhine-Westphalia, a German state</td></tr>
+              <tr data-term="OAuth"><th scope="row">OAuth</th><td>OAuth: an internet standard by which an app is given limited access to a web service</td></tr>
+              <tr data-term="Once-Only System"><th scope="row">Once-Only System</th><td>the national system for exchanging evidence between authorities</td></tr>
+              <tr data-term="Online Access Act"><th scope="row">Online Access Act</th><td>the German law that has administrations offer their services online</td></tr>
+              <tr data-term="Online ID"><th scope="row">Online ID</th><td>the identity card's online identification</td></tr>
+              <tr data-term="Onside"><th scope="row">Onside</th><td>an app store in the EU</td></tr>
+              <tr data-term="openCode"><th scope="row">openCode</th><td>the public sector's code platform</td></tr>
+              <tr data-term="OZG"><th scope="row">OZG</th><td>Onlinezugangsgesetz, the act that obliges administrations to offer their services online</td></tr>
+              <tr data-term="package registry"><th scope="row">package registry</th><td>a store where developers publish software packages and load them from</td></tr>
+              <tr data-term="PAL"><th scope="row">PAL</th><td>Phase Alternating Line, a colour encoding system for analogue television, introduced in Europe in 1967</td></tr>
+              <tr data-term="PayPage"><th scope="row">PayPage</th><td>ePayBL's payment page</td></tr>
+              <tr data-term="PKI"><th scope="row">PKI</th><td>public key infrastructure, the system that issues and checks digital certificates</td></tr>
+              <tr data-term="Postfach 2.0"><th scope="row">Postfach 2.0</th><td>the account's mailbox in its version 2.0</td></tr>
+              <tr data-term="Reposilite"><th scope="row">Reposilite</th><td>open-source software for running a package registry of one's own</td></tr>
+              <tr data-term="routing service"><th scope="row">routing service</th><td>the service that finds where an application goes</td></tr>
+              <tr data-term="SDK"><th scope="row">SDK</th><td>software development kit, ready-made building blocks with which developers connect their software to a service</td></tr>
+              <tr data-term="SEAL"><th scope="row">SEAL</th><td>Sovereignty Effectiveness Assurance Level, a level of the European Commission's sovereignty scale, from SEAL-0 to SEAL-4</td></tr>
+              <tr data-term="SEITENBAU"><th scope="row">SEITENBAU</th><td>a software company</td></tr>
+              <tr data-term="Self-Service-Portal"><th scope="row">Self-Service-Portal</th><td>a portal where users set up their own access</td></tr>
+              <tr data-term="Serviceportal.NRW"><th scope="row">Serviceportal.NRW</th><td>North Rhine-Westphalia's administration portal</td></tr>
+              <tr data-term="SID"><th scope="row">SID</th><td>Staatsbetrieb Sächsische Informatik Dienste, Saxony's state IT provider</td></tr>
+              <tr data-term="Skich"><th scope="row">Skich</th><td>an app store in the EU</td></tr>
+              <tr data-term="Sonatype"><th scope="row">Sonatype</th><td>a US company that runs Maven Central</td></tr>
+              <tr data-term="SPRIND"><th scope="row">SPRIND</th><td>Bundesagentur für Sprunginnovationen, the Federal Agency for Breakthrough Innovation</td></tr>
+              <tr data-term="STACKIT"><th scope="row">STACKIT</th><td>a cloud provider</td></tr>
+              <tr data-term="SVA"><th scope="row">SVA</th><td>an IT service company</td></tr>
+              <tr data-term="T-Systems MMS"><th scope="row">T-Systems MMS</th><td>T-Systems Multimedia Solutions, an IT service company of Deutsche Telekom</td></tr>
+              <tr data-term="technology stack"><th scope="row">technology stack</th><td>the software a system is built on</td></tr>
+              <tr data-term="Trust Center"><th scope="row">Trust Center</th><td>Telekom Security's certificate service</td></tr>
+              <tr data-term="Twin Data Center"><th scope="row">Twin Data Center</th><td>Dataport's data centre on two sites</td></tr>
+              <tr data-term="Verwaltungs-PKI"><th scope="row">Verwaltungs-PKI</th><td>the German administration's public key infrastructure, which issues digital certificates</td></tr>
+              <tr data-term="Web tools"><th scope="row">Web tools</th><td>web search and fetch on Anthropic's servers</td></tr>
+              <tr data-term="ZaPuK"><th scope="row">ZaPuK</th><td>Zielarchitektur für Postfach- und Kommunikationslösungen, the planned target architecture for administrations' mailboxes</td></tr>
+              <tr data-term="ZBDS"><th scope="row">ZBDS</th><td>Zentrale Bezahlkomponente des Deutschland-Stacks, a planned central payment component</td></tr>
+              <tr data-term="ZenDiS"><th scope="row">ZenDiS</th><td>Zentrum für Digitale Souveränität der Öffentlichen Verwaltung, the federal company that runs openCode</td></tr>
+              <tr data-term="Zustelldienst"><th scope="row">Zustelldienst</th><td>German for delivery service</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="vc-guide__chapter" data-vc-chapter="present" data-vc-nav="How to present">
+          <h3>Show it in five minutes</h3>
+          <p class="vc-guide__lead">Every step waits for your click on the bar, a step or an arrow key.</p>
+          <ol class="vc-guide__path">
+            <li><strong>BundID, Understand: the claim, the two exhibits and the four figures.</strong> <span class="vc-guide__say">“<span data-fig="score">77</span> <span data-fig="layers">on 5 of 6 layers</span>, and this replay costs nothing.”</span> <span class="vc-guide__time">1 min</span></li>
+            <li><strong>FIT-Connect, Research, then Score.</strong> <span class="vc-guide__say">“DVDV and PKI show their sources; the PKI's maker is not determined. Weakest block: the SDK at 0, important; all 5 essential blocks are at 4.”</span> <span class="vc-guide__time">2 min</span></li>
+            <li><strong>Mein Unternehmenskonto, Score, then Recommend.</strong> <span class="vc-guide__say">“The platform under ELSTER is at 2, provisional: no source names its maker. The open question: 92, at best 100; it can't fall.”</span> <span class="vc-guide__time">1 min</span></li>
+            <li><strong>ID wallet d-you, Recommend: open the action's arithmetic.</strong> <span class="vc-guide__say">“The block goes from 0 to 2, access from 0 to 25, the overall from 66.7 to 75.0 on three layers; three are left out.”</span> <span class="vc-guide__time">1 min</span></li>
+          </ol>
+        </section>
+      </div>
+      <footer class="vc-dialog__footer vc-guide__footer">
+        <span class="vc-guide__count"></span>
+        <button type="button" class="vc-button vc-button--ghost" data-vc-guide-back><span class="vc-icon vc-icon--chevron-left" aria-hidden="true"></span>Back</button>
+        <button type="button" class="vc-button" data-vc-guide-next data-vc-guide-done="Start">Next<span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span></button>
+      </footer>
+    </dialog>
+
+    <dialog class="vc-dialog vc-guide" id="guide-de" lang="de" aria-labelledby="guide-de-title" data-vc-guide data-vc-guide-auto data-vc-guide-count="{n} von {total}" data-vc-guide-rail="Kapitel">
+      <header class="vc-dialog__header">
+        <h2 class="vc-dialog__title" id="guide-de-title">So funktioniert der Prototyp</h2>
+        <button type="button" class="vc-icon-button" data-vc-close aria-label="Schließen"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
+      </header>
+      <div class="vc-guide__chapters">
+        <section class="vc-guide__chapter" data-vc-chapter="what" data-vc-nav="Was er tut">
+          <h3>Wer die BundID herstellt und betreibt, Baustein für Baustein</h3>
+          <p class="vc-guide__lead">Digitale Souveränität fragt, wer jeden Teil eines öffentlichen Dienstes herstellt und betreibt, und von wo. Ein KI-Agent findet es für die BundID heraus, mit einer Quelle für jeden Befund.</p>
+          <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+            <caption class="vc-visually-hidden">Der Fall, mit dem er startet</caption>
+            <tbody>
+              <tr><th scope="row">Dienst</th><td>BundID, das Konto des Bundes für die Anmeldung bei Onlinediensten der Verwaltung</td></tr>
+              <tr><th scope="row">Gelesen</th><td><span data-fig="pages">11</span> Seiten, <span data-fig="quotes">21</span> Zitate belegt; der Lauf vom <span data-fig="as-of">7. Dezember 2026</span>, offline nachgespielt</td></tr>
+              <tr><th scope="row">Gefunden</th><td><span data-fig="blocks">6</span> Bausteine <span data-fig="layers">auf 5 von 6 Ebenen</span></td></tr>
+              <tr><th scope="row">Bildschirm</th><td>Links steht das Ergebnis mit seinen Belegen, rechts, was der Agent dafür getan hat und was Sie als Nächstes tun.</td></tr>
+              <tr><th scope="row">Ihre Wahl</th><td>Eine Maßnahme und die offenen Fragen, jede an einer Kopie durchgerechnet; nichts wird versendet</td></tr>
+              <tr><th scope="row">Indikativ</th><td>Jede Stufe und jeder Wert: keine amtliche Bewertung und kein offizielles Angebot der Bundesregierung</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="vc-guide__chapter" data-vc-chapter="how" data-vc-nav="So funktioniert's">
+          <h3>Code bewertet, vier Kennzahlen fassen zusammen</h3>
+          <p class="vc-guide__lead">Code, nicht die KI, berechnet aus den Quellen Stufen und Kennzahlen.</p>
+          <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+            <caption class="vc-visually-hidden">Kennzahlen</caption>
+            <thead><tr><th scope="col">Kennzahl</th><th scope="col">Was sie misst</th><th scope="col">BundID</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Gesamtwert</th><td>Mittel der Ebenen mit Belegen, von 100, mit seiner Belegbasis</td><td><span data-fig="score">77</span> <span data-fig="layers">auf 5 von 6 Ebenen</span></td></tr>
+              <tr><th scope="row">Schwächster Baustein</th><td>Niedrigste Stufe aller Bausteine (vorläufig, wo Hersteller oder Betreiber fehlt), unverzichtbar, wichtig oder unterstützend; dann die niedrigste der unverzichtbaren</td><td><span data-fig="weakest">Stufe 0</span>, <span data-fig="weakest-name">AusweisApp im App Store, wichtig · Hosting nicht ermittelt</span>. <span data-fig="essential">Niedrigster unverzichtbarer Baustein: Kubernetes-Plattform, Stufe 3</span></td></tr>
+              <tr><th scope="row">Exklusive Nicht-EU-Kontrolle</th><td>Unverzichtbare Bausteine, von außerhalb der EU betrieben; dazu die geprüfte Basis</td><td><span data-fig="exclusive">0&nbsp;%</span>, <span data-fig="checked">der unverzichtbaren Bausteine · alle 4 geprüft</span></td></tr>
+              <tr><th scope="row">Sitzungskosten</th><td>Was ein Live-Lauf kosten würde</td><td>≈&nbsp;<span data-fig="cost">0,60&nbsp;€</span>; <span data-fig="replay">diese Wiedergabe: 0&nbsp;€</span></td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="vc-guide__chapter" data-vc-chapter="words" data-vc-nav="Die Wörter">
+          <h3>Belegt, nicht ermittelt, vorläufig</h3>
+          <p class="vc-guide__lead">Jeder Baustein sagt, was seine Quellen zeigen und was nicht; eine Lücke liest sich nie als Befund.</p>
+          <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+            <caption class="vc-visually-hidden">Die Wörter auf dem Bildschirm</caption>
+            <tbody>
+              <tr><th scope="row">Belegt</th><td>Ein geprüftes Zitat einer gelesenen Seite stützt es</td></tr>
+              <tr><th scope="row">Nicht ermittelt</th><td>Keine gelesene Quelle nennt es; die Recherchenotizen listen die Suchen</td></tr>
+              <tr><th scope="row">Vorläufig</th><td>Eine Stufe, die ein fehlender Hersteller oder Betreiber setzt: auf 2 begrenzt, gestrichelt</td></tr>
+              <tr><th scope="row">Unverzichtbar</th><td>Ohne ihn steht der Dienst still, er zählt dreifach; wichtig zweifach, unterstützend einfach</td></tr>
+              <tr><th scope="row">Belegbasis</th><td>Ebenen mit Belegen und Bausteine, bei denen Hersteller und Betreiber belegt sind</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="vc-guide__chapter" data-vc-chapter="levels" data-vc-nav="Die Stufen">
+          <h3>Hersteller und Betreiber bestimmen die Stufe eines Bausteins</h3>
+          <p class="vc-guide__lead">Ein Baustein bekommt die niedrigere von zwei Stufen, eine für den Hersteller und eine für den Betreiber. Quelloffenes von außerhalb der EU erreicht noch 3.</p>
+          <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+            <caption class="vc-visually-hidden">Die Stufen</caption>
+            <tbody>
+              <tr><th scope="row">4</th><td>In Deutschland oder einem anderen EU-Staat hergestellt und betrieben</td></tr>
+              <tr><th scope="row">3</th><td>Außerhalb der EU hergestellt, quelloffen, in der EU betrieben</td></tr>
+              <tr><th scope="row">2</th><td>Außerhalb der EU hergestellt, nicht quelloffen</td></tr>
+              <tr><th scope="row">2, vorläufig</th><td>Hersteller oder Betreiber nicht ermittelt: bis dahin auf 2 begrenzt</td></tr>
+              <tr><th scope="row">1</th><td>Von einem Unternehmen außerhalb der EU betrieben, auf Servern in der EU</td></tr>
+              <tr><th scope="row">0</th><td>Von einem Unternehmen außerhalb der EU betrieben, ohne Beleg für Server in der EU</td></tr>
+              <tr><th scope="row">Keine Stufe</th><td>Hersteller und Betreiber beide nicht ermittelt: Der Baustein steht da und zählt nicht</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="vc-guide__chapter" data-vc-chapter="exclusive" data-vc-nav="Exklusive Kontrolle">
+          <h3>Was 0&nbsp;% exklusive Nicht-EU-Kontrolle zeigt</h3>
+          <p class="vc-guide__lead">Die Kennzahl zählt die unverzichtbaren Bausteine, die ein Unternehmen außerhalb der EU betreibt, Stufe 0 oder 1.</p>
+          <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+            <caption class="vc-visually-hidden">Exklusive Nicht-EU-Kontrolle</caption>
+            <tbody>
+              <tr><th scope="row">Quelle</th><td>SEAL-0 (das niedrigste Sovereignty Effectiveness Assurance Level) und SEAL-1 (das nächsthöhere) im Cloud Sovereignty Framework der Europäischen Kommission: exklusive Kontrolle durch Parteien außerhalb der EU</td></tr>
+              <tr><th scope="row">Basis</th><td>Unverzichtbare Bausteine, deren Betreiber eine Quelle nennt; jeder andere ist nicht prüfbar und zählt nie als bestanden</td></tr>
+              <tr><th scope="row">0&nbsp;% zeigt</th><td>Kein geprüfter unverzichtbarer Baustein wird von außerhalb der EU betrieben. Das ist bei diesen öffentlichen Diensten üblich: Öffentliche IT-Dienstleister betreiben die meisten ihrer unverzichtbaren Bausteine.</td></tr>
+              <tr><th scope="row">Zeigt nicht</th><td>Etwas über die nicht prüfbaren Bausteine oder über Hersteller außerhalb der EU</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="vc-guide__chapter" data-vc-chapter="glossary" data-vc-nav="Kurzformen">
+          <h3><span data-fig="terms">97</span> Kurzformen und Namen, ausgeschrieben</h3>
+          <p class="vc-guide__lead">Jede steht ausgeschrieben, wo sie in einem Schritt zuerst vorkommt, geprüft an einer Primärquelle. Die Tabelle lässt sich scrollen.</p>
+          <div class="vc-table-wrap vc-table-wrap--scroll glossary-wrap" tabindex="0" role="region" aria-label="Glossar"><table class="vc-table vc-table--compact glossary">
+            <caption class="vc-visually-hidden">Glossar</caption>
+            <thead><tr><th scope="col">Begriff</th><th scope="col">Langform oder was es ist</th></tr></thead>
+            <tbody>
+              <tr data-term="501(c)(3)"><th scope="row">501(c)(3)</th><td>eine Form gemeinnütziger Organisation in den USA</td></tr>
+              <tr data-term="AKDB"><th scope="row">AKDB</th><td>Anstalt für Kommunale Datenverarbeitung in Bayern, eine bayerische Anstalt des öffentlichen Rechts</td></tr>
+              <tr data-term="AltStore PAL"><th scope="row">AltStore PAL</th><td>ein iPhone-App-Store in der EU, benannt nach der alten europäischen Fernsehnorm</td></tr>
+              <tr data-term="AöR"><th scope="row">AöR</th><td>Anstalt des öffentlichen Rechts, eine Einrichtung des öffentlichen Rechts</td></tr>
+              <tr data-term="API"><th scope="row">API</th><td>Application Programming Interface, die Schnittstelle, über die ein Programm ein anderes nutzt</td></tr>
+              <tr data-term="Aptoide"><th scope="row">Aptoide</th><td>ein Android-App-Store aus Lissabon</td></tr>
+              <tr data-term="AusweisApp"><th scope="row">AusweisApp</th><td>die App des Bundes für den Online-Ausweis</td></tr>
+              <tr data-term="authentication server"><th scope="row">authentication server</th><td>der Server, der prüft, wer sich anmeldet</td></tr>
+              <tr data-term="authorisation control"><th scope="row">authorisation control</th><td>der Teil, der regelt, wer im Konto was darf</td></tr>
+              <tr data-term="base concept for a single business account"><th scope="row">base concept for a single business account</th><td>der Plan, nach dem das einheitliche Unternehmenskonto aufgebaut ist und betrieben wird</td></tr>
+              <tr data-term="BayernPortal"><th scope="row">BayernPortal</th><td>das Verwaltungsportal Bayerns</td></tr>
+              <tr data-term="BMDS"><th scope="row">BMDS</th><td>Bundesministerium für Digitales und Staatsmodernisierung, das Digitalministerium des Bundes</td></tr>
+              <tr data-term="BSI"><th scope="row">BSI</th><td>Bundesamt für Sicherheit in der Informationstechnik, die Cyber-Sicherheitsbehörde des Bundes</td></tr>
+              <tr data-term="Bundesdruckerei"><th scope="row">Bundesdruckerei</th><td>das Berliner Unternehmen, das die Personalausweise herstellt</td></tr>
+              <tr data-term="BundID"><th scope="row">BundID</th><td>das Nutzerkonto des Bundes für die Online-Verwaltung</td></tr>
+              <tr data-term="BVA"><th scope="row">BVA</th><td>Bundesverwaltungsamt, die zentrale Dienstleistungsbehörde des Bundes</td></tr>
+              <tr data-term="Claude API"><th scope="row">Claude API</th><td>die Schnittstelle von Anthropic zu ihren KI-Modellen Claude</td></tr>
+              <tr data-term="CNCF"><th scope="row">CNCF</th><td>Cloud Native Computing Foundation, die Stiftung, bei der Kubernetes angesiedelt ist</td></tr>
+              <tr data-term="Common Code"><th scope="row">Common Code</th><td>eine Einheit der Bundesagentur für Sprunginnovationen, die d-you betreibt</td></tr>
+              <tr data-term="container platform"><th scope="row">container platform</th><td>eine Plattform, die Anwendungen jeweils abgeschottet in eigenen Paketen betreibt</td></tr>
+              <tr data-term="content management system"><th scope="row">content management system</th><td>Software, die die Seiten einer Website verwaltet und veröffentlicht</td></tr>
+              <tr data-term="d-NRW"><th scope="row">d-NRW</th><td>eine Anstalt des Landes Nordrhein-Westfalen und seiner Kommunen, die digitale Lösungen für ihre Verwaltungen schafft; ihre Satzung nennt den Namen d-NRW ohne Langform</td></tr>
+              <tr data-term="d-you"><th scope="row">d-you</th><td>der Markenname der deutschen Wallet-App für die digitale Identität der EU</td></tr>
+              <tr data-term="Dataport"><th scope="row">Dataport</th><td>ein öffentlicher IT-Dienstleister</td></tr>
+              <tr data-term="Deutschland-Stack"><th scope="row">Deutschland-Stack</th><td>die IT-Architektur der Verwaltung des Bundes</td></tr>
+              <tr data-term="DeutschlandPortal"><th scope="row">DeutschlandPortal</th><td>der künftige Name des Bundesportals</td></tr>
+              <tr data-term="DVC"><th scope="row">DVC</th><td>Deutsche Verwaltungscloud, die gemeinsame Cloud der öffentlichen Verwaltung</td></tr>
+              <tr data-term="DVDV"><th scope="row">DVDV</th><td>Deutsches Verwaltungsdiensteverzeichnis, das Adressverzeichnis der Verwaltung</td></tr>
+              <tr data-term="EGovG"><th scope="row">EGovG</th><td>E-Government-Gesetz, das E-Government-Gesetz des Bundes</td></tr>
+              <tr data-term="eID"><th scope="row">eID</th><td>elektronische Identität, die Funktion des Ausweises, sich online auszuweisen</td></tr>
+              <tr data-term="ELSTER"><th scope="row">ELSTER</th><td>Elektronische Steuererklärung, das Online-Portal der Steuerverwaltung</td></tr>
+              <tr data-term="ELSTER organisation certificates"><th scope="row">ELSTER organisation certificates</th><td>die Dateien, mit denen sich eine Organisation bei ELSTER ausweist</td></tr>
+              <tr data-term="ePayBL"><th scope="row">ePayBL</th><td>ePayment Bund-Länder, die Bezahlsoftware, die Bund und Länder gemeinsam entwickeln</td></tr>
+              <tr data-term="ePayment"><th scope="row">ePayment</th><td>elektronisches Bezahlen</td></tr>
+              <tr data-term="Erkrath"><th scope="row">Erkrath</th><td>der Ort, an dem die Lucom GmbH ihre Anschrift hat</td></tr>
+              <tr data-term="EUDI"><th scope="row">EUDI</th><td>EU Digital Identity, die EU-Brieftasche für den Identitätsnachweis und Dokumente</td></tr>
+              <tr data-term="F-Droid"><th scope="row">F-Droid</th><td>ein Store für quelloffene Android-Apps</td></tr>
+              <tr data-term="FAQ"><th scope="row">FAQ</th><td>Frequently Asked Questions, eine Seite mit häufig gestellten Fragen</td></tr>
+              <tr data-term="FIT-Connect"><th scope="row">FIT-Connect</th><td>von der FITKO, kurz für Föderale IT-Kooperation; darüber erreichen Anträge aus Onlinediensten die zuständige Behörde</td></tr>
+              <tr data-term="FITKO"><th scope="row">FITKO</th><td>Föderale IT-Kooperation, die gemeinsame IT-Einrichtung von Bund und Ländern</td></tr>
+              <tr data-term="FormsForWeb"><th scope="row">FormsForWeb</th><td>ein Produkt der Lucom GmbH</td></tr>
+              <tr data-term="GitHub Pages"><th scope="row">GitHub Pages</th><td>der Dienst von GitHub, der Websites bereitstellt</td></tr>
+              <tr data-term="GitLab"><th scope="row">GitLab</th><td>Software für Code-Plattformen</td></tr>
+              <tr data-term="Global Access"><th scope="row">Global Access</th><td>ein Rechenzentrumsbetreiber in München</td></tr>
+              <tr data-term="Governikus"><th scope="row">Governikus</th><td>ein Softwareunternehmen in Bremen</td></tr>
+              <tr data-term="GSB"><th scope="row">GSB</th><td>Government Site Builder, das Content-Management-System des Bundes, hier in Version 11</td></tr>
+              <tr data-term="GV. NRW."><th scope="row">GV. NRW.</th><td>Gesetz- und Verordnungsblatt für das Land Nordrhein-Westfalen, das amtliche Verkündungsblatt des Landes</td></tr>
+              <tr data-term="IONOS"><th scope="row">IONOS</th><td>ein Cloud-Anbieter</td></tr>
+              <tr data-term="IT-Planungsrat"><th scope="row">IT-Planungsrat</th><td>das IT-Gremium von Bund und Ländern</td></tr>
+              <tr data-term="IT.Niedersachsen"><th scope="row">IT.Niedersachsen</th><td>der IT-Landesbetrieb Niedersachsens</td></tr>
+              <tr data-term="IT.NRW"><th scope="row">IT.NRW</th><td>Information und Technik Nordrhein-Westfalen, der IT-Landesbetrieb von Nordrhein-Westfalen (NRW)</td></tr>
+              <tr data-term="ITZBund"><th scope="row">ITZBund</th><td>Informationstechnikzentrum Bund, der IT-Dienstleister der Bundesverwaltung</td></tr>
+              <tr data-term="Java"><th scope="row">Java</th><td>eine Programmiersprache</td></tr>
+              <tr data-term="KDN"><th scope="row">KDN</th><td>Dachverband kommunaler IT-Dienstleister, der Verband kommunaler IT-Dienstleister</td></tr>
+              <tr data-term="key store"><th scope="row">key store</th><td>der Ort, an dem die Wallet ihre kryptografischen Schlüssel aufbewahrt</td></tr>
+              <tr data-term="KIPITZ"><th scope="row">KIPITZ</th><td>KI-Plattform des ITZBund, die KI-Plattform der Bundesverwaltung</td></tr>
+              <tr data-term="Kubernetes"><th scope="row">Kubernetes</th><td>Open-Source-Software, die Anwendungen betreibt</td></tr>
+              <tr data-term="Linux Foundation"><th scope="row">Linux Foundation</th><td>eine gemeinnützige US-Organisation</td></tr>
+              <tr data-term="Lucom Interaction Platform"><th scope="row">Lucom Interaction Platform</th><td>die Software der Lucom GmbH für Onlineformulare</td></tr>
+              <tr data-term="Maven Central"><th scope="row">Maven Central</th><td>das zentrale Paketverzeichnis für Java</td></tr>
+              <tr data-term="meineverwaltung.nrw"><th scope="row">meineverwaltung.nrw</th><td>die Webadresse, unter der das Serviceportal.NRW erreichbar ist</td></tr>
+              <tr data-term="Nexus Repository"><th scope="row">Nexus Repository</th><td>die Software von Sonatype, mit der man Paketverzeichnisse betreibt</td></tr>
+              <tr data-term="NOOTS"><th scope="row">NOOTS</th><td>Nationales Once-Only-Technical-System, das System, über das Behörden Nachweise austauschen, damit man sie nur einmal einreicht</td></tr>
+              <tr data-term="NRW"><th scope="row">NRW</th><td>Nordrhein-Westfalen, ein Bundesland</td></tr>
+              <tr data-term="OAuth"><th scope="row">OAuth</th><td>OAuth: ein Internetstandard, nach dem eine Anwendung begrenzten Zugriff auf einen Webdienst erhält</td></tr>
+              <tr data-term="Once-Only System"><th scope="row">Once-Only System</th><td>das nationale System, über das Behörden Nachweise austauschen</td></tr>
+              <tr data-term="Onlinezugangsgesetz"><th scope="row">Onlinezugangsgesetz</th><td>das Gesetz, das Verwaltungsleistungen online verlangt</td></tr>
+              <tr data-term="Onside"><th scope="row">Onside</th><td>ein App-Store in der EU</td></tr>
+              <tr data-term="openCode"><th scope="row">openCode</th><td>die Code-Plattform der öffentlichen Verwaltung</td></tr>
+              <tr data-term="OZG"><th scope="row">OZG</th><td>Onlinezugangsgesetz, das Gesetz, das Verwaltungsleistungen online verlangt</td></tr>
+              <tr data-term="package registry"><th scope="row">package registry</th><td>ein Speicher, in dem Entwickler Softwarepakete veröffentlichen und laden</td></tr>
+              <tr data-term="PAL"><th scope="row">PAL</th><td>Phase Alternating Line, ein Farbcodierverfahren für das analoge Fernsehen, in Europa 1967 eingeführt</td></tr>
+              <tr data-term="PayPage"><th scope="row">PayPage</th><td>die Bezahlseite der ePayBL</td></tr>
+              <tr data-term="PKI"><th scope="row">PKI</th><td>Public-Key-Infrastruktur, das System, das digitale Zertifikate ausstellt und prüft</td></tr>
+              <tr data-term="Postfach 2.0"><th scope="row">Postfach 2.0</th><td>das Postfach des Kontos in der Version 2.0</td></tr>
+              <tr data-term="Reposilite"><th scope="row">Reposilite</th><td>Open-Source-Software, mit der man ein eigenes Paketverzeichnis betreibt</td></tr>
+              <tr data-term="routing service"><th scope="row">routing service</th><td>der Dienst, der findet, wohin ein Antrag geht</td></tr>
+              <tr data-term="SDK"><th scope="row">SDK</th><td>Software Development Kit, fertige Programmbausteine, mit denen Entwickler ihre Software an einen Dienst anbinden</td></tr>
+              <tr data-term="SEAL"><th scope="row">SEAL</th><td>Sovereignty Effectiveness Assurance Level, eine Stufe der Souveränitätsskala der Europäischen Kommission, von SEAL-0 bis SEAL-4</td></tr>
+              <tr data-term="SEITENBAU"><th scope="row">SEITENBAU</th><td>ein Softwareunternehmen</td></tr>
+              <tr data-term="Self-Service-Portal"><th scope="row">Self-Service-Portal</th><td>ein Portal, in dem man den Zugang selbst einrichtet</td></tr>
+              <tr data-term="Serviceportal.NRW"><th scope="row">Serviceportal.NRW</th><td>das Verwaltungsportal von Nordrhein-Westfalen</td></tr>
+              <tr data-term="SID"><th scope="row">SID</th><td>Staatsbetrieb Sächsische Informatik Dienste, der IT-Dienstleister des Freistaats Sachsen</td></tr>
+              <tr data-term="Skich"><th scope="row">Skich</th><td>ein App-Store in der EU</td></tr>
+              <tr data-term="Sonatype"><th scope="row">Sonatype</th><td>ein US-Unternehmen, das Maven Central betreibt</td></tr>
+              <tr data-term="SPRIND"><th scope="row">SPRIND</th><td>Bundesagentur für Sprunginnovationen, die Agentur des Bundes für Sprunginnovationen</td></tr>
+              <tr data-term="STACKIT"><th scope="row">STACKIT</th><td>ein Cloud-Anbieter</td></tr>
+              <tr data-term="SVA"><th scope="row">SVA</th><td>ein IT-Dienstleister</td></tr>
+              <tr data-term="T-Systems MMS"><th scope="row">T-Systems MMS</th><td>T-Systems Multimedia Solutions, ein IT-Dienstleister der Deutschen Telekom</td></tr>
+              <tr data-term="technology stack"><th scope="row">technology stack</th><td>die Software, auf der ein System aufbaut</td></tr>
+              <tr data-term="Trust Center"><th scope="row">Trust Center</th><td>der Zertifikatsdienst der Telekom Security</td></tr>
+              <tr data-term="Twin Data Center"><th scope="row">Twin Data Center</th><td>das Rechenzentrum von Dataport an zwei Standorten</td></tr>
+              <tr data-term="Web tools"><th scope="row">Web tools</th><td>Websuche und Webabruf auf Anthropics Servern</td></tr>
+              <tr data-term="ZaPuK"><th scope="row">ZaPuK</th><td>Zielarchitektur für Postfach- und Kommunikationslösungen, die geplante Zielarchitektur für Postfächer der Verwaltung</td></tr>
+              <tr data-term="ZBDS"><th scope="row">ZBDS</th><td>Zentrale Bezahlkomponente des Deutschland-Stacks, eine geplante zentrale Bezahlkomponente</td></tr>
+              <tr data-term="ZenDiS"><th scope="row">ZenDiS</th><td>Zentrum für Digitale Souveränität der Öffentlichen Verwaltung, die Gesellschaft des Bundes, die openCode betreibt</td></tr>
+              <tr data-term="Zustelldienst"><th scope="row">Zustelldienst</th><td>der Teil von FIT-Connect, der Anträge an die zuständige Behörde zustellt</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="vc-guide__chapter" data-vc-chapter="present" data-vc-nav="So führen Sie vor">
+          <h3>In fünf Minuten vorführen</h3>
+          <p class="vc-guide__lead">Jeder Schritt wartet auf Ihren Klick in der Leiste, im Band oder per Pfeiltaste.</p>
+          <ol class="vc-guide__path">
+            <li><strong>BundID, Verstehen: die Aussage, die zwei Abbildungen und die vier Kennzahlen.</strong> <span class="vc-guide__say">„<span data-fig="score">77</span> <span data-fig="layers">auf 5 von 6 Ebenen</span>, und diese Wiedergabe kostet nichts.“</span> <span class="vc-guide__time">1 min</span></li>
+            <li><strong>FIT-Connect, Recherchieren, dann Bewerten.</strong> <span class="vc-guide__say">„DVDV und PKI zeigen Quellen; der Hersteller der PKI ist nicht ermittelt. Schwächster Baustein: das SDK auf 0, wichtig; alle 5 unverzichtbaren auf 4.“</span> <span class="vc-guide__time">2 min</span></li>
+            <li><strong>Mein Unternehmenskonto, Bewerten, dann Empfehlen.</strong> <span class="vc-guide__say">„Die Plattform unter ELSTER steht auf 2, vorläufig: Keine Quelle nennt ihren Hersteller. Die offene Frage: 92, bestenfalls 100; sinken kann der Wert nicht.“</span> <span class="vc-guide__time">1 min</span></li>
+            <li><strong>Wallet d-you, Empfehlen: die Rechnung der Maßnahme öffnen.</strong> <span class="vc-guide__say">„Der Baustein geht von 0 auf 2, der Zugang von 0 auf 25, der Gesamtwert von 66,7 auf 75,0 auf drei Ebenen; drei bleiben außen vor.“</span> <span class="vc-guide__time">1 min</span></li>
+          </ol>
+        </section>
+      </div>
+      <footer class="vc-dialog__footer vc-guide__footer">
+        <span class="vc-guide__count"></span>
+        <button type="button" class="vc-button vc-button--ghost" data-vc-guide-back><span class="vc-icon vc-icon--chevron-left" aria-hidden="true"></span>Zurück</button>
+        <button type="button" class="vc-button" data-vc-guide-next data-vc-guide-done="Starten">Weiter<span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span></button>
+      </footer>
+    </dialog>
+
+    <!-- Run it live: Vici's live-run dialog. The simulation is the page itself; a live run takes the
+         key, the model, a budget cap and the visitor's acknowledgement, in that order, and its start button
+         waits for the key and the acknowledgement beside the AI notice. The key stays in the page's memory;
+         js/app.js loads the live agent only when a live run starts. -->
+    <dialog class="vc-dialog vc-live start-dialog" id="start-dialog" aria-labelledby="start-title">
+      <header class="vc-dialog__header">
+        <h2 class="vc-dialog__title" id="start-title" data-i18n="p.start.title">Run it live</h2>
+        <button type="button" class="vc-icon-button" data-vc-close aria-label="Close" data-i18n-attr="aria-label:p.close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
+      </header>
+      <div class="vc-dialog__body vc-live__body">
+        <p class="start-live"><span id="live-text">Claude researches BundID on the public web with the same tools and rules, on your own Anthropic API key.</span> <span data-i18n="p.start.facts">A run stops at 40 model calls or at its budget cap. The memo stays a draft; nothing is sent.</span></p>
+        <section class="vc-live__part vc-live__key">
+          <label class="vc-label" for="live-key" data-i18n="p.start.keyLabel">Your API key</label>
+          <div class="vc-live__key-row">
+            <input class="vc-input" id="live-key" name="sa-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" aria-describedby="live-note live-msg" data-1p-ignore data-lpignore="true" data-bwignore="true">
+            <button type="button" class="vc-icon-button" id="live-show" aria-controls="live-key" aria-pressed="false" aria-label="Show key" data-i18n-attr="aria-label:p.start.show"><span class="vc-icon vc-icon--eye" aria-hidden="true"></span></button>
+          </div>
+          <p class="vc-help" id="live-note"><span data-i18n="p.start.note">The key stays in this page's memory and goes only to api.anthropic.com; a reload forgets it.</span> <a href="https://platform.claude.com/settings/keys" rel="noopener" target="_blank" data-i18n="p.start.getKey">Get a key in the Claude Console</a></p>
+          <p class="vc-help vc-help--error" id="live-msg" role="status"></p>
+          <p class="vc-live__current" id="live-current" hidden><span data-i18n="p.start.held">Key in memory:</span> <span class="vc-live__masked" id="live-masked"></span> <button type="button" class="vc-button vc-button--ghost vc-button--sm vc-live__forget" id="live-forget" data-i18n="p.start.forget">Forget key</button></p>
+        </section>
+        <fieldset class="vc-live__part vc-live__setting">
+          <legend class="vc-label" data-i18n="p.start.modelLabel">Model</legend>
+          <select class="vc-select" id="live-model" aria-label="Model" data-i18n-attr="aria-label:p.start.modelLabel"></select>
+        </fieldset>
+        <div class="vc-live__part vc-live__cap">
+          <label class="vc-label" for="live-cap" data-i18n="p.start.cap">Budget cap for this run</label>
+          <div class="vc-slider-field">
+            <input class="vc-slider" id="live-cap" type="range" min="0.5" max="3" step="0.5" value="1.5">
+            <output class="vc-live__value" for="live-cap" id="live-cap-value">€1.50</output>
+          </div>
+        </div>
+        <label class="vc-checkbox vc-live__ack"><input type="checkbox" id="live-ack"> <span data-i18n="p.start.ack">I will research public services only and enter nothing confidential, personal or otherwise protected.</span></label>
+        <p class="vc-live__estimate" id="live-estimate" aria-live="polite"></p>
+      </div>
+      <footer class="vc-dialog__footer vc-live__footer">
+        <span class="vc-tag vc-tag--feature ai-notice-full"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span><span data-i18n="p.ai">You are interacting with an AI system</span></span>
+        <button type="button" class="vc-button vc-live__start" id="live-start" disabled data-vc-live><span class="vc-icon vc-icon--key" aria-hidden="true"></span><span data-i18n="p.start.liveGo">Check key and start</span></button>
+      </footer>
+    </dialog>
+
   </main>
 
-  <!-- How a figure is made (2.1.0): one popover, filled for the block, layer or score that opens it, by
-       click or Enter; Esc closes it and the focus goes back to what opened it. -->
-  <div class="vc-popover makeup" id="makeup" popover role="dialog" aria-labelledby="makeup-title" tabindex="-1"></div>
-
-  <!-- All services (2.1.0): every case's four figures, computed in this tab from its pre-run, sorted by
-       score; the cases without an assessment and this prototype apart. Compare shows two or three side by
-       side. Nothing is stored. -->
-  <dialog class="vc-dialog vc-dialog--lg overview" id="overview" aria-labelledby="overview-title">
-    <header class="vc-dialog__header">
-      <h2 class="vc-dialog__title" id="overview-title" data-i18n="p.ov.title">All services, by overall score</h2>
-      <button type="button" class="vc-icon-button" data-vc-close aria-label="Close" data-i18n-attr="aria-label:p.close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
-    </header>
-    <div class="vc-dialog__body overview-body" id="overview-body"></div>
-    <footer class="vc-dialog__footer overview-foot">
-      <p class="overview-note" id="overview-note" data-i18n="p.ov.note">Every figure computed by code from the agent's run of each service, in your browser; indicative.</p>
-      <button type="button" class="vc-button" id="ov-cmp" disabled><span class="vc-icon vc-icon--scale" aria-hidden="true"></span><span id="ov-cmp-text">Compare</span></button>
-    </footer>
-  </dialog>
-  <dialog class="vc-dialog vc-dialog--lg cmp" id="cmp" aria-labelledby="cmp-title">
-    <header class="vc-dialog__header">
-      <h2 class="vc-dialog__title" id="cmp-title">Compare</h2>
-      <button type="button" class="vc-icon-button" data-vc-close aria-label="Close" data-i18n-attr="aria-label:p.close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
-    </header>
-    <div class="vc-dialog__body cmp-body" id="cmp-body"></div>
-    <footer class="vc-dialog__footer cmp-foot">
-      <p class="overview-note" data-i18n="p.cmp.note">Every figure computed by code from the agent's runs of these services, in your browser; indicative.</p>
-      <button type="button" class="vc-button vc-button--secondary" id="cmp-all"><span class="vc-icon vc-icon--list" aria-hidden="true"></span><span data-i18n="p.ov.open">All services</span></button>
-    </footer>
-  </dialog>
-
-  <!-- How it works, once in English and once in German: Vici's guide. vici.js builds each chapter rail and
-       opens the guide of the page's language once per browser tab (js/lang.js keeps the other one closed);
-       ?guide=0 keeps it closed, ?guide=present opens the talk track. Every figure in them is BundID's, as
-       the engine computes it; js/app.js writes them in from the same run the tiles show (data-fig). -->
-  <dialog class="vc-dialog vc-guide" id="guide-en" lang="en-GB" aria-labelledby="guide-en-title" data-vc-guide data-vc-guide-auto data-vc-guide-count="{n} of {total}" data-vc-guide-rail="Chapters">
-    <header class="vc-dialog__header">
-      <h2 class="vc-dialog__title" id="guide-en-title">How the prototype works</h2>
-      <button type="button" class="vc-icon-button" data-vc-close aria-label="Close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
-    </header>
-    <div class="vc-guide__chapters">
-      <section class="vc-guide__chapter" data-vc-chapter="what" data-vc-nav="What it does">
-        <h3>Who makes and who runs BundID, block by block</h3>
-        <p class="vc-guide__lead">Digital sovereignty asks who makes and who runs each part of a public service, and from where. An AI agent finds out for BundID, with a source for every finding.</p>
-        <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
-          <caption class="vc-visually-hidden">The case it opens on</caption>
-          <tbody>
-            <tr><th scope="row">Service</th><td>BundID, the federal account for signing in to online public services</td></tr>
-            <tr><th scope="row">Read</th><td><span data-fig="pages">11</span> pages, <span data-fig="quotes">21</span> quotes kept; the run of <span data-fig="as-of">7 December 2026</span>, replayed offline</td></tr>
-            <tr><th scope="row">Found</th><td><span data-fig="blocks">6</span> building blocks <span data-fig="layers">on 5 of 6 layers</span></td></tr>
-            <tr><th scope="row">On screen</th><td>Left, the result with its sources; right, what the agent did for it and what you do next.</td></tr>
-            <tr><th scope="row">Yours to decide</th><td>One action and the open questions, each worked out on a copy; nothing is sent</td></tr>
-            <tr><th scope="row">Indicative</th><td>Every level and score: not an official assessment, and not an official service of the German Federal Government</td></tr>
-          </tbody>
-        </table></div>
-      </section>
-      <section class="vc-guide__chapter" data-vc-chapter="how" data-vc-nav="How it works">
-        <h3>Code scores every block, four figures sum it up</h3>
-        <p class="vc-guide__lead">Code, not the AI, turns the agent's sources into levels and figures.</p>
-        <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
-          <caption class="vc-visually-hidden">Key figures</caption>
-          <thead><tr><th scope="col">Figure</th><th scope="col">What it measures</th><th scope="col">BundID</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Overall score</th><td>Mean of the layers with evidence, out of 100, with its evidence base</td><td><span data-fig="score">77</span> <span data-fig="layers">on 5 of 6 layers</span></td></tr>
-            <tr><th scope="row">Weakest block</th><td>Lowest level of all blocks (provisional where a missing maker or operator sets it), essential, important or supporting; then the essential blocks' lowest level</td><td><span data-fig="weakest">Level 0</span>, <span data-fig="weakest-name">AusweisApp in the App Store, important · hosting not determined</span>. <span data-fig="essential">Lowest essential block: Kubernetes platform, level 3</span></td></tr>
-            <tr><th scope="row">Exclusive non-EU control</th><td>Essential blocks run from outside the EU, and the checked base</td><td><span data-fig="exclusive">0&nbsp;%</span>, <span data-fig="checked">of the essential blocks · all 4 checked</span></td></tr>
-            <tr><th scope="row">Session cost</th><td>What a live run would cost</td><td>≈&nbsp;<span data-fig="cost">€0.60</span>; <span data-fig="replay">this replay: €0</span></td></tr>
-          </tbody>
-        </table></div>
-      </section>
-      <section class="vc-guide__chapter" data-vc-chapter="words" data-vc-nav="The words">
-        <h3>Evidenced, not determined, provisional</h3>
-        <p class="vc-guide__lead">Each block says what its sources show and what they don't; a gap never reads as a finding.</p>
-        <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
-          <caption class="vc-visually-hidden">The words the screens use</caption>
-          <tbody>
-            <tr><th scope="row">Evidenced</th><td>A checked quote from a page the agent read supports it</td></tr>
-            <tr><th scope="row">Not determined</th><td>No source read names it; the research notes list the searches</td></tr>
-            <tr><th scope="row">Provisional</th><td>A level that a missing maker or operator sets: capped at 2, drawn dashed</td></tr>
-            <tr><th scope="row">Essential</th><td>The service stops without it, and it counts three times; important twice, supporting once</td></tr>
-            <tr><th scope="row">Evidence base</th><td>Layers with evidence, and blocks whose maker and operator are both evidenced</td></tr>
-          </tbody>
-        </table></div>
-      </section>
-      <section class="vc-guide__chapter" data-vc-chapter="levels" data-vc-nav="The levels">
-        <h3>A block's level comes from its maker and its operator</h3>
-        <p class="vc-guide__lead">A block gets the lower of two levels, one for its maker and one for its operator. Open source made outside the EU still reaches 3.</p>
-        <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
-          <caption class="vc-visually-hidden">The levels</caption>
-          <tbody>
-            <tr><th scope="row">4</th><td>Made and run in Germany or another EU state</td></tr>
-            <tr><th scope="row">3</th><td>Made outside the EU as open source, run in the EU</td></tr>
-            <tr><th scope="row">2</th><td>Made outside the EU, not open source</td></tr>
-            <tr><th scope="row">2, provisional</th><td>Maker or operator not determined: capped at 2 until known</td></tr>
-            <tr><th scope="row">1</th><td>Run by a company from outside the EU, on servers in the EU</td></tr>
-            <tr><th scope="row">0</th><td>Run by a company from outside the EU, with no sign its servers are in the EU</td></tr>
-            <tr><th scope="row">No level</th><td>Maker and operator both not determined: the block is shown and not counted</td></tr>
-          </tbody>
-        </table></div>
-      </section>
-      <section class="vc-guide__chapter" data-vc-chapter="exclusive" data-vc-nav="Exclusive control">
-        <h3>What 0&nbsp;% exclusive non-EU control shows</h3>
-        <p class="vc-guide__lead">The figure counts the essential blocks that a company outside the EU runs, at level 0 or 1.</p>
-        <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
-          <caption class="vc-visually-hidden">Exclusive non-EU control</caption>
-          <tbody>
-            <tr><th scope="row">Source</th><td>SEAL-0 and SEAL-1, the two lowest Sovereignty Effectiveness Assurance Levels of the European Commission's Cloud Sovereignty Framework: exclusive control by parties outside the EU</td></tr>
-            <tr><th scope="row">Base</th><td>Essential blocks whose operator a source names; any other can't be checked and never counts as passed</td></tr>
-            <tr><th scope="row">0&nbsp;% shows</th><td>No checked essential block is run from outside the EU. That is the usual result for these public services: public IT providers run most of their essential blocks.</td></tr>
-            <tr><th scope="row">It doesn't show</th><td>Anything about the blocks that can't be checked, or about makers outside the EU</td></tr>
-          </tbody>
-        </table></div>
-      </section>
-      <section class="vc-guide__chapter" data-vc-chapter="glossary" data-vc-nav="Short forms">
-        <h3><span data-fig="terms">104</span> short forms and names, written out</h3>
-        <p class="vc-guide__lead">Each is written out where it first appears on a step, its long form checked against a primary source. Scroll the table to see all of them.</p>
-        <div class="vc-table-wrap vc-table-wrap--scroll glossary-wrap" tabindex="0" role="region" aria-label="Glossary"><table class="vc-table vc-table--compact glossary">
-          <caption class="vc-visually-hidden">Glossary</caption>
-          <thead><tr><th scope="col">Term</th><th scope="col">Long form or what it is</th></tr></thead>
-          <tbody>
-            <tr data-term="501(c)(3)"><th scope="row">501(c)(3)</th><td>a class of US non-profit organisation</td></tr>
-            <tr data-term="AKDB"><th scope="row">AKDB</th><td>Anstalt für Kommunale Datenverarbeitung in Bayern – a Bavarian public body</td></tr>
-            <tr data-term="AltStore PAL"><th scope="row">AltStore PAL</th><td>an iPhone app store in the EU, named after Europe's old television standard</td></tr>
-            <tr data-term="AöR"><th scope="row">AöR</th><td>Anstalt des öffentlichen Rechts – an institution under public law</td></tr>
-            <tr data-term="API"><th scope="row">API</th><td>application programming interface – the way one program uses another</td></tr>
-            <tr data-term="Aptoide"><th scope="row">Aptoide</th><td>an Android app store from Lisbon</td></tr>
-            <tr data-term="AusweisApp"><th scope="row">AusweisApp</th><td>the federal app for the online ID</td></tr>
-            <tr data-term="authentication server"><th scope="row">authentication server</th><td>the server that checks who signs in</td></tr>
-            <tr data-term="authorisation control"><th scope="row">authorisation control</th><td>the part that decides who may do what in the account</td></tr>
-            <tr data-term="base concept for a single business account"><th scope="row">base concept for a single business account</th><td>the plan by which the single business account is set up and run</td></tr>
-            <tr data-term="Bayerisches Landesamt für Steuern"><th scope="row">Bayerisches Landesamt für Steuern</th><td>the Bavarian State Office for Taxes</td></tr>
-            <tr data-term="BayernPortal"><th scope="row">BayernPortal</th><td>Bavaria's administration portal</td></tr>
-            <tr data-term="BMDS"><th scope="row">BMDS</th><td>Bundesministerium für Digitales und Staatsmodernisierung – the Federal Ministry for Digital Affairs and State Modernisation</td></tr>
-            <tr data-term="BSI"><th scope="row">BSI</th><td>Federal Office for Information Security – Germany's federal cyber security authority</td></tr>
-            <tr data-term="Bundesdruckerei"><th scope="row">Bundesdruckerei</th><td>the company in Berlin that makes German identity cards</td></tr>
-            <tr data-term="BundID"><th scope="row">BundID</th><td>the federal user account for online administration</td></tr>
-            <tr data-term="BVA"><th scope="row">BVA</th><td>Bundesverwaltungsamt – the Federal Office of Administration</td></tr>
-            <tr data-term="Claude API"><th scope="row">Claude API</th><td>Anthropic's interface to its Claude AI models</td></tr>
-            <tr data-term="CNCF"><th scope="row">CNCF</th><td>Cloud Native Computing Foundation – the foundation that hosts Kubernetes</td></tr>
-            <tr data-term="Common Code"><th scope="row">Common Code</th><td>a unit of the federal innovation agency that runs the d-you app</td></tr>
-            <tr data-term="container platform"><th scope="row">container platform</th><td>a platform that runs applications, each sealed in its own package</td></tr>
-            <tr data-term="content management system"><th scope="row">content management system</th><td>software that holds and publishes a website's pages</td></tr>
-            <tr data-term="d-NRW"><th scope="row">d-NRW</th><td>a public institution of North Rhine-Westphalia and its municipalities that builds digital solutions for their administrations; its statute gives the name d-NRW without a long form</td></tr>
-            <tr data-term="d-you"><th scope="row">d-you</th><td>the brand name of Germany's wallet app for the EU digital identity</td></tr>
-            <tr data-term="Dataport"><th scope="row">Dataport</th><td>a public IT provider</td></tr>
-            <tr data-term="delivery service"><th scope="row">delivery service</th><td>FIT-Connect's part that carries submitted applications to the responsible authority</td></tr>
-            <tr data-term="Deutschland-Stack"><th scope="row">Deutschland-Stack</th><td>the federal administration's IT architecture</td></tr>
-            <tr data-term="DeutschlandPortal"><th scope="row">DeutschlandPortal</th><td>the future name of the Federal Portal</td></tr>
-            <tr data-term="DVC"><th scope="row">DVC</th><td>Deutsche Verwaltungscloud – the administration's shared cloud</td></tr>
-            <tr data-term="DVDV"><th scope="row">DVDV</th><td>Deutsches Verwaltungsdiensteverzeichnis – the administrations' address directory</td></tr>
-            <tr data-term="EGovG"><th scope="row">EGovG</th><td>E-Government-Gesetz – the federal e-government act</td></tr>
-            <tr data-term="eID"><th scope="row">eID</th><td>electronic identity – the identity card's function for proving who you are online</td></tr>
-            <tr data-term="ELSTER"><th scope="row">ELSTER</th><td>Elektronische Steuererklärung – the online tax portal</td></tr>
-            <tr data-term="ELSTER organisation certificates"><th scope="row">ELSTER organisation certificates</th><td>the files with which an organisation proves its identity to ELSTER</td></tr>
-            <tr data-term="ePayBL"><th scope="row">ePayBL</th><td>ePayment Bund-Länder – the payment software the Federation and the federal states develop together</td></tr>
-            <tr data-term="ePayment"><th scope="row">ePayment</th><td>paying online</td></tr>
-            <tr data-term="Erkrath"><th scope="row">Erkrath</th><td>the town of Lucom GmbH's address</td></tr>
-            <tr data-term="EUDI"><th scope="row">EUDI</th><td>EU Digital Identity – the EU's wallet for proving identity and storing documents</td></tr>
-            <tr data-term="F-Droid"><th scope="row">F-Droid</th><td>a store of open-source Android apps</td></tr>
-            <tr data-term="FAQ"><th scope="row">FAQ</th><td>frequently asked questions – a page of common questions and answers</td></tr>
-            <tr data-term="FIT-Connect"><th scope="row">FIT-Connect</th><td>made by the FITKO, short for Föderale IT-Kooperation; applications from online services reach the responsible authority through it</td></tr>
-            <tr data-term="FITKO"><th scope="row">FITKO</th><td>Föderale IT-Kooperation – the joint IT body of the Federation and the federal states</td></tr>
-            <tr data-term="FormsForWeb"><th scope="row">FormsForWeb</th><td>a product of Lucom GmbH</td></tr>
-            <tr data-term="Freistaat Bayern"><th scope="row">Freistaat Bayern</th><td>the Free State of Bavaria</td></tr>
-            <tr data-term="GitHub Pages"><th scope="row">GitHub Pages</th><td>GitHub's service for hosting websites</td></tr>
-            <tr data-term="GitLab"><th scope="row">GitLab</th><td>software for code platforms</td></tr>
-            <tr data-term="Global Access"><th scope="row">Global Access</th><td>a data centre company in Munich</td></tr>
-            <tr data-term="Governikus"><th scope="row">Governikus</th><td>a software company in Bremen</td></tr>
-            <tr data-term="GSB"><th scope="row">GSB</th><td>Government Site Builder – the federal content management system, here in version 11</td></tr>
-            <tr data-term="GV. NRW."><th scope="row">GV. NRW.</th><td>Gesetz- und Verordnungsblatt für das Land Nordrhein-Westfalen – the state's official gazette for laws and ordinances</td></tr>
-            <tr data-term="IONOS"><th scope="row">IONOS</th><td>a cloud provider</td></tr>
-            <tr data-term="IT-Planungsrat"><th scope="row">IT-Planungsrat</th><td>the IT planning council of the Federation and the federal states</td></tr>
-            <tr data-term="IT.Niedersachsen"><th scope="row">IT.Niedersachsen</th><td>Lower Saxony's state IT office</td></tr>
-            <tr data-term="IT.NRW"><th scope="row">IT.NRW</th><td>Information und Technik Nordrhein-Westfalen – the state IT office of North Rhine-Westphalia (NRW)</td></tr>
-            <tr data-term="ITZBund"><th scope="row">ITZBund</th><td>Informationstechnikzentrum Bund – the federal IT service centre</td></tr>
-            <tr data-term="Java"><th scope="row">Java</th><td>a programming language</td></tr>
-            <tr data-term="KDN"><th scope="row">KDN</th><td>Dachverband kommunaler IT-Dienstleister – the umbrella body of municipal IT providers</td></tr>
-            <tr data-term="key store"><th scope="row">key store</th><td>where the wallet keeps its cryptographic keys</td></tr>
-            <tr data-term="KIPITZ"><th scope="row">KIPITZ</th><td>KI-Plattform des ITZBund – the federal administration's AI platform</td></tr>
-            <tr data-term="Kubernetes"><th scope="row">Kubernetes</th><td>open-source software that runs apps</td></tr>
-            <tr data-term="Land Nordrhein-Westfalen"><th scope="row">Land Nordrhein-Westfalen</th><td>the State of North Rhine-Westphalia</td></tr>
-            <tr data-term="Linux Foundation"><th scope="row">Linux Foundation</th><td>a US non-profit</td></tr>
-            <tr data-term="Lucom Interaction Platform"><th scope="row">Lucom Interaction Platform</th><td>Lucom GmbH's software for online forms</td></tr>
-            <tr data-term="Maven Central"><th scope="row">Maven Central</th><td>the central package registry for Java</td></tr>
-            <tr data-term="meineverwaltung.nrw"><th scope="row">meineverwaltung.nrw</th><td>the web address where the Serviceportal.NRW is reached</td></tr>
-            <tr data-term="Ministerium für Heimat, Kommunales, Bau und Digitalisierung"><th scope="row">Ministerium für Heimat, Kommunales, Bau und Digitalisierung</th><td>the state ministry in charge of digitalisation</td></tr>
-            <tr data-term="Nexus Repository"><th scope="row">Nexus Repository</th><td>Sonatype's software for running package registries</td></tr>
-            <tr data-term="NOOTS"><th scope="row">NOOTS</th><td>National Once-Only Technical System – the system through which authorities exchange evidence so citizens hand it in only once</td></tr>
-            <tr data-term="NRW"><th scope="row">NRW</th><td>North Rhine-Westphalia – a German state</td></tr>
-            <tr data-term="OAuth"><th scope="row">OAuth</th><td>OAuth: an internet standard by which an app is given limited access to a web service</td></tr>
-            <tr data-term="Once-Only System"><th scope="row">Once-Only System</th><td>the national system for exchanging evidence between authorities</td></tr>
-            <tr data-term="Online Access Act"><th scope="row">Online Access Act</th><td>the German law that has administrations offer their services online</td></tr>
-            <tr data-term="Online ID"><th scope="row">Online ID</th><td>the identity card's online identification</td></tr>
-            <tr data-term="Onside"><th scope="row">Onside</th><td>an app store in the EU</td></tr>
-            <tr data-term="openCode"><th scope="row">openCode</th><td>the public sector's code platform</td></tr>
-            <tr data-term="OZG"><th scope="row">OZG</th><td>Onlinezugangsgesetz – the act that obliges administrations to offer their services online</td></tr>
-            <tr data-term="package registry"><th scope="row">package registry</th><td>a store of software packages that developers publish and download for their own projects</td></tr>
-            <tr data-term="PAL"><th scope="row">PAL</th><td>Phase Alternating Line – a colour encoding system for analogue television, introduced in Europe in 1967</td></tr>
-            <tr data-term="PayPage"><th scope="row">PayPage</th><td>ePayBL's payment page</td></tr>
-            <tr data-term="PKI"><th scope="row">PKI</th><td>public key infrastructure – the system that issues and checks digital certificates</td></tr>
-            <tr data-term="Postfach 2.0"><th scope="row">Postfach 2.0</th><td>the account's mailbox in its version 2.0</td></tr>
-            <tr data-term="Reposilite"><th scope="row">Reposilite</th><td>open-source software for running a package registry of one's own</td></tr>
-            <tr data-term="routing service"><th scope="row">routing service</th><td>the service that finds where an application goes</td></tr>
-            <tr data-term="SDK"><th scope="row">SDK</th><td>software development kit – ready-made building blocks with which developers connect their software to a service</td></tr>
-            <tr data-term="SEAL"><th scope="row">SEAL</th><td>Sovereignty Effectiveness Assurance Level – a level of the European Commission's sovereignty scale, from SEAL-0 to SEAL-4</td></tr>
-            <tr data-term="SEITENBAU"><th scope="row">SEITENBAU</th><td>a software company</td></tr>
-            <tr data-term="Self-Service-Portal"><th scope="row">Self-Service-Portal</th><td>a portal where users set up their own access</td></tr>
-            <tr data-term="Serviceportal.NRW"><th scope="row">Serviceportal.NRW</th><td>North Rhine-Westphalia's administration portal</td></tr>
-            <tr data-term="SID"><th scope="row">SID</th><td>Staatsbetrieb Sächsische Informatik Dienste – Saxony's state IT provider</td></tr>
-            <tr data-term="Skich"><th scope="row">Skich</th><td>an app store in the EU</td></tr>
-            <tr data-term="Sonatype"><th scope="row">Sonatype</th><td>a US company that runs Maven Central</td></tr>
-            <tr data-term="SPRIND"><th scope="row">SPRIND</th><td>Bundesagentur für Sprunginnovationen – the Federal Agency for Breakthrough Innovation</td></tr>
-            <tr data-term="STACKIT"><th scope="row">STACKIT</th><td>a cloud provider</td></tr>
-            <tr data-term="SVA"><th scope="row">SVA</th><td>an IT service company</td></tr>
-            <tr data-term="T-Systems MMS"><th scope="row">T-Systems MMS</th><td>T-Systems Multimedia Solutions, an IT service company of Deutsche Telekom</td></tr>
-            <tr data-term="technology stack"><th scope="row">technology stack</th><td>the software a system is built on</td></tr>
-            <tr data-term="Trust Center"><th scope="row">Trust Center</th><td>Telekom Security's certificate service</td></tr>
-            <tr data-term="Twin Data Center"><th scope="row">Twin Data Center</th><td>Dataport's data centre on two sites</td></tr>
-            <tr data-term="Verwaltungs-PKI"><th scope="row">Verwaltungs-PKI</th><td>the German administration's public key infrastructure, which issues digital certificates</td></tr>
-            <tr data-term="Web tools"><th scope="row">Web tools</th><td>web search and fetch on Anthropic's servers</td></tr>
-            <tr data-term="ZaPuK"><th scope="row">ZaPuK</th><td>Zielarchitektur für Postfach- und Kommunikationslösungen – the planned target architecture for administrations' mailboxes</td></tr>
-            <tr data-term="ZBDS"><th scope="row">ZBDS</th><td>Zentrale Bezahlkomponente des Deutschland-Stacks – a planned central payment component</td></tr>
-            <tr data-term="ZenDiS"><th scope="row">ZenDiS</th><td>Zentrum für Digitale Souveränität der Öffentlichen Verwaltung – the federal company that runs openCode</td></tr>
-            <tr data-term="Zustelldienst"><th scope="row">Zustelldienst</th><td>German for delivery service</td></tr>
-          </tbody>
-        </table></div>
-      </section>
-      <section class="vc-guide__chapter" data-vc-chapter="present" data-vc-nav="How to present">
-        <h3>Show it in five minutes</h3>
-        <p class="vc-guide__lead">It plays by itself and stops where you act; Space pauses.</p>
-        <ol class="vc-guide__path">
-          <li><strong>BundID, Understand: the two panels and the four figures.</strong> <span class="vc-guide__say">“<span data-fig="score">77</span> <span data-fig="layers">on 5 of 6 layers</span>, and this replay costs nothing.”</span> <span class="vc-guide__time">1 min</span></li>
-          <li><strong>FIT-Connect, Research, then Score.</strong> <span class="vc-guide__say">“DVDV and PKI show their sources; the PKI's maker is not determined. Weakest block: the SDK at 0, important; all 5 essential blocks are at 4.”</span> <span class="vc-guide__time">2 min</span></li>
-          <li><strong>Mein Unternehmenskonto, Score, then Recommend.</strong> <span class="vc-guide__say">“The platform under ELSTER is at 2, provisional: no source names its maker. The open question: 92, at best 100; it can't fall.”</span> <span class="vc-guide__time">1 min</span></li>
-          <li><strong>ID wallet d-you, Recommend: open the action's arithmetic.</strong> <span class="vc-guide__say">“The block goes from 0 to 2, access from 0 to 25, the overall from 66.7 to 75.0 on three layers; three are left out.”</span> <span class="vc-guide__time">1 min</span></li>
-        </ol>
-      </section>
-    </div>
-    <footer class="vc-dialog__footer vc-guide__footer">
-      <span class="vc-guide__count"></span>
-      <button type="button" class="vc-button vc-button--ghost" data-vc-guide-back><span class="vc-icon vc-icon--chevron-left" aria-hidden="true"></span>Back</button>
-      <button type="button" class="vc-button" data-vc-guide-next data-vc-guide-done="Start">Next<span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span></button>
-    </footer>
-  </dialog>
-
-  <dialog class="vc-dialog vc-guide" id="guide-de" lang="de" aria-labelledby="guide-de-title" data-vc-guide data-vc-guide-auto data-vc-guide-count="{n} von {total}" data-vc-guide-rail="Kapitel">
-    <header class="vc-dialog__header">
-      <h2 class="vc-dialog__title" id="guide-de-title">So funktioniert der Prototyp</h2>
-      <button type="button" class="vc-icon-button" data-vc-close aria-label="Schließen"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
-    </header>
-    <div class="vc-guide__chapters">
-      <section class="vc-guide__chapter" data-vc-chapter="what" data-vc-nav="Was er tut">
-        <h3>Wer die BundID herstellt und betreibt, Baustein für Baustein</h3>
-        <p class="vc-guide__lead">Digitale Souveränität fragt, wer jeden Teil eines öffentlichen Dienstes herstellt und betreibt, und von wo. Ein KI-Agent findet es für die BundID heraus, mit einer Quelle für jeden Befund.</p>
-        <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
-          <caption class="vc-visually-hidden">Der Fall, mit dem er startet</caption>
-          <tbody>
-            <tr><th scope="row">Dienst</th><td>BundID, das Konto des Bundes für die Anmeldung bei Onlinediensten der Verwaltung</td></tr>
-            <tr><th scope="row">Gelesen</th><td><span data-fig="pages">11</span> Seiten, <span data-fig="quotes">21</span> Zitate belegt; der Lauf vom <span data-fig="as-of">7. Dezember 2026</span>, offline nachgespielt</td></tr>
-            <tr><th scope="row">Gefunden</th><td><span data-fig="blocks">6</span> Bausteine <span data-fig="layers">auf 5 von 6 Ebenen</span></td></tr>
-            <tr><th scope="row">Bildschirm</th><td>Links steht das Ergebnis mit seinen Belegen, rechts, was der Agent dafür getan hat und was Sie als Nächstes tun.</td></tr>
-            <tr><th scope="row">Ihre Wahl</th><td>Eine Maßnahme und die offenen Fragen, jede an einer Kopie durchgerechnet; nichts wird versendet</td></tr>
-            <tr><th scope="row">Indikativ</th><td>Jede Stufe und jeder Wert: keine amtliche Bewertung und kein offizielles Angebot der Bundesregierung</td></tr>
-          </tbody>
-        </table></div>
-      </section>
-      <section class="vc-guide__chapter" data-vc-chapter="how" data-vc-nav="So funktioniert's">
-        <h3>Code bewertet jeden Baustein, vier Kennzahlen zeigen es</h3>
-        <p class="vc-guide__lead">Code, nicht die KI, berechnet aus den Quellen Stufen und Kennzahlen.</p>
-        <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
-          <caption class="vc-visually-hidden">Kennzahlen</caption>
-          <thead><tr><th scope="col">Kennzahl</th><th scope="col">Was sie misst</th><th scope="col">BundID</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Gesamtwert</th><td>Mittel der Ebenen mit Belegen, von 100, mit seiner Belegbasis</td><td><span data-fig="score">77</span> <span data-fig="layers">auf 5 von 6 Ebenen</span></td></tr>
-            <tr><th scope="row">Schwächster Baustein</th><td>Niedrigste Stufe aller Bausteine (vorläufig, wo Hersteller oder Betreiber fehlt), unverzichtbar, wichtig oder unterstützend; dann die niedrigste der unverzichtbaren</td><td><span data-fig="weakest">Stufe 0</span>, <span data-fig="weakest-name">AusweisApp im App Store, wichtig · Hosting nicht ermittelt</span>. <span data-fig="essential">Niedrigster unverzichtbarer Baustein: Kubernetes-Plattform, Stufe 3</span></td></tr>
-            <tr><th scope="row">Exklusive Nicht-EU-Kontrolle</th><td>Unverzichtbare Bausteine, von außerhalb der EU betrieben; dazu die geprüfte Basis</td><td><span data-fig="exclusive">0&nbsp;%</span>, <span data-fig="checked">der unverzichtbaren Bausteine · alle 4 geprüft</span></td></tr>
-            <tr><th scope="row">Sitzungskosten</th><td>Was ein Live-Lauf kosten würde</td><td>≈&nbsp;<span data-fig="cost">0,60&nbsp;€</span>; <span data-fig="replay">diese Wiedergabe: 0&nbsp;€</span></td></tr>
-          </tbody>
-        </table></div>
-      </section>
-      <section class="vc-guide__chapter" data-vc-chapter="words" data-vc-nav="Die Wörter">
-        <h3>Belegt, nicht ermittelt, vorläufig</h3>
-        <p class="vc-guide__lead">Jeder Baustein sagt, was seine Quellen zeigen und was nicht; eine Lücke liest sich nie als Befund.</p>
-        <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
-          <caption class="vc-visually-hidden">Die Wörter auf dem Bildschirm</caption>
-          <tbody>
-            <tr><th scope="row">Belegt</th><td>Ein geprüftes Zitat einer gelesenen Seite stützt es</td></tr>
-            <tr><th scope="row">Nicht ermittelt</th><td>Keine gelesene Quelle nennt es; die Recherchenotizen listen die Suchen</td></tr>
-            <tr><th scope="row">Vorläufig</th><td>Eine Stufe, die ein fehlender Hersteller oder Betreiber setzt: auf 2 begrenzt, gestrichelt</td></tr>
-            <tr><th scope="row">Unverzichtbar</th><td>Ohne ihn steht der Dienst still, er zählt dreifach; wichtig zweifach, unterstützend einfach</td></tr>
-            <tr><th scope="row">Belegbasis</th><td>Ebenen mit Belegen und Bausteine, bei denen Hersteller und Betreiber belegt sind</td></tr>
-          </tbody>
-        </table></div>
-      </section>
-      <section class="vc-guide__chapter" data-vc-chapter="levels" data-vc-nav="Die Stufen">
-        <h3>Hersteller und Betreiber bestimmen die Stufe eines Bausteins</h3>
-        <p class="vc-guide__lead">Ein Baustein bekommt die niedrigere von zwei Stufen, eine für den Hersteller und eine für den Betreiber. Quelloffenes von außerhalb der EU erreicht noch 3.</p>
-        <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
-          <caption class="vc-visually-hidden">Die Stufen</caption>
-          <tbody>
-            <tr><th scope="row">4</th><td>In Deutschland oder einem anderen EU-Staat hergestellt und betrieben</td></tr>
-            <tr><th scope="row">3</th><td>Außerhalb der EU hergestellt, quelloffen, in der EU betrieben</td></tr>
-            <tr><th scope="row">2</th><td>Außerhalb der EU hergestellt, nicht quelloffen</td></tr>
-            <tr><th scope="row">2, vorläufig</th><td>Hersteller oder Betreiber nicht ermittelt: bis dahin auf 2 begrenzt</td></tr>
-            <tr><th scope="row">1</th><td>Von einem Unternehmen außerhalb der EU betrieben, auf Servern in der EU</td></tr>
-            <tr><th scope="row">0</th><td>Von einem Unternehmen außerhalb der EU betrieben, ohne Beleg für Server in der EU</td></tr>
-            <tr><th scope="row">Keine Stufe</th><td>Hersteller und Betreiber beide nicht ermittelt: Der Baustein steht da und zählt nicht</td></tr>
-          </tbody>
-        </table></div>
-      </section>
-      <section class="vc-guide__chapter" data-vc-chapter="exclusive" data-vc-nav="Exklusive Kontrolle">
-        <h3>Was 0&nbsp;% exklusive Nicht-EU-Kontrolle zeigt</h3>
-        <p class="vc-guide__lead">Die Kennzahl zählt die unverzichtbaren Bausteine, die ein Unternehmen außerhalb der EU betreibt, Stufe 0 oder 1.</p>
-        <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
-          <caption class="vc-visually-hidden">Exklusive Nicht-EU-Kontrolle</caption>
-          <tbody>
-            <tr><th scope="row">Quelle</th><td>SEAL-0 und SEAL-1, die zwei niedrigsten Sovereignty Effectiveness Assurance Levels im Cloud Sovereignty Framework der Europäischen Kommission: exklusive Kontrolle durch Parteien außerhalb der EU</td></tr>
-            <tr><th scope="row">Basis</th><td>Unverzichtbare Bausteine, deren Betreiber eine Quelle nennt; jeder andere ist nicht prüfbar und zählt nie als bestanden</td></tr>
-            <tr><th scope="row">0&nbsp;% zeigt</th><td>Kein geprüfter unverzichtbarer Baustein wird von außerhalb der EU betrieben. Das ist bei diesen öffentlichen Diensten üblich: Öffentliche IT-Dienstleister betreiben die meisten ihrer unverzichtbaren Bausteine.</td></tr>
-            <tr><th scope="row">Zeigt nicht</th><td>Etwas über die nicht prüfbaren Bausteine oder über Hersteller außerhalb der EU</td></tr>
-          </tbody>
-        </table></div>
-      </section>
-      <section class="vc-guide__chapter" data-vc-chapter="glossary" data-vc-nav="Kurzformen">
-        <h3><span data-fig="terms">97</span> Kurzformen und Namen, ausgeschrieben</h3>
-        <p class="vc-guide__lead">Jede steht ausgeschrieben, wo sie in einem Schritt zuerst vorkommt, geprüft an einer Primärquelle. Die Tabelle lässt sich scrollen.</p>
-        <div class="vc-table-wrap vc-table-wrap--scroll glossary-wrap" tabindex="0" role="region" aria-label="Glossar"><table class="vc-table vc-table--compact glossary">
-          <caption class="vc-visually-hidden">Glossar</caption>
-          <thead><tr><th scope="col">Begriff</th><th scope="col">Langform oder was es ist</th></tr></thead>
-          <tbody>
-            <tr data-term="501(c)(3)"><th scope="row">501(c)(3)</th><td>eine Form gemeinnütziger Organisation in den USA</td></tr>
-            <tr data-term="AKDB"><th scope="row">AKDB</th><td>Anstalt für Kommunale Datenverarbeitung in Bayern – eine bayerische Anstalt des öffentlichen Rechts</td></tr>
-            <tr data-term="AltStore PAL"><th scope="row">AltStore PAL</th><td>ein iPhone-App-Store in der EU, benannt nach der alten europäischen Fernsehnorm</td></tr>
-            <tr data-term="AöR"><th scope="row">AöR</th><td>Anstalt des öffentlichen Rechts – eine Einrichtung des öffentlichen Rechts</td></tr>
-            <tr data-term="API"><th scope="row">API</th><td>Application Programming Interface – die Schnittstelle, über die ein Programm ein anderes nutzt</td></tr>
-            <tr data-term="Aptoide"><th scope="row">Aptoide</th><td>ein Android-App-Store aus Lissabon</td></tr>
-            <tr data-term="AusweisApp"><th scope="row">AusweisApp</th><td>die App des Bundes für den Online-Ausweis</td></tr>
-            <tr data-term="authentication server"><th scope="row">authentication server</th><td>der Server, der prüft, wer sich anmeldet</td></tr>
-            <tr data-term="authorisation control"><th scope="row">authorisation control</th><td>der Teil, der regelt, wer im Konto was darf</td></tr>
-            <tr data-term="base concept for a single business account"><th scope="row">base concept for a single business account</th><td>der Plan, nach dem das einheitliche Unternehmenskonto aufgebaut ist und betrieben wird</td></tr>
-            <tr data-term="BayernPortal"><th scope="row">BayernPortal</th><td>das Verwaltungsportal Bayerns</td></tr>
-            <tr data-term="BMDS"><th scope="row">BMDS</th><td>Bundesministerium für Digitales und Staatsmodernisierung – das Digitalministerium des Bundes</td></tr>
-            <tr data-term="BSI"><th scope="row">BSI</th><td>Bundesamt für Sicherheit in der Informationstechnik – die Cyber-Sicherheitsbehörde des Bundes</td></tr>
-            <tr data-term="Bundesdruckerei"><th scope="row">Bundesdruckerei</th><td>das Berliner Unternehmen, das die Personalausweise herstellt</td></tr>
-            <tr data-term="BundID"><th scope="row">BundID</th><td>das Nutzerkonto des Bundes für die Online-Verwaltung</td></tr>
-            <tr data-term="BVA"><th scope="row">BVA</th><td>Bundesverwaltungsamt – die zentrale Dienstleistungsbehörde des Bundes</td></tr>
-            <tr data-term="Claude API"><th scope="row">Claude API</th><td>die Schnittstelle von Anthropic zu ihren KI-Modellen Claude</td></tr>
-            <tr data-term="CNCF"><th scope="row">CNCF</th><td>Cloud Native Computing Foundation – die Stiftung, bei der Kubernetes angesiedelt ist</td></tr>
-            <tr data-term="Common Code"><th scope="row">Common Code</th><td>eine Einheit der Bundesagentur für Sprunginnovationen, die d-you betreibt</td></tr>
-            <tr data-term="container platform"><th scope="row">container platform</th><td>eine Plattform, die Anwendungen jeweils abgeschottet in eigenen Paketen betreibt</td></tr>
-            <tr data-term="content management system"><th scope="row">content management system</th><td>Software, die die Seiten einer Website verwaltet und veröffentlicht</td></tr>
-            <tr data-term="d-NRW"><th scope="row">d-NRW</th><td>eine Anstalt des Landes Nordrhein-Westfalen und seiner Kommunen, die digitale Lösungen für ihre Verwaltungen schafft; ihre Satzung nennt den Namen d-NRW ohne Langform</td></tr>
-            <tr data-term="d-you"><th scope="row">d-you</th><td>der Markenname der deutschen Wallet-App für die digitale Identität der EU</td></tr>
-            <tr data-term="Dataport"><th scope="row">Dataport</th><td>ein öffentlicher IT-Dienstleister</td></tr>
-            <tr data-term="Deutschland-Stack"><th scope="row">Deutschland-Stack</th><td>die IT-Architektur der Verwaltung des Bundes</td></tr>
-            <tr data-term="DeutschlandPortal"><th scope="row">DeutschlandPortal</th><td>der künftige Name des Bundesportals</td></tr>
-            <tr data-term="DVC"><th scope="row">DVC</th><td>Deutsche Verwaltungscloud – die gemeinsame Cloud der öffentlichen Verwaltung</td></tr>
-            <tr data-term="DVDV"><th scope="row">DVDV</th><td>Deutsches Verwaltungsdiensteverzeichnis – das Adressverzeichnis der Verwaltung</td></tr>
-            <tr data-term="EGovG"><th scope="row">EGovG</th><td>E-Government-Gesetz – das E-Government-Gesetz des Bundes</td></tr>
-            <tr data-term="eID"><th scope="row">eID</th><td>elektronische Identität – die Funktion des Ausweises, sich online auszuweisen</td></tr>
-            <tr data-term="ELSTER"><th scope="row">ELSTER</th><td>Elektronische Steuererklärung – das Online-Portal der Steuerverwaltung</td></tr>
-            <tr data-term="ELSTER organisation certificates"><th scope="row">ELSTER organisation certificates</th><td>die Dateien, mit denen sich eine Organisation bei ELSTER ausweist</td></tr>
-            <tr data-term="ePayBL"><th scope="row">ePayBL</th><td>ePayment Bund-Länder – die Bezahlsoftware, die Bund und Länder gemeinsam entwickeln</td></tr>
-            <tr data-term="ePayment"><th scope="row">ePayment</th><td>elektronisches Bezahlen</td></tr>
-            <tr data-term="Erkrath"><th scope="row">Erkrath</th><td>der Ort, an dem die Lucom GmbH ihre Anschrift hat</td></tr>
-            <tr data-term="EUDI"><th scope="row">EUDI</th><td>EU Digital Identity – die EU-Brieftasche für den Identitätsnachweis und Dokumente</td></tr>
-            <tr data-term="F-Droid"><th scope="row">F-Droid</th><td>ein Store für quelloffene Android-Apps</td></tr>
-            <tr data-term="FAQ"><th scope="row">FAQ</th><td>Frequently Asked Questions – eine Seite mit häufig gestellten Fragen</td></tr>
-            <tr data-term="FIT-Connect"><th scope="row">FIT-Connect</th><td>von der FITKO, kurz für Föderale IT-Kooperation; darüber erreichen Anträge aus Onlinediensten die zuständige Behörde</td></tr>
-            <tr data-term="FITKO"><th scope="row">FITKO</th><td>Föderale IT-Kooperation – die gemeinsame IT-Einrichtung von Bund und Ländern</td></tr>
-            <tr data-term="FormsForWeb"><th scope="row">FormsForWeb</th><td>ein Produkt der Lucom GmbH</td></tr>
-            <tr data-term="GitHub Pages"><th scope="row">GitHub Pages</th><td>der Dienst von GitHub, der Websites bereitstellt</td></tr>
-            <tr data-term="GitLab"><th scope="row">GitLab</th><td>Software für Code-Plattformen</td></tr>
-            <tr data-term="Global Access"><th scope="row">Global Access</th><td>ein Rechenzentrumsbetreiber in München</td></tr>
-            <tr data-term="Governikus"><th scope="row">Governikus</th><td>ein Softwareunternehmen in Bremen</td></tr>
-            <tr data-term="GSB"><th scope="row">GSB</th><td>Government Site Builder – das Content-Management-System des Bundes, hier in Version 11</td></tr>
-            <tr data-term="GV. NRW."><th scope="row">GV. NRW.</th><td>Gesetz- und Verordnungsblatt für das Land Nordrhein-Westfalen – das amtliche Verkündungsblatt des Landes</td></tr>
-            <tr data-term="IONOS"><th scope="row">IONOS</th><td>ein Cloud-Anbieter</td></tr>
-            <tr data-term="IT-Planungsrat"><th scope="row">IT-Planungsrat</th><td>das IT-Gremium von Bund und Ländern</td></tr>
-            <tr data-term="IT.Niedersachsen"><th scope="row">IT.Niedersachsen</th><td>der IT-Landesbetrieb Niedersachsens</td></tr>
-            <tr data-term="IT.NRW"><th scope="row">IT.NRW</th><td>Information und Technik Nordrhein-Westfalen – der IT-Landesbetrieb von Nordrhein-Westfalen (NRW)</td></tr>
-            <tr data-term="ITZBund"><th scope="row">ITZBund</th><td>Informationstechnikzentrum Bund – der IT-Dienstleister der Bundesverwaltung</td></tr>
-            <tr data-term="Java"><th scope="row">Java</th><td>eine Programmiersprache</td></tr>
-            <tr data-term="KDN"><th scope="row">KDN</th><td>Dachverband kommunaler IT-Dienstleister – der Verband kommunaler IT-Dienstleister</td></tr>
-            <tr data-term="key store"><th scope="row">key store</th><td>der Ort, an dem die Wallet ihre kryptografischen Schlüssel aufbewahrt</td></tr>
-            <tr data-term="KIPITZ"><th scope="row">KIPITZ</th><td>KI-Plattform des ITZBund – die KI-Plattform der Bundesverwaltung</td></tr>
-            <tr data-term="Kubernetes"><th scope="row">Kubernetes</th><td>Open-Source-Software, die Anwendungen betreibt</td></tr>
-            <tr data-term="Linux Foundation"><th scope="row">Linux Foundation</th><td>eine gemeinnützige US-Organisation</td></tr>
-            <tr data-term="Lucom Interaction Platform"><th scope="row">Lucom Interaction Platform</th><td>die Software der Lucom GmbH für Onlineformulare</td></tr>
-            <tr data-term="Maven Central"><th scope="row">Maven Central</th><td>das zentrale Paketverzeichnis für Java</td></tr>
-            <tr data-term="meineverwaltung.nrw"><th scope="row">meineverwaltung.nrw</th><td>die Webadresse, unter der das Serviceportal.NRW erreichbar ist</td></tr>
-            <tr data-term="Nexus Repository"><th scope="row">Nexus Repository</th><td>die Software von Sonatype, mit der man Paketverzeichnisse betreibt</td></tr>
-            <tr data-term="NOOTS"><th scope="row">NOOTS</th><td>Nationales Once-Only-Technical-System – das System, über das Behörden Nachweise austauschen, damit man sie nur einmal einreicht</td></tr>
-            <tr data-term="NRW"><th scope="row">NRW</th><td>Nordrhein-Westfalen – ein Bundesland</td></tr>
-            <tr data-term="OAuth"><th scope="row">OAuth</th><td>OAuth: ein Internetstandard, nach dem eine Anwendung begrenzten Zugriff auf einen Webdienst erhält</td></tr>
-            <tr data-term="Once-Only System"><th scope="row">Once-Only System</th><td>das nationale System, über das Behörden Nachweise austauschen</td></tr>
-            <tr data-term="Onlinezugangsgesetz"><th scope="row">Onlinezugangsgesetz</th><td>das Gesetz, das Verwaltungsleistungen online verlangt</td></tr>
-            <tr data-term="Onside"><th scope="row">Onside</th><td>ein App-Store in der EU</td></tr>
-            <tr data-term="openCode"><th scope="row">openCode</th><td>die Code-Plattform der öffentlichen Verwaltung</td></tr>
-            <tr data-term="OZG"><th scope="row">OZG</th><td>Onlinezugangsgesetz – das Gesetz, das Verwaltungsleistungen online verlangt</td></tr>
-            <tr data-term="package registry"><th scope="row">package registry</th><td>ein Speicher für Softwarepakete, die Entwickler veröffentlichen und für eigene Projekte laden</td></tr>
-            <tr data-term="PAL"><th scope="row">PAL</th><td>Phase Alternating Line – ein Farbcodierverfahren für das analoge Fernsehen, in Europa 1967 eingeführt</td></tr>
-            <tr data-term="PayPage"><th scope="row">PayPage</th><td>die Bezahlseite der ePayBL</td></tr>
-            <tr data-term="PKI"><th scope="row">PKI</th><td>Public-Key-Infrastruktur – das System, das digitale Zertifikate ausstellt und prüft</td></tr>
-            <tr data-term="Postfach 2.0"><th scope="row">Postfach 2.0</th><td>das Postfach des Kontos in der Version 2.0</td></tr>
-            <tr data-term="Reposilite"><th scope="row">Reposilite</th><td>Open-Source-Software, mit der man ein eigenes Paketverzeichnis betreibt</td></tr>
-            <tr data-term="routing service"><th scope="row">routing service</th><td>der Dienst, der findet, wohin ein Antrag geht</td></tr>
-            <tr data-term="SDK"><th scope="row">SDK</th><td>Software Development Kit – fertige Programmbausteine, mit denen Entwickler ihre Software an einen Dienst anbinden</td></tr>
-            <tr data-term="SEAL"><th scope="row">SEAL</th><td>Sovereignty Effectiveness Assurance Level – eine Stufe der Souveränitätsskala der Europäischen Kommission, von SEAL-0 bis SEAL-4</td></tr>
-            <tr data-term="SEITENBAU"><th scope="row">SEITENBAU</th><td>ein Softwareunternehmen</td></tr>
-            <tr data-term="Self-Service-Portal"><th scope="row">Self-Service-Portal</th><td>ein Portal, in dem man den Zugang selbst einrichtet</td></tr>
-            <tr data-term="Serviceportal.NRW"><th scope="row">Serviceportal.NRW</th><td>das Verwaltungsportal von Nordrhein-Westfalen</td></tr>
-            <tr data-term="SID"><th scope="row">SID</th><td>Staatsbetrieb Sächsische Informatik Dienste – der IT-Dienstleister des Freistaats Sachsen</td></tr>
-            <tr data-term="Skich"><th scope="row">Skich</th><td>ein App-Store in der EU</td></tr>
-            <tr data-term="Sonatype"><th scope="row">Sonatype</th><td>ein US-Unternehmen, das Maven Central betreibt</td></tr>
-            <tr data-term="SPRIND"><th scope="row">SPRIND</th><td>Bundesagentur für Sprunginnovationen – die Agentur des Bundes für Sprunginnovationen</td></tr>
-            <tr data-term="STACKIT"><th scope="row">STACKIT</th><td>ein Cloud-Anbieter</td></tr>
-            <tr data-term="SVA"><th scope="row">SVA</th><td>ein IT-Dienstleister</td></tr>
-            <tr data-term="T-Systems MMS"><th scope="row">T-Systems MMS</th><td>T-Systems Multimedia Solutions, ein IT-Dienstleister der Deutschen Telekom</td></tr>
-            <tr data-term="technology stack"><th scope="row">technology stack</th><td>die Software, auf der ein System aufbaut</td></tr>
-            <tr data-term="Trust Center"><th scope="row">Trust Center</th><td>der Zertifikatsdienst der Telekom Security</td></tr>
-            <tr data-term="Twin Data Center"><th scope="row">Twin Data Center</th><td>das Rechenzentrum von Dataport an zwei Standorten</td></tr>
-            <tr data-term="Web tools"><th scope="row">Web tools</th><td>Websuche und Webabruf auf Anthropics Servern</td></tr>
-            <tr data-term="ZaPuK"><th scope="row">ZaPuK</th><td>Zielarchitektur für Postfach- und Kommunikationslösungen – die geplante Zielarchitektur für Postfächer der Verwaltung</td></tr>
-            <tr data-term="ZBDS"><th scope="row">ZBDS</th><td>Zentrale Bezahlkomponente des Deutschland-Stacks – eine geplante zentrale Bezahlkomponente</td></tr>
-            <tr data-term="ZenDiS"><th scope="row">ZenDiS</th><td>Zentrum für Digitale Souveränität der Öffentlichen Verwaltung – die Gesellschaft des Bundes, die openCode betreibt</td></tr>
-            <tr data-term="Zustelldienst"><th scope="row">Zustelldienst</th><td>der Teil von FIT-Connect, der Anträge an die zuständige Behörde zustellt</td></tr>
-          </tbody>
-        </table></div>
-      </section>
-      <section class="vc-guide__chapter" data-vc-chapter="present" data-vc-nav="So führen Sie vor">
-        <h3>In fünf Minuten vorführen</h3>
-        <p class="vc-guide__lead">Er spielt von selbst und hält, wo Sie handeln; die Leertaste hält an.</p>
-        <ol class="vc-guide__path">
-          <li><strong>BundID, Verstehen: die zwei Bereiche und die vier Kennzahlen.</strong> <span class="vc-guide__say">„<span data-fig="score">77</span> <span data-fig="layers">auf 5 von 6 Ebenen</span>, und diese Wiedergabe kostet nichts.“</span> <span class="vc-guide__time">1 min</span></li>
-          <li><strong>FIT-Connect, Recherchieren, dann Bewerten.</strong> <span class="vc-guide__say">„DVDV und PKI zeigen Quellen; der PKI-Hersteller ist nicht ermittelt. Schwächster Baustein: das SDK auf 0, wichtig; alle 5 unverzichtbaren auf 4.“</span> <span class="vc-guide__time">2 min</span></li>
-          <li><strong>Mein Unternehmenskonto, Bewerten, dann Empfehlen.</strong> <span class="vc-guide__say">„Die Plattform unter ELSTER steht auf 2, vorläufig: Keine Quelle nennt ihren Hersteller. Die offene Frage: 92, bestenfalls 100; sinken kann der Wert nicht.“</span> <span class="vc-guide__time">1 min</span></li>
-          <li><strong>Wallet d-you, Empfehlen: die Rechnung der Maßnahme öffnen.</strong> <span class="vc-guide__say">„Der Baustein geht von 0 auf 2, der Zugang von 0 auf 25, der Gesamtwert von 66,7 auf 75,0 auf drei Ebenen; drei bleiben außen vor.“</span> <span class="vc-guide__time">1 min</span></li>
-        </ol>
-      </section>
-    </div>
-    <footer class="vc-dialog__footer vc-guide__footer">
-      <span class="vc-guide__count"></span>
-      <button type="button" class="vc-button vc-button--ghost" data-vc-guide-back><span class="vc-icon vc-icon--chevron-left" aria-hidden="true"></span>Zurück</button>
-      <button type="button" class="vc-button" data-vc-guide-next data-vc-guide-done="Starten">Weiter<span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span></button>
-    </footer>
-  </dialog>
-
-  <!-- Start agent: Vici's live-run dialog (2.1.0). The free simulation comes first; a live run takes the
-       key, the model, a budget cap and the visitor's acknowledgement, in that order, and its start button
-       waits for the key and the acknowledgement beside the AI notice. The key stays in the page's memory;
-       js/app.js loads the live agent only when a live run starts. -->
-  <dialog class="vc-dialog vc-live start-dialog" id="start-dialog" aria-labelledby="start-title">
-    <header class="vc-dialog__header">
-      <h2 class="vc-dialog__title" id="start-title" data-i18n="p.start.title">Start the agent</h2>
-      <button type="button" class="vc-icon-button" data-vc-close aria-label="Close" data-i18n-attr="aria-label:p.close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
-    </header>
-    <div class="vc-dialog__body vc-live__body">
-      <section class="start-sim" aria-labelledby="start-sim-title">
-        <div class="start-sim-text">
-          <h3 id="start-sim-title"><span class="vc-icon vc-icon--cube" aria-hidden="true"></span><span data-i18n="p.start.sim">Simulation</span></h3>
-          <p id="start-sim-text">The agent's run on BundID of 27 November 2026, replayed through its own tools. It costs nothing, needs no key and works offline.</p>
-        </div>
-        <button type="button" class="vc-button vc-button--secondary" id="start-sim"><span class="vc-icon vc-icon--play" aria-hidden="true"></span><span data-i18n="p.start.simGo">Play the simulation</span></button>
-      </section>
-      <p class="start-live"><strong data-i18n="p.start.live">Live run</strong> <span id="live-text">Claude researches BundID on the public web with the same tools and rules, on your own Anthropic API key.</span> <span data-i18n="p.start.facts">A run stops at 40 model calls or at its budget cap. The memo stays a draft; nothing is sent.</span></p>
-      <section class="vc-live__part vc-live__key">
-        <label class="vc-label" for="live-key" data-i18n="p.start.keyLabel">Your API key</label>
-        <div class="vc-live__key-row">
-          <input class="vc-input" id="live-key" name="sa-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" aria-describedby="live-note live-msg" data-1p-ignore data-lpignore="true" data-bwignore="true">
-          <button type="button" class="vc-icon-button" id="live-show" aria-controls="live-key" aria-pressed="false" aria-label="Show key" data-i18n-attr="aria-label:p.start.show"><span class="vc-icon vc-icon--eye" aria-hidden="true"></span></button>
-        </div>
-        <p class="vc-help" id="live-note"><span data-i18n="p.start.note">The key stays in this page's memory and goes only to api.anthropic.com; a reload forgets it.</span> <a href="https://platform.claude.com/settings/keys" rel="noopener" target="_blank" data-i18n="p.start.getKey">Get a key in the Claude Console</a></p>
-        <p class="vc-help vc-help--error" id="live-msg" role="status"></p>
-        <p class="vc-live__current" id="live-current" hidden><span data-i18n="p.start.held">Key in memory:</span> <span class="vc-live__masked" id="live-masked"></span> <button type="button" class="vc-button vc-button--ghost vc-button--sm vc-live__forget" id="live-forget" data-i18n="p.start.forget">Forget key</button></p>
-      </section>
-      <fieldset class="vc-live__part vc-live__setting">
-        <legend class="vc-label" data-i18n="p.start.modelLabel">Model</legend>
-        <select class="vc-select" id="live-model" aria-label="Model" data-i18n-attr="aria-label:p.start.modelLabel"></select>
-      </fieldset>
-      <div class="vc-live__part vc-live__cap">
-        <label class="vc-label" for="live-cap" data-i18n="p.start.cap">Budget cap for this run</label>
-        <div class="vc-slider-field">
-          <input class="vc-slider" id="live-cap" type="range" min="0.5" max="3" step="0.5" value="1.5">
-          <output class="vc-live__value" for="live-cap" id="live-cap-value">€1.50</output>
-        </div>
-      </div>
-      <label class="vc-checkbox vc-live__ack"><input type="checkbox" id="live-ack"> <span data-i18n="p.start.ack">I will research public services only and enter nothing confidential, personal or otherwise protected.</span></label>
-      <p class="vc-live__estimate" id="live-estimate" aria-live="polite"></p>
-    </div>
-    <footer class="vc-dialog__footer vc-live__footer">
-      <span class="vc-tag vc-tag--feature ai-notice-full"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span><span data-i18n="p.ai">You are interacting with an AI system</span></span>
-      <button type="button" class="vc-button vc-live__start" id="live-start" disabled data-vc-live><span class="vc-icon vc-icon--key" aria-hidden="true"></span><span data-i18n="p.start.liveGo">Check key and start</span></button>
-    </footer>
-  </dialog>
-
+  <!-- What this page is not, and who built it: Vici's byline in the screen's foot, after everything else. -->
+  <footer class="vc-screen__foot">
+    <p class="stage-note" data-i18n="p.notOfficial">A prototype, not an official service of the German Federal Government.</p>
+    <p class="vc-byline">
+      <span class="vc-byline__label" data-i18n="p.byline.label">Built by</span>
+      <a class="vc-byline__person" href="https://www.linkedin.com/in/victorpflueger" rel="author noopener" target="_blank">
+        <span class="vc-avatar vc-avatar--xs"><img src="vici/assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
+        <span class="vc-byline__name">Victor Pflüger</span>
+        <img class="vc-platform-mark" src="vici/assets/marks/linkedin.png" alt="" width="840" height="779">
+        <span class="vc-visually-hidden" data-i18n="p.byline.linkedin"> on LinkedIn (opens in a new tab)</span>
+      </a>
+      <span class="vc-tooltip-anchor">
+        <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author noopener" target="_blank" aria-label="Victor Pflüger's website (opens in a new tab)" data-i18n-attr="aria-label:p.byline.website"><span class="vc-icon vc-icon--globe" aria-hidden="true"></span></a>
+        <span class="vc-tooltip" aria-hidden="true" data-i18n="p.byline.tip">Website</span>
+      </span>
+    </p>
+  </footer>
   <!-- Boot screen: removed by js/main.js once the case has played to its first decision. Opened from disk
        (file://), where browsers block program modules, it stays and says what to do. -->
   <div id="boot" class="boot" data-state="loading">
     <div class="boot-card">
-      <p class="boot-brand"><span class="vc-cell vc-cell--lilac vc-cell--xl" aria-hidden="true"><span class="vc-icon vc-icon--honeycomb"></span></span>Sovereignty Assessment</p>
+      <p class="boot-brand"><span class="vc-icon vc-icon--grid vc-icon--xl" aria-hidden="true"></span>Sovereignty Assessment</p>
       <p class="boot-status" role="status"><span class="vc-spinner" aria-hidden="true"></span><span id="boot-status"><span data-boot-lang="en">Starting the Sovereignty Assessment…</span><span data-boot-lang="de" lang="de" hidden>Die Souveränitätsbewertung startet…</span></span></p>
       <p id="boot-detail" class="vc-alert vc-alert--danger boot-detail" hidden></p>
       <p class="boot-help" data-boot-lang="en">Still on this screen? Serve the folder over http, for example with <code>python -m http.server 8000</code>, and open <code>http://localhost:8000</code>. Browsers don't run its modules from a file.</p>
       <p class="boot-help" data-boot-lang="de" lang="de" hidden>Hängt es hier? Liefern Sie den Ordner über http aus, etwa mit <code>python -m http.server 8000</code>, und öffnen Sie <code>http://localhost:8000</code>. Aus einer Datei führen Browser die Module nicht aus.</p>
-      <noscript><p class="boot-detail">The Sovereignty Assessment needs JavaScript. Allow it for this site and reload the page.</p><p class="boot-detail" lang="de">Die Souveränitätsbewertung braucht JavaScript. Erlauben Sie es für diese Seite und laden Sie sie neu.</p></noscript>
+      <noscript><p class="boot-detail">The Sovereignty Assessment needs JavaScript (the scripting language of web pages). Allow it for this site and reload the page.</p><p class="boot-detail" lang="de">Die Souveränitätsbewertung braucht JavaScript. Erlauben Sie es für diese Seite und laden Sie sie neu.</p></noscript>
     </div>
   </div>
 

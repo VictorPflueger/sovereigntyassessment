@@ -21,6 +21,13 @@ const dataScript = (f) => { const ctx = { window: {} }; vm.runInNewContext(read(
 // The language module reads and writes local storage and <html lang>: a stand-in for both.
 const store = new Map();
 globalThis.localStorage = { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) };
+// 3.0.0: js/lang.js, the one file that touches storage, lends the language module its two calls as window.saLang;
+// here they are the same two calls on the stand-in storage, read from js/lang.js itself.
+{
+  const box = { window: { location: { search: "", pathname: "/" }, localStorage: globalThis.localStorage, sessionStorage: { getItem: () => null, setItem: () => {} } }, document: { documentElement: { setAttribute() {} }, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [] }, URLSearchParams };
+  new Function("window", "document", "URLSearchParams", (await import("node:fs")).readFileSync(new URL("../js/lang.js", import.meta.url), "utf8"))(box.window, box.document, URLSearchParams);
+  globalThis.saLang = box.window.saLang;
+}
 globalThis.document = { documentElement: { lang: "" }, querySelectorAll: () => [], title: "" };
 
 const results = [];
