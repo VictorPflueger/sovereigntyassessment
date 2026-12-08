@@ -4,7 +4,7 @@
 //   files   index.html, the config, the engine, the fact audit, the dictionaries and the data as served
 //           equal this checkout (Pages caches for up to ten minutes, so it retries for up to twelve)
 //   start   the page boots in English and in German with BundID's figures on its tiles, and its
-//           simulation plays to the end (the review confirmed, the lever and the memo approved);
+//           simulation plays to the end (the review confirmed, the action and the memo approved, each by a click at the bar);
 //           api.anthropic.com is refused, so this check never calls the real API (up to three tries a
 //           minute apart, for a deployment the CDN is still taking up)
 // In GitHub Actions every problem is also printed as an annotation (::error / ::warning).
@@ -58,7 +58,7 @@ async function startCheck() {
     for (const [lang, name, score] of [["en", "Sovereignty Assessment", /^77 on 5 of 6 layers$/], ["de", "Souveränitätsbewertung", /^77 auf 5 von 6 Ebenen$/]]) {
       await page.goto(`${URL_BASE}?lang=${lang}&guide=0&step=understand`, { waitUntil: "load" });
       await page.waitForSelector('html[data-boot="ready"]', { timeout: 30000 });
-      const shown = (await page.locator(".app-header .brand-name").innerText()).replace(/\u00ad/g, "").replace(/\s+/g, "").trim();
+      const shown = (await page.locator(".vc-header .brand-name").innerText()).replace(/\u00ad/g, "").replace(/\s+/g, "").trim();
       if (shown !== name.replace(/\s+/g, "")) found.push(`the ${lang} page is named "${shown}"`);
       const tile = (await page.locator("#kpi-score .vc-stat__value").innerText()).replace(/\s+/g, " ").trim();
       if (!score.test(tile)) found.push(`the ${lang} score tile reads "${tile}"`);

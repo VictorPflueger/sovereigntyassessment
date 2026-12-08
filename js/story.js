@@ -25,7 +25,6 @@ function exactScore(x, lang) {
   return `${one}, ${t("p.rounded", { v: fmtInt(r, lang) }, lang)}`;
 }
 
-const words = (s) => (String(s).match(/\S+/g) || []).length;
 const NBSP = " ";
 
 /** A text in a language: a plain string as it is, { en, de } in that language. */
@@ -243,6 +242,8 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
   const operatorKnown = pr && pr.operator && !/^(unknown)$/i.test(String(pr.operator.name || "").trim()) && pr.operator.country !== "UNKNOWN";
   steps.push({
     title: !pr ? t("p.s1.title.wait", { service: S }, lang) : operatorKnown ? t("p.s1.title", { service: S, operator: partyName(pr.operator, lang) }, lang) : t("p.s1.title.noOperator", { service: S }, lang),
+    // The claim's figure: who runs it, under the highlighter (Vici 2.0's claim); the other steps mark their number.
+    mark: pr && operatorKnown ? partyName(pr.operator, lang) : null,
     // Only a title that states a result carries the "Main finding" tag: one that says what is under way, what is
     // missing or what the person did is a status (cold read, 2.2.0, SA-18).
     status: !pr || !operatorKnown,
@@ -550,6 +551,8 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
     return { group: t(`p.group.${group}`, null, lang), pending: false, items, none: !list.length, verdict };
   })() : null;
   let s5title;
+  // An action's claim marks the score it would reach, not the one it leaves (review, 3.0.0).
+  let s5mark = null;
   if (notService) s5title = t("p.s5.title.none", null, lang);
   else if (!run.levers) s5title = t("p.s5.title.wait", null, lang);
   else if (memo && memo.status !== "pending") s5title = t(memo.status === "approved" ? "p.s5.title.approved" : "p.s5.title.rejected", null, lang);
@@ -557,7 +560,7 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
   // The title never presents an open question's best case as a rise, nor an action that moves nothing.
   else if (effective.length === 1 && effective[0].overall !== null && keepScore !== null && keepScore !== undefined) {
     s5title = Math.round(effective[0].overall) > Math.round(keepScore)
-      ? t("p.s5.title.one", { from: fmtScore(keepScore, lang), to: fmtScore(effective[0].overall, lang) }, lang)
+      ? t("p.s5.title.one", { from: fmtScore(keepScore, lang), to: (s5mark = fmtScore(effective[0].overall, lang)) }, lang)
       : t("p.s5.title.oneSame", { score: fmtScore(keepScore, lang) }, lang);
   } else if (effective.length > 1) s5title = t("p.s5.title.many", { n: fmtInt(effective.length, lang) }, lang);
   else if (questions.length === 1) s5title = t("p.s5.title.questions.one", { priority: questions[0].priorityWord }, lang);
@@ -578,6 +581,7 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
   } : null;
   steps.push({
     title: s5title,
+    mark: s5mark,
     // Only an action's effect is a finding here; open questions, a memo and nothing to change are statuses.
     status: !!decided || notService || !run.levers || !effective.length,
     lead: notService ? t("p.s5.lead.none", null, lang) : t(decided ? "p.s5.lead.decided" : "p.s5.lead", null, lang),
@@ -709,8 +713,6 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
     waits: waits[i], turn: waits[i] ? turns[i] : null,
     person: i === 3 || i === 4
   }));
-  // How long Play stays on a step: the time to read its title and lead, between 7 and 14 seconds.
-  for (const s of steps) s.read = Math.min(14000, Math.max(7000, 3000 + 230 * words(`${s.title} ${s.lead}`)));
 
   return { service, steps, kpis: kpis(), log: log(), ended, finished, decided: !!decided, complete, makeups, unknownCritical: chain?.unknownCritical.length ?? null };
 

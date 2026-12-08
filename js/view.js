@@ -8,6 +8,7 @@
 
 import { t, tn, getLang } from "./i18n/index.js";
 import { expandShortForms } from "./glossary.js";
+import { STEP_IDS } from "./run.js";
 
 /** A tiny element builder: h("p", { class: "x" }, "text", child). */
 export function h(tag, attrs = {}, ...kids) {
@@ -32,19 +33,30 @@ let drawn = "";
 /** Draws a step; a step that reads as it did is left as it is, so focus and selection stay put. */
 export function renderStep(step, view, act) {
   const lang = getLang();
-  const key = JSON.stringify([lang, step, view.mode]);
+  const key = JSON.stringify([lang, step, view.mode, view.asOf, view.model]);
   if (key === drawn) return;
   drawn = key;
   const kind = step.stage.kind;
+  const no = STEP_IDS.indexOf(step.id) + 1;
+  const service = view.service.short;
+  // The claim: the step's one sentence, its figure under Vici's highlighter (vc-claim).
+  document.getElementById("claim").replaceChildren(...claim(step.title, step.mark));
+  // Two numbered exhibits with a source line each (Vici 2.0's exhibit): the result, then what the agent did.
+  document.getElementById("stage-no").textContent = t("p.exhibit.no", { step: no, n: 1 });
+  document.getElementById("story-no").textContent = t("p.exhibit.no", { step: no, n: 2 });
   const title = document.getElementById("stage-title");
-  title.textContent = ["wait", "empty"].includes(kind) ? "" : t(`p.stage.${kind}`, { service: view.service.short });
-  title.hidden = !title.textContent;
+  title.textContent = ["wait", "empty"].includes(kind) ? step.label : t(`p.stage.${kind}`, { service });
+  document.getElementById("stage-source").textContent = t(`p.src.${SOURCES[kind] || "run"}`, { service, date: view.asOf });
+  document.getElementById("story-source").textContent = view.mode === "live" ? t("p.src.live", { model: view.model }) : t("p.src.sim", { date: view.asOf });
+  const relation = document.getElementById("relation");
+  relation.textContent = step.relation ? [step.relation, step.replayed].filter(Boolean).join(" ") : "";
+  relation.hidden = !step.relation;
   const stage = document.getElementById("stage-body");
   stage.replaceChildren(...(STAGES[kind] || STAGES.empty)(step.stage, act).filter(Boolean), ...(step.comparable ? [comparableList(step.comparable)] : []));
   stage.dataset.kind = kind;
   for (const el of stage.querySelectorAll(".memo-body")) { el.addEventListener("scroll", () => more(el), { passive: true }); requestAnimationFrame(() => more(el)); }
 
-  document.getElementById("story-title").replaceChildren(...(step.status ? [] : [h("span", { class: "finding-tag" }, t("p.panel.finding")), " "]), step.title);
+  document.getElementById("story-title").textContent = t(`p.cap.${step.id}`, { service });
   document.getElementById("story-lead").textContent = step.lead;
   const extra = document.getElementById("story-extra");
   const parts = storyExtra(step);
@@ -60,8 +72,35 @@ export function renderStep(step, view, act) {
   // Each short form is written out at its first use on the step, in reading order: the stage, then the story. The
   // service a case assesses is named, not explained, once Understand has said what it is.
   const known = step.id === "understand" ? [] : [view.service.name, view.service.short, ...(view.service.names || [])];
-  expandShortForms([stage, document.getElementById("story-lead"), extra, words], lang, { known });
+  expandShortForms([document.getElementById("claim"), stage, document.getElementById("story-lead"), extra, words], lang, { known });
   more(words);
+}
+
+/** Which source line the result's exhibit carries, by what it shows. */
+const SOURCES = { service: "service", choice: "service", layers: "layers", levels: "levels", review: "review", levers: "levers", memo: "memo" };
+
+/**
+ * The claim's words with its figure in a mark: the part the story names (an operator), else the first figure
+ * with what it is out of ("77 of 100", "11 building blocks"); a claim without a figure has no mark.
+ */
+/**
+ * German names in an English page: a word of sixteen letters or more is set lang="de", so the browser breaks
+ * it at a German syllable ("Informationstechnik-zentrum") rather than one letter from its end (3.0.0).
+ */
+function deWords(x) {
+  if (typeof x !== "string" || document.documentElement.lang === "de" || !/\p{L}{16,}/u.test(x)) return x;
+  const out = [];
+  let last = 0;
+  for (const m of x.matchAll(/\p{L}{16,}/gu)) { out.push(x.slice(last, m.index), h("span", { lang: "de" }, m[0])); last = m.index + m[0].length; }
+  out.push(x.slice(last));
+  return out.filter((y) => y !== "");
+}
+
+export function claim(text, mark) {
+  const at = mark ? text.indexOf(mark) : -1;
+  const m = at >= 0 ? { index: at, 0: mark } : /(?:(?:level|Stufe)\s)?\d+(?:[.,]\d+)*(?:\s(?:of|von)\s\d+)?/.exec(text);
+  if (!m) return [text];
+  return [text.slice(0, m.index), h("mark", {}, deWords(m[0])), text.slice(m.index + m[0].length)].filter((x) => x !== "");
 }
 
 /** The agent's words fade at the bottom while there is more to scroll to. */
@@ -178,7 +217,6 @@ export function opener(key, cls, text, label = null) {
  * points for research, each name opening its source. */
 function storyExtra(step) {
   const out = [];
-  if (step.relation) out.push(h("p", { class: "relation" }, step.relation, step.replayed ? [" ", step.replayed] : null));
   if (step.sum) out.push(h("p", { class: "sum-line" }, step.sum.text, " ", opener("overall", "sum-open", step.sum.open)));
   if (step.key) out.push(h("section", { class: "key-words", "aria-label": t("p.key.title") },
     h("p", { class: "key-crit" }, step.key.crit.map((c, i) => [h("strong", {}, c.term), `: ${c.text}`, i < step.key.crit.length - 1 ? "; " : ". "]),
@@ -269,6 +307,15 @@ export function renderMakeup(pop, m) {
 }
 
 /** "2 quotes": opens and closes the list of sources with the given id. */
+/** A small button that shows or hides the element `id` below it: what an option rests on, folded (3.0.0). */
+function moreToggle(id, label) {
+  return h("button", { type: "button", class: "src-toggle more-toggle", "aria-expanded": "false", "aria-controls": id, onclick: (e) => {
+    const open = e.currentTarget.getAttribute("aria-expanded") !== "true";
+    e.currentTarget.setAttribute("aria-expanded", String(open));
+    document.getElementById(id).hidden = !open;
+  } }, label);
+}
+
 function quotesToggle(id, list) {
   return h("button", { type: "button", class: "src-toggle", "aria-expanded": "false", "aria-controls": id, onclick: (e) => {
     const open = e.currentTarget.getAttribute("aria-expanded") !== "true";
@@ -279,7 +326,7 @@ function quotesToggle(id, list) {
 
 /** A party in a table cell: the name, and where it belongs underneath. */
 function party(o) {
-  return h("td", { class: "party" }, o.who, o.where && o.who !== t("p.party.unknown") ? h("span", { class: "where" }, o.where) : null);
+  return h("td", { class: "party" }, deWords(o.who), o.where && o.who !== t("p.party.unknown") ? h("span", { class: "where" }, o.where) : null);
 }
 
 /** Made by and run by, as two short lines. */
@@ -302,7 +349,7 @@ const STAGES = {
     h("p", { class: "svc-what" }, s.what),
     // The note's words in one element, so a gloss written into them stays in the line (2.2.0).
     s.note ? h("p", { class: "svc-note" }, icon("info"), h("span", {}, s.note)) : null,
-    h("dl", { class: "svc-facts" }, s.rows.map((r) => h("div", {}, h("dt", {}, r.label), h("dd", {}, r.value))))),
+    h("dl", { class: "svc-facts" }, s.rows.map((r) => h("div", {}, h("dt", {}, r.label), h("dd", {}, deWords(r.value)))))),
   // The first quote shows, with its translation where it has one; the rest stay one click away (2.2.0).
   s.sources.length ? h("section", { class: "sources", "aria-label": t("p.sources") }, h("p", { class: "sources-head" }, t("p.sources.n", { n: s.sources.length })), sourceList(s.sources, 1)) : null],
 
@@ -317,7 +364,7 @@ const STAGES = {
         const more = b.sources.length ? quotesToggle(id, b.sources) : null;
         return [
           h("tr", { dataset: { layer: r.layer, critical: String(b.critical), status: i === 0 ? r.status : null } },
-            i === 0 ? h("th", { scope: "row" }, r.name, r.status === "recognised" ? h("span", { class: "layer-state" }, t(r.blocks.length === 1 ? "p.layer.recognised.one" : "p.layer.recognised")) : null) : h("td", { class: "same-layer" }),
+            i === 0 ? h("th", { scope: "row" }, r.name, r.status === "recognised" ? h("span", { class: "layer-state" }, t(r.blocks.length === 1 ? "p.layer.recognised.one" : "p.layer.recognised")) : null) : h("th", { scope: "row", class: "same-layer" }, h("span", { class: "vc-visually-hidden" }, r.name)),
             // Research says who makes and runs each block; Score says how much each counts. Tagging only the essential
             // ones here read as a gap (cold read, 2.2.0), and tagging all of them cost the table its fit at 1280 × 720.
             h("td", { class: "block-name" }, b.name, more),
@@ -331,10 +378,11 @@ const STAGES = {
 
   // Each block says its criticality in words and carries the marks the weakest-link tile uses; its name
   // opens how its level is made, a layer's score how that score is made. The key stands in the story.
-  levels: (s) => [h("ol", { class: "layers layers--levels" }, s.rows.map((r) => h("li", { class: "layer", dataset: { layer: r.layer, status: r.status } },
+  // The ring marks one point: where blocks tie for lowest, the words carry it and no ring is drawn (3.0.0).
+  levels: (s) => { const one = (k) => s.rows.flatMap((r) => r.blocks).filter((b) => b.marks.some((m) => m.kind === k)).length === 1; const ring = ["weakest", "lowest"].filter(one); return [h("ol", { class: "layers layers--levels" }, s.rows.map((r) => h("li", { class: "layer", dataset: { layer: r.layer, status: r.status } },
     h("p", { class: "layer-name" }, r.name),
     r.blocks.length
-      ? h("ul", { class: "cells" }, r.blocks.map((b) => h("li", { class: "cell", dataset: { block: b.id, critical: String(b.critical), marks: b.marks.map((m) => m.kind).join(" ") } },
+      ? h("ul", { class: "cells" }, r.blocks.map((b) => h("li", { class: "cell", dataset: { block: b.id, critical: String(b.critical), marks: b.marks.map((m) => m.kind).join(" "), ring: String(b.marks.some((m) => ring.includes(m.kind))) } },
         level(b.level, { provisional: b.partly }),
         h("span", { class: "cell-text" },
           opener(`block:${b.id}`, "cell-name", b.name),
@@ -347,7 +395,7 @@ const STAGES = {
         : h("p", { class: "layer-score" }, h("span", { class: "muted" }, t("p.noScore"))),
       r.why ? h("p", { class: "layer-why" }, r.why) : r.status === "recognised" ? h("p", { class: "layer-why" }, t(r.blocks.length === 1 ? "p.layer.recognised.one" : "p.layer.recognised")) : null)))),
   s.key ? h("section", { class: "key", "aria-label": t("p.key.title") },
-    h("ul", { class: "key-levels" }, s.key.levels.map((l) => h("li", {}, level(l.level, { size: "sm", provisional: l.provisional }), h("span", {}, l.text))))) : null],
+    h("ul", { class: "key-levels" }, s.key.levels.map((l) => h("li", {}, level(l.level, { size: "sm", provisional: l.provisional }), h("span", {}, l.text))))) : null]; },
 
   review: (s) => [h("ul", { class: "review" }, s.blocks.map((b) => h("li", { class: "review-block", dataset: { block: b.id } },
     h("div", { class: "review-head" }, level(b.level, { size: "lg", provisional: b.partly }),
@@ -361,12 +409,15 @@ const STAGES = {
   levers: (s, act) => {
     const card = (l) => h("li", { class: "lever", dataset: { status: l.status, zero: String(l.zero) } },
       h("div", { class: "lever-text" },
-        h("p", { class: "lever-title" }, l.title, h("span", { class: "vc-tag vc-tag--sm vc-tag--feature" }, icon("sparkle"), t("p.suggested"))),
+        h("p", { class: "lever-title" }, l.title, h("span", { class: "vc-tag vc-tag--sm vc-tag--feature" }, icon("sparkle"), t("p.suggested")), moreToggle(`more-${l.id}`, t(l.assumption ? "p.lever.why" : "p.lever.whyOnly"))),
         // The assumption carries the action's sources; the agent's reasons follow where there is room.
-        l.assumption ? h("p", { class: "lever-assume" }, h("strong", {}, t("p.lever.assume")), l.assumption, l.sources.length ? quotesToggle(`src-${l.id}`, l.sources) : null) : null,
-        h("p", { class: "lever-why" }, l.rationale, !l.assumption && l.sources.length ? quotesToggle(`src-${l.id}`, l.sources) : null),
         l.zero ? h("p", { class: "lever-zero" }, t("p.lever.zero")) : null,
-        l.sources.length ? h("ol", { class: "src-list src-list--short", id: `src-${l.id}`, hidden: true }, l.sources.map(source)) : null),
+        // What the action assumes, the agent's reasons and their sources fold under the title, so every option
+        // stands in full above the bar on a laptop (Vici 2.0, 3.0.0).
+        h("div", { class: "lever-detail", id: `more-${l.id}`, hidden: true },
+          l.assumption ? h("p", { class: "lever-assume" }, h("strong", {}, t("p.lever.assume")), l.assumption) : null,
+          h("p", { class: "lever-why" }, l.rationale, l.sources.length ? quotesToggle(`src-${l.id}`, l.sources) : null),
+          l.sources.length ? h("ol", { class: "src-list src-list--short", id: `src-${l.id}`, hidden: true }, l.sources.map(source)) : null)),
       h("div", { class: "lever-side" },
         h("dl", { class: "lever-figures" },
           // What the figure would be if the action were carried out, never as if it already were (cold read, 2.2.0).
@@ -378,27 +429,34 @@ const STAGES = {
     const question = (q) => h("li", { class: "question", dataset: { status: q.status, priority: q.priority, question: q.id } },
       h("div", { class: "q-text" },
         // What is unknown, then what its answer could change: the overall's range, the key figures, the risk.
-        h("p", { class: "q-ask" }, h("span", { class: `vc-tag vc-tag--sm q-prio q-prio--${q.priority}` }, q.priorityText), " ", h("strong", {}, q.ask), " ", h("span", { class: "q-known" }, q.known)),
-        h("p", { class: "q-effect" },
-          q.status === "approved" ? h("span", { class: "lever-state q-state" }, icon("check"), t("p.q.approved"))
-            : q.status === "open" && q.id !== s.first ? h("button", { type: "button", class: "vc-button vc-button--outline vc-button--sm q-ask-btn", onclick: () => act.approve(q.id) }, t("p.act.askThis")) : null,
-          h("strong", {}, q.range), ` · ${q.keys} · `, h("span", { class: `q-risk${q.canLower ? " q-risk--down" : ""}` }, q.risk))));
-    const major = s.questions.filter((q) => q.priority !== "minor");
-    const minor = s.questions.filter((q) => q.priority === "minor");
+        // What the sources do say folds under the question (3.0.0), so the options stand above the bar.
+        h("p", { class: "q-ask" }, h("span", { class: `vc-tag vc-tag--sm q-prio q-prio--${q.priority}` }, q.priorityText), " ", h("strong", {}, q.ask)),
+        h("p", { class: "q-effect" }, h("strong", {}, q.range), moreToggle(`said-${q.id}`, t("p.q.said"))),
+        h("p", { class: "q-known", id: `said-${q.id}`, hidden: true }, `${q.keys} · `, h("span", { class: `q-risk${q.canLower ? " q-risk--down" : ""}` }, q.risk), `. ${q.known}`)),
+      q.status === "approved" ? h("span", { class: "lever-state q-state" }, icon("check"), t("p.q.approved"))
+        : q.status === "open" && q.id !== s.first ? h("button", { type: "button", class: "vc-button vc-button--outline vc-button--sm q-ask-btn", onclick: () => act.approve(q.id) }, t("p.act.askThis")) : null);
+    // Beside an action the open questions fold behind their count; without one the highest ranked stands open
+    // and the rest fold, so every option shown stands in full above the bar at 1280 × 720 (Vici 2.0, 3.0.0).
+    const ranked = s.questions.filter((q) => q.priority !== "minor");
+    const shown = s.levers.some((l) => !l.zero) ? 0 : 1;
+    const major = ranked.slice(0, shown);
+    const minor = [...ranked.slice(shown), ...s.questions.filter((q) => q.priority === "minor")];
+    const moreRanked = ranked.length > shown;
     const zero = s.levers.filter((l) => l.zero);
     return [
       s.levers.filter((l) => !l.zero).length ? h("ul", { class: "levers" }, s.levers.filter((l) => !l.zero).map(card)) : null,
       s.questions.length || zero.length ? h("section", { class: "questions", "aria-labelledby": "q-title" },
-        h("h3", { class: "q-title", id: "q-title" }, t("p.q.title")),
-        h("p", { class: "q-lead" }, t("p.q.lead")),
+        h("div", { class: "q-head" }, h("h3", { class: "q-title", id: "q-title" }, t("p.q.title")), moreToggle("q-lead", t("p.q.legend"))),
+        h("p", { class: "q-lead", id: "q-lead", hidden: true }, t("p.q.lead")),
         major.length ? h("ul", { class: "q-list" }, major.map(question)) : null,
         minor.length || zero.length ? h("details", { class: "q-minor", open: !major.length && !s.levers.some((l) => !l.zero) ? true : null },
-          h("summary", {}, tn("p.q.minor", minor.length + zero.length)),
+          h("summary", {}, tn(!shown ? "p.q.all" : moreRanked ? "p.q.more" : "p.q.minor", minor.length + zero.length)),
           zero.length ? h("ul", { class: "levers" }, zero.map(card)) : null,
-          minor.length ? h("ul", { class: "q-list" }, minor.map(question)) : null) : null,
-        s.still ? h("p", { class: "q-still" }, s.still) : null) : null,
+          minor.length ? h("ul", { class: "q-list" }, minor.map(question)) : null,
+          s.still ? h("p", { class: "q-still" }, s.still) : null) : null,
+        s.still && !(minor.length || zero.length) ? h("p", { class: "q-still" }, s.still) : null) : null,
       h("ul", { class: "levers" }, h("li", { class: "lever lever--keep", dataset: { status: s.keep.status } },
-        h("div", { class: "lever-text" }, h("p", { class: "lever-title" }, t("p.lever.keep")), h("p", { class: "lever-why" }, t("p.lever.keepWhy"))),
+        h("div", { class: "lever-text" }, h("p", { class: "lever-title" }, t("p.lever.keep"), " ", h("span", { class: "lever-why" }, t("p.lever.keepWhy")))),
         h("dl", { class: "lever-figures" }, h("div", {}, h("dt", {}, t("p.lever.score")), h("dd", {}, s.keep.overall))),
         s.keep.status === "approved" ? h("p", { class: "lever-state" }, icon("check"), t("p.lever.kept")) : null))
     ];
@@ -408,8 +466,8 @@ const STAGES = {
     h("header", { class: "memo-head" },
       // Once decided, the memo says so in its tag too: "Draft" beside "approved, not sent" read as unchanged (cold read, 2.2.0).
       h("span", { class: "vc-tag vc-tag--sm vc-tag--feature" }, icon("sparkle"), t(s.status === "approved" ? "p.memo.tag.approved" : s.status === "rejected" ? "p.memo.tag.rejected" : "p.memo.draft")),
+      h("span", { class: "memo-meta" }, s.meta),
       h("span", { class: "memo-state" }, t(`p.memo.${s.status}`))),
-    h("p", { class: "memo-meta" }, s.meta),
     h("p", { class: "memo-subject" }, s.subject),
     h("div", { class: "memo-body" }, s.body.map((p) => h("p", {}, p))),
     h("dl", { class: "memo-figures" }, s.figures.map((f) => h("div", {}, h("dt", {}, f.label), h("dd", {}, f.value))))),

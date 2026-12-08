@@ -21,11 +21,13 @@ let lang = "en";
 const listeners = new Set();
 const missing = new Set();
 
+// The one file that may touch browser storage is js/lang.js (Vici's storage rule): it lends this module
+// its two calls as window.saLang. Without it (in Node, or storage blocked) the choice lasts this page only.
 function readStored() {
-  try { return localStorage.getItem(STORAGE.lang); } catch { return null; }
+  return globalThis.saLang?.stored(STORAGE.lang) ?? null;
 }
 function store(value) {
-  try { localStorage.setItem(STORAGE.lang, value); } catch { /* storage blocked: the choice lasts this page only */ }
+  globalThis.saLang?.store(STORAGE.lang, value);
 }
 
 /**

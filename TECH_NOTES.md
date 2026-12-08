@@ -428,3 +428,20 @@ The brief's eight decisions had defaults; Phase 0 proposed three more, and Victo
 ### Tests 2.2.0 added or changed
 
 `tests/consistency.mjs` (SA-19) and `tests/shortforms.mjs` (SA-17) are new. `tests/showcase.mjs` gained the cases provisional, legend, exclusive-meaning, measure-keys, zero-effect, recommend-order, approve-question, layer-states, panel-labels and panel-relation; `tests/figures.mjs` key-fields, exclusive-base, measures and open-questions; `tests/runs.mjs` measure-titles, role-evidence and named-components; `tests/live.mjs` coverage-scope and measures-evidenced; `tests/docs.mjs` review-questions, wordlist, glossary and terms, and 2.2.0's talk track, pinned files and cold read; `tests/vici.mjs` reads the renamed figure; `tests/fingerprint.mjs` holds the 2.2.0 baseline and `tests/lean.mjs` the new limits. The cold read changed what the tests read: the tile's level without "of 4", its lines in words, a block's criticality in Score's word, "lowest essential block" for the essential set's figure, the checked base as "all 5 checked", the layers a service doesn't have, and the ranges beside ranked scores. `tests/page-icon.mjs` accepts the website's card naming the page's icon by its Vici 2.0 name, "grid" for "honeycomb", since the website moved to Vici 2.0 during the build.
+
+## 27. Version 3.0.0: on Vici 2.0
+
+Written on 8 December 2026 for version 3.0.0, which moves the prototype from Vici 1.x to Vici 2.0 (ViciDesign `bc5a0e6`, copied unchanged into `vici/`) and changes how it looks and reads, not what it proves. The engine, the fact audit, the pre-runs and their notes are 2.2.0's byte for byte; `tests/fingerprint.mjs` names the two other case files 3.0.0 changed, each with its reason.
+
+### What 3.0.0 changed
+
+- **The screen.** Vici 2.0's exhibit layout: the band with SIMULATION or LIVE and the five steps, the claim with its finding marked, the four key figures under it, two numbered exhibits with a source line each, the **Your turn** decision bar and the byline. [DESIGN.md](DESIGN.md) describes it.
+- **No auto-advance.** Play, its timer and Space as pause are gone. A step changes only on a click on the bar or a step, or an arrow key; a live run's progress no longer moves the page, the bar offers "Go to step" for the step the agent reached. The bar's button now carries its action, so "Start again" and "Go to step" work; in 2.2.0 they fell through to Next.
+- **Square corners.** Vici 2.0 drops the hexagon: a level is a square with its number, a provisional one dashed. Only Vici's spinner turns, and with reduced motion Vici slows it rather than stopping it.
+- **Storage.** Vici 2.0 lets one file of the page's own use browser storage: `js/lang.js` keeps the language (`sa.lang`) and lends `js/i18n/index.js` its two calls. The theme is Vici's own (`vc-theme`); `js/theme.js` went.
+- **Recommend at 1280 × 720.** Vici's brief wants every option, doing nothing included, in full above the bar. An action's assumption, reasons and sources and an open question's sources now open behind a toggle; beside an action the open questions fold under one line, otherwise the first stays open (2.2.0 kept the top one open beside an action too). The draft memo's text scrolls in three lines.
+- **Words.** The guide's glossary drops the dash between a long form and its explanation; two glossary explanations got shorter so the chapter fits without scrolling.
+
+### Tests 3.0.0 added or changed
+
+`tests/showcase.mjs` replaces the play case with still: no Play control, eight seconds without input change nothing, Space moves nothing, → moves and the address follows, "Start again" opens step 1 and stays. `tests/hexagon.mjs` checks Vici 2.0's form rule with Vici's own shape checks. `tests/vici.mjs`, `tests/live.mjs`, `tests/consistency.mjs` and `tests/shortforms.mjs` read the new shell. `history/` holds the rebuild's gates: `GATES.md`, the 30-second idle gate on every step, the layout oracle at 1280 × 720, 1024 × 768 and 320 px, the guide check, the page check and the screenshots.

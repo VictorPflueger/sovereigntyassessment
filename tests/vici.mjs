@@ -47,7 +47,7 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 // ---- the checks can fail ----------------------------------------------------------------------------
 control(guideProblems(html.replace(/<dialog\b[^>]*vc-guide[\s\S]*?<\/dialog>/g, "")).length > 0, "control: guideProblems catches a page without its guides");
-control(guideProblems(html.replace('<div class="kpis"', '<p class="vc-stat" data-vc-kpi="Blocks checked" data-vc-kpi-de="Geprüfte Bausteine">6</p><div class="kpis"')).some((p) => /Blocks checked|Geprüfte Bausteine/.test(p)), "control: guideProblems catches a key figure no How it works chapter explains");
+control(guideProblems(html.replace('<div class="vc-figures kpis"', '<p class="vc-stat" data-vc-kpi="Blocks checked" data-vc-kpi-de="Geprüfte Bausteine">6</p><div class="vc-figures kpis"')).some((p) => /Blocks checked|Geprüfte Bausteine/.test(p)), "control: guideProblems catches a key figure no How it works chapter explains");
 // Version 2.1.0's lessons in Vici: a key figure for part of the data says what lies outside it, and a session
 // cost in a replay says what a live run would cost and that the replay is free.
 control(guideProblems(html.replace(/<p class="vc-stat__also kpi-also"[^>]*><\/p>/, "")).some((p) => /data-vc-part|vc-stat__also/.test(p)), "control: guideProblems catches the weakest-link tile without its vc-stat__also line");
@@ -85,15 +85,15 @@ const w = writingProblems(html);
 check(!w.length, `index.html keeps Vici's writing rules${w.length ? `: ${w.join("; ")}` : ""}`);
 const a = aiNoticeProblems(html);
 check(canRunLive(html) && !a.length, `the page can start a live run and says "${AI_NOTICE.en}"${a.length ? `: ${a.join("; ")}` : ""}`);
-check(new RegExp(`id="start" data-vc-live[^>]*>[^<]*</button>\\s*<span class="vc-tag vc-tag--feature[^"]*"[^>]*>[\\s\\S]{0,160}${esc(AI_NOTICE.en)}</span>`).test(html), "the AI notice stands in a lilac tag right beside Start agent");
+check(new RegExp(`id="start" data-vc-live[^>]*>(?:<span[^>]*>[^<]*</span>)*</button>\\s*<span class="vc-tag vc-tag--feature[^"]*"[^>]*>[\\s\\S]{0,160}${esc(AI_NOTICE.en)}</span>`).test(html), "the AI notice stands in a lilac tag right beside Run it live");
 check(new RegExp(`${esc(AI_NOTICE.en)}</span></span>\\s*<button[^>]*id="live-start"[^>]*data-vc-live`).test(html), "the live-run dialog says it too, right beside its start button");
 const DE = (await mod("js/i18n/de.js")).default;
 check(Object.values(DE).includes(AI_NOTICE.de), `the German page says "${AI_NOTICE.de}"`);
-const header = (html.match(/<header class="app-header"[\s\S]*?<\/header>/) || [""])[0];
+const header = (html.match(/<header class="vc-header[^"]*"[\s\S]*?<\/header>/) || [""])[0];
 check(/>SIMULATION</.test(header) && /"LIVE"/.test(read("js/app.js")), "the header says SIMULATION, or LIVE during a live run, in capitals");
-const intro = (header.match(/<div class="intro"[^>]*>([\s\S]*?)<\/div>/) || [])[1] || "";
-const foot = (html.match(/<div class="stage-foot"[^>]*>([\s\S]*?)<\/div>\s*<\/section>/) || [])[1] || "";
-check(/<p class="intro-text"[^>]*>[^<]{40,200}<\/p>/.test(intro) && /real sources/.test(intro) && /indicative, not an official assessment/.test(intro) && /class="vc-byline"/.test(foot), "one sentence in the header says what the prototype does, that its sources are real and its scores indicative; the byline stands at the foot of the stage");
+const intro = (html.match(/<section class="vc-screen__head[^"]*"[^>]*>([\s\S]*?)<\/section>/) || [])[1] || "";
+const foot = (html.match(/<footer class="vc-screen__foot[^"]*"[^>]*>([\s\S]*?)<\/footer>/) || [])[1] || "";
+check(/<p class="intro-text"[^>]*>[^<]{40,200}<\/p>/.test(intro) && /real sources/.test(intro) && /indicative, not an official assessment/.test(intro) && /class="vc-byline"/.test(foot), "one sentence under the claim says what the prototype does, that its sources are real and its scores indicative; the byline stands in the screen's foot");
 check((html.match(/class="vc-byline"/g) || []).length === 1, "the page carries one byline");
 
 // The ids of the prototype's data: the catalogue's entries, the reference facts and every block the
@@ -243,7 +243,7 @@ const ours = files.filter((f) => f !== "vici/README.md");
 const differ = ours.filter((f) => { const there = path.join(dir, f.slice("vici/".length)); return !existsSync(there) || !readFileSync(there).equals(readFileSync(path.join(APP_ROOT, f))); });
 check(ours.length >= 18 && !differ.length, `the ${ours.length} files in vici/ equal ViciDesign's byte for byte${differ.length ? `: ${differ.join(", ")} differ` : ""}`);
 const listed = [...read("vici/README.md").matchAll(/^\| `([^`]+)` \|/gm)].map((m) => m[1]);
-const unlisted = ours.filter((f) => !listed.some((l) => (l.includes("*") ? new RegExp(`^${l.replace(/[.]/g, "\\.").replace(/\*/g, "[^/]*")}$`).test(f.slice(5)) : f.slice(5) === l)));
+const unlisted = ours.filter((f) => !listed.some((l) => (l.includes("*") ? new RegExp(`^${l.replace(/[.]/g, "\\.").replace(/\*\*/g, "\u0000").replace(/\*/g, "[^/]*").replace(/\u0000/g, ".*")}$`).test(f.slice(5)) : f.slice(5) === l)));
 check(!unlisted.length, `vici/README.md lists every file it holds${unlisted.length ? `: ${unlisted.join(", ")} missing` : ""}`);
 
 let failed = 0;

@@ -1,6 +1,6 @@
 # Sovereignty Assessment: the five-minute demo
 
-Version 2.2.0. **For** a CIO, a head of digitalisation or an IT strategist in government. **Goal:** after five minutes they can repeat one sentence: *"An AI agent found who makes and who runs every part of BundID, from real sources; code scored it 77 out of 100, indicative. No essential block is run from outside the EU, and the one block at 0, the App Store, is one BundID runs without."* The German script follows [below](#auf-deutsch).
+Version 3.0.0. **For** a CIO, a head of digitalisation or an IT strategist in government. **Goal:** after five minutes they can repeat one sentence: *"An AI agent found who makes and who runs every part of BundID, from real sources; code scored it 77 out of 100, indicative. No essential block is run from outside the EU, and the one block at 0, the App Store, is one BundID runs without."* The German script follows [below](#auf-deutsch).
 
 ## The four figures at the top
 
@@ -15,14 +15,14 @@ Version 2.2.0. **For** a CIO, a head of digitalisation or an IT strategist in go
 
 1. Chrome or Edge, full screen (F11), standard zoom; other tabs closed, notifications off.
 2. Walk the talk track once. The simulation needs no key and no network.
-3. Let the guide open, or start at `?guide=0`. `?case=fit-connect&step=score` opens a step paused, `?lang=de` in German; EN | DE keeps the step.
+3. Let the guide open, or start at `?guide=0`. `?case=fit-connect&step=score` opens a step, `?lang=de` in German; EN | DE keeps the step.
 4. For a live run, bring your own Anthropic API key from a workspace with a spend limit.
 
 ## The five minutes
 
-The guide's last chapter, *Show it in five minutes*. Closing the guide starts Play, which stops wherever you act, at **Your turn**. The case menu opens each service; → or a clicker moves on, ← goes back, Space pauses.
+The guide's last chapter, *Show it in five minutes*. Every step waits for you: the button at **Your turn**, → or a clicker moves on, ← goes back, and nothing moves by itself. The case menu opens each service.
 
-1. **BundID, Understand: the two panels and the four figures.** (1 min)
+1. **BundID, Understand: the claim, the two exhibits and the four figures.** (1 min)
    “77 on 5 of 6 layers, and this replay costs nothing.”
 2. **FIT-Connect, Research, then Score.** Point at the base services, then at the tile. (2 min)
    “DVDV and PKI show their sources; the PKI's maker is not determined. Weakest block: the SDK at 0, important; all 5 essential blocks are at 4.”
@@ -43,7 +43,7 @@ The guide's last chapter, *Show it in five minutes*. Closing the guide starts Pl
 
 **What is an SDK?** A software development kit: ready-made building blocks with which developers connect their software to a service. FIT-Connect's Java SDK comes through Maven Central, the central package registry for Java, which the US company Sonatype runs.
 
-**What does the right-hand side show?** What the agent did for the result on the left, and what you do next: its steps, its words and, where it waits for you, Your turn. Each panel says so in its label.
+**What does the right-hand side show?** What the agent did for the result on the left, and what you do next: its steps, its words and, where it waits for you, Your turn. Each exhibit says so in its label.
 
 **Are blocks without sources left out?** No. A maker or operator that no source names reads not determined and caps its block at 2, provisional; a block with neither stays on screen without a level, outside its layer's sum, and the tile names it if essential.
 
@@ -58,8 +58,8 @@ The guide's last chapter, *Show it in five minutes*. Closing the guide starts Pl
 ## If something goes wrong
 
 - **The page stays on its loading screen.** It was opened from a file; serve the folder over http.
-- **A live run stops early.** The story says why. Start agent, then Play the simulation.
-- **The page moved on while you talked.** Press ← to go back; Space pauses.
+- **A live run stops early.** The story says why; the bar offers Open the simulation.
+- **You lost your place.** ← goes back a step; nothing moves until you do.
 - **Someone asks for a weaker case.** Open All services: Online payment scores 50, and this prototype, assessed by the same method and not ranked, 17.
 
 ## Auf Deutsch
@@ -68,12 +68,12 @@ The guide's last chapter, *Show it in five minutes*. Closing the guide starts Pl
 
 ### Die fünf Minuten
 
-Das letzte Kapitel des Guides, *In fünf Minuten vorführen*. Schließt der Guide, spielt die Seite ab und hält, wo Sie handeln, bei **Sie sind dran**. Das Fallmenü öffnet jeden Dienst; → oder ein Presenter geht weiter, ← zurück, die Leertaste hält an.
+Das letzte Kapitel des Guides, *In fünf Minuten vorführen*. Jeder Schritt wartet auf Sie: Der Knopf bei **Sie sind dran**, → oder ein Presenter geht weiter, ← zurück, und von selbst bewegt sich nichts. Das Fallmenü öffnet jeden Dienst.
 
-1. **BundID, Verstehen: die zwei Bereiche und die vier Kennzahlen.** (1 min)
+1. **BundID, Verstehen: die Aussage, die zwei Abbildungen und die vier Kennzahlen.** (1 min)
    „77 auf 5 von 6 Ebenen, und diese Wiedergabe kostet nichts.“
 2. **FIT-Connect, Recherchieren, dann Bewerten.** Erst auf die Basisdienste zeigen, dann auf die Kachel. (2 min)
-   „DVDV und PKI zeigen Quellen; der PKI-Hersteller ist nicht ermittelt. Schwächster Baustein: das SDK auf 0, wichtig; alle 5 unverzichtbaren auf 4.“
+   „DVDV und PKI zeigen Quellen; der Hersteller der PKI ist nicht ermittelt. Schwächster Baustein: das SDK auf 0, wichtig; alle 5 unverzichtbaren auf 4.“
 3. **Mein Unternehmenskonto, Bewerten, dann Empfehlen.** (1 min)
    „Die Plattform unter ELSTER steht auf 2, vorläufig: Keine Quelle nennt ihren Hersteller. Die offene Frage: 92, bestenfalls 100; sinken kann der Wert nicht.“
 4. **Wallet d-you, Empfehlen: die Rechnung der Maßnahme öffnen.** (1 min)
@@ -91,7 +91,7 @@ Das letzte Kapitel des Guides, *In fünf Minuten vorführen*. Schließt der Guid
 
 **Was ist ein SDK?** Ein Software Development Kit: fertige Programmbausteine, mit denen Entwickler ihre Software an einen Dienst anbinden. Das Java-SDK von FIT-Connect kommt über Maven Central, das zentrale Paketverzeichnis (Registry) für Java, das das US-Unternehmen Sonatype betreibt.
 
-**Was zeigt die rechte Seite?** Was der Agent für das Ergebnis links getan hat und was Sie als Nächstes tun: seine Schritte, seine Worte und, wo er auf Sie wartet, „Sie sind dran“. Jeder Bereich sagt es in seiner Überschrift.
+**Was zeigt die rechte Seite?** Was der Agent für das Ergebnis links getan hat und was Sie als Nächstes tun: seine Schritte, seine Worte und, wo er auf Sie wartet, „Sie sind dran“. Jede Abbildung sagt es in ihrer Überschrift.
 
 **Fallen Bausteine ohne Quellen weg?** Nein. Ein Hersteller oder Betreiber, den keine Quelle nennt, heißt nicht ermittelt und begrenzt seinen Baustein auf 2, vorläufig; ein Baustein ohne beide bleibt ohne Stufe sichtbar, fehlt in der Summe seiner Ebene, und die Kachel nennt ihn, wenn er unverzichtbar ist.
 

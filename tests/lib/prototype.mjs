@@ -1,7 +1,7 @@
 // What differs between the prototypes in the shared Vici tests (tests/tokens.mjs, tests/hexagon.mjs
 // and tests/page-icon.mjs). Those files are the same in Rebate Hunter, Navigator, the Timetable
 // Translator, Repack Pilot and this app; this file is the one place that is not. Everything here is
-// Sovereignty Assessment's.
+// Sovereignty Assessment's. Brought to Vici 2.0 in 3.0.0.
 
 /** The prototype's name, as on its page and on its card on Victor's website. */
 export const NAME = "Sovereignty Assessment";
@@ -12,29 +12,36 @@ export const NAME = "Sovereignty Assessment";
  * a control's border, a bar) 3:1 (WCAG 2.2, 1.4.3 and 1.4.11). Tokens are Vici's, without "--vc-".
  */
 export const COLOUR_PAIRS = [
-  // Step 3 and Your review: each block's level in a hexagon on Vici's diverging scale, with its number,
+  // Score and Your review: each block's level in a square on Vici's diverging scale, with its number,
   // so nothing reads by colour alone.
   ["Levels: level 0, its number on the fill", "text-inverse", "div-1", "text"],
   ["Levels: level 1, its number on the fill", "text", "div-3", "text"],
   ["Levels: level 2, its number on the fill", "text", "div-4", "text"],
   ["Levels: level 3, its number on the fill", "text", "div-5", "text"],
   ["Levels: level 4, its number on the fill", "text-inverse", "div-7", "text"],
-  // Level 2 and an unknown level sit close to the page, so a hexagon outline keeps them in view.
+  // Level 2 and an unknown level sit close to the page, so an outline keeps them in view.
   ["Levels: the outline of level 2 and of an unknown level, in a layer's row", "border-strong", "surface", "mark"],
-  ["Levels: the outline of level 2 and of an unknown level, in the legend on the stage", "border-strong", "bg-sunken", "mark"],
+  ["Levels: the outline of level 2 and of an unknown level, on the page", "border-strong", "bg", "mark"],
   ["Levels: an unknown level's question mark", "text-muted", "surface", "text"],
-  // The stage on the left: the table, the legend and the note at its foot.
-  ["Text on the stage", "text", "bg-sunken", "text"],
-  ["The legend and the note at the stage's foot", "text-muted", "bg-sunken", "text"],
-  ["Critical, the weakest link and the lowest level, named in merlot on the rows", "accent-text", "surface", "text"],
-  // The story on the right: the agent's words, and the bar that says whose turn it is.
-  ["The agent's words on its lilac tint", "text", "feature-bg", "text"],
-  ["Your turn: its words on the merlot tint", "on-accent-soft", "accent-soft", "text"],
-  ["Your turn: its lead on the merlot tint", "accent-text", "accent-soft", "text"],
-  ["Your turn: the bar's merlot edge on its tint", "accent", "accent-soft", "mark"],
-  // The tiles: a figure a decision moved turns green; a share of blocks at risk turns red.
-  ["A tile a decision moved: its value on the green tint", "success-text", "success-bg", "text"],
-  ["A tile at risk: its value on the red tint", "danger-text", "danger-bg", "text"]
+  ["Levels: a provisional level's dashed outline", "text", "surface", "mark"],
+  // The two exhibits on the page: their words, captions, sources and panel labels.
+  ["Text on the page", "text", "bg", "text"],
+  ["An exhibit's number, its source line and a panel's label", "text-muted", "bg", "text"],
+  ["Essential, the weakest block and the lowest level, named in merlot on the rows", "accent-text", "surface", "text"],
+  // The agent: its words in Vici's AI callout, the service as it recorded it, its actions and memo.
+  ["The agent's words on its info tint", "text", "info-bg", "text"],
+  ["The agent's note (replayed or live) on its tint", "info-text", "info-bg", "text"],
+  ["What the agent found: its frame", "info-solid", "surface", "mark"],
+  // The decision bar: its title and words on Vici's quiet fill, its ink rule.
+  ["Your turn: its words on the bar's fill", "text", "bg-subtle", "text"],
+  ["Your turn: what the agent does, on the bar's fill", "text-muted", "bg-subtle", "text"],
+  ["Your turn: the bar's ink rule", "text", "bg", "mark"],
+  // The claim's figure under the highlighter.
+  ["The claim's figure on the highlighter", "text", "highlight", "text"],
+  // The key figures: a share of blocks at risk turns red; an approved action's note is ink.
+  ["A key figure at risk: its value", "danger-text", "bg", "text"],
+  ["A key figure: its label and note", "text-muted", "bg", "text"],
+  ["An approved action or question: its frame on the green tint", "success-text", "success-bg", "text"]
 ];
 
 /**
@@ -51,7 +58,7 @@ export const SEPARATIONS = [
 
 /**
  * The hexagon test's tour of the page (tests/hexagon.mjs): the guide that opens by itself, the five
- * steps of the BundID case with every decision taken, the case menu, Start agent, and the German page
+ * steps of the BundID case with every decision taken, the case menu, Run it live, and the German page
  * with its guide. The page has just been opened, without ?guide=0, so the guide opens by itself.
  * visit(name, { settle }) checks the page as it is, settle ms (250) after the step.
  */
@@ -82,7 +89,7 @@ export async function hexagonTour(page, visit) {
   await page.keyboard.press("Escape");
   await page.click("#start");
   await page.waitForSelector("#start-dialog[open]", { timeout: 5000 });
-  await visit("Start agent");
+  await visit("Run it live");
   await page.keyboard.press("Escape");
   await page.click('.lang-option[data-lang="de"]');
   await page.waitForSelector('html[lang="de"]', { timeout: 5000 });
@@ -95,23 +102,23 @@ export async function hexagonTour(page, visit) {
 
 /**
  * The page icon (tests/page-icon.mjs): the icon and kind of this prototype's card on Victor's website
- * (VictorPflueger/VIP, data/prototypes.js), the colour of that kind's cell (Vici's lilac for a
- * prototype), and favicon.svg exactly: the card's cell drawn for small sizes.
+ * (VictorPflueger/VIP, data/prototypes.js), and favicon.svg exactly: that icon, as Vici 2.0 draws it,
+ * on the merlot tile of Vici's own favicon, drawn for small sizes. Vici 2.0 has no hexagon cell, and it
+ * renamed 1.x's honeycomb to grid; the card already shows grid. The band and the loading screen show the
+ * icon itself beside the name.
  */
 export const PAGE_ICON = {
-  icon: "honeycomb",
+  icon: "grid",
   kind: "prototype",
-  tone: "lilac",
-  favicon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 103.92">
-  <!-- Sovereignty Assessment's page icon: Vici's honeycomb icon in a lilac hexagon cell, the same as its
-       card on Victor Pflüger's website (icon and kind: VictorPflueger/VIP, data/prototypes.js). Vici's
-       lilac 100 (#f2e9fd) and lilac 900 (#372544); the icon is drawn larger than on the card and centred
-       on the cell, so that it still reads at 16 px. -->
-  <polygon points="120,51.96 90,103.92 30,103.92 0,51.96 30,0 90,0" fill="#f2e9fd"/>
-  <g transform="translate(12.98 2.46) scale(4.5)" fill="none" stroke="#372544" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M11.4 7.7 L9.5 10.99 L5.7 10.99 L3.8 7.7 L5.7 4.41 L9.5 4.41 Z"/>
-    <path d="M17.1 11 L15.2 14.29 L11.4 14.29 L9.5 11 L11.4 7.71 L15.2 7.71 Z"/>
-    <path d="M11.4 14.3 L9.5 17.59 L5.7 17.59 L3.8 14.3 L5.7 11.01 L9.5 11.01 Z"/>
+  path: "M3.5 3.5 H10.5 V10.5 H3.5 Z M13.5 3.5 H20.5 V10.5 H13.5 Z M3.5 13.5 H10.5 V20.5 H3.5 Z M13.5 13.5 H20.5 V20.5 H13.5 Z",
+  favicon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Sovereignty Assessment's page icon: Vici 2.0's grid icon, the icon of its card on Victor
+       Pflüger's website (VictorPflueger/VIP, data/prototypes.js), on the merlot tile of Vici's own
+       favicon (#250010, its icon in cream #f3ebe7). Drawn larger and bolder than in the band so that
+       it still reads at 16 px. -->
+  <path d="M0 0H120V120H0Z" fill="#250010"/>
+  <g transform="translate(7.2 7.2) scale(4.4)" fill="none" stroke="#f3ebe7" stroke-width="2.6" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M3.5 3.5 H10.5 V10.5 H3.5 Z M13.5 3.5 H20.5 V10.5 H13.5 Z M3.5 13.5 H10.5 V20.5 H3.5 Z M13.5 13.5 H20.5 V20.5 H13.5 Z"/>
   </g>
 </svg>
 `

@@ -51,7 +51,7 @@ export function expansion(e, lang, { inside = false, named = false, brief = true
     const more = !brief ? (untranslated(e, lang) && e.line ? pick(e.line) : "")
       : e.brief && pick(e.brief) ? pick(e.brief) : untranslated(e, lang) ? pick(e.explain) : "";
     if (bare) return `${head}${more}`;
-    return `${head}${long}${more ? (inside || named ? ` – ${more}` : `: ${more}`) : ""}`;
+    return `${head}${long}${more ? (inside || named ? `, ${more}` : `: ${more}`) : ""}`;
   }
   // A name on Score's small line may keep a shorter gloss, `scoreLine`, so the line stays one line (2.2.0).
   return `${head}${!brief && e.scoreLine ? pick(e.scoreLine) : pick(e.explain)}`;

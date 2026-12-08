@@ -1,6 +1,6 @@
 # Sovereignty Assessment: data sources
 
-Version 2.2.0. Where the page's facts come from and when each source was opened with web tools. [research/sources.md](research/sources.md) lists every page, case by case; `research/<case>.md` holds every quote with its page and date.
+Version 3.0.0, on 2.2.0's sources. Where the page's facts come from and when each source was opened with web tools. [research/sources.md](research/sources.md) lists every page, case by case; `research/<case>.md` holds every quote with its page and date.
 
 ## 1. At run time
 

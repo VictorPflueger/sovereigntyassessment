@@ -57,14 +57,14 @@ const runs = (c) => !askedCases.length || askedCases.includes(c);
 const { APP } = await import(pathToFileURL(path.join(APP_ROOT, "js/config.js")).href);
 const RELEASE_1 = "1dc145e";
 const DOCS = {
-  "README.md": { max: 900, sections: ["The four figures", "The talk track", "Start agent", "What is real", "How it works", "Run it", "Tests", "History", "Author"], version: `version ${APP.version}` },
+  "README.md": { max: 900, sections: ["The four figures", "The talk track", "Run it live", "What is real", "How it works", "Run it", "Tests", "History", "Author"], version: `version ${APP.version}` },
   "DEMO_SCRIPT.md": { max: 2000, sections: ["The four figures at the top", "Before the call", "The five minutes", "Questions you will get", "If something goes wrong", "Auf Deutsch", "Die fünf Minuten", "Fragen, die kommen"], version: `Version ${APP.version}` },
-  "DESIGN.md": { max: 1000, sections: ["The screen", "Colour", "Play, words and languages", "The word list", "The term list", "The figures", "What stayed and what went"], version: `Version ${APP.version}` },
+  "DESIGN.md": { max: 1000, sections: ["The screen", "Colour", "Steps, words and languages", "The word list", "The term list", "The figures", "What stayed and what went"], version: `Version ${APP.version}` },
   "DATA_SOURCES.md": { max: 750, numbered: 5, version: `Version ${APP.version}` },
   // Version 1.0.0's record, with 2.1.0's §25 and 2.2.0's §26: the code that stayed still cites its sections,
   // and its first paragraph says which parts 2.0.0 removed, so the paths and citations inside it are not held
   // to the tree.
-  "TECH_NOTES.md": { numbered: 26, history: true },
+  "TECH_NOTES.md": { numbered: 27, history: true },
   "tests/README.md": { sections: ["What runs", "Setup for the browser suites", "The private term list"] },
   "research/sources.md": { sections: ["The catalogue", "The reference facts", "The pre-runs"] },
   "REVIEW.md": { sections: ["Cold read", "Partner review", "Design review", "Usability audit", "Critique of every changed screen"], version: `version ${APP.version}` }

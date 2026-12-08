@@ -96,7 +96,7 @@ const READ_TILES = () => {
 const READ_SCORE = () => {
   const ws = (el) => (el?.textContent || "").replace(/\s+/g, " ").trim();
   const ints = (s) => (String(s).match(/\d+/g) || []).map(Number);
-  const title = ws(document.getElementById("story-title")).replace(/^(Kernbefund|Main finding)\s*/, "");
+  const title = ws(document.getElementById("claim")).replace(/^(Kernbefund|Main finding)\s*/, "");
   const sum = ints(ws(document.querySelector(".sum-line")));
   const layers = [...document.querySelectorAll("#stage-body li.layer")].map((li) => {
     const b = li.querySelector("button.layer-score");
@@ -141,7 +141,7 @@ const READ_RECOMMEND = () => {
     const score = ints(ws(li.querySelector(".comp-score")));
     return { id: li.dataset.case, overall: score[0], layers: score[1], weakest: lvl ? { level: lvl.dataset.level === "gap" ? null : +lvl.dataset.level, provisional: lvl.dataset.provisional === "true" } : null };
   });
-  const title = ws(document.getElementById("story-title")).replace(/^(Kernbefund|Main finding)\s*/, "");
+  const title = ws(document.getElementById("claim")).replace(/^(Kernbefund|Main finding)\s*/, "");
   return { cards, comp, title: ints(title) };
 };
 
@@ -345,7 +345,7 @@ for (const lang of ["en", "de"]) {
   const claims = {};
   const assessed = [];
   for (const e of ENTRIES) {
-    await page.evaluate(async (id) => { const s = window.sovereignty; await s.openCase(window.SA_CATALOGUE.entries.find((x) => x.id === id), 0); s.pause(); }, e.id);
+    await page.evaluate(async (id) => { const s = window.sovereignty; await s.openCase(window.SA_CATALOGUE.entries.find((x) => x.id === id), 0); }, e.id);
     if (!(await page.evaluate(() => { const r = window.sovereignty.S.run; return !r.notService && r.score?.result?.overall !== null && r.score?.result?.overall !== undefined; }))) continue;
     assessed.push(e.id);
     const said = { overall: [], after: [] };
@@ -440,7 +440,7 @@ for (const lang of ["en", "de"]) {
     expect(compare(c, lang)[kind === "memo" ? "measures" : kind].length > 0, `${lang}: a planted contradiction in ${kind} is caught`);
   }
   // And one planted in the page itself: a tile that says another overall.
-  await page.evaluate(async () => { const s = window.sovereignty; await s.openCase(window.SA_CATALOGUE.entries.find((x) => x.id === "fit-connect"), 0); s.pause(); });
+  await page.evaluate(async () => { const s = window.sovereignty; await s.openCase(window.SA_CATALOGUE.entries.find((x) => x.id === "fit-connect"), 0); });
   await go(page, 2);
   await page.evaluate(() => { const el = document.querySelector("#kpi-score .kpi-main"); el.textContent = String(Number(el.textContent) + 3); });
   const planted = { ...clone(), tiles: await page.evaluate(READ_TILES) };
