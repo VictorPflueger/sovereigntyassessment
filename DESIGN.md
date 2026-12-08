@@ -14,7 +14,7 @@ Vici 2.0's exhibit layout, square corners.
 
 ## Colour
 
-Merlot is you: the current step, your turn, the button to press, essential blocks. Lilac is the AI: its words, its actions, its memo and the live-run notice. A block's level runs from 4 in blue to 0 in red on Vici's diverging scale, always with its number; a provisional level adds a dashed outline and the word, never colour alone (V2). Green marks a figure your decision moved, red a share under exclusive non-EU control; the rest is ink.
+Merlot is you: the current step, your turn, the button to press. Blue marks the AI: its words, its actions and the live-run notice. A block's level runs from 0 in blue to 4 in merlot on Vici's diverging scale, always with its number; a provisional level adds a dashed outline and the word, never colour alone (V2). Green marks a figure your decision moved, red a share under exclusive non-EU control; the rest is ink.
 
 ## Steps, words and languages
 

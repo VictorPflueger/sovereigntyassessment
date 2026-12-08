@@ -286,16 +286,25 @@ for (const [name, message, says] of [["disabled-search", "web search is not enab
     checks.requests = fake.requests.length;
     checks.alert = await textOf(page, "#story-alert");
     checks.start = await page.isVisible("#start");
+    // The bar says the run stopped and offers the simulation of the same case, not a step it never reached (3.0.0).
+    checks.bar = await page.evaluate(() => ({ act: document.getElementById("turn-primary").dataset.act, shown: !document.getElementById("turn-primary").hidden, lead: document.getElementById("turn-lead").textContent }));
     // The key stays in the page's memory: Start agent shows it masked.
     await page.click("#start");
     await page.waitForSelector("#start-dialog[open]");
     checks.key = (await page.isVisible("#live-current")) ? await textOf(page, "#live-masked") : null;
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(() => !document.querySelector("#start-dialog[open]"));
+    await page.click("#turn-primary");
+    await page.waitForFunction(() => window.sovereignty.S.mode === "simulation", null, { timeout: 8000 });
+    checks.sim = await page.evaluate(() => ({ mode: window.sovereignty.S.mode, step: window.sovereignty.S.step }));
   } catch (err) { checks.FAILED = String(err.message).split("\n")[0]; }
   await finish(`${name}: a 400 stops the live run cleanly and says why`, t, checks, [
     [checks.requests === 1, `one request, no retry and nothing after it (${checks.requests})`],
     [checks.pill === "Stopped", `the run stops (${checks.pill})`],
     [says.test(checks.alert || "") && checks.start, `the page says why, and Start agent offers the simulation again (${checks.alert})`],
-    [checks.key === `${MOCK_KEY.slice(0, 7)}…${MOCK_KEY.slice(-4)}`, `the key stays: it was not rejected (${checks.key})`]
+    [checks.key === `${MOCK_KEY.slice(0, 7)}…${MOCK_KEY.slice(-4)}`, `the key stays: it was not rejected (${checks.key})`],
+    [checks.bar?.shown && checks.bar.act === "sim" && /stopped/.test(checks.bar.lead), `the bar says the run stopped and offers the simulation (${JSON.stringify(checks.bar)})`],
+    [checks.sim?.mode === "simulation" && checks.sim.step === 0, `its button opens the simulation at step 1 (${JSON.stringify(checks.sim)})`]
   ]);
 }
 

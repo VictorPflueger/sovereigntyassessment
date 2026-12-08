@@ -29,6 +29,7 @@ html { font-size: clamp(100%, 0.48vw + 50%, 112.5%); }
 /* German step names are longer: on a laptop the steps sit closer, so the band keeps one row. */
 @media (max-width: 1439.98px) { .vc-header .steps .vc-step { padding-inline: var(--vc-space-2); } html[lang="de"] .vc-header .steps .vc-step { padding-inline: var(--vc-space-1) var(--vc-space-2); } }
 .steps .vc-step__button:disabled { cursor: not-allowed; opacity: 0.55; }
+.steps .vc-step__button { min-inline-size: 24px; justify-content: center; }
 .steps .vc-step__label { white-space: nowrap; }
 .steps .vc-step[data-needed="false"] .vc-step__label { text-decoration: line-through; }
 .lang-switch .vc-button { min-width: 2.5rem; justify-content: center; }
@@ -153,6 +154,7 @@ body[data-step="recommend"] .vc-screen__body { --vc-screen-split: minmax(0, 64fr
 .research th[scope="row"] { overflow-wrap: normal; word-break: normal; }
 .research col.c-block { width: 27%; }
 .research th[scope="row"] { font-weight: var(--vc-weight-semibold); vertical-align: top; }
+[lang="de"] { hyphens: auto; }
 .research td { vertical-align: top; line-height: 1.3; hyphens: auto; hyphenate-limit-chars: 7 3 3; }
 .research .block-name { font-weight: var(--vc-weight-medium); }
 .research .party .where { color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); white-space: nowrap; }
@@ -191,8 +193,8 @@ button.layer-score { justify-self: end; min-width: 32px; min-height: 32px; paddi
 .lvl { position: relative; }
 .lvl[data-level="2"], .lvl[data-level="gap"] { box-shadow: inset 0 0 0 1.5px var(--vc-border-strong); }
 .lvl[data-level="gap"] { background: var(--vc-surface); }
-/* The weakest critical link and the lowest block carry the tile's marks in words, and a merlot ring. */
-.cell[data-marks~="weakest"] .lvl, .cell[data-marks~="lowest"] .lvl { outline: 3px solid var(--vc-accent); outline-offset: 2px; }
+/* The weakest and the lowest block carry the tile's marks in words, and a merlot ring where one block alone holds the mark. */
+.cell[data-ring="true"] .lvl { outline: 3px solid var(--vc-accent); outline-offset: 2px; }
 /* A provisional level is drawn dashed, never filled like a finding (Vici: unknowns). */
 .lvl[data-provisional="true"] { background: var(--vc-surface); color: var(--vc-text); box-shadow: none; outline: 2px dashed var(--vc-text); outline-offset: -2px; }
 .layer-end { display: grid; justify-items: end; align-content: center; gap: 0; min-width: 0; }
@@ -215,7 +217,7 @@ button.layer-score { justify-self: end; min-width: 32px; min-height: 32px; paddi
 /* Step 5: the agent's lever beside keeping things as they are; then the memo it drafts. */
 .levers { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .lever { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 2px; margin: 0; padding: 6px 12px; background: var(--vc-surface); border: 1px solid var(--vc-info-border); }
-.lever--keep { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: var(--vc-space-4); background: transparent; border: 1px dashed var(--vc-border-strong); }
+.lever--keep { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: var(--vc-space-4); background: transparent; border: 1px solid var(--vc-border-strong); }
 .lever--keep .lever-why { font-weight: var(--vc-weight-regular); }
 .lever[data-status="approved"] { background: var(--vc-success-bg); border-color: var(--vc-success-border); }
 .lever[data-status="closed"] { opacity: 0.55; }
@@ -255,7 +257,7 @@ button.layer-score { justify-self: end; min-width: 32px; min-height: 32px; paddi
 .q-risk--down { color: var(--vc-danger-text); }
 .q-prio { vertical-align: 0.1em; }
 .q-prio--high { background: var(--vc-danger-bg); border-color: var(--vc-danger-border); color: var(--vc-danger-text); }
-.q-minor > summary { cursor: pointer; color: var(--vc-text-link); font-size: var(--vc-font-size-sm); }
+.q-minor > summary { display: flex; align-items: center; gap: 6px; min-height: 32px; cursor: pointer; color: var(--vc-text-link); font-size: var(--vc-font-size-sm); font-weight: var(--vc-weight-semibold); }
 .q-minor[open] > summary { margin-bottom: 6px; }
 .q-minor > .q-still { margin-top: 6px; }
 .q-minor > ul + ul { margin-top: 6px; }
@@ -404,7 +406,7 @@ button.layer-score { justify-self: end; min-width: 32px; min-height: 32px; paddi
 .ov-table .c-asOf { width: 10%; }
 :is(.ov-table, .cmp-table) thead th { white-space: normal; vertical-align: bottom; color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); letter-spacing: 0; text-transform: none; }
 .ov-table :is(th, td) { padding-inline: 8px; }
-.ov-name { overflow-wrap: anywhere; }
+.ov-name { overflow-wrap: break-word; }
 /* "on 4 of 6 layers; 1 does not apply" wraps in its column instead of running into the next (cold read, 2.2.0). */
 .ov-score .ov-of { display: block; }
 .ov-check.vc-checkbox { display: grid; place-items: center; min-width: 40px; min-height: 40px; margin: -6px 0; }
@@ -485,6 +487,7 @@ button.layer-score { justify-self: end; min-width: 32px; min-height: 32px; paddi
 @media (max-width: 599.98px) {
   .kpi-keep, .kpi .kpi-open { display: inline; white-space: normal; }
   .layer, .layers--levels .layer, .kpis.vc-figures { grid-template-columns: minmax(0, 1fr); }
+  .kpis.vc-figures > * { padding-inline: 0; border-inline-start: 0; }
   .key-levels { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: minmax(0, 1fr); }
   .key-levels li:is(:nth-child(6), :nth-child(7)) { grid-row: auto; }
   .comp-list { grid-template-columns: minmax(0, 1fr); }

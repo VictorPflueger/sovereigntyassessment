@@ -551,6 +551,8 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
     return { group: t(`p.group.${group}`, null, lang), pending: false, items, none: !list.length, verdict };
   })() : null;
   let s5title;
+  // An action's claim marks the score it would reach, not the one it leaves (review, 3.0.0).
+  let s5mark = null;
   if (notService) s5title = t("p.s5.title.none", null, lang);
   else if (!run.levers) s5title = t("p.s5.title.wait", null, lang);
   else if (memo && memo.status !== "pending") s5title = t(memo.status === "approved" ? "p.s5.title.approved" : "p.s5.title.rejected", null, lang);
@@ -558,7 +560,7 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
   // The title never presents an open question's best case as a rise, nor an action that moves nothing.
   else if (effective.length === 1 && effective[0].overall !== null && keepScore !== null && keepScore !== undefined) {
     s5title = Math.round(effective[0].overall) > Math.round(keepScore)
-      ? t("p.s5.title.one", { from: fmtScore(keepScore, lang), to: fmtScore(effective[0].overall, lang) }, lang)
+      ? t("p.s5.title.one", { from: fmtScore(keepScore, lang), to: (s5mark = fmtScore(effective[0].overall, lang)) }, lang)
       : t("p.s5.title.oneSame", { score: fmtScore(keepScore, lang) }, lang);
   } else if (effective.length > 1) s5title = t("p.s5.title.many", { n: fmtInt(effective.length, lang) }, lang);
   else if (questions.length === 1) s5title = t("p.s5.title.questions.one", { priority: questions[0].priorityWord }, lang);
@@ -579,6 +581,7 @@ export function story({ run, lang = "en", mode = "simulation", entry = null, oth
   } : null;
   steps.push({
     title: s5title,
+    mark: s5mark,
     // Only an action's effect is a finding here; open questions, a memo and nothing to change are statuses.
     status: !!decided || notService || !run.levers || !effective.length,
     lead: notService ? t("p.s5.lead.none", null, lang) : t(decided ? "p.s5.lead.decided" : "p.s5.lead", null, lang),

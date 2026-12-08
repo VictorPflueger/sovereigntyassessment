@@ -1,8 +1,41 @@
-# Version 2.2.0: cold read and reviews
+# Version 3.0.0: reviews, on 2.2.0's cold read
 
-This file records how version 2.2.0 was checked before its release: a cold read from screenshots alone, the partner review that Vici's prototype brief asks for, a design review, a usability audit and a critique of every screen 2.2.0 changed. It names no person. The cold readers and the critics were agents that had seen neither the code, the documents nor the brief. Version 2.1.0's cold read and reviews are in the git history (`63d8638`), version 1.0.0's too (`1dc145e`).
+The prototype's version 3.0.0 moves it to Vici 2.0 and changes how it looks and reads, not what it proves: every figure, claim and memo is 2.2.0's. This file records the reviews of 3.0.0's screens first, then keeps version 2.2.0's cold read and reviews as they were, since the case they test is unchanged; their answers describe 2.2.0's screen, with Play and the step bar that 3.0.0 replaced. It names no person. Version 2.1.0's cold read and reviews are in the git history (`63d8638`), version 1.0.0's too (`1dc145e`).
 
-## Cold read
+## Reviews of 3.0.0
+
+Six review skills read 3.0.0's screenshots (every step of BundID at 1280 × 720, Recommend for four cases, both languages, both themes, 1920 × 1080, 375 px and the guide's seven chapters) and the code, each as its own agent that changed nothing: impeccable (audit and critique), unslop, an accessibility review against WCAG 2.2 AA in the live page, UX heuristics with Refactoring UI, a genjutsu audit and a cold look. The partner review follows below.
+
+### Fixed
+
+| Finding | Raised by | Now |
+|---|---|---|
+| German names broke one letter from their end in English ("Informationstechnikzentru m") | five of six | A word of sixteen letters or more in a party, a fact or the claim's mark is set `lang="de"` and hyphenated as German |
+| Recommend's claim marked the score it leaves, 77, not the one it reaches | four | The mark sits on 81 |
+| Every block tied for lowest carried the merlot ring (FIT-Connect: five) | three | The ring marks a block only where it alone holds the mark; the words carry ties |
+| "Keep as is" was dashed, the line that means provisional | three | A solid line |
+| The bar offers to ask about an open question, folded behind a small caption | four | The fold says what it holds and what to do ("3 open questions: open to ask about one"), at 32 px |
+| At 375 px two figures kept their divider and indent | three | The figures stack flush |
+| At 375 px Comparable services and the research table squeezed a column to a letter a line | found in the screenshots | The services stack; the table scrolls in its frame; the layout oracle now fails on a squeezed column |
+| Focus could hide under the sticky band on a phone (2.4.11) | accessibility | The scroll offset follows the band's height |
+| The digits 1 to 5 moved the step from anywhere (2.1.4); arrows in a table moved the step | accessibility | Digits act from the page, the claim or the steps; arrows scroll a table or the agent's words |
+| Step buttons 15 px wide at 375 px (2.5.8); EN and DE not in their buttons' names (2.5.3) | accessibility | 24 px at least; the names read "EN English", "DE Deutsch" |
+| A layer's second block had no row header (1.3.1) | accessibility | Every row has one, the repeated name visually hidden |
+| DESIGN.md said level 4 is blue | genjutsu | It says what Vici's diverging scale does: 0 in blue, 4 in merlot |
+
+### Stays, and why
+
+- **The weakest block's three lines, and 0 % beside a block at 0.** The owner chose V1's alternative on 7 December 2026: the tile leads with the weakest block of all, then the essential set; the share counts essential blocks and says so ("of the essential blocks").
+- **"Replayed, not live", "Starting points … not product recommendations", the relation sentence on Understand.** Vici's brief and 2.2.0's requirements (SA-18) ask for each; the cold read needed them.
+- **Short forms written out in brackets on every step.** SA-17: at first use on each step, since a presenter can open any step alone.
+- **Level 0 in blue, near the AI's blue.** Vici's diverging scale puts blue below the middle; on the list "For Vici".
+- **An action's opened details can push "Keep as is" under the bar.** Opening them is the person's choice; the bar always holds Keep as is, and every option shows while nothing is open.
+- **Recommend's wider result exhibit.** It is what lets every option stand above the bar at 1280 × 720.
+- **The script's 66.7 → 75.0.** The action's arithmetic shows the exact figures; 2.2.0's talk track, tested against the engine.
+- **The fourth figure's two names.** "Session cost" in a live run, "A live run would cost" in a replay; the guide names both.
+- **Exhibit titles in figure captions, the theme toggle's name, the mode tag in the tab order.** Vici's own markup; on the list "For Vici".
+
+## Cold read (2.2.0)
 
 ### Method
 
@@ -182,7 +215,7 @@ The brief allows none of the review's points in the list above. Readers who answ
 - **"+8" between rounded scores;** the arithmetic shows 66.7 → 75.0 (SA-14).
 - **"91 on 5 of 6 layers" read as "5 of 6 layers pass".**
 
-## Partner review
+## Partner review (2.2.0)
 
 The review follows Vici's prototype brief (Build a prototype, The partner review), on this release's screens.
 
@@ -226,7 +259,7 @@ No key figure moves: the figures stand from the first second, and an action adds
 
 **Keep list:** the byline; the talk track; the four key figures; SIMULATION and "You are interacting with an AI system"; "indicative, not an official assessment" and "not an official service of the German Federal Government"; a source for every finding; provisional levels and "not determined"; the make-ups and every action's arithmetic; the open questions with their ranges; All services and Compare with their ranges; drafts only, nothing sent.
 
-## Design review
+## Design review (2.2.0)
 
 The design review judged the changed screens by the standard of ruthless simplicity and end-to-end excellence, from 66 screenshots in English: FIT-Connect, BundID, the Serviceportal.NRW, All services, Compare and the guide.
 
@@ -258,7 +291,7 @@ The design review judged the changed screens by the standard of ruthless simplic
 | 18 | The header's height changes between services | Stays: constant through a case (`tests/showcase.mjs` layout) |
 | 19 | Research's italic note on a layer without blocks | Stays: the agent's recorded reason |
 
-## Usability audit
+## Usability audit (2.2.0)
 
 The audit applied Nielsen's ten heuristics to 62 screenshots in English of FIT-Connect, BundID, Mein Unternehmenskonto and the d-you wallet. Severity: 0 none, 1 cosmetic, 2 minor, 3 major, 4 catastrophic.
 
@@ -282,7 +315,7 @@ The audit applied Nielsen's ten heuristics to 62 screenshots in English of FIT-C
 
 One finding of severity 3 stays open in part; the owner accepted it on 7 December 2026 and chose to keep Your review as the cold readers saw it.
 
-## Critique of every changed screen
+## Critique of every changed screen (2.2.0)
 
 The critique covered the header with its four tiles, Understand, Research, Score with its key, Your review, Recommend with its actions, open questions and comparable services, the arithmetic, the memo, All services, Compare and the guide, from 65 screenshots in English.
 

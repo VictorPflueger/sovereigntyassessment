@@ -83,11 +83,24 @@ const SOURCES = { service: "service", choice: "service", layers: "layers", level
  * The claim's words with its figure in a mark: the part the story names (an operator), else the first figure
  * with what it is out of ("77 of 100", "11 building blocks"); a claim without a figure has no mark.
  */
+/**
+ * German names in an English page: a word of sixteen letters or more is set lang="de", so the browser breaks
+ * it at a German syllable ("Informationstechnik-zentrum") rather than one letter from its end (3.0.0).
+ */
+function deWords(x) {
+  if (typeof x !== "string" || document.documentElement.lang === "de" || !/\p{L}{16,}/u.test(x)) return x;
+  const out = [];
+  let last = 0;
+  for (const m of x.matchAll(/\p{L}{16,}/gu)) { out.push(x.slice(last, m.index), h("span", { lang: "de" }, m[0])); last = m.index + m[0].length; }
+  out.push(x.slice(last));
+  return out.filter((y) => y !== "");
+}
+
 export function claim(text, mark) {
   const at = mark ? text.indexOf(mark) : -1;
   const m = at >= 0 ? { index: at, 0: mark } : /(?:(?:level|Stufe)\s)?\d+(?:[.,]\d+)*(?:\s(?:of|von)\s\d+)?/.exec(text);
   if (!m) return [text];
-  return [text.slice(0, m.index), h("mark", {}, m[0]), text.slice(m.index + m[0].length)].filter((x) => x !== "");
+  return [text.slice(0, m.index), h("mark", {}, deWords(m[0])), text.slice(m.index + m[0].length)].filter((x) => x !== "");
 }
 
 /** The agent's words fade at the bottom while there is more to scroll to. */
@@ -313,7 +326,7 @@ function quotesToggle(id, list) {
 
 /** A party in a table cell: the name, and where it belongs underneath. */
 function party(o) {
-  return h("td", { class: "party" }, o.who, o.where && o.who !== t("p.party.unknown") ? h("span", { class: "where" }, o.where) : null);
+  return h("td", { class: "party" }, deWords(o.who), o.where && o.who !== t("p.party.unknown") ? h("span", { class: "where" }, o.where) : null);
 }
 
 /** Made by and run by, as two short lines. */
@@ -336,7 +349,7 @@ const STAGES = {
     h("p", { class: "svc-what" }, s.what),
     // The note's words in one element, so a gloss written into them stays in the line (2.2.0).
     s.note ? h("p", { class: "svc-note" }, icon("info"), h("span", {}, s.note)) : null,
-    h("dl", { class: "svc-facts" }, s.rows.map((r) => h("div", {}, h("dt", {}, r.label), h("dd", {}, r.value))))),
+    h("dl", { class: "svc-facts" }, s.rows.map((r) => h("div", {}, h("dt", {}, r.label), h("dd", {}, deWords(r.value)))))),
   // The first quote shows, with its translation where it has one; the rest stay one click away (2.2.0).
   s.sources.length ? h("section", { class: "sources", "aria-label": t("p.sources") }, h("p", { class: "sources-head" }, t("p.sources.n", { n: s.sources.length })), sourceList(s.sources, 1)) : null],
 
@@ -351,7 +364,7 @@ const STAGES = {
         const more = b.sources.length ? quotesToggle(id, b.sources) : null;
         return [
           h("tr", { dataset: { layer: r.layer, critical: String(b.critical), status: i === 0 ? r.status : null } },
-            i === 0 ? h("th", { scope: "row" }, r.name, r.status === "recognised" ? h("span", { class: "layer-state" }, t(r.blocks.length === 1 ? "p.layer.recognised.one" : "p.layer.recognised")) : null) : h("td", { class: "same-layer" }),
+            i === 0 ? h("th", { scope: "row" }, r.name, r.status === "recognised" ? h("span", { class: "layer-state" }, t(r.blocks.length === 1 ? "p.layer.recognised.one" : "p.layer.recognised")) : null) : h("th", { scope: "row", class: "same-layer" }, h("span", { class: "vc-visually-hidden" }, r.name)),
             // Research says who makes and runs each block; Score says how much each counts. Tagging only the essential
             // ones here read as a gap (cold read, 2.2.0), and tagging all of them cost the table its fit at 1280 × 720.
             h("td", { class: "block-name" }, b.name, more),
@@ -365,10 +378,11 @@ const STAGES = {
 
   // Each block says its criticality in words and carries the marks the weakest-link tile uses; its name
   // opens how its level is made, a layer's score how that score is made. The key stands in the story.
-  levels: (s) => [h("ol", { class: "layers layers--levels" }, s.rows.map((r) => h("li", { class: "layer", dataset: { layer: r.layer, status: r.status } },
+  // The ring marks one point: where blocks tie for lowest, the words carry it and no ring is drawn (3.0.0).
+  levels: (s) => { const one = (k) => s.rows.flatMap((r) => r.blocks).filter((b) => b.marks.some((m) => m.kind === k)).length === 1; const ring = ["weakest", "lowest"].filter(one); return [h("ol", { class: "layers layers--levels" }, s.rows.map((r) => h("li", { class: "layer", dataset: { layer: r.layer, status: r.status } },
     h("p", { class: "layer-name" }, r.name),
     r.blocks.length
-      ? h("ul", { class: "cells" }, r.blocks.map((b) => h("li", { class: "cell", dataset: { block: b.id, critical: String(b.critical), marks: b.marks.map((m) => m.kind).join(" ") } },
+      ? h("ul", { class: "cells" }, r.blocks.map((b) => h("li", { class: "cell", dataset: { block: b.id, critical: String(b.critical), marks: b.marks.map((m) => m.kind).join(" "), ring: String(b.marks.some((m) => ring.includes(m.kind))) } },
         level(b.level, { provisional: b.partly }),
         h("span", { class: "cell-text" },
           opener(`block:${b.id}`, "cell-name", b.name),
@@ -381,7 +395,7 @@ const STAGES = {
         : h("p", { class: "layer-score" }, h("span", { class: "muted" }, t("p.noScore"))),
       r.why ? h("p", { class: "layer-why" }, r.why) : r.status === "recognised" ? h("p", { class: "layer-why" }, t(r.blocks.length === 1 ? "p.layer.recognised.one" : "p.layer.recognised")) : null)))),
   s.key ? h("section", { class: "key", "aria-label": t("p.key.title") },
-    h("ul", { class: "key-levels" }, s.key.levels.map((l) => h("li", {}, level(l.level, { size: "sm", provisional: l.provisional }), h("span", {}, l.text))))) : null],
+    h("ul", { class: "key-levels" }, s.key.levels.map((l) => h("li", {}, level(l.level, { size: "sm", provisional: l.provisional }), h("span", {}, l.text))))) : null]; },
 
   review: (s) => [h("ul", { class: "review" }, s.blocks.map((b) => h("li", { class: "review-block", dataset: { block: b.id } },
     h("div", { class: "review-head" }, level(b.level, { size: "lg", provisional: b.partly }),

@@ -20,6 +20,9 @@ for (const theme of ["light", "dark"]) {
     await page.waitForFunction(() => document.getElementById("boot")?.dataset.state === "done" || !document.getElementById("boot"), null, { timeout: 30000 });
     await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach((d) => d.close()));
     await page.waitForTimeout(400);
+    // Recommend opens once the person confirms the review: the bar's button, as a presenter would.
+    const at = ["understand", "research", "score", "review", "recommend"].indexOf(step);
+    for (let i = 0; i < 3 && (await page.evaluate(() => window.sovereignty.S.step)) < at; i++) { await page.click("#turn-primary"); await page.waitForTimeout(500); }
     const file = path.join(out, `${step}-${name}-${theme}.png`);
     await page.screenshot({ path: file, fullPage: width < 600 });
     console.log(file);

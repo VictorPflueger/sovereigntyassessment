@@ -163,7 +163,9 @@ const state = (page) => page.evaluate(() => {
     primary: primary.hidden ? null : primary.textContent.trim(), attention: primary.classList.contains("vc-attention"), act: primary.dataset.act
   };
 });
-async function key(page, k) { await page.keyboard.press(k); await settle(page); }
+// A digit moves the step from the page, the claim or the steps only (3.0.0, WCAG 2.1.4): as a presenter clicks
+// on the page first, focus leaves the control it was on.
+async function key(page, k) { if (/^[1-5]$/.test(k)) await page.evaluate(() => { if (!document.activeElement?.closest?.("#claim, #steps")) document.activeElement?.blur?.(); }); await page.keyboard.press(k); await settle(page); }
 const goLast = (page) => page.evaluate(() => window.sovereignty.go(window.sovereignty.S.view.steps.findLastIndex((st) => st.ready)));
 /** Walks BundID to its end: each step, each decision with the bar's primary action. visit(name) at every stage. */
 async function walk(page, visit) {

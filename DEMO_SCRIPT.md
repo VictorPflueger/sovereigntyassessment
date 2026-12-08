@@ -58,7 +58,7 @@ The guide's last chapter, *Show it in five minutes*. Every step waits for you: t
 ## If something goes wrong
 
 - **The page stays on its loading screen.** It was opened from a file; serve the folder over http.
-- **A live run stops early.** The story says why; the simulation is still there.
+- **A live run stops early.** The story says why; the bar offers Open the simulation.
 - **You lost your place.** ← goes back a step; nothing moves until you do.
 - **Someone asks for a weaker case.** Open All services: Online payment scores 50, and this prototype, assessed by the same method and not ranked, 17.
 

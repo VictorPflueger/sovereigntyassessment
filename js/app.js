@@ -175,6 +175,7 @@ function act(what) {
   switch (what) {
     case "next": return go(S.step + 1, { keep: true });
     case "replay": return openCase(S.entry, 0);
+    case "sim": return openCase(S.entry, 0);
     case "follow": return go(S.run?.reached ?? S.step);
     case "choose": return choose(0);
     case "confirm":
@@ -254,7 +255,8 @@ function render() {
   const view = story({ run, lang, mode: S.mode, entry: S.entry, others });
   view.mode = S.mode;
   view.runLang = run.lang;
-  view.asOf = fmtDate(RUNS()[S.entry.id].as_of, lang);
+  // A live run's sources were read today; a replay's on the pre-run's date (partner review, 3.0.0).
+  view.asOf = fmtDate(S.mode === "live" ? (S.run?.asOf || new Date().toISOString().slice(0, 10)) : RUNS()[S.entry.id].as_of, lang);
   view.model = modelName(S.model);
   S.run = run;
   S.view = view;
@@ -322,7 +324,12 @@ function drawBar() {
   let label;
   let secondLabel = null;
   let act = "next";
-  if (step.waits && step.turn) {
+  // A live run that stopped before its report leaves nothing to go on to: the bar says so and offers the
+  // simulation of the same case (partner review, 3.0.0).
+  const cut = S.mode === "live" && !S.live?.isActive() && ["stopped", "error", "aborted"].includes(S.run?.end?.status);
+  if (cut) {
+    state = "done"; lead = t("p.bar.stopped"); what = t(`p.live.end.${S.run.end.status}`); label = t("p.act.sim"); act = "sim";
+  } else if (step.waits && step.turn) {
     state = "turn"; lead = t("p.turn.lead"); what = step.turn.text; label = step.turn.primary; secondLabel = step.turn.secondary || null; act = step.turn.act;
   } else if (S.mode === "live" && S.live?.isActive() && !(next && next.ready && S.step < (S.run?.reached ?? 0))) {
     state = "working"; lead = t("p.bar.working"); what = workingText(S.run) || ""; label = null;
@@ -491,9 +498,15 @@ function buildCaseMenu() {
 }
 
 function bindKeys() {
+  // The band is sticky and grows on a phone: keep a focused control clear of it (WCAG 2.4.11).
+  const band = document.querySelector(".vc-header");
+  if (band && "ResizeObserver" in window) new ResizeObserver(() => document.documentElement.style.setProperty("--vc-scroll-offset", `${Math.ceil(band.getBoundingClientRect().height) + 12}px`)).observe(band);
   document.addEventListener("keydown", (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey || document.querySelector("dialog[open]") || e.target.closest?.("input, select, textarea, [popover]")) return;
-    const n = Number(e.key);
+    // Arrows scroll a table or the agent's words where focus sits in one; the digits jump only from the page,
+    // the claim or the band's steps, so a word spoken to voice control can't move the step (WCAG 2.1.4).
+    if (/^Arrow/.test(e.key) && e.target.closest?.(".vc-table-wrap, #agent-text")) return;
+    const n = /^[1-5]$/.test(e.key) && (e.target === document.body || e.target.closest?.("#claim, #steps")) ? Number(e.key) : 0;
     // A clicker sends the arrow keys or PageDown and PageUp.
     if (e.key === "ArrowRight" || e.key === "PageDown") go(S.step + 1);
     else if (e.key === "ArrowLeft" || e.key === "PageUp") go(S.step - 1);
