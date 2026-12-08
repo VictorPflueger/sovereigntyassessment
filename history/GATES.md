@@ -62,8 +62,8 @@ Run every check from the repository's root, with a ViciDesign checkout of bc5a0e
 - [x] G12: an independent partner review returns the verdict "ready" with nothing on its fix list
   EVIDENCE: 2026-12-08: round 1 not ready (a failed live run left the bar offering Next with no way back); fixed (the bar says the run stopped and offers Open the simulation; tests/live.mjs disabled-search and disabled-fetch prove it); round 2 "Verdict: ready", cut list none, fix list none
 
-- [ ] G13: CI is green on the pull request's head commit
-  EVIDENCE: pending
+- [x] G13: CI is green on the pull request's head commit
+  EVIDENCE: 2026-12-08 02:31 UTC: PR #8 head 66d7fb9, tests workflow "Case, engine, Vici's checks, lean, docs, and the presenter in Chromium" success on push and pull_request (the first head, 5590528, failed: the German guide's first chapter scrolled 21 px with CI's fonts; 66d7fb9 shortened it to leave 58 px)
 
 - [ ] G14: merged by hand; GitHub Pages serves 3.0.0 and the live-site workflow passes on the merge commit
   EVIDENCE: pending
